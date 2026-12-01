@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">分页加载的防重流程</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">滚动监听会连续触发，必须只放一个请求进去</text>
+<g><rect x="60" y="160" width="1080" height="72" rx="12" fill="#f5f7fa"/>
+<text x="600" y="190" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">滚动接近底部</text><text x="600" y="215" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">监听 offset 与 extentAfter</text></g>
+<g><rect x="60" y="250" width="1080" height="72" rx="12" fill="#eef3ff"/>
+<text x="600" y="280" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">检查 hasMore 与 loading</text><text x="600" y="305" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">任一不满足就返回</text></g>
+<g><rect x="60" y="340" width="1080" height="72" rx="12" fill="#fff4e6"/>
+<text x="600" y="370" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">置位 loading，记录页码</text><text x="600" y="395" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">先加锁再发请求</text></g>
+<g><rect x="60" y="430" width="1080" height="72" rx="12" fill="#f3eefe"/>
+<text x="600" y="460" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">请求下一页并去重</text><text x="600" y="485" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">按 id 合并，过滤重复</text></g>
+<g><rect x="60" y="520" width="1080" height="72" rx="12" fill="#e8f7f1"/>
+<text x="600" y="550" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">成功追加 / 失败保留旧数据</text><text x="600" y="575" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">失败只提示，不清空列表</text></g>
+<line x1="600" y1="232" x2="600" y2="250" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="322" x2="600" y2="340" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="412" x2="600" y2="430" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="502" x2="600" y2="520" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">把游标或页码存进状态，页面重建不会回到第一页。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

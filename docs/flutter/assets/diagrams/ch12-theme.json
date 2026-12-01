@@ -1,0 +1,15 @@
+{
+  "title": "主题的三层",
+  "subtitle": "种子色生成配色，组件主题统一细节，ThemeExtension 放业务色",
+  "layout": "column",
+  "top": 145,
+  "boxH": 76,
+  "gap": 18,
+  "nodes": [
+    {"label": "ColorScheme.fromSeed", "sub": "一个种子色生成整套配色", "tone": "blue", "size": 20},
+    {"label": "组件主题", "sub": "CardTheme、AppBarTheme 等", "tone": "green", "size": 20},
+    {"label": "ThemeExtension", "sub": "品牌色、渐变、间距", "tone": "orange", "size": 20}
+  ],
+  "edges": [[0, 1], [1, 2]],
+  "notes": ["不要在页面里写死颜色，全部从 Theme.of(context) 取。"]
+}

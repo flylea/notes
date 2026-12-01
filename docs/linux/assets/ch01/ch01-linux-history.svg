@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif'>
+<rect width="960" height="480" fill="#f8fafc"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a">从 Unix 到 Linux：一条时间线</text>
+<text x="40" y="80" font-size="13.5" fill="#475569">Linux 不是凭空出现的，它站在 Unix 和 GNU 的基础上。</text>
+<line x1="70" y1="240" x2="890" y2="240" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="110" cy="240" r="9" fill="#2563eb"/>
+<text x="110" y="200" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle">1969</text>
+<text x="110" y="225" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Unix</text>
+<text x="110" y="272" font-size="12" fill="#475569" text-anchor="middle">贝尔实验室</text>
+<text x="110" y="290" font-size="12" fill="#475569" text-anchor="middle">汤普森与里奇</text>
+<circle cx="300" cy="240" r="9" fill="#2563eb"/>
+<text x="300" y="200" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle">1983</text>
+<text x="300" y="225" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">GNU 计划</text>
+<text x="300" y="272" font-size="12" fill="#475569" text-anchor="middle">斯托曼</text>
+<text x="300" y="290" font-size="12" fill="#475569" text-anchor="middle">自由软件工具</text>
+<circle cx="490" cy="240" r="9" fill="#2563eb"/>
+<text x="490" y="200" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle">1991</text>
+<text x="490" y="225" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Linux 0.01</text>
+<text x="490" y="272" font-size="12" fill="#475569" text-anchor="middle">托瓦兹</text>
+<text x="490" y="290" font-size="12" fill="#475569" text-anchor="middle">赫尔辛基大学</text>
+<circle cx="680" cy="240" r="9" fill="#2563eb"/>
+<text x="680" y="200" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle">1992</text>
+<text x="680" y="225" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">改用 GPL</text>
+<text x="680" y="272" font-size="12" fill="#475569" text-anchor="middle">与 GNU 工具</text>
+<text x="680" y="290" font-size="12" fill="#475569" text-anchor="middle">组合成完整系统</text>
+<circle cx="870" cy="240" r="9" fill="#2563eb"/>
+<text x="870" y="200" font-size="20" font-weight="700" fill="#2563eb" text-anchor="middle">2004</text>
+<text x="870" y="225" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Ubuntu</text>
+<text x="870" y="272" font-size="12" fill="#475569" text-anchor="middle">面向普通用户</text>
+<text x="870" y="290" font-size="12" fill="#475569" text-anchor="middle">的发行版</text>
+<text x="40" y="440" font-size="11" fill="#94a3b8">结论：Linux 只是内核；内核加上 GNU 工具、包管理和配置，才是一套能用的发行版。</text>
+</svg>

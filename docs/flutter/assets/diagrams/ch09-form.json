@@ -1,0 +1,15 @@
+{
+  "title": "表单的三层状态",
+  "subtitle": "输入值、校验结果、提交状态各自独立",
+  "layout": "row",
+  "top": 245,
+  "boxH": 155,
+  "nodes": [
+    {"label": "输入", "sub": "TextEditingController", "tone": "gray"},
+    {"label": "校验", "sub": "validator 返回错误或 null", "tone": "blue"},
+    {"label": "提交", "sub": "禁用按钮、显示进度", "tone": "green"},
+    {"label": "结果", "sub": "成功提示或字段错误", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["校验失败时把焦点移到第一个错误字段，用户不用自己找。"]
+}

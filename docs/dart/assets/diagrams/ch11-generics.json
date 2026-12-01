@@ -1,0 +1,51 @@
+{
+  "title": "泛型把类型当成参数",
+  "subtitle": "一份代码处理多种类型，同时保留编译期检查",
+  "layout": "manual",
+  "top": 150,
+  "boxH": 78,
+  "gap": 20,
+  "nodes": [
+    {
+      "label": "Box<T>",
+      "sub": "T 是占位符，使用时才确定",
+      "tone": "blue",
+      "size": 20
+    },
+    {
+      "label": "Box<int>",
+      "sub": "T 被替换成 int，方法签名跟着变",
+      "tone": "green",
+      "size": 20
+    },
+    {
+      "label": "T extends num",
+      "sub": "加约束，只允许数字类型",
+      "tone": "orange",
+      "size": 20
+    },
+    {
+      "label": "编译期检查",
+      "sub": "放错类型直接报错，不等到运行",
+      "tone": "purple",
+      "size": 20
+    }
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "notes": [
+    "Dart 泛型是具体化的：运行时能拿到 List<int> 的类型参数。"
+  ]
+}

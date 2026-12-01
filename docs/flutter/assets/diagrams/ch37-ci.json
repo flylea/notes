@@ -1,0 +1,15 @@
+{
+  "title": "从提交到上架",
+  "subtitle": "检查、测试、构建、签名、分发，每一步都可重复",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "Push", "sub": "触发 CI", "tone": "gray"},
+    {"label": "Analyze + Test", "sub": "快速失败", "tone": "blue"},
+    {"label": "Build", "sub": "web / apk / ipa", "tone": "green"},
+    {"label": "Sign + Upload", "sub": "商店或分发平台", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["构建产物带版本号和提交哈希，出问题能追溯。"]
+}

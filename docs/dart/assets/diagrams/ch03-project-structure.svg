@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">一个 Dart 项目的骨架</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">dart create 生成的目录，每一层都有明确职责</text>
+<g><rect x="60" y="145" width="1080" height="72" rx="12" fill="#fff4e6"/>
+<text x="600" y="175" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">pubspec.yaml</text><text x="600" y="199" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">项目名、依赖、SDK 约束</text></g>
+<g><rect x="60" y="235" width="1080" height="72" rx="12" fill="#eef3ff"/>
+<text x="600" y="265" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">bin/</text><text x="600" y="289" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">命令行入口，放 main.dart</text></g>
+<g><rect x="60" y="325" width="1080" height="72" rx="12" fill="#e8f7f1"/>
+<text x="600" y="355" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">lib/</text><text x="600" y="379" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">可复用代码，被别人 import</text></g>
+<g><rect x="60" y="415" width="1080" height="72" rx="12" fill="#f3eefe"/>
+<text x="600" y="445" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">test/</text><text x="600" y="469" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">与 lib 对应的测试</text></g>
+<g><rect x="60" y="505" width="1080" height="72" rx="12" fill="#f5f7fa"/>
+<text x="600" y="535" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">.dart_tool/</text><text x="600" y="559" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">缓存与包解析结果，不提交</text></g>
+<line x1="600" y1="217" x2="600" y2="235" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="307" x2="600" y2="325" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="397" x2="600" y2="415" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">依赖声明在 pubspec.yaml，解析结果在 .dart_tool，两者都不该手改缓存。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

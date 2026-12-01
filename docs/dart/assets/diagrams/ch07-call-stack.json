@@ -1,0 +1,16 @@
+{
+  "title": "一次函数调用发生了什么",
+  "subtitle": "参数入栈、执行函数体、返回值交回调用方",
+  "layout": "column",
+  "top": 145,
+  "boxH": 74,
+  "gap": 18,
+  "nodes": [
+    {"label": "main()", "sub": "调用 greet('小明')", "tone": "gray", "size": 20},
+    {"label": "greet(String name)", "sub": "形参接收实参，进入函数体", "tone": "blue", "size": 20},
+    {"label": "return '你好，小明'", "sub": "表达式求值，准备返回", "tone": "green", "size": 20},
+    {"label": "print(result)", "sub": "调用方拿到返回值继续执行", "tone": "orange", "size": 20}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["闭包让函数记住定义时的环境，即使外层函数已经返回。"]
+}

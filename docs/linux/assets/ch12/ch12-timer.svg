@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="550" fill="#ffffff"/>
+<!--fig-head--><text x="40" y="44" font-size="22" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">定时任务：cron 看五格，timer 看 OnCalendar</text><text x="40" y="72" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">cron 简单直接；systemd timer 多了补跑、依赖、随机延迟和统一日志</text><line x1="40" y1="88" x2="920" y2="88" stroke="#e2e8f0" stroke-width="1"/><rect x="40" y="112" width="440" height="214" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="58" y="140" font-size="13" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">cron：五个时间字段</text><rect x="58" y="158" width="72" height="72" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" opacity="1"/><text x="94" y="178" font-size="9.5" font-weight="650" fill="#2563eb" text-anchor="middle" opacity="1">分钟</text><text x="94" y="207" font-size="20" font-weight="750" fill="#0f172a" text-anchor="middle" opacity="1">30</text><text x="94" y="223" font-size="8.3" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">0-59</text><rect x="140" y="158" width="72" height="72" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" opacity="1"/><text x="176" y="178" font-size="9.5" font-weight="650" fill="#2563eb" text-anchor="middle" opacity="1">小时</text><text x="176" y="207" font-size="20" font-weight="750" fill="#0f172a" text-anchor="middle" opacity="1">3</text><text x="176" y="223" font-size="8.3" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">0-23</text><rect x="222" y="158" width="72" height="72" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" opacity="1"/><text x="258" y="178" font-size="9.5" font-weight="650" fill="#2563eb" text-anchor="middle" opacity="1">日</text><text x="258" y="207" font-size="20" font-weight="750" fill="#0f172a" text-anchor="middle" opacity="1">*</text><text x="258" y="223" font-size="8.3" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">1-31</text><rect x="304" y="158" width="72" height="72" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" opacity="1"/><text x="340" y="178" font-size="9.5" font-weight="650" fill="#2563eb" text-anchor="middle" opacity="1">月</text><text x="340" y="207" font-size="20" font-weight="750" fill="#0f172a" text-anchor="middle" opacity="1">*</text><text x="340" y="223" font-size="8.3" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">1-12</text><rect x="386" y="158" width="72" height="72" rx="7" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" opacity="1"/><text x="422" y="178" font-size="9.5" font-weight="650" fill="#2563eb" text-anchor="middle" opacity="1">星期</text><text x="422" y="207" font-size="20" font-weight="750" fill="#0f172a" text-anchor="middle" opacity="1">*</text><text x="422" y="223" font-size="8.3" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">0-7</text><text x="58" y="264" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="10.2" fill="#0f172a">30 3 * * * /opt/notes-demo/scripts/backup.sh</text><text x="58" y="288" font-size="9.4" font-weight="400" fill="#475569" text-anchor="start" opacity="1">每天 03:30 执行一次；脚本里的 PATH 和登录 shell 不一样。</text><text x="58" y="307" font-size="9.4" font-weight="600" fill="#b45309" text-anchor="start" opacity="1">cron 不负责补跑：机器关机时错过的一次就过去了。</text><rect x="500" y="112" width="420" height="214" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="518" y="140" font-size="13" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">systemd timer：拆成两个 unit</text><text x="518" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.8" fill="#0f172a">OnCalendar=*-*-* 03:30:00</text><text x="518" y="194" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.8" fill="#0f172a">Persistent=true</text><text x="518" y="218" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.8" fill="#0f172a">RandomizedDelaySec=10m</text><text x="518" y="242" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.8" fill="#0f172a">systemctl list-timers --all</text><text x="518" y="270" font-size="9.6" font-weight="600" fill="#475569" text-anchor="start" opacity="1">service 管跑什么，timer 管什么时候跑。</text><text x="518" y="292" font-size="9.6" font-weight="700" fill="#0f766e" text-anchor="start" opacity="1">Persistent=true：关机错过，开机后补一次。</text><text x="40" y="368" font-size="12" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">时间线：机器错过 03:30 时，timer 可以把任务补回来</text><line x1="80" y1="420" x2="880" y2="420" stroke="#94a3b8" stroke-width="2"/><line x1="170" y1="405" x2="170" y2="435" stroke="#94a3b8" stroke-width="1.6"/><text x="170" y="457" font-size="10" font-weight="600" fill="#475569" text-anchor="middle" opacity="1">03:30</text><line x1="480" y1="405" x2="480" y2="435" stroke="#94a3b8" stroke-width="1.6"/><text x="480" y="457" font-size="10" font-weight="600" fill="#475569" text-anchor="middle" opacity="1">03:40</text><line x1="790" y1="405" x2="790" y2="435" stroke="#94a3b8" stroke-width="1.6"/><text x="790" y="457" font-size="10" font-weight="600" fill="#475569" text-anchor="middle" opacity="1">次日 03:30</text><rect x="170" y="386" width="290" height="22" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5" opacity="1"/><text x="315" y="401" font-size="9.6" font-weight="700" fill="#b91c1c" text-anchor="middle" opacity="1">机器关机，错过本次</text><path d="M480,420 C540,480 660,480 790,424" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowTeal)"/><text x="635" y="492" font-size="9.6" font-weight="700" fill="#0f766e" text-anchor="middle" opacity="1">开机后 Persistent 补跑，最多补一次</text><text x="480" y="525" font-size="10.2" font-weight="600" fill="#475569" text-anchor="middle" opacity="1">不要用 cron 的 @reboot 托管服务；它只适合“开机时顺手做一件事”。</text>
+</svg>

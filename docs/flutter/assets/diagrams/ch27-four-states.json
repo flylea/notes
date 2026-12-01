@@ -1,0 +1,14 @@
+{
+  "title": "异步界面的四种状态",
+  "subtitle": "加载、成功、失败、空数据，一个都不能少",
+  "layout": "row",
+  "top": 245,
+  "boxH": 155,
+  "nodes": [
+    {"label": "loading", "sub": "骨架屏或进度条", "tone": "gray"},
+    {"label": "data", "sub": "列表或详情", "tone": "green"},
+    {"label": "error", "sub": "原因加+ 重试", "tone": "red"},
+    {"label": "empty", "sub": "说明加+ 下一步", "tone": "orange"}
+  ],
+  "notes": ["用 sealed class 或 AsyncValue 建模，switch 穷尽处理。"]
+}

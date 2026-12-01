@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="960" height="600" fill="#f8fafc"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a">EACCES 要逐级查</text>
+<text x="40" y="80" font-size="13.5" fill="#475569">不是所有拒绝都靠 chmod 解决。</text>
+<rect x="40" y="150" width="170" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="174" font-size="15" font-weight="700" fill="#2563eb">路径每一级</text>
+<text x="56" y="194" font-size="11.8" fill="#475569">需要 x</text>
+<rect x="230" y="150" width="170" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="246" y="174" font-size="15" font-weight="700" fill="#2563eb">文件本身</text>
+<text x="246" y="194" font-size="11.8" fill="#475569">需要 r</text>
+<rect x="420" y="150" width="170" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="436" y="174" font-size="15" font-weight="700" fill="#2563eb">属主/属组</text>
+<text x="436" y="194" font-size="11.8" fill="#475569">是否匹配</text>
+<rect x="610" y="150" width="170" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="626" y="174" font-size="15" font-weight="700" fill="#2563eb">ACL</text>
+<text x="626" y="194" font-size="11.8" fill="#475569">额外规则</text>
+<rect x="800" y="150" width="120" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="816" y="174" font-size="15" font-weight="700" fill="#2563eb">MAC</text>
+<text x="816" y="194" font-size="11.8" fill="#475569">AppArmor</text>
+<line x1="210" y1="185" x2="230" y2="185" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="400" y1="185" x2="420" y2="185" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="590" y1="185" x2="610" y2="185" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="780" y1="185" x2="800" y2="185" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="280" y="320" width="400" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="296" y="344" font-size="15" font-weight="700" fill="#b91c1c">按顺序排除，别直接 777</text>
+<text x="296" y="364" font-size="11.8" fill="#475569">journalctl -k | grep DENIED</text>
+<line x1="480" y1="220" x2="480" y2="320" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="40" y="576" font-size="11" fill="#94a3b8">结论：目录缺 x 是 403/EACCES 的高频原因。</text>
+</svg>

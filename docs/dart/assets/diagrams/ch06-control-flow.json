@@ -1,0 +1,14 @@
+{
+  "title": "控制流把表达式串成行为",
+  "subtitle": "分支决定走哪条路，循环决定走多少次",
+  "layout": "row",
+  "boxH": 130,
+  "nodes": [
+    {"label": "输入", "sub": "变量与表达式", "tone": "gray"},
+    {"label": "分支", "sub": "if / switch", "tone": "blue"},
+    {"label": "循环", "sub": "for / while", "tone": "green"},
+    {"label": "输出", "sub": "副作用与返回值", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["Dart 的 if 和 switch 都是表达式，可以直接产生值。"]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "从 JSON 到不可变模型",
+  "subtitle": "生成器负责样板，业务代码只处理字段",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "JSON", "sub": "Map<String, dynamic>", "tone": "gray"},
+    {"label": "fromJson", "sub": "校验与类型转换", "tone": "blue"},
+    {"label": "Book", "sub": "final 字段、copyWith", "tone": "green"},
+    {"label": "toJson", "sub": "写回接口或缓存", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["模型不可变，修改用 copyWith 产生新对象。"]
+}

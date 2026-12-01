@@ -1,0 +1,16 @@
+{
+  "title": "会话的生命周期",
+  "subtitle": "刷新失败才回登录页，网络失败先重试",
+  "layout": "row",
+  "top": 245,
+  "boxH": 155,
+  "gap": 50,
+  "nodes": [
+    {"label": "登录", "sub": "拿到访问令牌与刷新令牌", "tone": "gray"},
+    {"label": "访问令牌", "sub": "约 1 小时有效", "tone": "blue"},
+    {"label": "刷新", "sub": "单飞，失败区分网络与吊销", "tone": "orange"},
+    {"label": "失效", "sub": "回登录页，保留来源地址", "tone": "red"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["冷启动先进入 restoring，恢复完成前不要判定未登录。"]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "本地存储怎么选",
+  "subtitle": "先看数据量和查询需求，再看是否需要加密",
+  "layout": "row",
+  "top": 240,
+  "boxH": 165,
+  "nodes": [
+    {"label": "SharedPreferences", "sub": "键值对，偏好设置", "tone": "gray"},
+    {"label": "Drift / SQLite", "sub": "结构化查询，大量数据", "tone": "blue"},
+    {"label": "文件", "sub": "图片、缓存、导出", "tone": "green"},
+    {"label": "Secure Storage", "sub": "令牌、密钥", "tone": "orange"}
+  ],
+  "notes": ["偏好设置不要塞 JSON 大对象，超过几 KB 就该换 Drift。"]
+}

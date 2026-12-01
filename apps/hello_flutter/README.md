@@ -1,16 +1,14 @@
 # hello_flutter
 
-A new Flutter project.
+Flutter 教程基础篇的示例 App，用来练习 Widget、布局、状态和路由。
 
-## Getting Started
+## 运行
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run -d chrome
+```
 
-A few resources to get you started if this is your first Flutter project:
+## 当前示例
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`lib/main.dart` 包含一个无状态的 `HomeScreen` 和一个有状态的 `CounterPanel`，用来对照 `StatelessWidget` 与 `StatefulWidget + State`。

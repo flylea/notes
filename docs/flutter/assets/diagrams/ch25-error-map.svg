@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">错误从 Dio 到界面</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">每一层只做自己该做的转换</text>
+<g><rect x="60" y="250" width="228.75" height="160" rx="12" fill="#f5f7fa"/>
+<text x="174.375" y="324" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">DioException</text><text x="174.375" y="349" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">网络、超时、状态码</text></g>
+<g><rect x="343.75" y="250" width="228.75" height="160" rx="12" fill="#eef3ff"/>
+<text x="458.125" y="324" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Repository</text><text x="458.125" y="349" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">归类、翻译、补上下文</text></g>
+<g><rect x="627.5" y="250" width="228.75" height="160" rx="12" fill="#f3eefe"/>
+<text x="741.875" y="324" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">ApiFailure</text><text x="741.875" y="349" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">sealed class</text></g>
+<g><rect x="911.25" y="250" width="228.75" height="160" rx="12" fill="#e8f7f1"/>
+<text x="1025.625" y="324" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">ViewModel</text><text x="1025.625" y="349" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">重试、提示、埋点</text></g>
+<line x1="288.75" y1="330" x2="343.75" y2="330" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="572.5" y1="330" x2="627.5" y2="330" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="856.25" y1="330" x2="911.25" y2="330" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">UI 不依赖 DioException，换网络库时只改 Repository。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

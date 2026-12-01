@@ -1,0 +1,15 @@
+{
+  "title": "Flutter 的三层结构",
+  "subtitle": "你写 Dart，框架管组合，引擎负责绘制",
+  "layout": "column",
+  "top": 150,
+  "boxH": 86,
+  "gap": 22,
+  "nodes": [
+    {"label": "Framework（Dart）", "sub": "Widget、布局、动画、手势", "tone": "blue", "size": 21},
+    {"label": "Engine（C++）", "sub": "Skia / Impeller、文本、Dart 运行时", "tone": "green", "size": 21},
+    {"label": "Embedder（平台）", "sub": "Android、iOS、Windows、macOS、Linux、Web", "tone": "orange", "size": 21}
+  ],
+  "edges": [[0, 1], [1, 2]],
+  "notes": ["换平台只换 Embedder，Widget 代码基本不动。"]
+}

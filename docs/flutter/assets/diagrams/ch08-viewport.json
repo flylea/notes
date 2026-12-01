@@ -1,0 +1,15 @@
+{
+  "title": "ListView 只构建可见区域",
+  "subtitle": "视口内的子项才创建，滚出屏幕的会被回收",
+  "layout": "row",
+  "top": 240,
+  "boxH": 165,
+  "nodes": [
+    {"label": "数据源", "sub": "1000 条历史记录", "tone": "gray"},
+    {"label": "itemBuilder", "sub": "按需构建第 n 项", "tone": "blue"},
+    {"label": "视口", "sub": "屏幕上可见的 8 项", "tone": "green"},
+    {"label": "回收", "sub": "滚出后释放 Element", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["不要用 Column 包 1000 个卡片，那样会一次性全部构建。"]
+}

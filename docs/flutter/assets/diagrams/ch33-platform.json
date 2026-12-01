@@ -1,0 +1,15 @@
+{
+  "title": "Dart 与原生之间",
+  "subtitle": "平台通道传消息，Pigeon 生成类型安全代码",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "Dart", "sub": "调用相机、推送、蓝牙", "tone": "blue"},
+    {"label": "Pigeon", "sub": "生成两端接口", "tone": "purple"},
+    {"label": "MethodChannel", "sub": "序列化消息", "tone": "gray"},
+    {"label": "原生", "sub": "Kotlin / Swift / C++", "tone": "green"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["能装插件就别自己写通道；必须写时把原生代码封在独立插件里。"]
+}

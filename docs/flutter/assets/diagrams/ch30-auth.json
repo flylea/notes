@@ -1,0 +1,15 @@
+{
+  "title": "登录与守卫的时序",
+  "subtitle": "会话先恢复，路由再判断，页面最后渲染",
+  "layout": "row",
+  "top": 245,
+  "boxH": 155,
+  "nodes": [
+    {"label": "启动", "sub": "读取本地会话", "tone": "gray"},
+    {"label": "Supabase", "sub": "校验并刷新令牌", "tone": "blue"},
+    {"label": "redirect", "sub": "未登录去 /login", "tone": "green"},
+    {"label": "页面", "sub": "按角色显示操作", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["会话恢复完成前不要急着跳登录，否则每次冷启动都闪一下。"]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">请求与状态流</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">View 发起命令，Repository 请求 API，状态回来再重建界面</text>
+<g><rect x="60" y="250" width="240" height="140" rx="12" fill="#eef3ff"/>
+<text x="180" y="316" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">View</text>
+<text x="180" y="342" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">按钮、输入、手势</text></g>
+<g><rect x="340" y="250" width="250" height="140" rx="12" fill="#e8f7f1"/>
+<text x="465" y="316" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">ViewModel</text>
+<text x="465" y="342" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">ChangeNotifier 持有状态</text></g>
+<g><rect x="630" y="250" width="240" height="140" rx="12" fill="#fff4e6"/>
+<text x="750" y="316" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Repository</text>
+<text x="750" y="342" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">读写数据</text></g>
+<g><rect x="910" y="250" width="230" height="140" rx="12" fill="#f3eefe"/>
+<text x="1025" y="316" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">API</text>
+<text x="1025" y="342" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">一次请求与响应</text></g>
+<line x1="300" y1="320" x2="340" y2="320" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="590" y1="320" x2="630" y2="320" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="870" y1="320" x2="910" y2="320" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1025 390 L1025 500 L180 500 L180 390" fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="485" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">响应数据 → 状态更新 → 重建</text>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">View 只发命令；Repository 负责请求与错误映射；ViewModel 收到数据后通知 View。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

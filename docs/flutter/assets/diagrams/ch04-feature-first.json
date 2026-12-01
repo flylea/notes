@@ -1,0 +1,14 @@
+{
+  "title": "Feature-First 目录",
+  "subtitle": "按业务切块，每块内部再分 UI、数据、领域",
+  "layout": "row",
+  "top": 240,
+  "boxH": 165,
+  "nodes": [
+    {"label": "features/quote", "sub": "页面、ViewModel、Repository", "tone": "blue"},
+    {"label": "features/settings", "sub": "主题、偏好、关于", "tone": "green"},
+    {"label": "core/", "sub": "网络、主题、路由、工具", "tone": "orange"},
+    {"label": "shared/", "sub": "跨功能复用的 Widget", "tone": "purple"}
+  ],
+  "notes": ["先按功能分，再按层分。不要一上来建十几个顶层目录。"]
+}

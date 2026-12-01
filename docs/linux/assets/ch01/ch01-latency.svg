@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="600" fill="#ffffff"/>
+<!--fig-head--><text x="40" y="44" font-size="22" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">延迟到底差多少：把 1 纳秒放大成 1 秒</text><text x="40" y="72" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">同样是“一次访问”，CPU 缓存和跨地域网络差着上亿倍；这决定了程序该把数据放在哪里</text><line x1="40" y1="88" x2="920" y2="88" stroke="#e2e8f0" stroke-width="1"/><rect x="760" y="38" width="160" height="26" rx="13" fill="#fffbeb" stroke="none" stroke-width="1.5" opacity="1"/><text x="840.0" y="55" font-size="11.5" font-weight="600" fill="#b45309" text-anchor="middle" opacity="1">换算基准：1 ns = 1 秒</text><rect x="40" y="110" width="430" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="62" y="140" font-size="15" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">L1 缓存</text><rect x="62" y="152" width="100" height="26" rx="13" fill="#ecfdf5" stroke="none" stroke-width="1.5" opacity="1"/><text x="112.0" y="169" font-size="11" font-weight="600" fill="#0f766e" text-anchor="middle" opacity="1">约 1 ns</text><text x="285" y="172" font-size="25" font-weight="800" fill="#0f766e" text-anchor="middle" opacity="1">1 秒</text><text x="62" y="193" font-size="11" font-weight="700" fill="#475569" text-anchor="start" opacity="1">眨一次眼</text><text x="62" y="213" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">CPU 内部的最近一层</text><rect x="495" y="110" width="430" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="517" y="140" font-size="15" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">内存 RAM</text><rect x="517" y="152" width="100" height="26" rx="13" fill="#eff6ff" stroke="none" stroke-width="1.5" opacity="1"/><text x="567.0" y="169" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle" opacity="1">约 100 ns</text><text x="740" y="172" font-size="25" font-weight="800" fill="#2563eb" text-anchor="middle" opacity="1">1 分 40 秒</text><text x="517" y="193" font-size="11" font-weight="700" fill="#475569" text-anchor="start" opacity="1">泡一杯茶</text><text x="517" y="213" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">程序的工作台</text><rect x="40" y="248" width="430" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="62" y="278" font-size="15" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">SSD 随机读</text><rect x="62" y="290" width="100" height="26" rx="13" fill="#fffbeb" stroke="none" stroke-width="1.5" opacity="1"/><text x="112.0" y="307" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle" opacity="1">约 100 µs</text><text x="285" y="310" font-size="25" font-weight="800" fill="#b45309" text-anchor="middle" opacity="1">27.8 小时</text><text x="62" y="331" font-size="11" font-weight="700" fill="#475569" text-anchor="start" opacity="1">一天一夜</text><text x="62" y="351" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">比内存慢约 1000 倍</text><rect x="495" y="248" width="430" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="517" y="278" font-size="15" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">同机房网络</text><rect x="517" y="290" width="100" height="26" rx="13" fill="#fffbeb" stroke="none" stroke-width="1.5" opacity="1"/><text x="567.0" y="307" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle" opacity="1">约 0.5 ms</text><text x="740" y="310" font-size="25" font-weight="800" fill="#b45309" text-anchor="middle" opacity="1">5.8 天</text><text x="517" y="331" font-size="11" font-weight="700" fill="#475569" text-anchor="start" opacity="1">一星期</text><text x="517" y="351" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">同可用区两台机器</text><rect x="40" y="386" width="430" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="62" y="416" font-size="15" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">机械硬盘寻道</text><rect x="62" y="428" width="100" height="26" rx="13" fill="#fef2f2" stroke="none" stroke-width="1.5" opacity="1"/><text x="112.0" y="445" font-size="11" font-weight="600" fill="#b91c1c" text-anchor="middle" opacity="1">约 10 ms</text><text x="285" y="448" font-size="25" font-weight="800" fill="#b91c1c" text-anchor="middle" opacity="1">116 天</text><text x="62" y="469" font-size="11" font-weight="700" fill="#475569" text-anchor="start" opacity="1">一个学期</text><text x="62" y="489" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">磁头真的在移动</text><rect x="495" y="386" width="430" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="517" y="416" font-size="15" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">跨地域网络</text><rect x="517" y="428" width="100" height="26" rx="13" fill="#fef2f2" stroke="none" stroke-width="1.5" opacity="1"/><text x="567.0" y="445" font-size="11" font-weight="600" fill="#b91c1c" text-anchor="middle" opacity="1">约 50 ms</text><text x="740" y="448" font-size="25" font-weight="800" fill="#b91c1c" text-anchor="middle" opacity="1">1.6 年</text><text x="517" y="469" font-size="11" font-weight="700" fill="#475569" text-anchor="start" opacity="1">从入职到跳槽</text><text x="517" y="489" font-size="10.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">厦门到法兰克福</text><rect x="40" y="530" width="880" height="48" rx="12" fill="#0f172a" stroke="none" stroke-width="1.5" opacity="1"/><text x="60" y="559" font-size="12.5" font-weight="650" fill="#e2e8f0" text-anchor="start" opacity="1">所以：热点数据放内存 / Redis，静态资源靠近用户，数据库查询能走索引就别全表扫。</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "title": "三棵树，各管一段",
+  "subtitle": "你写配置，Element 记身份，RenderObject 负责测量与绘制",
+  "width": 1200,
+  "height": 470,
+  "layout": "row",
+  "top": 200,
+  "boxH": 180,
+  "nodes": [
+    {"label": "Widget", "sub": "不可变配置，每次 build 新建", "tone": "blue"},
+    {"label": "Element", "sub": "跨帧复用，持有 State 与位置", "tone": "green"},
+    {"label": "RenderObject", "sub": "布局、绘制、命中测试", "tone": "orange"}
+  ],
+  "edges": [[0, 1, "inflate"], [1, 2, "create"]],
+  "notes": ["判断能否复用：runtimeType 相同，且 key 相等。"]
+}

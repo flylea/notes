@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="960" height="600" fill="#f8fafc"/>
+<text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a">全链路 11 个验收点</text>
+<text x="40" y="80" font-size="13.5" fill="#475569">每一步都要有可验证的输出。</text>
+<rect x="40" y="140" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="164" font-size="12.5" font-weight="700" fill="#2563eb">1. 能 SSH 免密</text>
+<rect x="270" y="140" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="286" y="164" font-size="12.5" font-weight="700" fill="#2563eb">2. deploy 可 sudo</text>
+<rect x="500" y="140" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="516" y="164" font-size="12.5" font-weight="700" fill="#2563eb">3. ufw 只开必要端口</text>
+<rect x="730" y="140" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="746" y="164" font-size="12.5" font-weight="700" fill="#2563eb">4. Node 可运行</text>
+<rect x="40" y="235" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="259" font-size="12.5" font-weight="700" fill="#2563eb">5. systemd 自启</text>
+<rect x="270" y="235" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="286" y="259" font-size="12.5" font-weight="700" fill="#2563eb">6. Nginx 80 可访问</text>
+<rect x="500" y="235" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="516" y="259" font-size="12.5" font-weight="700" fill="#2563eb">7. HTTPS 200</text>
+<rect x="730" y="235" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="746" y="259" font-size="12.5" font-weight="700" fill="#2563eb">8. 证书可续期</text>
+<rect x="40" y="330" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="354" font-size="12.5" font-weight="700" fill="#0f766e">9. 部署脚本可回滚</text>
+<rect x="270" y="330" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="286" y="354" font-size="12.5" font-weight="700" fill="#0f766e">10. 备份可恢复</text>
+<rect x="500" y="330" width="200" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="516" y="354" font-size="12.5" font-weight="700" fill="#0f766e">11. 502 可定位</text>
+<text x="40" y="576" font-size="11" fill="#94a3b8">结论：任何一项说不出验证命令，就还没真正完成。</text>
+</svg>

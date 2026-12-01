@@ -1,0 +1,17 @@
+{
+  "title": "卡顿的排查顺序",
+  "subtitle": "先排除测量误差，再分清是 UI 线程还是 Raster 线程",
+  "layout": "column",
+  "top": 150,
+  "boxH": 76,
+  "gap": 18,
+  "nodes": [
+    {"label": "用 profile 模式复现", "sub": "debug 的数字不能信", "tone": "gray"},
+    {"label": "录一段固定路径", "sub": "同样滚动距离、同样操作", "tone": "blue"},
+    {"label": "UI 超预算", "sub": "查 build、layout、setState 范围", "tone": "orange"},
+    {"label": "Raster 超预算", "sub": "查大图、阴影、裁剪、图层", "tone": "purple"},
+    {"label": "都不超但体感卡", "sub": "查输入延迟、网络等待、平台线程", "tone": "red"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3], [3, 4]],
+  "notes": ["每次只改一个变量，改完用同一段路径复测。"]
+}

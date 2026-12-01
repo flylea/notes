@@ -1,5 +1,3 @@
-import 'dart:math';
-
 void main() {
   // var title = 'Hello, World!';
   // var number = 42;
@@ -11,9 +9,9 @@ void main() {
 
   // final year = now.year;
 
-  // final rabdom = Random();
+  // final random = Random();
 
   // print('Year: $year');
-  // print('Random number: ${rabdom.nextInt(100)}');
+  // print('Random number: ${random.nextInt(100)}');
   // print(now);
 }

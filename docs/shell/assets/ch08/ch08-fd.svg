@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="48" y="58" font-size="26" font-weight="700" fill="#0f172a">三个文件描述符</text>
+<rect x="70" y="120" width="260" height="320" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#sh)"/>
+<text x="200.0" y="154" text-anchor="middle" font-size="20" font-weight="600" fill="#0f172a">进程</text>
+<text x="200.0" y="180" text-anchor="middle" font-size="17" fill="#475569">fd 0  stdin</text>
+<text x="200.0" y="202" text-anchor="middle" font-size="17" fill="#475569">fd 1  stdout</text>
+<text x="200.0" y="224" text-anchor="middle" font-size="17" fill="#475569">fd 2  stderr</text><rect x="560" y="105" width="330" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="725.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">键盘 / 文件</text>
+<text x="725.0" y="165" text-anchor="middle" font-size="15" fill="#475569">&lt; file  &lt;&lt;&lt; &quot;text&quot;</text><rect x="560" y="235" width="330" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="725.0" y="269" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">终端 / 文件</text>
+<text x="725.0" y="295" text-anchor="middle" font-size="15" fill="#475569">&gt; file   &gt;&gt; file   | pipe</text><rect x="560" y="365" width="330" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="725.0" y="399" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">终端 / 错误文件</text>
+<text x="725.0" y="425" text-anchor="middle" font-size="15" fill="#475569">2&gt; err.log   2&gt;&amp;1</text><line x1="560" y1="150" x2="335" y2="175" stroke="#475569" stroke-width="2" marker-end="url(#a)"/><line x1="330" y1="230" x2="555" y2="280" stroke="#475569" stroke-width="2" marker-end="url(#a)"/><line x1="330" y1="330" x2="555" y2="410" stroke="#475569" stroke-width="2" marker-end="url(#a)"/><text x="48" y="530" text-anchor="start" font-size="14" font-weight="400" fill="#64748b">fd 1 和 fd 2 默认都指向终端，重定向后才分开。</text>
+</svg>

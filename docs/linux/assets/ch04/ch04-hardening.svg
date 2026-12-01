@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="40" y="34" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="start" opacity="1">图 2-3 可回滚的接管流程</text><rect x="60" y="62" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="89" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">1 打快照</text><text x="260" y="89" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">记录 ID 与时间</text><line x1="320" y1="106" x2="320" y2="116" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="60" y="118" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="145" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">2 确认控制台</text><text x="260" y="145" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">VNC / 救援模式可登录</text><line x1="320" y1="162" x2="320" y2="172" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="60" y="174" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="201" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">3 保留旧会话</text><text x="260" y="201" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">不要关闭当前 SSH</text><line x1="320" y1="218" x2="320" y2="228" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="60" y="230" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="257" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">4 装公钥</text><text x="260" y="257" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">ssh-copy-id + 权限 600</text><line x1="320" y1="274" x2="320" y2="284" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="60" y="286" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="313" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">5 改 sshd</text><text x="260" y="313" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">drop-in + sshd -t</text><line x1="320" y1="330" x2="320" y2="340" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="60" y="342" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="369" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">6 新窗口验证</text><text x="260" y="369" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">ssh notes 成功 / root 失败</text><line x1="320" y1="386" x2="320" y2="396" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="60" y="398" width="520" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="80" y="425" font-size="14" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">7 开 ufw</text><text x="260" y="425" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">先放行 22，再 enable</text><rect x="640" y="150" width="270" height="150" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" opacity="1"/><text x="660" y="180" font-size="15" font-weight="700" fill="#b45309" text-anchor="start" opacity="1">任何一步失败</text><text x="660" y="208" font-size="12" font-weight="400" fill="#0f172a" text-anchor="start" opacity="1">→ 不继续下一步</text><text x="660" y="232" font-size="12" font-weight="400" fill="#0f172a" text-anchor="start" opacity="1">→ 用旧会话改回</text><text x="660" y="256" font-size="12" font-weight="400" fill="#0f172a" text-anchor="start" opacity="1">→ 控制台/快照兜底</text><line x1="600" y1="220" x2="635" y2="220" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)" stroke-dasharray="6 5"/><text x="480" y="470" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle" opacity="1">加固不是“一次改完”，而是每一步都能验证、能回滚</text>
+</svg>

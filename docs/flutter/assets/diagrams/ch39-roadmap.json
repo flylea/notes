@@ -1,0 +1,14 @@
+{
+  "title": "学完之后的三条路",
+  "subtitle": "深入框架、做产品、转原生或后端",
+  "layout": "row",
+  "top": 245,
+  "boxH": 155,
+  "nodes": [
+    {"label": "框架深入", "sub": "渲染、引擎、插件", "tone": "blue"},
+    {"label": "产品能力", "sub": "后端、增长、上架", "tone": "green"},
+    {"label": "跨端扩展", "sub": "原生、桌面、游戏", "tone": "orange"},
+    {"label": "开源贡献", "sub": "读源码、提 PR", "tone": "purple"}
+  ],
+  "notes": ["选一条能做出作品的路，比同时学三门更有效。"]
+}

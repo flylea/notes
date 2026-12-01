@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="510" fill="#ffffff"/>
+<!--fig-head--><text x="40" y="44" font-size="22" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">set -e 不会自动检查管道中间的命令</text><text x="40" y="72" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">默认只看最后一个命令；打开 pipefail，前面任何一段失败都会让整条管道失败</text><line x1="40" y1="88" x2="920" y2="88" stroke="#e2e8f0" stroke-width="1"/><rect x="40" y="110" width="880" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="58" y="138" font-size="12.5" font-weight="750" fill="#b45309" text-anchor="start" opacity="1">默认：只返回最后一个命令的状态</text><rect x="60" y="158" width="180" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" opacity="1"/><text x="76" y="186" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">curl 失败</text><text x="76" y="206" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">退出码 22</text><text x="76" y="220" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">网络或证书错误</text><line x1="240" y1="193" x2="266" y2="193" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="270" y="158" width="180" height="70" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" opacity="1"/><text x="286" y="186" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">grep 成功</text><text x="286" y="206" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">退出码 0</text><text x="286" y="220" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">找到了匹配</text><line x1="450" y1="193" x2="476" y2="193" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="480" y="158" width="180" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" opacity="1"/><text x="496" y="186" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">管道状态</text><text x="496" y="206" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">0（假成功）</text><text x="496" y="220" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">前面的失败被覆盖</text><line x1="660" y1="193" x2="686" y2="193" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="690" y="158" width="180" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" opacity="1"/><text x="706" y="186" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">脚本继续</text><text x="706" y="206" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">坏版本被当成成功</text><text x="706" y="220" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">没有回滚</text><rect x="40" y="290" width="880" height="150" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="58" y="318" font-size="12.5" font-weight="750" fill="#0f766e" text-anchor="start" opacity="1">pipefail：任何一段失败，整条管道失败</text><rect x="60" y="338" width="180" height="70" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" opacity="1"/><text x="76" y="366" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">curl 失败</text><text x="76" y="386" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">退出码 22</text><text x="76" y="400" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">网络或证书错误</text><line x1="240" y1="373" x2="266" y2="373" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="270" y="338" width="180" height="70" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" opacity="1"/><text x="286" y="366" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">grep 成功</text><text x="286" y="386" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">退出码 0</text><text x="286" y="400" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">找到了匹配</text><line x1="450" y1="373" x2="476" y2="373" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="480" y="338" width="180" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5" opacity="1"/><text x="496" y="366" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">管道状态</text><text x="496" y="386" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">非 0</text><text x="496" y="400" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">pipefail 保留失败</text><line x1="660" y1="373" x2="686" y2="373" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="690" y="338" width="180" height="70" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5" opacity="1"/><text x="706" y="366" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">脚本退出</text><text x="706" y="386" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">trap 清理临时文件</text><text x="706" y="400" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">不再继续部署</text><text x="40" y="480" font-size="10.2" font-weight="600" fill="#475569" text-anchor="start" opacity="1">在脚本开头写 set -Eeuo pipefail；关键命令仍要显式检查，不要只依赖 set -e。</text>
+</svg>

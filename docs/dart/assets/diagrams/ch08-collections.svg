@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">三种集合，三种用途</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">List 保序可重复，Set 去重，Map 按键取值</text>
+<g><rect x="60" y="240" width="313.3333333333333" height="160" rx="12" fill="#eef3ff"/>
+<text x="216.66666666666666" y="314" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">List</text><text x="216.66666666666666" y="339" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">有序、可重复、按下标访问</text></g>
+<g><rect x="443.3333333333333" y="240" width="313.3333333333333" height="160" rx="12" fill="#e8f7f1"/>
+<text x="600" y="314" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Set</text><text x="600" y="339" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">无序、去重、快速判断存在</text></g>
+<g><rect x="826.6666666666666" y="240" width="313.3333333333333" height="160" rx="12" fill="#fff4e6"/>
+<text x="983.3333333333333" y="314" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Map</text><text x="983.3333333333333" y="339" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">键值对、按键查找</text></g>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">选集合先看访问方式：按下标用 List，判存在用 Set，按键查值用 Map。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

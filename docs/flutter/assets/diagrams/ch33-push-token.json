@@ -1,0 +1,16 @@
+{
+  "title": "推送令牌的生命周期",
+  "subtitle": "令牌会轮换，服务端必须跟着更新",
+  "layout": "row",
+  "top": 250,
+  "boxH": 155,
+  "gap": 50,
+  "nodes": [
+    {"label": "获取令牌", "sub": "FCM / APNs", "tone": "gray"},
+    {"label": "上报", "sub": "绑定用户与设备", "tone": "blue"},
+    {"label": "轮换", "sub": "重装、恢复备份、过期", "tone": "orange"},
+    {"label": "更新", "sub": "旧令牌置为失效", "tone": "green"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["登出时按设备注销令牌，避免下一位用户收到上一位的提醒。"]
+}

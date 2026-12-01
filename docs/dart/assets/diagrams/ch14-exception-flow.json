@@ -1,0 +1,16 @@
+{
+  "title": "异常沿调用栈向上传播",
+  "subtitle": "最近的 catch 先接住，没人接就变成未捕获异常",
+  "layout": "column",
+  "top": 150,
+  "boxH": 74,
+  "gap": 18,
+  "nodes": [
+    {"label": "loadUser()", "sub": "抛出 FormatException", "tone": "red", "size": 20},
+    {"label": "fetchProfile()", "sub": "没有 try，继续向上抛", "tone": "orange", "size": 20},
+    {"label": "HomePage.load()", "sub": "try/catch 接住并转换成 UiError", "tone": "blue", "size": 20},
+    {"label": "界面显示错误态", "sub": "用户看到可读的提示", "tone": "green", "size": 20}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["catch 只处理你能处理的异常，其余用 rethrow 继续抛。"]
+}

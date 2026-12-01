@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="320" fill="#ffffff"/>
+<text x="40" y="34" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="start" opacity="1">图 2-1 SSH 公钥登录链路</text><rect x="30" y="100" width="135" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="97" y="128" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">本地 ssh</text><text x="97" y="150" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">读 ~/.ssh/config</text><line x1="165" y1="143" x2="182" y2="143" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="185" y="100" width="135" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="252" y="128" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">TCP :22</text><text x="252" y="150" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">三次握手</text><line x1="320" y1="143" x2="337" y2="143" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="340" y="100" width="135" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="407" y="128" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">sshd</text><text x="407" y="150" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">版本交换 / 密钥交换</text><line x1="475" y1="143" x2="492" y2="143" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="495" y="100" width="135" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="562" y="128" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">公钥验签</text><text x="562" y="150" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">authorized_keys</text><line x1="630" y1="143" x2="647" y2="143" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="650" y="100" width="135" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="717" y="128" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">PAM 会话</text><text x="717" y="150" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">环境 / 限额</text><line x1="785" y1="143" x2="802" y2="143" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="805" y="100" width="135" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" opacity="1"/><text x="872" y="128" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">shell</text><text x="872" y="150" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">交互或执行命令</text><rect x="30" y="230" width="420" height="60" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" opacity="1"/><text x="48" y="255" font-size="13" font-weight="700" fill="#b45309" text-anchor="start" opacity="1">失败点 1：网络/端口</text><text x="48" y="275" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">timeout / refused → 安全组、ufw、sshd 是否监听</text><rect x="470" y="230" width="460" height="60" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" opacity="1"/><text x="488" y="255" font-size="13" font-weight="700" fill="#2563eb" text-anchor="start" opacity="1">失败点 2：验签</text><text x="488" y="275" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">Permission denied (publickey) → 私钥、agent、权限、用户名</text><text x="480" y="60" font-size="14" font-weight="600" fill="#0f172a" text-anchor="middle" opacity="1">SSH 登录：网络、加密、认证、会话四段，错误信息对应不同段</text>
+</svg>

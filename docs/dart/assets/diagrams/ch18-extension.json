@@ -1,0 +1,15 @@
+{
+  "title": "扩展方法的解析顺序",
+  "subtitle": "先找实例成员，再找同库扩展，最后才是导入的扩展",
+  "layout": "row",
+  "top": 245,
+  "boxH": 150,
+  "nodes": [
+    {"label": "实例成员", "sub": "类自己定义的方法优先", "tone": "blue"},
+    {"label": "同库扩展", "sub": "当前文件可见的 extension", "tone": "green"},
+    {"label": "导入扩展", "sub": "import 进来的 extension", "tone": "orange"},
+    {"label": "编译错误", "sub": "都没有就报 undefined_method", "tone": "red"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["扩展是静态分派的，变量声明成什么类型，就调用哪一组扩展。"]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "一个类的组成",
+  "subtitle": "字段保存状态，构造函数负责创建，方法提供行为",
+  "layout": "manual",
+  "top": 240,
+  "boxH": 170,
+  "nodes": [
+    {
+      "label": "字段",
+      "sub": "final String name",
+      "tone": "blue"
+    },
+    {
+      "label": "构造函数",
+      "sub": "创建并校验对象",
+      "tone": "green"
+    },
+    {
+      "label": "方法",
+      "sub": "读取或改变状态",
+      "tone": "orange"
+    },
+    {
+      "label": "对象",
+      "sub": "运行期的一份实例",
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "notes": [
+    "不可变对象优先：字段 final，构造时校验，方法只返回新对象。"
+  ]
+}

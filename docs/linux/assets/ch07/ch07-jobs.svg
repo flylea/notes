@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="570" fill="#ffffff"/>
+<!--fig-head--><text x="40" y="44" font-size="22" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">前台、后台与作业控制：Ctrl-Z 只是暂停</text><text x="40" y="72" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">关闭终端不等于进程一定死；nohup、disown、tmux 解决的是不同层面的“别断”</text><line x1="40" y1="88" x2="920" y2="88" stroke="#e2e8f0" stroke-width="1"/><rect x="40" y="108" width="390" height="350" rx="12" fill="#0b1220" filter="url(#softShadow)"/><path d="M40,142 L40,120 Q40,108 52,108 L418,108 Q430,108 430,120 L430,142 Z" fill="#1e293b"/><circle cx="58" cy="125" r="4.5" fill="#fb7185"/><circle cx="73" cy="125" r="4.5" fill="#fbbf24"/><circle cx="88" cy="125" r="4.5" fill="#34d399"/><text x="106" y="129.5" font-size="11.5" font-weight="600" fill="#cbd5e1" text-anchor="start" opacity="1">deploy@vps: ~/notes-demo</text><text x="60" y="168" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#e2e8f0">$ npm run dev</text><text x="60" y="190" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#fbbf24">^Z</text><text x="60" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#94a3b8">[1]+  Stopped     npm run dev</text><text x="60" y="234" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#e2e8f0">$ bg %1</text><text x="60" y="256" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#94a3b8">[1]+ npm run dev &amp;</text><text x="60" y="278" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#e2e8f0">$ jobs</text><text x="60" y="300" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#94a3b8">[1]+  Running     npm run dev &amp;</text><text x="60" y="322" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#e2e8f0">$ fg %1</text><text x="60" y="344" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#64748b"></text><text x="60" y="366" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#64748b"># 断开 SSH 后还想继续跑：</text><text x="60" y="388" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#e2e8f0">$ tmux new -s dev</text><text x="60" y="410" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.4" fill="#e2e8f0">$ nohup ./worker.sh &gt; worker.log 2&gt;&amp;1 &amp;</text><rect x="470" y="150" width="200" height="72" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1" filter="url(#softShadow)"/><text x="486" y="178" font-size="12.2" font-weight="750" fill="#2563eb" text-anchor="start" opacity="1">前台运行</text><text x="486" y="200" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">占用当前终端</text><rect x="710" y="150" width="200" height="72" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="1" filter="url(#softShadow)"/><text x="726" y="178" font-size="12.2" font-weight="750" fill="#b45309" text-anchor="start" opacity="1">暂停 Stopped</text><text x="726" y="200" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">Ctrl-Z / SIGSTOP</text><rect x="470" y="284" width="200" height="72" rx="14" fill="#ecfdf5" stroke="#0f766e" stroke-width="1" filter="url(#softShadow)"/><text x="486" y="312" font-size="12.2" font-weight="750" fill="#0f766e" text-anchor="start" opacity="1">后台运行</text><text x="486" y="334" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">bg / 命令末尾 &amp;</text><rect x="710" y="284" width="200" height="72" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="1" filter="url(#softShadow)"/><text x="726" y="312" font-size="12.2" font-weight="750" fill="#b91c1c" text-anchor="start" opacity="1">会话结束</text><text x="726" y="334" font-size="9.2" font-weight="400" fill="#475569" text-anchor="start" opacity="1">SIGHUP 可能杀掉进程</text><line x1="668" y1="186" x2="706" y2="186" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrowAmber)"/><text x="687" y="140" font-size="8.8" font-weight="700" fill="#b45309" text-anchor="middle" opacity="1">Ctrl-Z</text><path d="M810,222 C810,252 700,252 640,280" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowTeal)"/><text x="770" y="264" font-size="9.2" font-weight="700" fill="#0f766e" text-anchor="middle" opacity="1">bg</text><line x1="570" y1="280" x2="570" y2="226" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrowTeal)"/><text x="580" y="258" font-size="9.2" font-weight="700" fill="#0f766e" text-anchor="start" opacity="1">fg</text><line x1="790" y1="356" x2="790" y2="392" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrowRed)"/><text x="790" y="412" font-size="9.2" font-weight="700" fill="#b91c1c" text-anchor="middle" opacity="1">退出 SSH → SIGHUP</text><rect x="40" y="478" width="880" height="70" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="58" y="504" font-size="12" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">三层保护，别混用</text><text x="58" y="528" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">nohup 忽略 SIGHUP；disown 从作业表移除；tmux 让会话与 SSH 解耦，断开后还能 attach 回来。</text>
+</svg>

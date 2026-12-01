@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">一个类的组成</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">字段保存状态，构造函数负责创建，方法提供行为</text>
+<g><rect x="60" y="270" width="220" height="130" rx="12" fill="#eef3ff"/>
+<text x="170" y="331" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">字段</text>
+<text x="170" y="357" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">final String name</text></g>
+<g><rect x="380" y="150" width="260" height="130" rx="12" fill="#e8f7f1"/>
+<text x="510" y="211" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">构造函数</text>
+<text x="510" y="237" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">创建并校验对象</text></g>
+<g><rect x="380" y="390" width="260" height="130" rx="12" fill="#fff4e6"/>
+<text x="510" y="451" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">方法</text>
+<text x="510" y="477" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">读取或改变状态</text></g>
+<g><rect x="780" y="270" width="260" height="130" rx="12" fill="#f3eefe"/>
+<text x="910" y="331" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">对象</text>
+<text x="910" y="357" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">运行期的一份实例</text></g>
+<line x1="280" y1="335" x2="380" y2="215" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="640" y1="215" x2="780" y2="300" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="640" y1="455" x2="780" y2="370" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">不可变对象优先：字段 final，构造时校验，方法只返回新对象。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

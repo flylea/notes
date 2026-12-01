@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+  </marker>
+  <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+  </marker>
+  <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+  </marker>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+  </marker>
+  <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/>
+  </marker>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.09"/>
+  </filter>
+  <linearGradient id="pcbGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#134e3a"/>
+    <stop offset="1" stop-color="#0b3b2c"/>
+  </linearGradient>
+  <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2e8f0"/>
+    <stop offset="0.5" stop-color="#94a3b8"/>
+    <stop offset="1" stop-color="#cbd5e1"/>
+  </linearGradient>
+  <linearGradient id="dieGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#475569"/>
+    <stop offset="0.55" stop-color="#1e293b"/>
+    <stop offset="1" stop-color="#0f172a"/>
+  </linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e5e4" stroke-width="0.7"/>
+  </pattern>
+</defs>
+<rect width="960" height="530" fill="#ffffff"/>
+<!--fig-head--><text x="40" y="44" font-size="22" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">Nginx 配置是一棵树：server 管域名，location 管路径</text><text x="40" y="72" font-size="13.5" font-weight="400" fill="#475569" text-anchor="start" opacity="1">指令按层级继承，子级覆盖父级；改完先 nginx -t，再 reload</text><line x1="40" y1="88" x2="920" y2="88" stroke="#e2e8f0" stroke-width="1"/><rect x="330" y="108" width="220" height="62" rx="10" fill="#0f172a" stroke="none" stroke-width="1" filter="url(#softShadow)"/><text x="348" y="136" font-size="14" font-weight="750" fill="#f8fafc" text-anchor="start" opacity="1">main</text><text x="348" y="156" font-size="8.8" font-weight="400" fill="#94a3b8" text-anchor="start" opacity="1">user / worker_processes / pid</text><rect x="330" y="210" width="200" height="62" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" filter="url(#softShadow)"/><text x="348" y="238" font-size="13" font-weight="750" fill="#b45309" text-anchor="start" opacity="1">events</text><text x="348" y="258" font-size="9" font-weight="400" fill="#475569" text-anchor="start" opacity="1">worker_connections</text><rect x="610" y="210" width="200" height="62" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1" filter="url(#softShadow)"/><text x="628" y="238" font-size="13" font-weight="750" fill="#2563eb" text-anchor="start" opacity="1">http</text><text x="628" y="258" font-size="9" font-weight="400" fill="#475569" text-anchor="start" opacity="1">mime / log_format / gzip</text><line x1="430" y1="170" x2="430" y2="206" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/><line x1="480" y1="170" x2="710" y2="206" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="520" y="316" width="170" height="58" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="534" y="341" font-size="11.5" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">server :80</text><text x="534" y="359" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">server_name example.com</text><line x1="710" y1="272" x2="605" y2="312" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="700" y="316" width="170" height="58" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#softShadow)"/><text x="714" y="341" font-size="11.5" font-weight="750" fill="#0f172a" text-anchor="start" opacity="1">server :443</text><text x="714" y="359" font-size="8.6" font-weight="400" fill="#475569" text-anchor="start" opacity="1">ssl_certificate ...</text><line x1="710" y1="272" x2="785" y2="312" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="470" y="416" width="180" height="50" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" filter="url(#softShadow)"/><text x="488" y="440" font-size="11.5" font-weight="750" fill="#0f766e" text-anchor="start" opacity="1">location /</text><text x="488" y="456" font-size="8.8" font-weight="400" fill="#475569" text-anchor="start" opacity="1">root /var/www/...</text><rect x="670" y="416" width="180" height="50" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" filter="url(#softShadow)"/><text x="688" y="440" font-size="11.5" font-weight="750" fill="#0f766e" text-anchor="start" opacity="1">location /api/</text><text x="688" y="456" font-size="8.8" font-weight="400" fill="#475569" text-anchor="start" opacity="1">proxy_pass :3000</text><line x1="560" y1="374" x2="560" y2="412" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/><line x1="785" y1="374" x2="785" y2="412" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="40" y="108" width="250" height="310" rx="10" fill="#0f172a" stroke="none" stroke-width="1.5" opacity="1"/><text x="58" y="138" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#6ee7b7">server {</text><text x="58" y="160" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">  listen 80;</text><text x="58" y="182" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">  server_name example.com;</text><text x="58" y="204" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">  location / {</text><text x="58" y="226" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">    root /var/www/notes-demo;</text><text x="58" y="248" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">  }</text><text x="58" y="270" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">  location /api/ {</text><text x="58" y="292" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">    proxy_pass http://127.0.0.1:3000;</text><text x="58" y="314" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#e2e8f0">  }</text><text x="58" y="336" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace" font-size="9.2" fill="#6ee7b7">}</text><text x="58" y="370" font-size="9" font-weight="400" fill="#94a3b8" text-anchor="start" opacity="1">先 nginx -t，再 systemctl reload nginx。</text><text x="480" y="500" font-size="11" font-weight="600" fill="#475569" text-anchor="middle" opacity="1">匹配优先级：= 精确 → ^~ 前缀 → ~ 正则 → 最长前缀。</text>
+</svg>

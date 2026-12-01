@@ -1,0 +1,16 @@
+{
+  "title": "实时只做通知",
+  "subtitle": "收到变更后重新查询，避免丢事件和拼错状态",
+  "layout": "row",
+  "top": 250,
+  "boxH": 150,
+  "gap": 55,
+  "nodes": [
+    {"label": "数据变更", "sub": "insert / update / delete", "tone": "gray"},
+    {"label": "逻辑复制", "sub": "publication 中的表", "tone": "blue"},
+    {"label": "Realtime", "sub": "按 RLS 过滤后推送", "tone": "orange"},
+    {"label": "重新查询", "sub": "invalidate Provider", "tone": "green"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["断线期间的事件不会补发，重连后必须主动刷新一次。"]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470"><rect width="1200" height="470" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">四种状态，四种界面</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">同一条路径，用户可能落在任何一个分支上</text>
+<g><rect x="60" y="200" width="240" height="170" rx="12" fill="#eef3ff"/>
+<text x="180" y="279" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">内容</text><text x="180" y="304" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">直接展示，保留旧数据</text></g>
+<g><rect x="340" y="200" width="240" height="170" rx="12" fill="#f5f7fa"/>
+<text x="460" y="279" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">加载</text><text x="460" y="304" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">延迟 300ms 再显示骨架</text></g>
+<g><rect x="620" y="200" width="240" height="170" rx="12" fill="#f3eefe"/>
+<text x="740" y="279" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">空</text><text x="740" y="304" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">说明原因，给出下一步</text></g>
+<g><rect x="900" y="200" width="240" height="170" rx="12" fill="#fdeeee"/>
+<text x="1020" y="279" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">错误</text><text x="1020" y="304" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">区分原因，提供重试</text></g>
+<text x="60" y="410" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">加载态不要闪一下就没，空态不要写成“出错了”，错误态不要清空已有内容。</text>
+<text x="60" y="436" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">四种状态都要能滚动，否则下拉刷新的手势没有地方落。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

@@ -1,0 +1,15 @@
+{
+  "title": "一次请求的完整路径",
+  "subtitle": "页面只关心状态，Repository 负责把错误翻译成人话",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "ViewModel", "sub": "发起加载，持有状态", "tone": "gray"},
+    {"label": "Repository", "sub": "缓存、重试、错误映射", "tone": "blue"},
+    {"label": "Dio", "sub": "超时、拦截器、取消", "tone": "green"},
+    {"label": "API", "sub": "JSON 响应", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["加载中、成功、失败、空数据，四种状态都要有界面。"]
+}

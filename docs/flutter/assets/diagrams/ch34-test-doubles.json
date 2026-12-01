@@ -1,0 +1,15 @@
+{
+  "title": "每一层测试替换掉谁",
+  "subtitle": "越往上测，替换的东西越少；越往下测，越接近真实",
+  "layout": "column",
+  "top": 150,
+  "boxH": 82,
+  "gap": 20,
+  "nodes": [
+    {"label": "Widget 测试", "sub": "换掉 Repository，保留真实 Widget 树", "tone": "blue", "size": 19},
+    {"label": "状态测试", "sub": "换掉 Repository 与时钟，保留真实 Notifier", "tone": "green", "size": 19},
+    {"label": "Repository 测试", "sub": "换掉 HTTP 客户端与本地库，保留真实映射逻辑", "tone": "orange", "size": 19},
+    {"label": "Service 测试", "sub": "换掉平台通道，保留真实参数校验", "tone": "purple", "size": 19}
+  ],
+  "notes": ["替换点选在依赖的边界上，不要替换被测对象自己。", "假实现要和真实现跑同一组契约测试。"]
+}

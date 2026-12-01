@@ -1,0 +1,15 @@
+{
+  "title": "一帧的渲染流水线",
+  "subtitle": "构建、布局、绘制、合成，任一阶段超时都会掉帧",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "Build", "sub": "Widget → Element", "tone": "gray"},
+    {"label": "Layout", "sub": "约束与尺寸", "tone": "blue"},
+    {"label": "Paint", "sub": "生成绘制指令", "tone": "green"},
+    {"label": "Composite", "sub": "GPU 合成", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["16ms 是一帧的预算，任何一段超了都会卡。"]
+}

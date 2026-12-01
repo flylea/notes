@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="48" y="58" font-size="26" font-weight="700" fill="#0f172a">变量、export 与子进程</text>
+<rect x="70" y="130" width="360" height="170" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#sh)"/>
+<text x="250.0" y="164" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">当前 Shell</text>
+<text x="250.0" y="190" text-anchor="middle" font-size="15" fill="#475569">demo=&quot;local&quot;</text>
+<text x="250.0" y="212" text-anchor="middle" font-size="15" fill="#475569">export shared=&quot;yes&quot;</text><rect x="560" y="130" width="330" height="170" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" filter="url(#sh)"/>
+<text x="725.0" y="164" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">子进程（bash -c）</text>
+<text x="725.0" y="190" text-anchor="middle" font-size="15" fill="#475569">能看到 shared</text>
+<text x="725.0" y="212" text-anchor="middle" font-size="15" fill="#475569">看不到 demo</text><line x1="430" y1="185" x2="555" y2="185" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/><text x="492" y="172" text-anchor="middle" font-size="14" font-weight="400" fill="#2563eb">export</text><line x1="555" y1="245" x2="430" y2="245" stroke="#475569" stroke-width="2" marker-end="url(#a)"/><text x="492" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">修改不回流</text><rect x="140" y="370" width="680" height="110" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#sh)"/>
+<text x="480.0" y="404" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">引号决定展开范围</text>
+<text x="480.0" y="430" text-anchor="middle" font-size="15" fill="#475569">&quot;$var&quot; 展开变量；&#x27;$var&#x27; 原样输出；$var 还会分词和通配符展开</text><text x="48" y="530" text-anchor="start" font-size="14" font-weight="400" fill="#64748b">变量默认只在当前 Shell；环境变量是 export 后复制给子进程的一份快照。</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">会话的生命周期</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">刷新失败才回登录页，网络失败先重试</text>
+<g><rect x="60" y="245" width="232.5" height="155" rx="12" fill="#f5f7fa"/>
+<text x="176.25" y="316.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">登录</text><text x="176.25" y="341.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">拿到访问令牌与刷新令牌</text></g>
+<g><rect x="342.5" y="245" width="232.5" height="155" rx="12" fill="#eef3ff"/>
+<text x="458.75" y="316.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">访问令牌</text><text x="458.75" y="341.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">约 1 小时有效</text></g>
+<g><rect x="625" y="245" width="232.5" height="155" rx="12" fill="#fff4e6"/>
+<text x="741.25" y="316.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">刷新</text><text x="741.25" y="341.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">单飞，失败区分网络与吊销</text></g>
+<g><rect x="907.5" y="245" width="232.5" height="155" rx="12" fill="#fdeeee"/>
+<text x="1023.75" y="316.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">失效</text><text x="1023.75" y="341.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">回登录页，保留来源地址</text></g>
+<line x1="292.5" y1="322.5" x2="342.5" y2="322.5" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="575" y1="322.5" x2="625" y2="322.5" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="857.5" y1="322.5" x2="907.5" y2="322.5" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">冷启动先进入 restoring，恢复完成前不要判定未登录。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

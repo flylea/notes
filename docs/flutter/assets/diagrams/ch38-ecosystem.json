@@ -1,0 +1,14 @@
+{
+  "title": "Flutter 生态地图",
+  "subtitle": "官方工具打底，社区包补齐能力",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "官方", "sub": "SDK、DevTools、Material", "tone": "blue"},
+    {"label": "工程", "sub": "FVM、Melos、very_good", "tone": "green"},
+    {"label": "能力", "sub": "Riverpod、Dio、Drift", "tone": "orange"},
+    {"label": "AI 与工具", "sub": "MCP、代码生成、预览", "tone": "purple"}
+  ],
+  "notes": ["先看维护状态和 issue 响应，再看 star 数。"]
+}

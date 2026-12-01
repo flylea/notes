@@ -1,0 +1,15 @@
+{
+  "title": "Isolate 不共享内存",
+  "subtitle": "每个 Isolate 有自己的堆和事件循环，只能靠消息通信",
+  "layout": "row",
+  "top": 245,
+  "boxH": 160,
+  "nodes": [
+    {"label": "主 Isolate", "sub": "UI、状态、事件循环", "tone": "blue"},
+    {"label": "消息", "sub": "SendPort 发送，结构被复制", "tone": "gray"},
+    {"label": "工作 Isolate", "sub": "计算密集任务", "tone": "green"},
+    {"label": "结果", "sub": "ReceivePort 接收", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["Isolate.run 适合一次性计算；长期后台任务用双向端口。"]
+}

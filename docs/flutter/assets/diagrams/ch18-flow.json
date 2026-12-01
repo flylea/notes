@@ -1,0 +1,51 @@
+{
+  "title": "请求与状态流",
+  "subtitle": "View 发起命令，Repository 请求 API，状态回来再重建界面",
+  "layout": "manual",
+  "top": 245,
+  "boxH": 155,
+  "nodes": [
+    {
+      "label": "View",
+      "sub": "按钮、输入、手势",
+      "tone": "blue"
+    },
+    {
+      "label": "ViewModel",
+      "sub": "ChangeNotifier 持有状态",
+      "tone": "green"
+    },
+    {
+      "label": "Repository",
+      "sub": "读写数据",
+      "tone": "orange"
+    },
+    {
+      "label": "notifyListeners",
+      "sub": "触发 View 重建",
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0,
+      "响应/状态回传"
+    ]
+  ],
+  "notes": [
+    "View 不直接改 Repository，所有写操作都经过 ViewModel。"
+  ]
+}

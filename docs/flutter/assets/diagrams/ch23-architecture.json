@@ -1,0 +1,16 @@
+{
+  "title": "图书馆应用的分层",
+  "subtitle": "View 只画界面，ViewModel 管状态，Repository 管数据来源",
+  "layout": "column",
+  "top": 145,
+  "boxH": 68,
+  "gap": 14,
+  "nodes": [
+    {"label": "View", "sub": "页面与 Widget，不写业务规则", "tone": "blue", "size": 19},
+    {"label": "ViewModel", "sub": "状态、命令、错误映射", "tone": "green", "size": 19},
+    {"label": "Repository", "sub": "缓存、重试、离线策略", "tone": "orange", "size": 19},
+    {"label": "Service", "sub": "Supabase、Dio、Drift 等具体实现", "tone": "purple", "size": 19}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["依赖指向内层：View 依赖 ViewModel，ViewModel 依赖抽象 Repository。"]
+}

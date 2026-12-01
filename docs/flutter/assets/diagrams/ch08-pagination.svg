@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470"><rect width="1200" height="470" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">分页的四个状态</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">滚动只负责触发，是否发请求由状态决定</text>
+<g><rect x="60" y="205" width="217.5" height="175" rx="12" fill="#eef3ff"/>
+<text x="168.75" y="286.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">空闲</text><text x="168.75" y="311.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">可以加载下一页</text></g>
+<g><rect x="347.5" y="205" width="217.5" height="175" rx="12" fill="#fff4e6"/>
+<text x="456.25" y="286.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">加载中</text><text x="456.25" y="311.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">锁住，拒绝重复请求</text></g>
+<g><rect x="635" y="205" width="217.5" height="175" rx="12" fill="#e8f7f1"/>
+<text x="743.75" y="286.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">有数据</text><text x="743.75" y="311.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">追加、去重、页码加一</text></g>
+<g><rect x="922.5" y="205" width="217.5" height="175" rx="12" fill="#f5f7fa"/>
+<text x="1031.25" y="286.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">没有更多</text><text x="1031.25" y="311.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">停止触发，显示到底了</text></g>
+<line x1="277.5" y1="292.5" x2="347.5" y2="292.5" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/><text x="312.5" y="282.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">触发</text>
+<line x1="565" y1="292.5" x2="635" y2="292.5" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/><text x="600" y="282.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">成功</text>
+<line x1="852.5" y1="292.5" x2="922.5" y2="292.5" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/><text x="887.5" y="282.5" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">到底</text>
+<text x="60" y="410" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">失败是旁路：回到空闲，保留已加载数据，底部显示重试。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

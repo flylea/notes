@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700"><rect width="1200" height="700" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">依赖只能朝一个方向</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">箭头表示 import 的方向，反过来就是架构开始腐化的信号</text>
+<g><rect x="400" y="140" width="400" height="80" rx="12" fill="#fff4e6"/>
+<text x="600" y="174" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">app.dart</text><text x="600" y="199" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">组装对象、注入依赖</text></g>
+<g><rect x="110" y="290" width="370" height="110" rx="12" fill="#eef3ff"/>
+<text x="295" y="339" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">presentation</text><text x="295" y="364" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">页面 + ViewModel</text></g>
+<g><rect x="720" y="290" width="370" height="110" rx="12" fill="#e8f7f1"/>
+<text x="905" y="339" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">data</text><text x="905" y="364" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">Repository + API</text></g>
+<g><rect x="415" y="460" width="370" height="100" rx="12" fill="#f3eefe"/>
+<text x="600" y="504" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">domain</text><text x="600" y="529" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">模型 + 接口</text></g>
+<path d="M600 220 C600 255 295 255 295 290" fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="455.5" y="255" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">创建</text>
+<path d="M600 220 C600 255 905 255 905 290" fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="760.5" y="255" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">创建</text>
+<path d="M295 400 C295 430 600 430 600 460" fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="455.5" y="430" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">使用</text>
+<path d="M905 400 C905 430 600 430 600 460" fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="760.5" y="430" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">实现</text>
+<text x="60" y="640" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">core/ 和 shared/ 谁都能引用，但它们不能反向引用 features。</text>
+<text x="60" y="666" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">feature 之间不互相 import；要复用的东西下沉到 core 或 shared。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

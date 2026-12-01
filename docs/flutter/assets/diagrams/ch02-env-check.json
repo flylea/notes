@@ -1,0 +1,17 @@
+{
+  "title": "环境配置的推进顺序",
+  "subtitle": "一次只配一个平台，跑通再补下一个",
+  "layout": "column",
+  "top": 150,
+  "boxH": 74,
+  "gap": 16,
+  "nodes": [
+    {"label": "选定第一个目标平台", "sub": "Android、iOS、Web 或桌面，只选一个", "tone": "gray"},
+    {"label": "装底层工具", "sub": "Xcode 命令行工具、JDK 17、Android SDK", "tone": "blue"},
+    {"label": "装 Flutter 3.50 并写进 PATH", "sub": "解压到固定目录，新开终端验证", "tone": "green"},
+    {"label": "flutter doctor 修红项", "sub": "只修目标平台相关的", "tone": "orange"},
+    {"label": "create 并 run 起来", "sub": "看到首帧，按 r 能热重载", "tone": "purple"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3], [3, 4]],
+  "notes": ["全部修完再开始写业务代码，否则问题会混在一起。", "镜像和代理只影响下载，不影响编译结果。"]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "一套代码，六个目标",
+  "subtitle": "移动、桌面、Web 共用 Widget 层",
+  "layout": "row",
+  "top": 250,
+  "boxH": 140,
+  "nodes": [
+    {"label": "Android", "sub": "AGP 9.3 / minSdk 24", "tone": "green"},
+    {"label": "iOS", "sub": "Xcode 27 / SwiftPM", "tone": "blue"},
+    {"label": "Web", "sub": "JS 与 Wasm", "tone": "orange"},
+    {"label": "Desktop", "sub": "Windows / macOS / Linux", "tone": "purple"}
+  ],
+  "notes": ["平台差异仍然存在，插件和原生能力要逐端验证。"]
+}

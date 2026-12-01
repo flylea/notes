@@ -1,0 +1,15 @@
+{
+  "title": "从零到第一个界面",
+  "subtitle": "装 SDK、查环境、建项目、跑起来",
+  "layout": "row",
+  "top": 250,
+  "boxH": 140,
+  "nodes": [
+    {"label": "安装 3.50", "sub": "FVM 或官方压缩包", "tone": "gray"},
+    {"label": "flutter doctor", "sub": "补齐工具链", "tone": "blue"},
+    {"label": "flutter create", "sub": "生成项目骨架", "tone": "green"},
+    {"label": "flutter run", "sub": "选设备、启动、热重载", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["第一次跑通比看懂所有配置重要。"]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="48" y="58" font-size="26" font-weight="700" fill="#0f172a">子进程执行与 source 执行</text>
+<rect x="330" y="110" width="300" height="100" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#sh)"/>
+<text x="480.0" y="144" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">父 Shell</text>
+<text x="480.0" y="170" text-anchor="middle" font-size="15" fill="#475569">PID 100，当前目录 ~/shell-lab</text><rect x="50" y="300" width="270" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="185.0" y="334" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">bash script.sh</text>
+<text x="185.0" y="360" text-anchor="middle" font-size="15" fill="#475569">新建子进程</text>
+<text x="185.0" y="382" text-anchor="middle" font-size="15" fill="#475569">cd /tmp 只影响子进程</text><rect x="345" y="300" width="270" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#sh)"/>
+<text x="480.0" y="334" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">./script.sh</text>
+<text x="480.0" y="360" text-anchor="middle" font-size="15" fill="#475569">内核读 shebang</text>
+<text x="480.0" y="382" text-anchor="middle" font-size="15" fill="#475569">同样在子进程里执行</text><rect x="640" y="300" width="270" height="150" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" filter="url(#sh)"/>
+<text x="775.0" y="334" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">source script.sh</text>
+<text x="775.0" y="360" text-anchor="middle" font-size="15" fill="#475569">不新建进程</text>
+<text x="775.0" y="382" text-anchor="middle" font-size="15" fill="#475569">cd /tmp 影响当前 Shell</text><line x1="400" y1="210" x2="185" y2="295" stroke="#475569" stroke-width="2" marker-end="url(#a)"/><line x1="480" y1="210" x2="480" y2="295" stroke="#475569" stroke-width="2" marker-end="url(#a)"/><line x1="560" y1="210" x2="775" y2="295" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/><text x="210" y="480" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">父 Shell 的 pwd 不变</text><text x="480" y="480" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">父 Shell 的 pwd 不变</text><text x="775" y="480" text-anchor="middle" font-size="#b91c1c" font-weight="400" fill="#475569">父 Shell 的 pwd 变成 /tmp</text><text x="48" y="530" text-anchor="start" font-size="14" font-weight="400" fill="#64748b">脚本里的 cd、变量默认留在子进程；source 会改变当前会话。</text>
+</svg>

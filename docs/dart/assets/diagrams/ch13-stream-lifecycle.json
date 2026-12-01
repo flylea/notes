@@ -1,0 +1,15 @@
+{
+  "title": "一个 Stream 的生命周期",
+  "subtitle": "订阅之后才有数据，数据可以暂停、恢复，最后关闭",
+  "layout": "row",
+  "top": 245,
+  "boxH": 150,
+  "nodes": [
+    {"label": "创建", "sub": "StreamController 或 async*", "tone": "gray"},
+    {"label": "listen", "sub": "订阅，开始接收事件", "tone": "blue"},
+    {"label": "data", "sub": "onData 逐个处理", "tone": "green"},
+    {"label": "done", "sub": "onDone，之后不再有事件", "tone": "orange"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["单订阅流只能被 listen 一次；广播流可以多个订阅者。"]
+}

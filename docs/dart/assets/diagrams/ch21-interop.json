@@ -1,0 +1,14 @@
+{
+  "title": "Dart 与外部世界的边界",
+  "subtitle": "不同目标用不同通道，别把互操作当日常业务",
+  "layout": "row",
+  "top": 240,
+  "boxH": 160,
+  "nodes": [
+    {"label": "dart:ffi", "sub": "C / C++ 动态库", "tone": "blue"},
+    {"label": "JS interop", "sub": "浏览器 API", "tone": "orange"},
+    {"label": "JNIgen", "sub": "Android Java / Kotlin", "tone": "green"},
+    {"label": "Pigeon", "sub": "Flutter 平台通道", "tone": "purple"}
+  ],
+  "notes": ["优先用成熟插件；必须自己写时，把互操作封在单独的一层。"]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">环境配置的推进顺序</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">一次只配一个平台，跑通再补下一个</text>
+<g><rect x="60" y="150" width="1080" height="74" rx="12" fill="#f5f7fa"/>
+<text x="600" y="181" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">选定第一个目标平台</text><text x="600" y="206" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">Android、iOS、Web 或桌面，只选一个</text></g>
+<g><rect x="60" y="240" width="1080" height="74" rx="12" fill="#eef3ff"/>
+<text x="600" y="271" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">装底层工具</text><text x="600" y="296" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">Xcode 命令行工具、JDK 17、Android SDK</text></g>
+<g><rect x="60" y="330" width="1080" height="74" rx="12" fill="#e8f7f1"/>
+<text x="600" y="361" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">装 Flutter 3.50 并写进 PATH</text><text x="600" y="386" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">解压到固定目录，新开终端验证</text></g>
+<g><rect x="60" y="420" width="1080" height="74" rx="12" fill="#fff4e6"/>
+<text x="600" y="451" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">flutter doctor 修红项</text><text x="600" y="476" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">只修目标平台相关的</text></g>
+<g><rect x="60" y="510" width="1080" height="74" rx="12" fill="#f3eefe"/>
+<text x="600" y="541" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">create 并 run 起来</text><text x="600" y="566" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">看到首帧，按 r 能热重载</text></g>
+<line x1="600" y1="224" x2="600" y2="240" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="314" x2="600" y2="330" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="404" x2="600" y2="420" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="600" y1="494" x2="600" y2="510" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">全部修完再开始写业务代码，否则问题会混在一起。</text>
+<text x="60" y="641" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">镜像和代理只影响下载，不影响编译结果。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

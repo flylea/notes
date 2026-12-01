@@ -1,0 +1,16 @@
+{
+  "title": "错误从 Dio 到界面",
+  "subtitle": "每一层只做自己该做的转换",
+  "layout": "row",
+  "top": 250,
+  "boxH": 160,
+  "gap": 55,
+  "nodes": [
+    {"label": "DioException", "sub": "网络、超时、状态码", "tone": "gray"},
+    {"label": "Repository", "sub": "归类、翻译、补上下文", "tone": "blue"},
+    {"label": "ApiFailure", "sub": "sealed class", "tone": "purple"},
+    {"label": "ViewModel", "sub": "重试、提示、埋点", "tone": "green"}
+  ],
+  "edges": [[0, 1], [1, 2], [2, 3]],
+  "notes": ["UI 不依赖 DioException，换网络库时只改 Repository。"]
+}

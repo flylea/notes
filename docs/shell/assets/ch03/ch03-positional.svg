@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family='-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif'>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="48" y="58" font-size="26" font-weight="700" fill="#0f172a">位置参数与 &quot;$@&quot; 的传递</text>
+<rect x="60" y="110" width="840" height="110" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" filter="url(#sh)"/>
+<text x="480.0" y="144" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">./deploy.sh --env production --tag v1.4.2</text>
+<text x="480.0" y="170" text-anchor="middle" font-size="14" fill="#475569">$0=./deploy.sh   $1=--env   $2=production   $3=--tag   $4=v1.4.2   $#=4</text><rect x="90" y="300" width="360" height="150" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" filter="url(#sh)"/>
+<text x="270.0" y="334" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">&quot;$@&quot;</text>
+<text x="270.0" y="360" text-anchor="middle" font-size="15" fill="#475569">每个参数保持独立</text>
+<text x="270.0" y="382" text-anchor="middle" font-size="15" fill="#475569">4 个参数原样传给下一个命令</text><rect x="510" y="300" width="360" height="150" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" filter="url(#sh)"/>
+<text x="690.0" y="334" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">$* / $@（不加引号）</text>
+<text x="690.0" y="360" text-anchor="middle" font-size="15" fill="#475569">按 IFS 分词后合并</text>
+<text x="690.0" y="382" text-anchor="middle" font-size="15" fill="#475569">带空格的参数会被拆开</text><line x1="270" y1="220" x2="270" y2="295" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/><line x1="690" y1="220" x2="690" y2="295" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/><text x="225" y="480" text-anchor="middle" font-size="14" font-weight="400" fill="#475569">ssh host &quot;$@&quot;  →  4 个参数</text><text x="690" y="480" text-anchor="middle" font-size="#b91c1c" font-weight="400" fill="#475569">ssh host $@  →  可能变成 6 个</text><text x="48" y="530" text-anchor="start" font-size="14" font-weight="400" fill="#64748b">转发参数永远写 &quot;$@&quot;；$* 只适合拼一条日志。</text>
+</svg>

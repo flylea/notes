@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">实时只做通知</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">收到变更后重新查询，避免丢事件和拼错状态</text>
+<g><rect x="60" y="250" width="228.75" height="150" rx="12" fill="#f5f7fa"/>
+<text x="174.375" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">数据变更</text><text x="174.375" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">insert / update / delete</text></g>
+<g><rect x="343.75" y="250" width="228.75" height="150" rx="12" fill="#eef3ff"/>
+<text x="458.125" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">逻辑复制</text><text x="458.125" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">publication 中的表</text></g>
+<g><rect x="627.5" y="250" width="228.75" height="150" rx="12" fill="#fff4e6"/>
+<text x="741.875" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Realtime</text><text x="741.875" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">按 RLS 过滤后推送</text></g>
+<g><rect x="911.25" y="250" width="228.75" height="150" rx="12" fill="#e8f7f1"/>
+<text x="1025.625" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">重新查询</text><text x="1025.625" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">invalidate Provider</text></g>
+<line x1="288.75" y1="325" x2="343.75" y2="325" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="572.5" y1="325" x2="627.5" y2="325" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="856.25" y1="325" x2="911.25" y2="325" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">断线期间的事件不会补发，重连后必须主动刷新一次。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

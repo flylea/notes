@@ -1,0 +1,51 @@
+{
+  "title": "用 sealed class 描述有限种状态",
+  "subtitle": "每个子类型一种情况，switch 必须全部处理",
+  "layout": "manual",
+  "top": 145,
+  "boxH": 68,
+  "gap": 14,
+  "nodes": [
+    {
+      "label": "sealed class LoadState",
+      "sub": "父类，禁止外部继承",
+      "tone": "gray",
+      "size": 19
+    },
+    {
+      "label": "Loading",
+      "sub": "没有数据",
+      "tone": "blue",
+      "size": 19
+    },
+    {
+      "label": "Success(List<Book>)",
+      "sub": "带结果",
+      "tone": "green",
+      "size": 19
+    },
+    {
+      "label": "Failure(String)",
+      "sub": "带错误信息",
+      "tone": "red",
+      "size": 19
+    }
+  ],
+  "edges": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "notes": [
+    "新增子类型时，所有 switch 会编译报错，提醒你补分支。"
+  ]
+}

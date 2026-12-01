@@ -22,3 +22,7 @@ analyzer:
   exclude:
     - "**/*.g.dart"                      # 排除代码生成文件
     - "**/*.freezed.dart"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**

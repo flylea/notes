@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">泛型把类型当成参数</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">一份代码处理多种类型，同时保留编译期检查</text>
+<g><rect x="80" y="180" width="280" height="120" rx="12" fill="#eef3ff"/>
+<text x="220" y="236" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">Box&lt;T&gt;</text>
+<text x="220" y="262" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">T 是占位符，使用时才确定</text></g>
+<g><rect x="780" y="180" width="280" height="120" rx="12" fill="#e8f7f1"/>
+<text x="920" y="236" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">Box&lt;int&gt;</text>
+<text x="920" y="262" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">T 被替换成 int，方法签名跟着变</text></g>
+<g><rect x="80" y="400" width="280" height="120" rx="12" fill="#fff4e6"/>
+<text x="220" y="456" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">T extends num</text>
+<text x="220" y="482" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">加约束，只允许数字类型</text></g>
+<g><rect x="780" y="400" width="280" height="120" rx="12" fill="#f3eefe"/>
+<text x="920" y="456" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">编译期检查</text>
+<text x="920" y="482" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">放错类型直接报错，不等到运行</text></g>
+<line x1="360" y1="240" x2="780" y2="240" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="570" y="230" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">T = int</text>
+<line x1="220" y1="300" x2="220" y2="400" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="240" y="355" text-anchor="start" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">加约束</text>
+<line x1="360" y1="460" x2="780" y2="460" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="570" y="450" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">检查</text>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">Dart 泛型是具体化的：运行时能拿到 List&lt;int&gt; 的类型参数。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

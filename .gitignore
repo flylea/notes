@@ -19,6 +19,13 @@ dist/
 
 # misc
 .DS_Store
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+*.iml
 *.pem
 
 # debug

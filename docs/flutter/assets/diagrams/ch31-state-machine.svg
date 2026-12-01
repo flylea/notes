@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">借阅状态机</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">每种状态只允许特定操作，非法流转在服务端拒绝</text>
+<g><rect x="100" y="180" width="260" height="130" rx="12" fill="#eef3ff"/>
+<text x="230" y="241" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">active</text>
+<text x="230" y="267" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">借出中</text></g>
+<g><rect x="700" y="180" width="260" height="130" rx="12" fill="#fff4e6"/>
+<text x="830" y="241" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">overdue</text>
+<text x="830" y="267" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">超期未还</text></g>
+<g><rect x="100" y="420" width="260" height="130" rx="12" fill="#e8f7f1"/>
+<text x="230" y="481" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">returned</text>
+<text x="230" y="507" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">已归还</text></g>
+<g><rect x="700" y="420" width="260" height="130" rx="12" fill="#fdeeee"/>
+<text x="830" y="481" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">lost</text>
+<text x="830" y="507" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">遗失赔付</text></g>
+<line x1="360" y1="245" x2="700" y2="245" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="530" y="235" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">超期</text>
+<line x1="230" y1="310" x2="230" y2="420" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="250" y="370" text-anchor="start" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">归还</text>
+<line x1="830" y1="310" x2="830" y2="420" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="850" y="370" text-anchor="start" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">确认遗失</text>
+<path d="M700 280 L560 280 L560 485 L360 485" fill="none" stroke="#52606d" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="468" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="14" fill="#52606d">归还</text>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">状态流转写成数据库函数，客户端只发起命令，不直接改状态字段。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

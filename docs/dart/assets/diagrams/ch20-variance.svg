@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">函数参数的逆变</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">返回值可以更具体，参数必须更宽松</text>
+<g><rect x="60" y="245" width="313.3333333333333" height="160" rx="12" fill="#f5f7fa"/>
+<text x="216.66666666666666" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Animal Function(Animal)</text><text x="216.66666666666666" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">能处理所有动物</text></g>
+<g><rect x="443.3333333333333" y="245" width="313.3333333333333" height="160" rx="12" fill="#e8f7f1"/>
+<text x="600" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Dog Function(Animal)</text><text x="600" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">返回值更具体，合法</text></g>
+<g><rect x="826.6666666666666" y="245" width="313.3333333333333" height="160" rx="12" fill="#fdeeee"/>
+<text x="983.3333333333333" y="319" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="22" font-weight="600" fill="#1f2933">Animal Function(Dog)</text><text x="983.3333333333333" y="344" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">参数更窄，不合法</text></g>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">把函数当值传递时，参数类型只能放宽，不能收窄。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="70" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="30" font-weight="600" fill="#1f2933">动画怎么选</text>
+<text x="60" y="106" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="18" fill="#52606d">先看触发源，再想要不要中断、要不要编排</text>
+<g><rect x="60" y="165" width="510" height="140" rx="12" fill="#e8f7f1"/>
+<text x="315" y="229" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">隐式动画</text><text x="315" y="253" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">状态一变就过渡，不用管控制器</text></g>
+<g><rect x="630" y="165" width="510" height="140" rx="12" fill="#eef3ff"/>
+<text x="885" y="229" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">显式动画</text><text x="885" y="253" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">要暂停、反转、编排，自己拿控制器</text></g>
+<g><rect x="60" y="335" width="510" height="140" rx="12" fill="#fff4e6"/>
+<text x="315" y="399" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">物理动画</text><text x="315" y="423" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">跟手、甩动、回弹，交给仿真</text></g>
+<g><rect x="630" y="335" width="510" height="140" rx="12" fill="#f3eefe"/>
+<text x="885" y="399" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="20" font-weight="600" fill="#1f2933">转场动画</text><text x="885" y="423" text-anchor="middle" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="15" fill="#52606d">页面之间共享元素或整页切换</text></g>
+<text x="60" y="615" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">能用一个 AnimatedXxx 解决，就不要写控制器。</text>
+<text x="60" y="641" font-family="PingFang SC, Helvetica Neue, sans-serif" font-size="16" fill="#52606d">动画时长 200 到 300ms 是默认区间，超过 500ms 显慢。</text>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#52606d"/></marker></defs></svg>
