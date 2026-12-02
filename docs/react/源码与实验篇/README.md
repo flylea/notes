@@ -6,15 +6,15 @@
 
 | 章 | 标题 | 状态 |
 | --- | --- | --- |
-| 68 | React 仓库结构、版本标签与源码阅读方法 | planned |
-| 69 | JSX runtime、createElement 与 ReactElement | planned |
-| 70 | Fiber：节点、树与双缓存 | planned |
-| 71 | beginWork、completeWork 与协调 | planned |
-| 72 | commit：副作用、DOM 与布局 | planned |
-| 73 | Scheduler：时间切片与任务队列 | planned |
-| 74 | Lane、位运算与更新优先级 | planned |
-| 75 | Hooks 内部：链表、Dispatcher 与队列 | planned |
-| 76 | Context、ref 与 useSyncExternalStore 内部 | planned |
+| 68 | [React 仓库结构、版本标签与源码阅读方法](68-React源码阅读方法.md) | verified |
+| 69 | [JSX runtime、createElement 与 ReactElement](69-JSXruntime与元素.md) | verified |
+| 70 | [Fiber：节点、树与双缓存](70-Fiber与双缓存.md) | verified |
+| 71 | [beginWork、completeWork 与协调](71-beginWork与completeWork.md) | verified |
+| 72 | [commit：副作用、DOM 与布局](72-commit与DOM副作用.md) | verified |
+| 73 | [Scheduler：时间切片与任务队列](73-Scheduler时间切片.md) | verified |
+| 74 | [Lane、位运算与更新优先级](74-Lane与更新优先级.md) | verified |
+| 75 | [Hooks 内部：链表、Dispatcher 与队列](75-Hooks内部.md) | verified |
+| 76 | [Context、ref 与 useSyncExternalStore 内部](76-Context与ref内部.md) | verified |
 | 77 | Suspense、Offscreen 与 Activity 内部 | planned |
 | 78 | React 事件系统 | planned |
 | 79 | Concurrent、Transition 与 Actions 内部 | planned |

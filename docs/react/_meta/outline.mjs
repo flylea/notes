@@ -468,7 +468,7 @@ const legacyChapters = [
   chapter(
     53,
     "rls-policies",
-    "RLS：策略、私有 helper 与越权测试",
+    "RLS：策略、私有 helper 与越权验证",
     "RLS 策略怎样同时约束读、写和跨租户访问",
     "supabase/migrations",
     ["db"],

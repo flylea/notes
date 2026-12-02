@@ -51,30 +51,30 @@ collaboration	49	Postgres schema、迁移与类型生成	postgres-schema-migrati
 collaboration	50	Auth：Supabase 邮箱密码与 GitHub OAuth	supabase-auth	实战篇/50-Supabase认证.md	apps/react_collab/src/features/auth	邮箱确认、密码重置、OAuth 回调和会话刷新怎样串起来	typecheck,vitest	verified
 collaboration	51	Auth 变体：Better Auth OIDC 与 Supabase 第三方认证	better-auth-oidc	实战篇/51-BetterAuth与OIDC.md	apps/auth_lab	怎样让 Better Auth 签发的 JWT 通过 Supabase Custom OIDC 验签	typecheck,test	verified
 collaboration	52	组织、成员、邀请与角色	organizations-members-invites	实战篇/52-组织成员与邀请.md	apps/react_collab/src/features/organizations	多租户角色变更和邀请过期怎样在数据库里保证一致	typecheck,vitest,db	verified
-collaboration	53	RLS：策略、私有 helper 与越权测试	rls-policies	实战篇/53-RLS策略.md	supabase/migrations	RLS 策略怎样同时约束读、写和跨租户访问	db	planned
-collaboration	54	项目、项目成员与权限矩阵	projects-permissions	实战篇/54-项目权限矩阵.md	apps/react_collab/src/features/projects	组织角色和项目角色叠加后，一个按钮该不该出现	typecheck,vitest,db	planned
-collaboration	55	任务 CRUD、看板与筛选	tasks-crud-board	实战篇/55-任务看板与筛选.md	apps/react_collab/src/features/tasks	任务列表、看板列和 URL 筛选怎样共享同一份查询	typecheck,vitest,playwright	planned
-collaboration	56	拖拽排序、并发更新与冲突恢复	drag-sort-concurrency	实战篇/56-拖拽与并发冲突.md	apps/react_collab/src/features/tasks/move-task.ts	两个人同时拖动任务时，position 和 version 怎样防止覆盖	typecheck,vitest,db	planned
-collaboration	57	评论、Realtime 与订阅清理	comments-realtime	实战篇/57-评论与Realtime.md	apps/react_collab/src/features/comments	Realtime 消息为什么会重复，退订失败会留下什么	typecheck,vitest	planned
-collaboration	58	附件、私有 Storage 与签名 URL	storage-attachments	实战篇/58-附件与Storage.md	apps/react_collab/src/features/attachments	私有附件怎样上传、授权下载并阻止跨租户路径	typecheck,vitest,db	planned
-collaboration	59	Presence、typing 与 Broadcast	presence-typing-broadcast	实战篇/59-Presence与Broadcast.md	apps/react_collab/src/features/presence	在线状态和输入提示怎样做到可丢弃、可重连	typecheck,vitest	planned
-collaboration	60	通知、活动日志与未读数	notifications-activity	实战篇/60-通知与活动日志.md	apps/react_collab/src/features/notifications	活动日志为什么由数据库追加，未读数怎样避免全表扫描	typecheck,vitest,db	planned
-collaboration	61	搜索、keyset 分页与大数据列表	search-keyset-pagination	实战篇/61-搜索与keyset分页.md	apps/react_collab/src/features/search	模糊搜索和组合筛选怎样分页而不重复、不遗漏	typecheck,vitest,db	planned
-collaboration	62	性能、可访问性与国际化收口	performance-a11y-i18n	实战篇/62-性能无障碍与国际化.md	apps/react_collab	主项目怎样用真实指标定位性能和无障碍问题	typecheck,playwright	planned
-collaboration	63	批量操作、导出与长任务反馈	bulk-actions-export	实战篇/63-批量操作与导出.md	apps/react_collab/src/features/tasks/bulk-actions.ts	批量修改、导出和长时间任务怎样给出一致的结果与进度	typecheck	planned
-collaboration	64	邀请邮件、通知偏好与投递失败	email-preferences-delivery	实战篇/64-邀请邮件与通知偏好.md	apps/react_collab/src/features/notifications/email-preferences.ts	邀请和提醒邮件怎样可靠投递，失败后怎样重试而不重复	typecheck	planned
-collaboration	65	多标签页会话、离线与重连	multi-tab-offline-session	实战篇/65-多标签页与离线.md	apps/react_collab/src/features/auth/session-sync.ts	退出登录、断网和恢复连接时，多个标签页怎样保持一致	typecheck	planned
-collaboration	66	CI/CD、Vercel 与 Supabase 部署	cicd-vercel-supabase	实战篇/66-CICD与部署.md	apps/react_collab	迁移、类型生成、构建和预览部署怎样按安全顺序执行	typecheck,build	planned
-collaboration	67	监控、故障演练与发布复盘	monitoring-drills	实战篇/67-监控与故障演练.md	apps/react_collab	线上白屏、鉴权失败和 Realtime 断线怎样定位	typecheck,build	planned
-internals	68	React 仓库结构、版本标签与源码阅读方法	react-repo-source-reading	源码与实验篇/68-React源码阅读方法.md	packages/mini_react/docs/source-map.md	面对 7,222 个源文件，怎样从调用栈定位到真正的实现	typecheck	planned
-internals	69	JSX runtime、createElement 与 ReactElement	jsx-runtime-element	源码与实验篇/69-JSXruntime与元素.md	packages/mini_react/src/create-element.ts	jsx()、createElement() 和 ReactElement 之间是什么关系	vitest,typecheck	planned
-internals	70	Fiber：节点、树与双缓存	fiber-tree-double-buffer	源码与实验篇/70-Fiber与双缓存.md	packages/mini_react/src/fiber.ts	Fiber 节点保存了什么，current 和 workInProgress 为什么成对出现	vitest,typecheck	planned
-internals	71	beginWork、completeWork 与协调	beginwork-completework	源码与实验篇/71-beginWork与completeWork.md	packages/mini_react/src/reconcile.ts	一次渲染怎样从根节点走到叶子，再把结果拼回来	vitest,typecheck	planned
-internals	72	commit：副作用、DOM 与布局	commit-effects-dom	源码与实验篇/72-commit与DOM副作用.md	packages/mini_react/src/commit.ts	为什么 DOM 修改必须集中在 commit，布局读取为什么不能乱放	vitest,typecheck	planned
-internals	73	Scheduler：时间切片与任务队列	scheduler-time-slicing	源码与实验篇/73-Scheduler时间切片.md	packages/mini_react/src/scheduler.ts	浏览器什么时候让出主线程，过期任务为什么必须先执行	vitest,typecheck	planned
-internals	74	Lane、位运算与更新优先级	lanes-priorities	源码与实验篇/74-Lane与更新优先级.md	packages/mini_react/src/lane.ts	一个整数怎样同时表示批次、优先级和挂起状态	vitest,typecheck	planned
-internals	75	Hooks 内部：链表、Dispatcher 与队列	hooks-internals	源码与实验篇/75-Hooks内部.md	packages/mini_react/src/hooks.ts	useState 的值存在哪里，Hook 顺序为什么不能变	vitest,typecheck	planned
-internals	76	Context、ref 与 useSyncExternalStore 内部	context-ref-sync-external-store	源码与实验篇/76-Context与ref内部.md	packages/mini_react/src/context.ts	Context 的依赖传播、ref 的挂载时机和外部 store 的快照怎样对齐	vitest,typecheck	planned
+collaboration	53	RLS：策略、私有 helper 与越权验证	rls-policies	实战篇/53-RLS策略.md	supabase/migrations	RLS 策略怎样同时约束读、写和跨租户访问	db	verified
+collaboration	54	项目、项目成员与权限矩阵	projects-permissions	实战篇/54-项目权限矩阵.md	apps/react_collab/src/features/projects	组织角色和项目角色叠加后，一个按钮该不该出现	typecheck,vitest,db	verified
+collaboration	55	任务 CRUD、看板与筛选	tasks-crud-board	实战篇/55-任务看板与筛选.md	apps/react_collab/src/features/tasks	任务列表、看板列和 URL 筛选怎样共享同一份查询	typecheck,vitest,playwright	verified
+collaboration	56	拖拽排序、并发更新与冲突恢复	drag-sort-concurrency	实战篇/56-拖拽与并发冲突.md	apps/react_collab/src/features/tasks/move-task.ts	两个人同时拖动任务时，position 和 version 怎样防止覆盖	typecheck,vitest,db	verified
+collaboration	57	评论、Realtime 与订阅清理	comments-realtime	实战篇/57-评论与Realtime.md	apps/react_collab/src/features/comments	Realtime 消息为什么会重复，退订失败会留下什么	typecheck,vitest	verified
+collaboration	58	附件、私有 Storage 与签名 URL	storage-attachments	实战篇/58-附件与Storage.md	apps/react_collab/src/features/attachments	私有附件怎样上传、授权下载并阻止跨租户路径	typecheck,vitest,db	verified
+collaboration	59	Presence、typing 与 Broadcast	presence-typing-broadcast	实战篇/59-Presence与Broadcast.md	apps/react_collab/src/features/presence	在线状态和输入提示怎样做到可丢弃、可重连	typecheck,vitest	verified
+collaboration	60	通知、活动日志与未读数	notifications-activity	实战篇/60-通知与活动日志.md	apps/react_collab/src/features/notifications	活动日志为什么由数据库追加，未读数怎样避免全表扫描	typecheck,vitest,db	verified
+collaboration	61	搜索、keyset 分页与大数据列表	search-keyset-pagination	实战篇/61-搜索与keyset分页.md	apps/react_collab/src/features/search	模糊搜索和组合筛选怎样分页而不重复、不遗漏	typecheck,vitest,db	verified
+collaboration	62	性能、可访问性与国际化收口	performance-a11y-i18n	实战篇/62-性能无障碍与国际化.md	apps/react_collab	主项目怎样用真实指标定位性能和无障碍问题	typecheck,playwright	verified
+collaboration	63	批量操作、导出与长任务反馈	bulk-actions-export	实战篇/63-批量操作与导出.md	apps/react_collab/src/features/tasks/bulk-actions.ts	批量修改、导出和长时间任务怎样给出一致的结果与进度	typecheck	verified
+collaboration	64	邀请邮件、通知偏好与投递失败	email-preferences-delivery	实战篇/64-邀请邮件与通知偏好.md	apps/react_collab/src/features/notifications/email-preferences.ts	邀请和提醒邮件怎样可靠投递，失败后怎样重试而不重复	typecheck	verified
+collaboration	65	多标签页会话、离线与重连	multi-tab-offline-session	实战篇/65-多标签页与离线.md	apps/react_collab/src/features/auth/session-sync.ts	退出登录、断网和恢复连接时，多个标签页怎样保持一致	typecheck	verified
+collaboration	66	CI/CD、Vercel 与 Supabase 部署	cicd-vercel-supabase	实战篇/66-CICD与部署.md	apps/react_collab	迁移、类型生成、构建和预览部署怎样按安全顺序执行	typecheck,build	verified
+collaboration	67	监控、故障演练与发布复盘	monitoring-drills	实战篇/67-监控与故障演练.md	apps/react_collab	线上白屏、鉴权失败和 Realtime 断线怎样定位	typecheck,build	verified
+internals	68	React 仓库结构、版本标签与源码阅读方法	react-repo-source-reading	源码与实验篇/68-React源码阅读方法.md	packages/mini_react/docs/source-map.md	面对 7,222 个源文件，怎样从调用栈定位到真正的实现	typecheck	verified
+internals	69	JSX runtime、createElement 与 ReactElement	jsx-runtime-element	源码与实验篇/69-JSXruntime与元素.md	packages/mini_react/src/create-element.ts	jsx()、createElement() 和 ReactElement 之间是什么关系	vitest,typecheck	verified
+internals	70	Fiber：节点、树与双缓存	fiber-tree-double-buffer	源码与实验篇/70-Fiber与双缓存.md	packages/mini_react/src/fiber.ts	Fiber 节点保存了什么，current 和 workInProgress 为什么成对出现	vitest,typecheck	verified
+internals	71	beginWork、completeWork 与协调	beginwork-completework	源码与实验篇/71-beginWork与completeWork.md	packages/mini_react/src/reconcile.ts	一次渲染怎样从根节点走到叶子，再把结果拼回来	vitest,typecheck	verified
+internals	72	commit：副作用、DOM 与布局	commit-effects-dom	源码与实验篇/72-commit与DOM副作用.md	packages/mini_react/src/commit.ts	为什么 DOM 修改必须集中在 commit，布局读取为什么不能乱放	vitest,typecheck	verified
+internals	73	Scheduler：时间切片与任务队列	scheduler-time-slicing	源码与实验篇/73-Scheduler时间切片.md	packages/mini_react/src/scheduler.ts	浏览器什么时候让出主线程，过期任务为什么必须先执行	vitest,typecheck	verified
+internals	74	Lane、位运算与更新优先级	lanes-priorities	源码与实验篇/74-Lane与更新优先级.md	packages/mini_react/src/lane.ts	一个整数怎样同时表示批次、优先级和挂起状态	vitest,typecheck	verified
+internals	75	Hooks 内部：链表、Dispatcher 与队列	hooks-internals	源码与实验篇/75-Hooks内部.md	packages/mini_react/src/hooks.ts	useState 的值存在哪里，Hook 顺序为什么不能变	vitest,typecheck	verified
+internals	76	Context、ref 与 useSyncExternalStore 内部	context-ref-sync-external-store	源码与实验篇/76-Context与ref内部.md	packages/mini_react/src/context.ts	Context 的依赖传播、ref 的挂载时机和外部 store 的快照怎样对齐	vitest,typecheck	verified
 internals	77	Suspense、Offscreen 与 Activity 内部	suspense-offscreen-activity	源码与实验篇/77-Suspense与Offscreen.md	packages/mini_react/src/suspense.ts	挂起、隐藏和恢复界面时，树和 Effect 发生了什么	vitest,typecheck	planned
 internals	78	React 事件系统	event-system	源码与实验篇/78-React事件系统.md	packages/mini_react/src/events.ts	事件为什么挂在根容器，捕获和冒泡顺序怎样还原	vitest,typecheck	planned
 internals	79	Concurrent、Transition 与 Actions 内部	concurrent-transition-actions	源码与实验篇/79-Concurrent与Actions内部.md	packages/mini_react/src/transition.ts	startTransition、Action 队列和 Suspense 怎样协同	vitest,typecheck	planned

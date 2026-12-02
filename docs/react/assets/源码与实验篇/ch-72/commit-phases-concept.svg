@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">commit 的三个同步阶段</title>
+  <desc id="desc">DOM 变更集中执行，布局读取与生命周期各有固定时机。</desc>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1b18" />
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1c1b18" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="#f5f0e6" />
+  <g opacity="0.34"><line x1="24" y1="0" x2="24" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="70" y1="0" x2="70" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="116" y1="0" x2="116" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="162" y1="0" x2="162" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="208" y1="0" x2="208" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="254" y1="0" x2="254" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="300" y1="0" x2="300" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="346" y1="0" x2="346" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="392" y1="0" x2="392" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="438" y1="0" x2="438" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="484" y1="0" x2="484" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="530" y1="0" x2="530" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="576" y1="0" x2="576" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="622" y1="0" x2="622" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="668" y1="0" x2="668" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="714" y1="0" x2="714" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="760" y1="0" x2="760" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="806" y1="0" x2="806" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="852" y1="0" x2="852" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="898" y1="0" x2="898" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="944" y1="0" x2="944" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="990" y1="0" x2="990" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1036" y1="0" x2="1036" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1082" y1="0" x2="1082" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1128" y1="0" x2="1128" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1174" y1="0" x2="1174" y2="675" stroke="#d6cbb8" stroke-width="0.5" /></g>
+  
+  <text x="64" y="70" fill="#1c1b18" font-size="34" font-weight="600" font-family="Iowan Old Style, Songti SC, serif">commit 的三个同步阶段</text>
+  <text x="64" y="104" fill="#59544a" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, sans-serif">DOM 变更集中执行，布局读取与生命周期各有固定时机。</text>
+  <text x="64" y="131" fill="#b45309" font-size="12" font-weight="600" letter-spacing="2" font-family="ui-monospace, SFMono-Regular, monospace">CHAPTER 72</text>
+  <line x1="64" y1="149" x2="1136" y2="149" stroke="#d6cbb8" />
+
+  
+      <g filter="url(#shadow)">
+        <rect x="64" y="248" width="248.5" height="230" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="94" cy="282" r="17" fill="#b45309" />
+        <text x="94" y="288" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">1</text>
+        <text x="120" y="288" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="120" dy="0">beforeMuta</tspan><tspan x="120" dy="26.099999999999998">tion</tspan></text>
+        <text x="86" y="337" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="86" dy="0">读取</tspan><tspan x="86" dy="20.3">DOM、getSnapsho</tspan><tspan x="86" dy="20.3">tBeforeUpdate</tspan></text>
+      </g>
+    <line x1="315.5" y1="363" x2="333.5" y2="363" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" />
+      <g filter="url(#shadow)">
+        <rect x="338.5" y="248" width="248.5" height="230" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="368.5" cy="282" r="17" fill="#b45309" />
+        <text x="368.5" y="288" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">2</text>
+        <text x="394.5" y="288" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="394.5" dy="0">mutation</tspan></text>
+        <text x="360.5" y="337" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="360.5" dy="0">插入、更新、删除、解绑</tspan><tspan x="360.5" dy="20.3">ref</tspan></text>
+      </g>
+    <line x1="590" y1="363" x2="608" y2="363" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" />
+      <g filter="url(#shadow)">
+        <rect x="613" y="248" width="248.5" height="230" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="643" cy="282" r="17" fill="#b45309" />
+        <text x="643" y="288" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">3</text>
+        <text x="669" y="288" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="669" dy="0">layout</tspan></text>
+        <text x="635" y="337" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="635" dy="0">写入 DOM</tspan><tspan x="635" dy="20.3">后、绘制前，挂载 ref</tspan><tspan x="635" dy="20.3">与布局 Effect</tspan></text>
+      </g>
+    <line x1="864.5" y1="363" x2="882.5" y2="363" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" />
+      <g filter="url(#shadow)">
+        <rect x="887.5" y="248" width="248.5" height="230" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="917.5" cy="282" r="17" fill="#b45309" />
+        <text x="917.5" y="288" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">4</text>
+        <text x="943.5" y="288" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="943.5" dy="0">passive</tspan></text>
+        <text x="909.5" y="337" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="909.5" dy="0">绘制后异步执行</tspan><tspan x="909.5" dy="20.3">useEffect</tspan></text>
+      </g>
+    
+  
+  <line x1="64" y1="606" x2="1136" y2="606" stroke="#d6cbb8" />
+  <text x="64" y="634" fill="#59544a" font-size="14" font-family="PingFang SC, Noto Sans CJK SC, sans-serif">mutation 阶段不能读布局；需要测量时放到 layout 或 beforeMutation。</text>
+
+</svg>
