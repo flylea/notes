@@ -1,265 +1,265 @@
 section	chapter	chapter_title	part	file	title	slug	domains	project	status
-01.01	01	导学、CLI 与调试	part-01	book/ch-01-导学与CLI/01.01-开篇词.md	开篇词	ch-01-01	导学	-	已写
-01.02	01	导学、CLI 与调试	part-01	book/ch-01-导学与CLI/01.02-给你5个学习Nest的理由，你会心动么.md	给你5个学习Nest的理由，你会心动么	ch-01-02	导学	-	已写
-01.03	01	导学、CLI 与调试	part-01	book/ch-01-导学与CLI/01.03-快速掌握NestCLI.md	快速掌握NestCLI	ch-01-03	Nest 核心基础	-	已写
-01.04	01	导学、CLI 与调试	part-01	book/ch-01-导学与CLI/01.04-5种HTTP数据传输方式.md	5种HTTP数据传输方式	ch-01-04	Nest 核心基础	-	已写
-01.05	01	导学、CLI 与调试	part-01	book/ch-01-导学与CLI/01.05-IoC解决了什么痛点问题.md	IoC解决了什么痛点问题	ch-01-05	Nest	-	已写
-01.06	01	导学、CLI 与调试	part-01	book/ch-01-导学与CLI/01.06-如何调试Nest项目.md	如何调试Nest项目	ch-01-06	Nest 核心基础	-	已写
-02.01	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.01-使用多种Provider，灵活注入对象.md	使用多种Provider，灵活注入对象	ch-02-01	Nest	-	已写
-02.02	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.02-全局模块和生命周期.md	全局模块和生命周期	ch-02-02	Nest	-	已写
-02.03	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.03-AOP架构有什么好处.md	AOP架构有什么好处	ch-02-03	架构/Nest	-	已写
-02.04	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.04-一网打尽Nest全部装饰器.md	一网打尽Nest全部装饰器	ch-02-04	Nest	-	已写
-02.05	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.05-ExecutionContext：切换不同上下文.md	ExecutionContext：切换不同上下文	ch-02-05	Nest 核心基础	-	已写
-02.06	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.06-Nest如何自定义装饰器.md	Nest如何自定义装饰器	ch-02-06	Nest	-	已写
-02.07	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.07-Metadata和Reflector.md	Metadata和Reflector	ch-02-07	Nest 核心基础	-	已写
-02.08	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.08-Module和Provider的循环依赖怎么处理.md	Module和Provider的循环依赖怎么处理	ch-02-08	Nest	-	已写
-02.09	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.09-如何创建动态模块.md	如何创建动态模块	ch-02-09	Nest	-	已写
-02.10	02	Nest 核心：模块、依赖注入与生命周期	part-01	book/ch-02-核心概念/02.10-图解串一串Nest核心概念.md	图解串一串Nest核心概念	ch-02-10	Nest 核心基础	-	已写
-03.01	03	请求链路：AOP、管道与过滤器	part-01	book/ch-03-请求链路/03.01-Nest和Express的关系，如何切到fastify.md	Nest和Express的关系，如何切到fastify	ch-03-01	Nest 核心基础	-	已写
-03.02	03	请求链路：AOP、管道与过滤器	part-01	book/ch-03-请求链路/03.02-Nest的Middleware.md	Nest的Middleware	ch-03-02	Nest	-	已写
-03.03	03	请求链路：AOP、管道与过滤器	part-01	book/ch-03-请求链路/03.03-RxJS和Interceptor.md	RxJS和Interceptor	ch-03-03	Nest	-	已写
-03.04	03	请求链路：AOP、管道与过滤器	part-01	book/ch-03-请求链路/03.04-内置Pipe和自定义Pipe.md	内置Pipe和自定义Pipe	ch-03-04	Nest	-	已写
-03.05	03	请求链路：AOP、管道与过滤器	part-01	book/ch-03-请求链路/03.05-如何用StandardSchema校验post请求参数.md	如何用StandardSchema校验post请求参数	ch-03-05	Nest	-	已写
-03.06	03	请求链路：AOP、管道与过滤器	part-01	book/ch-03-请求链路/03.06-如何自定义ExceptionFilter.md	如何自定义ExceptionFilter	ch-03-06	Nest 核心基础	-	已写
-04.01	04	文件、日志与运行时诊断	part-01	book/ch-04-文件与日志/04.01-Express如何使用multer实现文件上传.md	Express如何使用multer实现文件上传	ch-04-01	Nest 核心基础	-	已写
-04.02	04	文件、日志与运行时诊断	part-01	book/ch-04-文件与日志/04.02-Nest如何使用multer实现文件上传.md	Nest如何使用multer实现文件上传	ch-04-02	Nest 核心基础	-	已写
-04.03	04	文件、日志与运行时诊断	part-01	book/ch-04-文件与日志/04.03-大文件分片上传.md	大文件分片上传	ch-04-03	Nest 核心基础	-	已写
-04.04	04	文件、日志与运行时诊断	part-01	book/ch-04-文件与日志/04.04-Nest里如何打印日志.md	Nest里如何打印日志	ch-04-04	可观测	-	已写
-04.05	04	文件、日志与运行时诊断	part-01	book/ch-04-文件与日志/04.05-为什么Node里要用Winston打印日志.md	为什么Node里要用Winston打印日志	ch-04-05	可观测	-	已写
-04.06	04	文件、日志与运行时诊断	part-01	book/ch-04-文件与日志/04.06-Nest集成日志框架Winston.md	Nest集成日志框架Winston	ch-04-06	可观测	-	已写
-05.01	05	容器化与进程管理	part-01	book/ch-05-容器化/05.01-通过Desktop学Docker也太简单了.md	通过Desktop学Docker也太简单了	ch-05-01	DevOps	-	已写
-05.02	05	容器化与进程管理	part-01	book/ch-05-容器化/05.02-你的第一个Dockerfile.md	你的第一个Dockerfile	ch-05-02	DevOps	-	已写
-05.03	05	容器化与进程管理	part-01	book/ch-05-容器化/05.03-Nest项目如何编写Dockerfile.md	Nest项目如何编写Dockerfile	ch-05-03	DevOps	-	已写
-05.04	05	容器化与进程管理	part-01	book/ch-05-容器化/05.04-提升Dockerfile水平的5个技巧.md	提升Dockerfile水平的5个技巧	ch-05-04	DevOps	-	已写
-05.05	05	容器化与进程管理	part-01	book/ch-05-容器化/05.05-Docker是怎么实现的.md	Docker是怎么实现的	ch-05-05	DevOps	-	已写
-05.06	05	容器化与进程管理	part-01	book/ch-05-容器化/05.06-为什么Node应用要用PM2来跑.md	为什么Node应用要用PM2来跑	ch-05-06	容器化与进程管理	-	已写
-06.01	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.01-快速入门PostgreSQL.md	快速入门PostgreSQL	ch-06-01	数据库	-	已写
-06.02	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.02-SQL查询语句的所有语法和函数PostgreSQL版.md	SQL查询语句的所有语法和函数PostgreSQL版	ch-06-02	数据库	-	已写
-06.03	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.03-一对一、JOIN查询与级联.md	一对一、JOIN查询与级联	ch-06-03	PostgreSQL	-	已写
-06.04	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.04-一对多、多对多的表设计.md	一对多、多对多的表设计	ch-06-04	PostgreSQL	-	已写
-06.05	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.05-子查询和EXISTS.md	子查询和EXISTS	ch-06-05	PostgreSQL	-	已写
-06.06	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.06-SQL综合练习.md	SQL综合练习	ch-06-06	数据库	-	已写
-06.07	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.07-PostgreSQL的事务和隔离级别.md	PostgreSQL的事务和隔离级别	ch-06-07	数据库	-	已写
-06.08	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.08-PostgreSQL的视图、存储过程和函数.md	PostgreSQL的视图、存储过程和函数	ch-06-08	数据库	-	已写
-06.09	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.09-使用Node操作PostgreSQL的两种方式.md	使用Node操作PostgreSQL的两种方式	ch-06-09	数据库	-	已写
-06.10	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.10-数据库选型-为什么公司里选择PostgreSQL作为主库.md	数据库选型-为什么公司里选择PostgreSQL作为主库	ch-06-10	数据库	-	待写
-06.11	06	PostgreSQL 与 SQL	part-02	book/ch-06-PostgreSQL与SQL/06.11-PostgreSQL和MySQL的区别.md	PostgreSQL和MySQL的区别	ch-06-11	数据库	-	待写
-07.01	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.01-快速掌握Prisma8.md	快速掌握Prisma8	ch-07-01	数据库	-	已写
-07.02	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.02-Prisma8一对一映射与关联CRUD.md	Prisma8一对一映射与关联CRUD	ch-07-02	数据库	-	已写
-07.03	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.03-Prisma8一对多映射与关联CRUD.md	Prisma8一对多映射与关联CRUD	ch-07-03	数据库	-	已写
-07.04	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.04-Prisma8多对多映射与关联CRUD.md	Prisma8多对多映射与关联CRUD	ch-07-04	数据库	-	已写
-07.05	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.05-Prisma8常用命令与迁移工作流.md	Prisma8常用命令与迁移工作流	ch-07-05	数据库	-	已写
-07.06	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.06-Prisma8知识点查缺补漏.md	Prisma8知识点查缺补漏	ch-07-06	数据库	-	已写
-07.07	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.07-在Nest里集成Prisma8.md	在Nest里集成Prisma8	ch-07-07	数据库	-	已写
-07.08	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.08-Prisma8架构与contract模型深入.md	Prisma8架构与contract模型深入	ch-07-08	AI/数据库/架构	-	待写
-07.09	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.09-Prisma8的全部命令.md	Prisma8的全部命令	ch-07-09	数据库	-	待写
-07.10	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.10-Prisma8的全部contract语法.md	Prisma8的全部contract语法	ch-07-10	数据库	-	待写
-07.11	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.11-Prisma8单表CRUD的全部API.md	Prisma8单表CRUD的全部API	ch-07-11	数据库	-	待写
-07.12	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.12-Prisma8多表CRUD的全部API.md	Prisma8多表CRUD的全部API	ch-07-12	数据库	-	待写
-07.13	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.13-在Nest里工程化集成Prisma8.md	在Nest里工程化集成Prisma8	ch-07-13	数据库	-	待写
-07.14	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.14-TypeORM实战.md	TypeORM实战	ch-07-14	数据库	-	待写
-07.15	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.15-DrizzleORM与SQL优先开发.md	DrizzleORM与SQL优先开发	ch-07-15	数据库	-	待写
-07.16	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.16-MikroORM与UnitOfWork.md	MikroORM与UnitOfWork	ch-07-16	数据库	-	待写
-07.17	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.17-MongoDB进阶.md	MongoDB进阶	ch-07-17	数据库	-	待写
-07.18	07	Prisma 8 与 ORM 选型	part-02	book/ch-07-Prisma8与选型/07.18-TypeORM迁移深水区与Prisma对照.md	TypeORM迁移深水区与Prisma对照	ch-07-18	ORM	-	待写
-08.01	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.01-快速入门Redis.md	快速入门Redis	ch-08-01	数据库	-	已写
-08.02	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.02-在Nest里操作Redis.md	在Nest里操作Redis	ch-08-02	数据库	-	已写
-08.03	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.03-为什么推荐ioredis而不是cache-manager操作Redis.md	为什么推荐ioredis而不是cache-manager操作Redis	ch-08-03	数据库	-	已写
-08.04	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.04-使用Sequelize做ORM框架.md	使用Sequelize做ORM框架	ch-08-04	数据库	-	待写
-08.05	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.05-Prisma8、TypeORM、Sequelize三大ORM框架对比.md	Prisma8、TypeORM、Sequelize三大ORM框架对比	ch-08-05	数据库	-	待写
-08.06	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.06-为什么前端监控系统要用RabbitMQ.md	为什么前端监控系统要用RabbitMQ	ch-08-06	全栈/消息队列	-	待写
-08.07	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.07-快速掌握RocketMQ.md	快速掌握RocketMQ	ch-08-07	消息队列	-	待写
-08.08	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.08-快速掌握Kafka.md	快速掌握Kafka	ch-08-08	消息队列	-	待写
-08.09	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.09-消息队列选型.md	消息队列选型	ch-08-09	消息队列	-	待写
-08.10	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.10-基于Redis实现消息队列.md	基于Redis实现消息队列	ch-08-10	数据库/消息队列	-	待写
-08.11	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.11-基于Redis实现分布式锁.md	基于Redis实现分布式锁	ch-08-11	数据库	-	待写
-08.12	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.12-Redis的Stream数据结构.md	Redis的Stream数据结构	ch-08-12	数据库	-	待写
-08.13	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.13-Redis的布隆过滤器.md	Redis的布隆过滤器	ch-08-13	数据库	-	待写
-08.14	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.14-基于Redis实现关注关系.md	基于Redis实现关注关系	ch-08-14	数据库	-	待写
-08.15	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.15-基于Redis实现uv计数.md	基于Redis实现uv计数	ch-08-15	数据库	-	待写
-08.16	08	Redis、缓存与消息	part-02	book/ch-08-Redis与缓存/08.16-面试题：说说Redis的应用场景.md	面试题：说说Redis的应用场景	ch-08-16	数据库/求职	-	待写
-09.01	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.01-两种登录状态保存方式：JWT、Session.md	两种登录状态保存方式：JWT、Session	ch-09-01	HTTP	-	已写
-09.02	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.02-Nest里实现Session和JWT.md	Nest里实现Session和JWT	ch-09-02	HTTP	-	已写
-09.03	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.03-PostgreSQL+Prisma8+JWT实现登录注册.md	PostgreSQL+Prisma8+JWT实现登录注册	ch-09-03	数据库	-	已写
-09.04	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.04-基于ACL实现权限控制.md	基于ACL实现权限控制	ch-09-04	Redis 基础与认证鉴权	-	已写
-09.05	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.05-基于RBAC实现权限控制.md	基于RBAC实现权限控制	ch-09-05	Redis 基础与认证鉴权	-	已写
-09.06	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.06-基于access_token和refresh_token实现无感刷新登录状态.md	基于access_token和refresh_token实现无感刷新登录状态	ch-09-06	Redis 基础与认证鉴权	-	已写
-09.07	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.07-使用passport做身份认证.md	使用passport做身份认证	ch-09-07	分布式架构	-	待写
-09.08	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.08-实现单点登录.md	实现单点登录	ch-09-08	分布式架构	-	待写
-09.09	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.09-如何用OAuth2.0做三方授权.md	如何用OAuth2.0做三方授权	ch-09-09	数据库选型	-	待写
-09.10	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.10-实现三方扫码登录.md	实现三方扫码登录	ch-09-10	数据库选型	-	待写
-09.11	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.11-微信支付、支付宝支付.md	微信支付、支付宝支付	ch-09-11	数据库选型	-	待写
-09.12	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.12-HelmetCORS与CSRF与安全响应头.md	HelmetCORS与CSRF与安全响应头	ch-09-12	安全	-	待写
-09.13	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.13-限流防刷与验证码.md	限流防刷与验证码	ch-09-13	安全	-	待写
-09.14	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.14-加密哈希与密码存储.md	加密哈希与密码存储	ch-09-14	安全	-	待写
-09.15	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.15-密钥凭证与环境变量管理.md	密钥凭证与环境变量管理	ch-09-15	安全	-	待写
-09.16	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.16-多租户与数据隔离.md	多租户与数据隔离	ch-09-16	安全	-	待写
-09.17	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.17-OWASP-API-Top10与安全审计.md	OWASP-API-Top10与安全审计	ch-09-17	安全	-	待写
-09.18	09	认证、授权与安全	part-02	book/ch-09-认证与安全/09.18-依赖供应链与依赖安全.md	依赖供应链与依赖安全	ch-09-18	安全	-	待写
-10.01	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.01-如何动态读取不同环境的配置.md	如何动态读取不同环境的配置	ch-10-01	Redis 基础与认证鉴权	-	已写
-10.02	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.02-为什么要使用DockerCompose.md	为什么要使用DockerCompose	ch-10-02	DevOps	-	已写
-10.03	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.03-Docker容器通信的最简单方式：桥接网络.md	Docker容器通信的最简单方式：桥接网络	ch-10-03	DevOps	-	已写
-10.04	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.04-Docker支持重启策略，是否还需要PM2.md	Docker支持重启策略，是否还需要PM2	ch-10-04	DevOps	-	已写
-10.05	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.05-搭建私有Docker镜像仓库.md	搭建私有Docker镜像仓库	ch-10-05	DevOps	-	已写
-10.06	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.06-快速掌握Nginx的2大核心用法.md	快速掌握Nginx的2大核心用法	ch-10-06	DevOps	-	已写
-10.07	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.07-基于Nginx实现灰度系统.md	基于Nginx实现灰度系统	ch-10-07	DevOps	-	已写
-10.08	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.08-Nginx的全部配置.md	Nginx的全部配置	ch-10-08	DevOps	-	已写
-10.09	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.09-基于Redis实现分布式session.md	基于Redis实现分布式session	ch-10-09	数据库	-	已写
-10.10	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.10-Redis+高德地图，实现附近的充电宝.md	Redis+高德地图，实现附近的充电宝	ch-10-10	数据库	-	已写
-10.11	10	配置、Compose 与 Nginx	part-02	book/ch-10-配置与部署/10.11-基于Redis实现王者荣耀段位排行榜.md	基于Redis实现王者荣耀段位排行榜	ch-10-11	数据库	-	已写
-11.01	11	工程化设施	part-02	book/ch-11-工程化/11.01-用Swagger自动生成api文档.md	用Swagger自动生成api文档	ch-11-01	HTTP	-	已写
-11.02	11	工程化设施	part-02	book/ch-11-工程化/11.02-用Scalar、Redoc美化API文档与契约交付.md	用Scalar、Redoc美化API文档与契约交付	ch-11-02	HTTP	-	已写
-11.03	11	工程化设施	part-02	book/ch-11-工程化/11.03-使用compodoc生成文档.md	使用compodoc生成文档	ch-11-03	工程化设施	-	已写
-11.04	11	工程化设施	part-02	book/ch-11-工程化/11.04-Node如何发邮件.md	Node如何发邮件	ch-11-04	工程化设施	-	已写
-11.05	11	工程化设施	part-02	book/ch-11-工程化/11.05-实现基于邮箱验证码的登录.md	实现基于邮箱验证码的登录	ch-11-05	安全	-	已写
-11.06	11	工程化设施	part-02	book/ch-11-工程化/11.06-使用阿里云的邮件和短信服务.md	使用阿里云的邮件和短信服务	ch-11-06	工程化设施	-	已写
-11.07	11	工程化设施	part-02	book/ch-11-工程化/11.07-定时任务+Redis实现阅读量计数.md	定时任务+Redis实现阅读量计数	ch-11-07	数据库	-	已写
-11.08	11	工程化设施	part-02	book/ch-11-工程化/11.08-Nest的3种定时任务.md	Nest的3种定时任务	ch-11-08	工程化设施	-	已写
-11.09	11	工程化设施	part-02	book/ch-11-工程化/11.09-短链服务自己写一个.md	短链服务自己写一个	ch-11-09	工程化设施	-	已写
-11.10	11	工程化设施	part-02	book/ch-11-工程化/11.10-Nest实现ServerSentEvent数据推送.md	Nest实现ServerSentEvent数据推送	ch-11-10	工程化设施	-	已写
-11.11	11	工程化设施	part-02	book/ch-11-工程化/11.11-基于sharp实现gif压缩工具.md	基于sharp实现gif压缩工具	ch-11-11	HTTP	-	已写
-11.12	11	工程化设施	part-02	book/ch-11-工程化/11.12-实现扫二维码登录.md	实现扫二维码登录	ch-11-12	工程化设施	-	已写
-11.13	11	工程化设施	part-02	book/ch-11-工程化/11.13-Nest的REPL模式.md	Nest的REPL模式	ch-11-13	工程化设施	-	已写
-11.14	11	工程化设施	part-02	book/ch-11-工程化/11.14-使用Prometheus实现Node性能监控.md	使用Prometheus实现Node性能监控	ch-11-14	工程化设施	-	已写
-12.01	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.01-需求分析与原型.md	需求分析与原型	ch-12-01	项目一	meeting-booking	已写
-12.02	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.02-技术方案与数据库设计.md	技术方案与数据库设计	ch-12-02	数据库	meeting-booking	已写
-12.03	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.03-项目骨架与工程约定.md	项目骨架与工程约定	ch-12-03	Nest	meeting-booking	已写
-12.04	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.04-用户管理模块.md	用户管理模块	ch-12-04	Nest,Nest,Nest,Nest,Nest,Nest,Nest,Nest	meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking	已写
-12.05	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.05-会议室管理模块.md	会议室管理模块	ch-12-05	Nest,全栈/Nest,全栈/Nest	meeting-booking,meeting-booking,meeting-booking	已写
-12.06	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.06-预订管理模块.md	预订管理模块	ch-12-06	Nest,全栈/Nest,全栈/Nest	meeting-booking,meeting-booking,meeting-booking	已写
-12.07	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.07-统计管理模块.md	统计管理模块	ch-12-07	Nest,全栈/Nest	meeting-booking,meeting-booking	已写
-12.08	12	项目一：会议室预订系统	part-03	book/ch-12-项目一会议室/12.08-部署、验收与复盘.md	部署、验收与复盘	ch-12-08	DevOps	meeting-booking	已写
-13.01	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.01-电商：需求分析与核心域.md	电商：需求分析与核心域	ch-13-01	项目二	ecommerce	待写
-13.02	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.02-电商：数据库设计.md	电商：数据库设计	ch-13-02	数据库	ecommerce	待写
-13.03	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.03-电商：微服务拆分与技术集成.md	电商：微服务拆分与技术集成	ch-13-03	消息队列,数据库/消息队列	ecommerce,ecommerce	待写
-13.04	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.04-电商：功能开发.md	电商：功能开发	ch-13-04	项目二,项目二	ecommerce,ecommerce	待写
-13.05	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.05-电商：前端与管理后台.md	电商：前端与管理后台	ch-13-05	全栈	ecommerce	待写
-13.06	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.06-电商：部署与验收.md	电商：部署与验收	ch-13-06	DevOps	ecommerce	待写
-13.07	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.07-点评：需求分析与原型.md	点评：需求分析与原型	ch-13-07	项目三	dianping	待写
-13.08	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.08-点评：技术方案与数据设计.md	点评：技术方案与数据设计	ch-13-08	项目三	dianping	待写
-13.09	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.09-点评：后端开发.md	点评：后端开发	ch-13-09	项目三	dianping	待写
-13.10	13	项目二/三：电商与大众点评	part-03	book/ch-13-项目二三/13.10-点评：前端与验收.md	点评：前端与验收	ch-13-10	全栈,DevOps	dianping,dianping	待写
-14.01	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.01-聊天室：需求分析与原型.md	聊天室：需求分析与原型	ch-14-01	项目四	chatroom	待写
-14.02	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.02-聊天室：数据库设计.md	聊天室：数据库设计	ch-14-02	数据库	chatroom	待写
-14.03	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.03-聊天室：微服务拆分.md	聊天室：微服务拆分	ch-14-03	消息队列	chatroom	待写
-14.04	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.04-聊天室：功能开发.md	聊天室：功能开发	ch-14-04	项目四,项目四	chatroom,chatroom	待写
-14.05	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.05-聊天室：前端与验收.md	聊天室：前端与验收	ch-14-05	全栈,DevOps	chatroom,chatroom	待写
-14.06	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.06-教育：需求分析与数据设计.md	教育：需求分析与数据设计	ch-14-06	GraphQL 与教育平台,数据库	education,education	待写
-14.07	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.07-教育：微服务拆分与GraphQL层.md	教育：微服务拆分与 GraphQL 层	ch-14-07	消息队列,GraphQL	education,education	待写
-14.08	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.08-教育：功能开发与上线.md	教育：功能开发与上线	ch-14-08	GraphQL 与教育平台,GraphQL 与教育平台	education,education	待写
-14.09	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.09-博客：需求分析与数据设计.md	博客：需求分析与数据设计	ch-14-09	项目五,数据库	blog,blog	待写
-14.10	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.10-博客：内容与检索集成.md	博客：内容与检索集成	ch-14-10	数据库,项目五	blog,blog	待写
-14.11	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.11-博客：功能开发.md	博客：功能开发	ch-14-11	项目五	blog	待写
-14.12	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.12-博客：前端与验收.md	博客：前端与验收	ch-14-12	全栈,DevOps	blog,blog	待写
-14.13	14	项目四/五：聊天室、教育平台与博客	part-03	book/ch-14-项目四五/14.13-博客：重构与复盘.md	博客：重构与复盘	ch-14-13	DevOps	blog	待写
-15.01	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.01-Nest如何创建微服务.md	Nest如何创建微服务	ch-15-01	消息队列	-	待写
-15.02	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.02-Nest的Monorepo和Library.md	Nest的Monorepo和Library	ch-15-02	微服务	-	待写
-15.03	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.03-用Etcd实现微服务配置中心和注册中心.md	用Etcd实现微服务配置中心和注册中心	ch-15-03	消息队列	-	待写
-15.04	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.04-Nest集成Etcd做注册中心、配置中心.md	Nest集成Etcd做注册中心、配置中心	ch-15-04	微服务	-	待写
-15.05	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.05-使用Nacos做配置中心和注册中心.md	使用Nacos做配置中心和注册中心	ch-15-05	微服务	-	待写
-15.06	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.06-使用ZoopKeeper做注册中心.md	使用ZoopKeeper做注册中心	ch-15-06	微服务	-	待写
-15.07	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.07-使用Zuul做配置中心和注册中心.md	使用Zuul做配置中心和注册中心	ch-15-07	微服务	-	待写
-15.08	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.08-注册中心功能总结.md	注册中心功能总结	ch-15-08	微服务	-	待写
-15.09	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.09-基于gRPC实现跨语言的微服务通信.md	基于gRPC实现跨语言的微服务通信	ch-15-09	消息队列	-	待写
-15.10	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.10-深入掌握gRPC.md	深入掌握gRPC	ch-15-10	微服务	-	待写
-15.11	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.11-BFF层的作用.md	BFF层的作用	ch-15-11	分布式架构	-	待写
-15.12	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.12-什么是分布式架构.md	什么是分布式架构	ch-15-12	架构	-	待写
-15.13	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.13-Nest应用的可观测性-日志、指标与链路追踪.md	Nest应用的可观测性-日志、指标与链路追踪	ch-15-13	可观测	-	待写
-15.14	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.14-生产环境性能排查与容量规划.md	生产环境性能排查与容量规划	ch-15-14	分布式架构	-	待写
-15.15	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.15-图解微服务架构.md	图解微服务架构	ch-15-15	架构/消息队列	-	待写
-15.16	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.16-微服务传输层Redis与MQTT与NATS.md	微服务传输层Redis与MQTT与NATS	ch-15-16	数据库/消息队列	-	待写
-15.17	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.17-微服务传输层RabbitMQ与Kafka与自定义.md	微服务传输层RabbitMQ与Kafka与自定义	ch-15-17	消息队列	-	待写
-15.18	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.18-Hybrid应用Standalone与Serverless.md	Hybrid应用Standalone与Serverless	ch-15-18	微服务传输与进阶	-	待写
-15.19	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.19-DiscoveryService与LazyModule.md	DiscoveryService与LazyModule	ch-15-19	微服务传输与进阶	-	待写
-15.20	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.20-AsyncProvider与InjectionScope.md	AsyncProvider与InjectionScope	ch-15-20	Nest	-	待写
-15.21	15	微服务与分布式架构	part-04	book/ch-15-微服务/15.21-CLI-Libraries与Monorepo进阶.md	CLI-Libraries与Monorepo进阶	ch-15-21	微服务传输与进阶	-	待写
-16.01	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.01-什么时候需要WebSocket.md	什么时候需要WebSocket	ch-16-01	WebSocket 与实时通信	-	待写
-16.02	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.02-用Node.js手写WebSocket协议.md	用Node.js手写WebSocket协议	ch-16-02	WebSocket 与实时通信	-	待写
-16.03	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.03-MongoDB快速入门.md	MongoDB快速入门	ch-16-03	数据库	-	待写
-16.04	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.04-在Nest里操作MongoDB.md	在Nest里操作MongoDB	ch-16-04	数据库	-	待写
-16.05	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.05-Nest如何开发WebSocket服务.md	Nest如何开发WebSocket服务	ch-16-05	WebSocket 与实时通信	-	待写
-16.06	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.06-Redis+WebSocket实时外卖员距离.md	Redis+WebSocket实时外卖员距离	ch-16-06	数据库	-	待写
-16.07	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.07-WebSocket的面试题.md	WebSocket的面试题	ch-16-07	求职	-	待写
-16.08	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.08-GraphQL快速入门.md	GraphQL快速入门	ch-16-08	GraphQL	education	待写
-16.09	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.09-Nest如何开发GraphQL服务.md	Nest如何开发GraphQL服务	ch-16-09	GraphQL	education	待写
-16.10	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.10-Kafka消息中间件和RabbitMQ有什么区别.md	Kafka消息中间件和RabbitMQ有什么区别	ch-16-10	消息队列	education	待写
-16.11	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.11-GraphQL的面试题.md	GraphQL的面试题	ch-16-11	GraphQL/求职	education	待写
-16.12	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.12-为什么要用ElasticSearch做全文检索.md	为什么要用ElasticSearch做全文检索	ch-16-12	全文检索与云原生	-	待写
-16.13	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.13-部署一套Kubenetes环境.md	部署一套Kubenetes环境	ch-16-13	DevOps	-	待写
-16.14	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.14-ElasticSearch和PostgreSQL如何配合.md	ElasticSearch和PostgreSQL如何配合	ch-16-14	数据库	-	待写
-16.15	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.15-Node里操作ElasticSearch.md	Node里操作ElasticSearch	ch-16-15	全文检索与云原生	-	待写
-16.16	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.16-Nest集成ElasticSearch.md	Nest集成ElasticSearch	ch-16-16	全文检索与云原生	-	待写
-16.17	16	实时通信、GraphQL 与全文检索	part-04	book/ch-16-实时通信与GraphQL/16.17-什么是Kubenetes.md	什么是Kubenetes	ch-16-17	全文检索与云原生	-	待写
-17.01	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.01-幂等键.md	幂等键	ch-17-01	可靠性	-	待写
-17.02	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.02-事务与消息一致性Outbox模式.md	事务与消息一致性Outbox模式	ch-17-02	可靠性	-	待写
-17.03	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.03-Outbox实战.md	Outbox实战	ch-17-03	可靠性/消息队列	-	待写
-17.04	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.04-重试死信与消息可靠性.md	重试死信与消息可靠性	ch-17-04	可靠性	-	待写
-17.05	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.05-分布式锁.md	分布式锁	ch-17-05	数据库	-	待写
-17.06	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.06-DurableWorkflows.md	DurableWorkflows	ch-17-06	可靠性工程	-	待写
-17.07	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.07-熔断超时限流与降级.md	熔断超时限流与降级	ch-17-07	可靠性/安全	-	待写
-17.08	17	可靠性工程	part-04	book/ch-17-可靠性工程/17.08-健康检查与优雅停机.md	健康检查与优雅停机	ch-17-08	可靠性	-	待写
-18.01	18	可观测性	part-04	book/ch-18-可观测性/18.01-OpenTelemetry与observability-SDK.md	OpenTelemetry与observability-SDK	ch-18-01	可观测	-	待写
-18.02	18	可观测性	part-04	book/ch-18-可观测性/18.02-分布式追踪.md	分布式追踪	ch-18-02	可观测	-	待写
-18.03	18	可观测性	part-04	book/ch-18-可观测性/18.03-指标与告警.md	指标与告警	ch-18-03	可观测	-	待写
-18.04	18	可观测性	part-04	book/ch-18-可观测性/18.04-结构化日志与日志聚合.md	结构化日志与日志聚合	ch-18-04	可观测	-	待写
-18.05	18	可观测性	part-04	book/ch-18-可观测性/18.05-错误监控与APM接入.md	错误监控与APM接入	ch-18-05	可观测	-	待写
-18.06	18	可观测性	part-04	book/ch-18-可观测性/18.06-生产规则SLO与Dashboard.md	生产规则SLO与Dashboard	ch-18-06	可观测	-	待写
-18.07	18	可观测性	part-04	book/ch-18-可观测性/18.07-CICD从GitHubActions到发布.md	CICD从GitHubActions到发布	ch-18-07	DevOps	-	待写
-19.01	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.01-Webhooks签名验签与防重放.md	Webhooks签名验签与防重放	ch-19-01	HTTP	-	待写
-19.02	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.02-API版本化与兼容策略.md	API版本化与兼容策略	ch-19-02	HTTP	-	待写
-19.03	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.03-CookieSession与安全属性.md	CookieSession与安全属性	ch-19-03	HTTP/安全	-	待写
-19.04	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.04-HTTP压缩缓存头与传输优化.md	HTTP压缩缓存头与传输优化	ch-19-04	HTTP/数据库	-	待写
-19.05	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.05-MVC与模板渲染.md	MVC与模板渲染	ch-19-05	HTTP	-	待写
-19.06	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.06-HTTPClient.md	HTTPClient	ch-19-06	可靠性/HTTP	-	待写
-19.07	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.07-i18n多语言API设计.md	i18n多语言API设计	ch-19-07	HTTP	-	待写
-19.08	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.08-文件存储.md	文件存储	ch-19-08	HTTP	-	待写
-19.09	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.09-BullMQ任务队列.md	BullMQ任务队列	ch-19-09	消息队列	-	待写
-19.10	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.10-EventEmitter异步事件与AsyncLocalStorage.md	EventEmitter异步事件与AsyncLocalStorage	ch-19-10	消息队列	-	待写
-19.11	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.11-Nextjs16-App-Router与RSC.md	Nextjs16-App-Router与RSC	ch-19-11	全栈	meeting-booking-web	待写
-19.12	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.12-Next16与shadcn搭管理后台.md	Next16与shadcn搭管理后台	ch-19-12	全栈	meeting-booking-web	待写
-19.13	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.13-TanStackQuery与API客户端.md	TanStackQuery与API客户端	ch-19-13	全栈	meeting-booking-web	待写
-19.14	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.14-端到端认证httpOnly-Cookie与JWT.md	端到端认证httpOnly-Cookie与JWT	ch-19-14	HTTP	meeting-booking-web	待写
-19.15	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.15-SSR-RSC数据获取与缓存.md	SSR-RSC数据获取与缓存	ch-19-15	全栈/数据库	meeting-booking-web	待写
-19.16	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.16-实时看板SSE与WebSocket联调.md	实时看板SSE与WebSocket联调	ch-19-16	全栈	meeting-booking-web	待写
-19.17	19	HTTP、任务、事件与全栈交付	part-04	book/ch-19-HTTP与全栈交付/19.17-部署Vercel与Docker与Nginx.md	部署Vercel与Docker与Nginx	ch-19-17	DevOps	meeting-booking-web	待写
-20.01	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.01-如何调试Nest源码.md	如何调试Nest源码	ch-20-01	框架原理与源码	-	待写
-20.02	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.02-NestIOC实现原理.md	NestIOC实现原理	ch-20-02	框架原理与源码	-	待写
-20.03	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.03-手写Nest的IOC容器.md	手写Nest的IOC容器	ch-20-03	框架原理与源码	-	待写
-20.04	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.04-NestAOP实现原理.md	NestAOP实现原理	ch-20-04	Nest	-	待写
-20.05	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.05-Nest的路由是怎么实现的.md	Nest的路由是怎么实现的	ch-20-05	框架原理与源码	-	待写
-20.06	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.06-NestCLI实现原理.md	NestCLI实现原理	ch-20-06	框架原理与源码	-	待写
-20.07	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.07-面试题-PostgreSQL中SQL的执行流程.md	面试题-PostgreSQL中SQL的执行流程	ch-20-07	数据库/求职	-	待写
-20.08	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.08-面试题-PostgreSQL索引优化.md	面试题-PostgreSQL索引优化	ch-20-08	数据库/求职	-	待写
-20.09	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.09-面试题：redis缓存雪崩、缓存击穿、缓存穿透.md	面试题：redis缓存雪崩、缓存击穿、缓存穿透	ch-20-09	数据库/求职	-	待写
-20.10	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.10-小册总结.md	小册总结	ch-20-10	面试题与总结	-	待写
-20.11	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.11-用NestJS-AI接入第一个模型.md	用NestJS-AI接入第一个模型	ch-20-11	AI	-	待写
-20.12	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.12-结构化输出与Schema校验.md	结构化输出与Schema校验	ch-20-12	AI 与 MCP	-	待写
-20.13	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.13-把Service方法变成AI工具.md	把Service方法变成AI工具	ch-20-13	AI	-	待写
-20.14	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.14-用MCP把Nest应用变成工具服务器.md	用MCP把Nest应用变成工具服务器	ch-20-14	AI	-	待写
-20.15	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.15-MCP接入实战.md	MCP接入实战	ch-20-15	AI	-	待写
-20.16	20	框架原理与 AI 工程	part-04	book/ch-20-原理与AI/20.16-AI工程化.md	AI工程化	ch-20-16	AI/可靠性/安全	-	待写
-21.01	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.01-pgvector与RAG.md	pgvector与RAG	ch-21-01	AI/数据库	-	待写
-21.02	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.02-GraphQL联邦.md	GraphQL联邦	ch-21-02	GraphQL	-	待写
-21.03	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.03-CQRS与事件溯源.md	CQRS与事件溯源	ch-21-03	架构/消息队列	-	待写
-21.04	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.04-系统设计与高并发面试.md	系统设计与高并发面试	ch-21-04	求职	-	待写
-21.05	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.05-NestNode与TypeScript高频题.md	NestNode与TypeScript高频题	ch-21-05	求职冲刺	-	待写
-21.06	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.06-数据库Redis与消息队列专项.md	数据库Redis与消息队列专项	ch-21-06	数据库/消息队列	-	待写
-21.07	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.07-项目包装简历与作品集.md	项目包装简历与作品集	ch-21-07	求职	-	待写
-21.08	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.08-模拟面试与12周学习计划.md	模拟面试与12周学习计划	ch-21-08	求职	-	待写
-21.09	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.09-MinIO与OSS-自建存储与前端直传.md	MinIO与OSS-自建存储与前端直传	ch-21-09	文件/存储	-	待写
-21.10	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.10-大文件流式下载与Range断点续传.md	大文件流式下载与Range断点续传	ch-21-10	文件/性能	-	待写
-21.11	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.11-Excel导入导出.md	Excel导入导出	ch-21-11	工程化	-	待写
-21.12	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.12-用代码动态生成PPT.md	用代码动态生成PPT	ch-21-12	工程化	-	待写
-21.13	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.13-服务器资源监控接口.md	服务器资源监控接口	ch-21-13	可观测性	-	待写
-21.14	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.14-GitHub与Google三方登录.md	GitHub与Google三方登录	ch-21-14	认证	-	待写
-21.15	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.15-单token无限续期与无感刷新.md	单token无限续期与无感刷新	ch-21-15	认证	-	待写
-21.16	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.16-灵活schema与自定义校验装饰器.md	灵活schema与自定义校验装饰器	ch-21-16	基础	-	待写
-21.17	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.17-Entity序列化与VO取舍.md	Entity序列化与VO取舍	ch-21-17	基础	-	待写
-21.18	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.18-图书管理系统拆解-旧版全栈复盘.md	图书管理系统拆解-旧版全栈复盘	ch-21-18	项目复盘	-	待写
-21.19	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.19-考试系统拆解-微服务与自动判卷.md	考试系统拆解-微服务与自动判卷	ch-21-19	项目复盘	-	待写
-21.20	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.20-聊天室拆解-Socketio与全链路.md	聊天室拆解-Socketio与全链路	ch-21-20	项目复盘	-	待写
-21.21	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.21-请求日志审计日志与脱敏.md	请求日志审计日志与脱敏	ch-21-21	可观测性	-	待写
-21.22	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.22-部署到阿里云-前后端上线清单.md	部署到阿里云-前后端上线清单	ch-21-22	部署	-	待写
-21.23	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.23-200版与205版差异复盘与学习路线.md	200版与205版差异复盘与学习路线	ch-21-23	复盘	-	待写
-21.24	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.24-286主题覆盖清单与查漏补缺.md	286主题覆盖清单与查漏补缺	ch-21-24	复盘	-	待写
-21.25	21	求职冲刺与实战补遗	part-04	book/ch-21-求职与补遗/21.25-Nest12迁移与ESM踩坑合集.md	Nest12迁移与ESM踩坑合集	ch-21-25	基础	-	待写
+01.01	01	导学、CLI 与调试	part-01	01-入门篇/01-导学与CLI/01-什么是NestJS.md	什么是NestJS	ch-01-01	导学	-	已写
+01.02	01	导学、CLI 与调试	part-01	01-入门篇/01-导学与CLI/02-NestJS解决了什么问题.md	NestJS解决了什么问题	ch-01-02	导学	-	已写
+01.03	01	导学、CLI 与调试	part-01	01-入门篇/01-导学与CLI/03-创建第一个Nest项目.md	创建第一个Nest项目	ch-01-03	Nest 核心基础	-	已写
+01.04	01	导学、CLI 与调试	part-01	01-入门篇/01-导学与CLI/04-第一个接口与5种数据入口.md	第一个接口与5种数据入口	ch-01-04	Nest 核心基础	-	已写
+01.05	01	导学、CLI 与调试	part-01	01-入门篇/01-导学与CLI/05-IoC解决了什么痛点问题.md	依赖注入：对象由谁创建	ch-01-05	Nest	-	已写
+01.06	01	导学、CLI 与调试	part-01	01-入门篇/01-导学与CLI/06-如何调试Nest项目.md	调试：断点为什么打不中	ch-01-06	Nest 核心基础	-	已写
+02.01	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/01-使用多种Provider，灵活注入对象.md	Provider：对象由谁创建、怎么创建	ch-02-01	Nest	-	已写
+02.02	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/02-全局模块和生命周期.md	全局模块与关闭钩子	ch-02-02	Nest	-	已写
+02.03	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/03-AOP架构有什么好处.md	AOP：把横切逻辑从业务里拿出来	ch-02-03	架构/Nest	-	已写
+02.04	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/04-一网打尽Nest全部装饰器.md	装饰器：写便签的人和读便签的人	ch-02-04	Nest	-	已写
+02.05	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/05-ExecutionContext：切换不同上下文.md	ExecutionContext：切换不同上下文	ch-02-05	Nest 核心基础	-	已写
+02.06	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/06-Nest如何自定义装饰器.md	Nest如何自定义装饰器	ch-02-06	Nest	-	已写
+02.07	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/07-Metadata和Reflector.md	Metadata和Reflector	ch-02-07	Nest 核心基础	-	已写
+02.08	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/08-Module和Provider的循环依赖怎么处理.md	Module和Provider的循环依赖怎么处理	ch-02-08	Nest	-	已写
+02.09	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/09-如何创建动态模块.md	如何创建动态模块	ch-02-09	Nest	-	已写
+02.10	02	Nest 核心：模块、依赖注入与生命周期	part-01	01-入门篇/02-核心概念/10-图解串一串Nest核心概念.md	图解串一串Nest核心概念	ch-02-10	Nest 核心基础	-	已写
+03.01	03	请求链路：AOP、管道与过滤器	part-01	01-入门篇/03-请求链路/01-Nest和Express的关系，如何切到fastify.md	Nest和Express的关系，如何切到fastify	ch-03-01	Nest 核心基础	-	已写
+03.02	03	请求链路：AOP、管道与过滤器	part-01	01-入门篇/03-请求链路/02-Nest的Middleware.md	Nest的Middleware	ch-03-02	Nest	-	已写
+03.03	03	请求链路：AOP、管道与过滤器	part-01	01-入门篇/03-请求链路/03-RxJS和Interceptor.md	RxJS和Interceptor	ch-03-03	Nest	-	已写
+03.04	03	请求链路：AOP、管道与过滤器	part-01	01-入门篇/03-请求链路/04-内置Pipe和自定义Pipe.md	内置Pipe和自定义Pipe	ch-03-04	Nest	-	已写
+03.05	03	请求链路：AOP、管道与过滤器	part-01	01-入门篇/03-请求链路/05-如何用StandardSchema校验post请求参数.md	如何用StandardSchema校验post请求参数	ch-03-05	Nest	-	已写
+03.06	03	请求链路：AOP、管道与过滤器	part-01	01-入门篇/03-请求链路/06-如何自定义ExceptionFilter.md	如何自定义ExceptionFilter	ch-03-06	Nest 核心基础	-	已写
+04.01	04	文件、日志与运行时诊断	part-01	02-工程化篇/04-文件与日志/01-Express如何使用multer实现文件上传.md	Express如何使用multer实现文件上传	ch-04-01	Nest 核心基础	-	已写
+04.02	04	文件、日志与运行时诊断	part-01	02-工程化篇/04-文件与日志/02-Nest如何使用multer实现文件上传.md	Nest如何使用multer实现文件上传	ch-04-02	Nest 核心基础	-	已写
+04.03	04	文件、日志与运行时诊断	part-01	02-工程化篇/04-文件与日志/03-大文件分片上传.md	大文件分片上传	ch-04-03	Nest 核心基础	-	已写
+04.04	04	文件、日志与运行时诊断	part-01	02-工程化篇/04-文件与日志/04-Nest里如何打印日志.md	Nest里如何打印日志	ch-04-04	可观测	-	已写
+04.05	04	文件、日志与运行时诊断	part-01	02-工程化篇/04-文件与日志/05-为什么Node里要用Winston打印日志.md	为什么Node里要用Winston打印日志	ch-04-05	可观测	-	已写
+04.06	04	文件、日志与运行时诊断	part-01	02-工程化篇/04-文件与日志/06-Nest集成日志框架Winston.md	Nest集成日志框架Winston	ch-04-06	可观测	-	已写
+05.01	05	容器化与进程管理	part-01	02-工程化篇/05-容器化/01-通过Desktop学Docker也太简单了.md	通过Desktop学Docker也太简单了	ch-05-01	DevOps	-	已写
+05.02	05	容器化与进程管理	part-01	02-工程化篇/05-容器化/02-你的第一个Dockerfile.md	你的第一个Dockerfile	ch-05-02	DevOps	-	已写
+05.03	05	容器化与进程管理	part-01	02-工程化篇/05-容器化/03-Nest项目如何编写Dockerfile.md	Nest项目如何编写Dockerfile	ch-05-03	DevOps	-	已写
+05.04	05	容器化与进程管理	part-01	02-工程化篇/05-容器化/04-提升Dockerfile水平的5个技巧.md	提升Dockerfile水平的5个技巧	ch-05-04	DevOps	-	已写
+05.05	05	容器化与进程管理	part-01	02-工程化篇/05-容器化/05-Docker是怎么实现的.md	Docker是怎么实现的	ch-05-05	DevOps	-	已写
+05.06	05	容器化与进程管理	part-01	02-工程化篇/05-容器化/06-为什么Node应用要用PM2来跑.md	为什么Node应用要用PM2来跑	ch-05-06	容器化与进程管理	-	已写
+06.01	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/01-快速入门PostgreSQL.md	快速入门PostgreSQL	ch-06-01	数据库	-	已写
+06.02	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/02-SQL查询语句的所有语法和函数PostgreSQL版.md	SQL查询语句的所有语法和函数PostgreSQL版	ch-06-02	数据库	-	已写
+06.03	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/03-一对一、JOIN查询与级联.md	一对一、JOIN查询与级联	ch-06-03	PostgreSQL	-	已写
+06.04	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/04-一对多、多对多的表设计.md	一对多、多对多的表设计	ch-06-04	PostgreSQL	-	已写
+06.05	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/05-子查询和EXISTS.md	子查询和EXISTS	ch-06-05	PostgreSQL	-	已写
+06.06	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/06-SQL综合练习.md	SQL综合练习	ch-06-06	数据库	-	已写
+06.07	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/07-PostgreSQL的事务和隔离级别.md	PostgreSQL的事务和隔离级别	ch-06-07	数据库	-	已写
+06.08	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/08-PostgreSQL的视图、存储过程和函数.md	PostgreSQL的视图、存储过程和函数	ch-06-08	数据库	-	已写
+06.09	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/09-使用Node操作PostgreSQL的两种方式.md	使用Node操作PostgreSQL的两种方式	ch-06-09	数据库	-	已写
+06.10	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/10-数据库选型-为什么公司里选择PostgreSQL作为主库.md	数据库选型-为什么公司里选择PostgreSQL作为主库	ch-06-10	数据库	-	待写
+06.11	06	PostgreSQL 与 SQL	part-02	02-工程化篇/06-PostgreSQL与SQL/11-PostgreSQL和MySQL的区别.md	PostgreSQL和MySQL的区别	ch-06-11	数据库	-	待写
+07.01	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/01-快速掌握Prisma8.md	快速掌握Prisma8	ch-07-01	数据库	-	已写
+07.02	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/02-Prisma8一对一映射与关联CRUD.md	Prisma8一对一映射与关联CRUD	ch-07-02	数据库	-	已写
+07.03	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/03-Prisma8一对多映射与关联CRUD.md	Prisma8一对多映射与关联CRUD	ch-07-03	数据库	-	已写
+07.04	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/04-Prisma8多对多映射与关联CRUD.md	Prisma8多对多映射与关联CRUD	ch-07-04	数据库	-	已写
+07.05	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/05-Prisma8常用命令与迁移工作流.md	Prisma8常用命令与迁移工作流	ch-07-05	数据库	-	已写
+07.06	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/06-Prisma8知识点查缺补漏.md	Prisma8知识点查缺补漏	ch-07-06	数据库	-	已写
+07.07	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/07-在Nest里集成Prisma8.md	在Nest里集成Prisma8	ch-07-07	数据库	-	已写
+07.08	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/08-Prisma8架构与contract模型深入.md	Prisma8架构与contract模型深入	ch-07-08	AI/数据库/架构	-	待写
+07.09	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/09-Prisma8的全部命令.md	Prisma8的全部命令	ch-07-09	数据库	-	待写
+07.10	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/10-Prisma8的全部contract语法.md	Prisma8的全部contract语法	ch-07-10	数据库	-	待写
+07.11	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/11-Prisma8单表CRUD的全部API.md	Prisma8单表CRUD的全部API	ch-07-11	数据库	-	待写
+07.12	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/12-Prisma8多表CRUD的全部API.md	Prisma8多表CRUD的全部API	ch-07-12	数据库	-	待写
+07.13	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/13-在Nest里工程化集成Prisma8.md	在Nest里工程化集成Prisma8	ch-07-13	数据库	-	待写
+07.14	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/14-TypeORM实战.md	TypeORM实战	ch-07-14	数据库	-	待写
+07.15	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/15-DrizzleORM与SQL优先开发.md	DrizzleORM与SQL优先开发	ch-07-15	数据库	-	待写
+07.16	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/16-MikroORM与UnitOfWork.md	MikroORM与UnitOfWork	ch-07-16	数据库	-	待写
+07.17	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/17-MongoDB进阶.md	MongoDB进阶	ch-07-17	数据库	-	待写
+07.18	07	Prisma 8 与 ORM 选型	part-02	02-工程化篇/07-Prisma8与选型/18-TypeORM迁移深水区与Prisma对照.md	TypeORM迁移深水区与Prisma对照	ch-07-18	ORM	-	待写
+08.01	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/01-快速入门Redis.md	快速入门Redis	ch-08-01	数据库	-	已写
+08.02	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/02-在Nest里操作Redis.md	在Nest里操作Redis	ch-08-02	数据库	-	已写
+08.03	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/03-为什么推荐ioredis而不是cache-manager操作Redis.md	为什么推荐ioredis而不是cache-manager操作Redis	ch-08-03	数据库	-	已写
+08.04	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/04-使用Sequelize做ORM框架.md	使用Sequelize做ORM框架	ch-08-04	数据库	-	待写
+08.05	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/05-Prisma8、TypeORM、Sequelize三大ORM框架对比.md	Prisma8、TypeORM、Sequelize三大ORM框架对比	ch-08-05	数据库	-	待写
+08.06	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/06-为什么前端监控系统要用RabbitMQ.md	为什么前端监控系统要用RabbitMQ	ch-08-06	全栈/消息队列	-	待写
+08.07	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/07-快速掌握RocketMQ.md	快速掌握RocketMQ	ch-08-07	消息队列	-	待写
+08.08	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/08-快速掌握Kafka.md	快速掌握Kafka	ch-08-08	消息队列	-	待写
+08.09	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/09-消息队列选型.md	消息队列选型	ch-08-09	消息队列	-	待写
+08.10	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/10-基于Redis实现消息队列.md	基于Redis实现消息队列	ch-08-10	数据库/消息队列	-	待写
+08.11	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/11-基于Redis实现分布式锁.md	基于Redis实现分布式锁	ch-08-11	数据库	-	待写
+08.12	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/12-Redis的Stream数据结构.md	Redis的Stream数据结构	ch-08-12	数据库	-	待写
+08.13	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/13-Redis的布隆过滤器.md	Redis的布隆过滤器	ch-08-13	数据库	-	待写
+08.14	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/14-基于Redis实现关注关系.md	基于Redis实现关注关系	ch-08-14	数据库	-	待写
+08.15	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/15-基于Redis实现uv计数.md	基于Redis实现uv计数	ch-08-15	数据库	-	待写
+08.16	08	Redis、缓存与消息	part-02	02-工程化篇/08-Redis与缓存/16-面试题：说说Redis的应用场景.md	面试题：说说Redis的应用场景	ch-08-16	数据库/求职	-	待写
+09.01	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/01-两种登录状态保存方式：JWT、Session.md	两种登录状态保存方式：JWT、Session	ch-09-01	HTTP	-	已写
+09.02	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/02-Nest里实现Session和JWT.md	Nest里实现Session和JWT	ch-09-02	HTTP	-	已写
+09.03	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/03-PostgreSQL+Prisma8+JWT实现登录注册.md	PostgreSQL+Prisma8+JWT实现登录注册	ch-09-03	数据库	-	已写
+09.04	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/04-基于ACL实现权限控制.md	基于ACL实现权限控制	ch-09-04	Redis 基础与认证鉴权	-	已写
+09.05	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/05-基于RBAC实现权限控制.md	基于RBAC实现权限控制	ch-09-05	Redis 基础与认证鉴权	-	已写
+09.06	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/06-基于access_token和refresh_token实现无感刷新登录状态.md	基于access_token和refresh_token实现无感刷新登录状态	ch-09-06	Redis 基础与认证鉴权	-	已写
+09.07	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/07-使用passport做身份认证.md	使用passport做身份认证	ch-09-07	分布式架构	-	待写
+09.08	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/08-实现单点登录.md	实现单点登录	ch-09-08	分布式架构	-	待写
+09.09	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/09-如何用OAuth2.0做三方授权.md	如何用OAuth2.0做三方授权	ch-09-09	数据库选型	-	待写
+09.10	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/10-实现三方扫码登录.md	实现三方扫码登录	ch-09-10	数据库选型	-	待写
+09.11	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/11-微信支付、支付宝支付.md	微信支付、支付宝支付	ch-09-11	数据库选型	-	待写
+09.12	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/12-HelmetCORS与CSRF与安全响应头.md	HelmetCORS与CSRF与安全响应头	ch-09-12	安全	-	待写
+09.13	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/13-限流防刷与验证码.md	限流防刷与验证码	ch-09-13	安全	-	待写
+09.14	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/14-加密哈希与密码存储.md	加密哈希与密码存储	ch-09-14	安全	-	待写
+09.15	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/15-密钥凭证与环境变量管理.md	密钥凭证与环境变量管理	ch-09-15	安全	-	待写
+09.16	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/16-多租户与数据隔离.md	多租户与数据隔离	ch-09-16	安全	-	待写
+09.17	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/17-OWASP-API-Top10与安全审计.md	OWASP-API-Top10与安全审计	ch-09-17	安全	-	待写
+09.18	09	认证、授权与安全	part-02	02-工程化篇/09-认证与安全/18-依赖供应链与依赖安全.md	依赖供应链与依赖安全	ch-09-18	安全	-	待写
+10.01	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/01-如何动态读取不同环境的配置.md	如何动态读取不同环境的配置	ch-10-01	Redis 基础与认证鉴权	-	已写
+10.02	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/02-为什么要使用DockerCompose.md	为什么要使用DockerCompose	ch-10-02	DevOps	-	已写
+10.03	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/03-Docker容器通信的最简单方式：桥接网络.md	Docker容器通信的最简单方式：桥接网络	ch-10-03	DevOps	-	已写
+10.04	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/04-Docker支持重启策略，是否还需要PM2.md	Docker支持重启策略，是否还需要PM2	ch-10-04	DevOps	-	已写
+10.05	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/05-搭建私有Docker镜像仓库.md	搭建私有Docker镜像仓库	ch-10-05	DevOps	-	已写
+10.06	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/06-快速掌握Nginx的2大核心用法.md	快速掌握Nginx的2大核心用法	ch-10-06	DevOps	-	已写
+10.07	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/07-基于Nginx实现灰度系统.md	基于Nginx实现灰度系统	ch-10-07	DevOps	-	已写
+10.08	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/08-Nginx的全部配置.md	Nginx的全部配置	ch-10-08	DevOps	-	已写
+10.09	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/09-基于Redis实现分布式session.md	基于Redis实现分布式session	ch-10-09	数据库	-	已写
+10.10	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/10-Redis+高德地图，实现附近的充电宝.md	Redis+高德地图，实现附近的充电宝	ch-10-10	数据库	-	已写
+10.11	10	配置、Compose 与 Nginx	part-02	02-工程化篇/10-配置与部署/11-基于Redis实现王者荣耀段位排行榜.md	基于Redis实现王者荣耀段位排行榜	ch-10-11	数据库	-	已写
+11.01	11	工程化设施	part-02	02-工程化篇/11-工程化/01-用Swagger自动生成api文档.md	用Swagger自动生成api文档	ch-11-01	HTTP	-	已写
+11.02	11	工程化设施	part-02	02-工程化篇/11-工程化/02-用Scalar、Redoc美化API文档与契约交付.md	用Scalar、Redoc美化API文档与契约交付	ch-11-02	HTTP	-	已写
+11.03	11	工程化设施	part-02	02-工程化篇/11-工程化/03-使用compodoc生成文档.md	使用compodoc生成文档	ch-11-03	工程化设施	-	已写
+11.04	11	工程化设施	part-02	02-工程化篇/11-工程化/04-Node如何发邮件.md	Node如何发邮件	ch-11-04	工程化设施	-	已写
+11.05	11	工程化设施	part-02	02-工程化篇/11-工程化/05-实现基于邮箱验证码的登录.md	实现基于邮箱验证码的登录	ch-11-05	安全	-	已写
+11.06	11	工程化设施	part-02	02-工程化篇/11-工程化/06-使用阿里云的邮件和短信服务.md	使用阿里云的邮件和短信服务	ch-11-06	工程化设施	-	已写
+11.07	11	工程化设施	part-02	02-工程化篇/11-工程化/07-定时任务+Redis实现阅读量计数.md	定时任务+Redis实现阅读量计数	ch-11-07	数据库	-	已写
+11.08	11	工程化设施	part-02	02-工程化篇/11-工程化/08-Nest的3种定时任务.md	Nest的3种定时任务	ch-11-08	工程化设施	-	已写
+11.09	11	工程化设施	part-02	02-工程化篇/11-工程化/09-短链服务自己写一个.md	短链服务自己写一个	ch-11-09	工程化设施	-	已写
+11.10	11	工程化设施	part-02	02-工程化篇/11-工程化/10-Nest实现ServerSentEvent数据推送.md	Nest实现ServerSentEvent数据推送	ch-11-10	工程化设施	-	已写
+11.11	11	工程化设施	part-02	02-工程化篇/11-工程化/11-基于sharp实现gif压缩工具.md	基于sharp实现gif压缩工具	ch-11-11	HTTP	-	已写
+11.12	11	工程化设施	part-02	02-工程化篇/11-工程化/12-实现扫二维码登录.md	实现扫二维码登录	ch-11-12	工程化设施	-	已写
+11.13	11	工程化设施	part-02	02-工程化篇/11-工程化/13-Nest的REPL模式.md	Nest的REPL模式	ch-11-13	工程化设施	-	已写
+11.14	11	工程化设施	part-02	02-工程化篇/11-工程化/14-使用Prometheus实现Node性能监控.md	使用Prometheus实现Node性能监控	ch-11-14	工程化设施	-	已写
+12.01	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/01-需求分析与原型.md	需求分析与原型	ch-12-01	项目一	meeting-booking	已写
+12.02	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/02-技术方案与数据库设计.md	技术方案与数据库设计	ch-12-02	数据库	meeting-booking	已写
+12.03	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/03-项目骨架与工程约定.md	项目骨架与工程约定	ch-12-03	Nest	meeting-booking	已写
+12.04	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/04-用户管理模块.md	用户管理模块	ch-12-04	Nest,Nest,Nest,Nest,Nest,Nest,Nest,Nest	meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking,meeting-booking	已写
+12.05	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/05-会议室管理模块.md	会议室管理模块	ch-12-05	Nest,全栈/Nest,全栈/Nest	meeting-booking,meeting-booking,meeting-booking	已写
+12.06	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/06-预订管理模块.md	预订管理模块	ch-12-06	Nest,全栈/Nest,全栈/Nest	meeting-booking,meeting-booking,meeting-booking	已写
+12.07	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/07-统计管理模块.md	统计管理模块	ch-12-07	Nest,全栈/Nest	meeting-booking,meeting-booking	已写
+12.08	12	项目一：会议室预订系统	part-03	03-实战篇/12-项目一会议室/08-部署、验收与复盘.md	部署、验收与复盘	ch-12-08	DevOps	meeting-booking	已写
+13.01	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/01-电商：需求分析与核心域.md	电商：需求分析与核心域	ch-13-01	项目二	ecommerce	待写
+13.02	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/02-电商：数据库设计.md	电商：数据库设计	ch-13-02	数据库	ecommerce	待写
+13.03	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/03-电商：微服务拆分与技术集成.md	电商：微服务拆分与技术集成	ch-13-03	消息队列,数据库/消息队列	ecommerce,ecommerce	待写
+13.04	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/04-电商：功能开发.md	电商：功能开发	ch-13-04	项目二,项目二	ecommerce,ecommerce	待写
+13.05	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/05-电商：前端与管理后台.md	电商：前端与管理后台	ch-13-05	全栈	ecommerce	待写
+13.06	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/06-电商：部署与验收.md	电商：部署与验收	ch-13-06	DevOps	ecommerce	待写
+13.07	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/07-点评：需求分析与原型.md	点评：需求分析与原型	ch-13-07	项目三	dianping	待写
+13.08	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/08-点评：技术方案与数据设计.md	点评：技术方案与数据设计	ch-13-08	项目三	dianping	待写
+13.09	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/09-点评：后端开发.md	点评：后端开发	ch-13-09	项目三	dianping	待写
+13.10	13	项目二/三：电商与大众点评	part-03	03-实战篇/13-项目二三/10-点评：前端与验收.md	点评：前端与验收	ch-13-10	全栈,DevOps	dianping,dianping	待写
+14.01	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/01-聊天室：需求分析与原型.md	聊天室：需求分析与原型	ch-14-01	项目四	chatroom	待写
+14.02	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/02-聊天室：数据库设计.md	聊天室：数据库设计	ch-14-02	数据库	chatroom	待写
+14.03	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/03-聊天室：微服务拆分.md	聊天室：微服务拆分	ch-14-03	消息队列	chatroom	待写
+14.04	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/04-聊天室：功能开发.md	聊天室：功能开发	ch-14-04	项目四,项目四	chatroom,chatroom	待写
+14.05	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/05-聊天室：前端与验收.md	聊天室：前端与验收	ch-14-05	全栈,DevOps	chatroom,chatroom	待写
+14.06	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/06-教育：需求分析与数据设计.md	教育：需求分析与数据设计	ch-14-06	GraphQL 与教育平台,数据库	education,education	待写
+14.07	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/07-教育：微服务拆分与GraphQL层.md	教育：微服务拆分与 GraphQL 层	ch-14-07	消息队列,GraphQL	education,education	待写
+14.08	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/08-教育：功能开发与上线.md	教育：功能开发与上线	ch-14-08	GraphQL 与教育平台,GraphQL 与教育平台	education,education	待写
+14.09	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/09-博客：需求分析与数据设计.md	博客：需求分析与数据设计	ch-14-09	项目五,数据库	blog,blog	待写
+14.10	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/10-博客：内容与检索集成.md	博客：内容与检索集成	ch-14-10	数据库,项目五	blog,blog	待写
+14.11	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/11-博客：功能开发.md	博客：功能开发	ch-14-11	项目五	blog	待写
+14.12	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/12-博客：前端与验收.md	博客：前端与验收	ch-14-12	全栈,DevOps	blog,blog	待写
+14.13	14	项目四/五：聊天室、教育平台与博客	part-03	03-实战篇/14-项目四五/13-博客：重构与复盘.md	博客：重构与复盘	ch-14-13	DevOps	blog	待写
+15.01	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/01-Nest如何创建微服务.md	Nest如何创建微服务	ch-15-01	消息队列	-	待写
+15.02	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/02-Nest的Monorepo和Library.md	Nest的Monorepo和Library	ch-15-02	微服务	-	待写
+15.03	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/03-用Etcd实现微服务配置中心和注册中心.md	用Etcd实现微服务配置中心和注册中心	ch-15-03	消息队列	-	待写
+15.04	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/04-Nest集成Etcd做注册中心、配置中心.md	Nest集成Etcd做注册中心、配置中心	ch-15-04	微服务	-	待写
+15.05	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/05-使用Nacos做配置中心和注册中心.md	使用Nacos做配置中心和注册中心	ch-15-05	微服务	-	待写
+15.06	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/06-使用ZoopKeeper做注册中心.md	使用ZoopKeeper做注册中心	ch-15-06	微服务	-	待写
+15.07	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/07-使用Zuul做配置中心和注册中心.md	使用Zuul做配置中心和注册中心	ch-15-07	微服务	-	待写
+15.08	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/08-注册中心功能总结.md	注册中心功能总结	ch-15-08	微服务	-	待写
+15.09	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/09-基于gRPC实现跨语言的微服务通信.md	基于gRPC实现跨语言的微服务通信	ch-15-09	消息队列	-	待写
+15.10	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/10-深入掌握gRPC.md	深入掌握gRPC	ch-15-10	微服务	-	待写
+15.11	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/11-BFF层的作用.md	BFF层的作用	ch-15-11	分布式架构	-	待写
+15.12	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/12-什么是分布式架构.md	什么是分布式架构	ch-15-12	架构	-	待写
+15.13	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/13-Nest应用的可观测性-日志、指标与链路追踪.md	Nest应用的可观测性-日志、指标与链路追踪	ch-15-13	可观测	-	待写
+15.14	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/14-生产环境性能排查与容量规划.md	生产环境性能排查与容量规划	ch-15-14	分布式架构	-	待写
+15.15	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/15-图解微服务架构.md	图解微服务架构	ch-15-15	架构/消息队列	-	待写
+15.16	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/16-微服务传输层Redis与MQTT与NATS.md	微服务传输层Redis与MQTT与NATS	ch-15-16	数据库/消息队列	-	待写
+15.17	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/17-微服务传输层RabbitMQ与Kafka与自定义.md	微服务传输层RabbitMQ与Kafka与自定义	ch-15-17	消息队列	-	待写
+15.18	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/18-Hybrid应用Standalone与Serverless.md	Hybrid应用Standalone与Serverless	ch-15-18	微服务传输与进阶	-	待写
+15.19	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/19-DiscoveryService与LazyModule.md	DiscoveryService与LazyModule	ch-15-19	微服务传输与进阶	-	待写
+15.20	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/20-AsyncProvider与InjectionScope.md	AsyncProvider与InjectionScope	ch-15-20	Nest	-	待写
+15.21	15	微服务与分布式架构	part-04	04-进阶篇/15-微服务/21-CLI-Libraries与Monorepo进阶.md	CLI-Libraries与Monorepo进阶	ch-15-21	微服务传输与进阶	-	待写
+16.01	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/01-什么时候需要WebSocket.md	什么时候需要WebSocket	ch-16-01	WebSocket 与实时通信	-	待写
+16.02	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/02-用Node.js手写WebSocket协议.md	用Node.js手写WebSocket协议	ch-16-02	WebSocket 与实时通信	-	待写
+16.03	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/03-MongoDB快速入门.md	MongoDB快速入门	ch-16-03	数据库	-	待写
+16.04	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/04-在Nest里操作MongoDB.md	在Nest里操作MongoDB	ch-16-04	数据库	-	待写
+16.05	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/05-Nest如何开发WebSocket服务.md	Nest如何开发WebSocket服务	ch-16-05	WebSocket 与实时通信	-	待写
+16.06	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/06-Redis+WebSocket实时外卖员距离.md	Redis+WebSocket实时外卖员距离	ch-16-06	数据库	-	待写
+16.07	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/07-WebSocket的面试题.md	WebSocket的面试题	ch-16-07	求职	-	待写
+16.08	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/08-GraphQL快速入门.md	GraphQL快速入门	ch-16-08	GraphQL	education	待写
+16.09	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/09-Nest如何开发GraphQL服务.md	Nest如何开发GraphQL服务	ch-16-09	GraphQL	education	待写
+16.10	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/10-Kafka消息中间件和RabbitMQ有什么区别.md	Kafka消息中间件和RabbitMQ有什么区别	ch-16-10	消息队列	education	待写
+16.11	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/11-GraphQL的面试题.md	GraphQL的面试题	ch-16-11	GraphQL/求职	education	待写
+16.12	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/12-为什么要用ElasticSearch做全文检索.md	为什么要用ElasticSearch做全文检索	ch-16-12	全文检索与云原生	-	待写
+16.13	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/13-部署一套Kubenetes环境.md	部署一套Kubenetes环境	ch-16-13	DevOps	-	待写
+16.14	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/14-ElasticSearch和PostgreSQL如何配合.md	ElasticSearch和PostgreSQL如何配合	ch-16-14	数据库	-	待写
+16.15	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/15-Node里操作ElasticSearch.md	Node里操作ElasticSearch	ch-16-15	全文检索与云原生	-	待写
+16.16	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/16-Nest集成ElasticSearch.md	Nest集成ElasticSearch	ch-16-16	全文检索与云原生	-	待写
+16.17	16	实时通信、GraphQL 与全文检索	part-04	04-进阶篇/16-实时通信与GraphQL/17-什么是Kubenetes.md	什么是Kubenetes	ch-16-17	全文检索与云原生	-	待写
+17.01	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/01-幂等键.md	幂等键	ch-17-01	可靠性	-	待写
+17.02	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/02-事务与消息一致性Outbox模式.md	事务与消息一致性Outbox模式	ch-17-02	可靠性	-	待写
+17.03	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/03-Outbox实战.md	Outbox实战	ch-17-03	可靠性/消息队列	-	待写
+17.04	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/04-重试死信与消息可靠性.md	重试死信与消息可靠性	ch-17-04	可靠性	-	待写
+17.05	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/05-分布式锁.md	分布式锁	ch-17-05	数据库	-	待写
+17.06	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/06-DurableWorkflows.md	DurableWorkflows	ch-17-06	可靠性工程	-	待写
+17.07	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/07-熔断超时限流与降级.md	熔断超时限流与降级	ch-17-07	可靠性/安全	-	待写
+17.08	17	可靠性工程	part-04	04-进阶篇/17-可靠性工程/08-健康检查与优雅停机.md	健康检查与优雅停机	ch-17-08	可靠性	-	待写
+18.01	18	可观测性	part-04	04-进阶篇/18-可观测性/01-OpenTelemetry与observability-SDK.md	OpenTelemetry与observability-SDK	ch-18-01	可观测	-	待写
+18.02	18	可观测性	part-04	04-进阶篇/18-可观测性/02-分布式追踪.md	分布式追踪	ch-18-02	可观测	-	待写
+18.03	18	可观测性	part-04	04-进阶篇/18-可观测性/03-指标与告警.md	指标与告警	ch-18-03	可观测	-	待写
+18.04	18	可观测性	part-04	04-进阶篇/18-可观测性/04-结构化日志与日志聚合.md	结构化日志与日志聚合	ch-18-04	可观测	-	待写
+18.05	18	可观测性	part-04	04-进阶篇/18-可观测性/05-错误监控与APM接入.md	错误监控与APM接入	ch-18-05	可观测	-	待写
+18.06	18	可观测性	part-04	04-进阶篇/18-可观测性/06-生产规则SLO与Dashboard.md	生产规则SLO与Dashboard	ch-18-06	可观测	-	待写
+18.07	18	可观测性	part-04	04-进阶篇/18-可观测性/07-CICD从GitHubActions到发布.md	CICD从GitHubActions到发布	ch-18-07	DevOps	-	待写
+19.01	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/01-Webhooks签名验签与防重放.md	Webhooks签名验签与防重放	ch-19-01	HTTP	-	待写
+19.02	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/02-API版本化与兼容策略.md	API版本化与兼容策略	ch-19-02	HTTP	-	待写
+19.03	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/03-CookieSession与安全属性.md	CookieSession与安全属性	ch-19-03	HTTP/安全	-	待写
+19.04	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/04-HTTP压缩缓存头与传输优化.md	HTTP压缩缓存头与传输优化	ch-19-04	HTTP/数据库	-	待写
+19.05	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/05-MVC与模板渲染.md	MVC与模板渲染	ch-19-05	HTTP	-	待写
+19.06	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/06-HTTPClient.md	HTTPClient	ch-19-06	可靠性/HTTP	-	待写
+19.07	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/07-i18n多语言API设计.md	i18n多语言API设计	ch-19-07	HTTP	-	待写
+19.08	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/08-文件存储.md	文件存储	ch-19-08	HTTP	-	待写
+19.09	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/09-BullMQ任务队列.md	BullMQ任务队列	ch-19-09	消息队列	-	待写
+19.10	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/10-EventEmitter异步事件与AsyncLocalStorage.md	EventEmitter异步事件与AsyncLocalStorage	ch-19-10	消息队列	-	待写
+19.11	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/11-Nextjs16-App-Router与RSC.md	Nextjs16-App-Router与RSC	ch-19-11	全栈	meeting-booking-web	待写
+19.12	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/12-Next16与shadcn搭管理后台.md	Next16与shadcn搭管理后台	ch-19-12	全栈	meeting-booking-web	待写
+19.13	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/13-TanStackQuery与API客户端.md	TanStackQuery与API客户端	ch-19-13	全栈	meeting-booking-web	待写
+19.14	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/14-端到端认证httpOnly-Cookie与JWT.md	端到端认证httpOnly-Cookie与JWT	ch-19-14	HTTP	meeting-booking-web	待写
+19.15	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/15-SSR-RSC数据获取与缓存.md	SSR-RSC数据获取与缓存	ch-19-15	全栈/数据库	meeting-booking-web	待写
+19.16	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/16-实时看板SSE与WebSocket联调.md	实时看板SSE与WebSocket联调	ch-19-16	全栈	meeting-booking-web	待写
+19.17	19	HTTP、任务、事件与全栈交付	part-04	05-原理与求职篇/19-HTTP与全栈交付/17-部署Vercel与Docker与Nginx.md	部署Vercel与Docker与Nginx	ch-19-17	DevOps	meeting-booking-web	待写
+20.01	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/01-如何调试Nest源码.md	如何调试Nest源码	ch-20-01	框架原理与源码	-	待写
+20.02	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/02-NestIOC实现原理.md	NestIOC实现原理	ch-20-02	框架原理与源码	-	待写
+20.03	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/03-手写Nest的IOC容器.md	手写Nest的IOC容器	ch-20-03	框架原理与源码	-	待写
+20.04	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/04-NestAOP实现原理.md	NestAOP实现原理	ch-20-04	Nest	-	待写
+20.05	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/05-Nest的路由是怎么实现的.md	Nest的路由是怎么实现的	ch-20-05	框架原理与源码	-	待写
+20.06	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/06-NestCLI实现原理.md	NestCLI实现原理	ch-20-06	框架原理与源码	-	待写
+20.07	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/07-面试题-PostgreSQL中SQL的执行流程.md	面试题-PostgreSQL中SQL的执行流程	ch-20-07	数据库/求职	-	待写
+20.08	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/08-面试题-PostgreSQL索引优化.md	面试题-PostgreSQL索引优化	ch-20-08	数据库/求职	-	待写
+20.09	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/09-面试题：redis缓存雪崩、缓存击穿、缓存穿透.md	面试题：redis缓存雪崩、缓存击穿、缓存穿透	ch-20-09	数据库/求职	-	待写
+20.10	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/10-小册总结.md	小册总结	ch-20-10	面试题与总结	-	待写
+20.11	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/11-用NestJS-AI接入第一个模型.md	用NestJS-AI接入第一个模型	ch-20-11	AI	-	待写
+20.12	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/12-结构化输出与Schema校验.md	结构化输出与Schema校验	ch-20-12	AI 与 MCP	-	待写
+20.13	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/13-把Service方法变成AI工具.md	把Service方法变成AI工具	ch-20-13	AI	-	待写
+20.14	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/14-用MCP把Nest应用变成工具服务器.md	用MCP把Nest应用变成工具服务器	ch-20-14	AI	-	待写
+20.15	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/15-MCP接入实战.md	MCP接入实战	ch-20-15	AI	-	待写
+20.16	20	框架原理与 AI 工程	part-04	05-原理与求职篇/20-原理与AI/16-AI工程化.md	AI工程化	ch-20-16	AI/可靠性/安全	-	待写
+21.01	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/01-pgvector与RAG.md	pgvector与RAG	ch-21-01	AI/数据库	-	待写
+21.02	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/02-GraphQL联邦.md	GraphQL联邦	ch-21-02	GraphQL	-	待写
+21.03	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/03-CQRS与事件溯源.md	CQRS与事件溯源	ch-21-03	架构/消息队列	-	待写
+21.04	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/04-系统设计与高并发面试.md	系统设计与高并发面试	ch-21-04	求职	-	待写
+21.05	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/05-NestNode与TypeScript高频题.md	NestNode与TypeScript高频题	ch-21-05	求职冲刺	-	待写
+21.06	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/06-数据库Redis与消息队列专项.md	数据库Redis与消息队列专项	ch-21-06	数据库/消息队列	-	待写
+21.07	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/07-项目包装简历与作品集.md	项目包装简历与作品集	ch-21-07	求职	-	待写
+21.08	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/08-模拟面试与12周学习计划.md	模拟面试与12周学习计划	ch-21-08	求职	-	待写
+21.09	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/09-MinIO与OSS-自建存储与前端直传.md	MinIO与OSS-自建存储与前端直传	ch-21-09	文件/存储	-	待写
+21.10	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/10-大文件流式下载与Range断点续传.md	大文件流式下载与Range断点续传	ch-21-10	文件/性能	-	待写
+21.11	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/11-Excel导入导出.md	Excel导入导出	ch-21-11	工程化	-	待写
+21.12	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/12-用代码动态生成PPT.md	用代码动态生成PPT	ch-21-12	工程化	-	待写
+21.13	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/13-服务器资源监控接口.md	服务器资源监控接口	ch-21-13	可观测性	-	待写
+21.14	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/14-GitHub与Google三方登录.md	GitHub与Google三方登录	ch-21-14	认证	-	待写
+21.15	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/15-单token无限续期与无感刷新.md	单token无限续期与无感刷新	ch-21-15	认证	-	待写
+21.16	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/16-灵活schema与自定义校验装饰器.md	灵活schema与自定义校验装饰器	ch-21-16	基础	-	待写
+21.17	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/17-Entity序列化与VO取舍.md	Entity序列化与VO取舍	ch-21-17	基础	-	待写
+21.18	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/18-图书管理系统拆解-旧版全栈复盘.md	图书管理系统拆解-旧版全栈复盘	ch-21-18	项目复盘	-	待写
+21.19	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/19-考试系统拆解-微服务与自动判卷.md	考试系统拆解-微服务与自动判卷	ch-21-19	项目复盘	-	待写
+21.20	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/20-聊天室拆解-Socketio与全链路.md	聊天室拆解-Socketio与全链路	ch-21-20	项目复盘	-	待写
+21.21	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/21-请求日志审计日志与脱敏.md	请求日志审计日志与脱敏	ch-21-21	可观测性	-	待写
+21.22	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/22-部署到阿里云-前后端上线清单.md	部署到阿里云-前后端上线清单	ch-21-22	部署	-	待写
+21.23	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/23-200版与205版差异复盘与学习路线.md	200版与205版差异复盘与学习路线	ch-21-23	复盘	-	待写
+21.24	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/24-286主题覆盖清单与查漏补缺.md	286主题覆盖清单与查漏补缺	ch-21-24	复盘	-	待写
+21.25	21	求职冲刺与实战补遗	part-04	05-原理与求职篇/21-求职与补遗/25-Nest12迁移与ESM踩坑合集.md	Nest12迁移与ESM踩坑合集	ch-21-25	基础	-	待写

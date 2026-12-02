@@ -12,7 +12,7 @@ model User {
   role         Role    @default(USER)
   avatarUrl    String? @map("avatar_url")
   createdAt    TimestamptzString       @default(now()) @map("created_at")
-  updatedAt    temporal.UpdatedAtString @map("updated_at")
+  updatedAt    DateTime(as: string) @onCreate(now()) @onUpdate(now()) @map("updated_at")
 
   @@map("users")
 }
@@ -26,7 +26,7 @@ model Room {
   equipment String[]   @default([])
   status    RoomStatus @default(AVAILABLE)
   createdAt TimestamptzString       @default(now()) @map("created_at")
-  updatedAt temporal.UpdatedAtString @map("updated_at")
+  updatedAt DateTime(as: string) @onCreate(now()) @onUpdate(now()) @map("updated_at")
 
   @@index([status])
   @@map("rooms")
@@ -42,7 +42,7 @@ model Booking {
   status    BookingStatus   @default(PENDING)
   remark    String?
   createdAt TimestamptzString       @default(now()) @map("created_at")
-  updatedAt temporal.UpdatedAtString @map("updated_at")
+  updatedAt DateTime(as: string) @onCreate(now()) @onUpdate(now()) @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   room Room @relation(fields: [roomId], references: [id], onDelete: Restrict)

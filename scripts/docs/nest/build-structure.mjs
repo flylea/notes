@@ -2,7 +2,7 @@
 // 生成教程结构：根 README（4 部 / 21 章）、每章 _chapter.md 导读、每节页脚导航。
 // 用法：node _meta/build-structure.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -29,6 +29,7 @@ const chapters = outlineRows.map((r) => ({
   goal: r[7],
   outcome: r[8],
   hours: Number(r[9]),
+  hub: r[10],
 }));
 
 const sections = sectionRows.map((r) => ({
@@ -44,8 +45,8 @@ const sections = sectionRows.map((r) => ({
   status: r[9],
 }));
 
-const chDirOf = (ch) => sections.find((s) => s.ch === ch).file.split('/').slice(0, 2).join('/');
-const chDirName = (ch) => chDirOf(ch).split('/')[1];
+const hubOf = (ch) => chapters.find((c) => c.ch === ch).hub;
+const relLink = (from, to) => relative(dirname(from), to) || to.split('/').pop();
 const isWritten = (s) => s.status === '已写' && existsSync(join(root, s.file));
 
 // BOOK-OUTLINE 的「已写」列是派生数据：以 chapters.tsv 的实际状态为准，自动回写，避免两表漂移。
@@ -62,7 +63,7 @@ const isWritten = (s) => s.status === '已写' && existsSync(join(root, s.file))
   if (changed) {
     const header = readTsv('BOOK-OUTLINE.tsv')[0];
     const lines = chapters.map((c) =>
-      [c.part, c.partTitle, c.ch, c.title, c.count, c.written, c.source, c.goal, c.outcome, c.hours].join('\t'),
+      [c.part, c.partTitle, c.ch, c.title, c.count, c.written, c.source, c.goal, c.outcome, c.hours, c.hub].join('\t'),
     );
     writeFileSync(join(toolRoot, 'BOOK-OUTLINE.tsv'), [header.join('\t'), ...lines].join('\n') + '\n');
   }
@@ -93,7 +94,7 @@ const domainRows = [...domains.entries()].sort((a, b) => b[1].total - a[1].total
 const chapterLine = (c) => {
   const w = sectionsOf(c.ch).filter(isWritten).length;
   const mark = w === c.count ? '✅' : w > 0 ? '🟡' : '⬜';
-  return `- ${mark} **[第 ${Number(c.ch)} 章 ${c.title}](${chDirOf(c.ch)}/_chapter.md)**（${w}/${c.count} 节 · 约 ${c.hours} 学时）`;
+  return `- ${mark} **[第 ${Number(c.ch)} 章 ${c.title}](${hubOf(c.ch)})**（${w}/${c.count} 节 · 约 ${c.hours} 学时）`;
 };
 
 const sectionLine = (s) =>
@@ -153,10 +154,10 @@ const readme = `# NestJS 12 全栈实战通关教程
 
 ## 如何使用本教程
 
-1. 全书 **4 部 / ${chapters.length} 章 / ${sections.length} 节**。每章先读 \`_chapter.md\` 导读（这一章解决什么问题、验收清单），再按顺序读节。
-2. 所有代码以 ESM + strict TS 编写，示例项目在 \`example/\`，随项目章节逐步完善。
+1. 全书 **4 部 / ${chapters.length} 章 / ${sections.length} 节**。每章一个文件夹，先读其中的 \`README.md\` 导读（这一章解决什么问题、验收清单），再按顺序读节。
+2. 所有代码以 ESM + strict TS 编写，示例项目在 \`apps/nest_example/\`，随项目章节逐步完善。
 3. 每节文末给出上一节/下一节与本章目录；版本冲突时以最新 v12 文档为准。
-4. **篇幅由内容决定，不凑字数**：讲清一个问题即收尾，不做注水扩写；概念章至少一张图（Mermaid 优先），流程/架构类必须有图。
+4. **篇幅由内容决定，不凑字数**：讲清一个问题即收尾，不做注水扩写；概念章至少一张真实图片，流程/架构类必须有图，Mermaid 只作草图。
 
 ## 学习路线
 
@@ -170,8 +171,8 @@ const readme = `# NestJS 12 全栈实战通关教程
 
 | 项目 | 章节 | 位置 |
 | --- | --- | --- |
-| 会议室预订系统（主线） | ch12 | \`example/\`（Nest 12 + Prisma 8 后端） |
-| 会议室预订系统前端 | ch19 | \`example/meeting-booking-web/\`（Next.js 16 + shadcn，规划中） |
+| 会议室预订系统（主线） | ch12 | \`apps/nest_example/\`（Nest 12 + Prisma 8 后端） |
+| 会议室预订系统前端 | ch19 | \`apps/nest_example/meeting-booking-web/\`（Next.js 16 + shadcn，规划中） |
 | 电商系统 | ch13 | 章节内实现 |
 | 大众点评系统 | ch13 | 章节内实现 |
 | 聊天室 | ch14 | 章节内实现 |
@@ -211,7 +212,6 @@ writeFileSync(join(root, 'README.md'), readme);
 // ---------- 每章 _chapter.md ----------
 let hubCount = 0;
 for (const c of chapters) {
-  const dir = chDirOf(c.ch);
   const list = sectionsOf(c.ch);
   const prev = chapters.find((x) => Number(x.ch) === Number(c.ch) - 1);
   const next = chapters.find((x) => Number(x.ch) === Number(c.ch) + 1);
@@ -229,9 +229,9 @@ for (const c of chapters) {
     .join('\n');
 
   const nav = [
-    prev ? `[← 第 ${Number(prev.ch)} 章 ${prev.title}](../${chDirName(prev.ch)}/_chapter.md)` : '',
-    '[返回教程目录](../../README.md)',
-    next ? `[第 ${Number(next.ch)} 章 ${next.title} →](../${chDirName(next.ch)}/_chapter.md)` : '',
+    prev ? `[← 第 ${Number(prev.ch)} 章 ${prev.title}](${relLink(c.hub, prev.hub)})` : '',
+    `[返回教程目录](${relLink(c.hub, 'README.md')})`,
+    next ? `[第 ${Number(next.ch)} 章 ${next.title} →](${relLink(c.hub, next.hub)})` : '',
   ]
     .filter(Boolean)
     .join(' · ');
@@ -239,7 +239,7 @@ for (const c of chapters) {
   const secLines = list
     .map((s) =>
       isWritten(s)
-        ? `- ✅ [${s.section} ${s.title}](${s.file.split('/')[2]})`
+        ? `- ✅ [${s.section} ${s.title}](${relLink(c.hub, s.file)})`
         : `- ⬜ ${s.section} ${s.title}（待写）`,
     )
     .join('\n');
@@ -274,8 +274,8 @@ ${secLines}
 
 ${nav}
 `;
-  mkdirSync(join(root, dir), { recursive: true });
-  writeFileSync(join(root, dir, '_chapter.md'), hub);
+  mkdirSync(dirname(join(root, c.hub)), { recursive: true });
+  writeFileSync(join(root, c.hub), hub);
   hubCount += 1;
 }
 
@@ -287,16 +287,11 @@ const footerFor = (s) => {
   const i = idx.get(s.section);
   const prev = order[i - 1];
   const next = order[i + 1];
-  const link = (from, to) => {
-    if (!isWritten(to)) return null;
-    const fromDir = from.file.split('/')[1];
-    const toDir = to.file.split('/')[1];
-    const href = fromDir === toDir ? to.file.split('/')[2] : `../${toDir}/${to.file.split('/')[2]}`;
-    return `[${to.section} ${to.title}](${href})`;
-  };
+  const link = (from, to) =>
+    isWritten(to) ? `[${to.section} ${to.title}](${relLink(from.file, to.file)})` : null;
   const prevLink = prev && isWritten(prev) ? `← ${link(s, prev)}` : null;
   const nextLink = next && isWritten(next) ? `${link(s, next)} →` : null;
-  const parts_ = [prevLink, '[本章目录](_chapter.md)', nextLink].filter(Boolean);
+  const parts_ = [prevLink, `[本章目录](${relLink(s.file, hubOf(s.ch))})`, nextLink].filter(Boolean);
   return ['<!-- chapter-nav:start -->', '---', '', parts_.join(' · '), '<!-- chapter-nav:end -->'].join('\n');
 };
 

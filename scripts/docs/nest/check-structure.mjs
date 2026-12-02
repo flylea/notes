@@ -2,7 +2,7 @@
 // 结构一致性门禁：chapters.tsv / BOOK-OUTLINE.tsv / README / 章导读 / 节页脚。
 // 用法：node _meta/check-structure.mjs
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -33,7 +33,7 @@ const readTsv = (name, expectedCols) => {
 };
 
 const rows = readTsv('chapters.tsv', 10);
-const outlineRows = readTsv('BOOK-OUTLINE.tsv', 10);
+const outlineRows = readTsv('BOOK-OUTLINE.tsv', 11);
 
 const chapters = outlineRows.map((r) => ({
   part: Number(r[0]),
@@ -46,6 +46,7 @@ const chapters = outlineRows.map((r) => ({
   goal: r[7],
   outcome: r[8],
   hours: Number(r[9]),
+  hub: r[10],
 }));
 
 const sections = rows.map((r) => ({
@@ -82,17 +83,14 @@ if (partNums.join(',') !== Array.from({ length: EXPECT_PARTS }, (_, i) => i + 1)
 }
 
 // ---------- 节 ----------
-const chDirs = new Map();
 for (const s of sections) {
-  const m = /^book\/(ch-\d{2}-[^/]+)\/(\d{2})\.(\d{2})-(.+)\.md$/.exec(s.file);
+  const m = /^[^/]+\/(\d{2})-[^/]+\/(\d{2})-(.+)\.md$/.exec(s.file);
   if (!m) {
-    err(`节 ${s.section} 文件路径不符合 book/ch-NN-*/NN.MM-*.md：${s.file}`);
+    err(`节 ${s.section} 文件路径不符合「部/章文件夹/MM-标题.md」：${s.file}`);
     continue;
   }
-  const [, dir, chNum, secNum, fileTitle] = m;
-  chDirs.set(s.ch, dir);
+  const [, chNum, secNum, fileTitle] = m;
   if (chNum !== s.ch) err(`节 ${s.section} 路径章号 ${chNum} ≠ 字段 ${s.ch}`);
-  if (dir !== chDirs.get(s.ch)) err(`第 ${s.ch} 章节目录不一致：${dir} vs ${chDirs.get(s.ch)}`);
   if (`${chNum}.${secNum}` !== s.section) err(`节号与路径不一致：${s.section} vs ${s.file}`);
   if (!fileTitle) err(`节 ${s.section} 文件名标题为空`);
   if (s.slug !== `ch-${chNum}-${secNum}`) err(`节 ${s.section} slug 格式错误：${s.slug}`);
@@ -124,11 +122,12 @@ for (const c of chapters) {
 
 // ---------- 章导读 ----------
 for (const c of chapters) {
-  const dir = chDirs.get(c.ch);
-  if (!dir) continue;
-  const hub = join(root, 'book', dir, '_chapter.md');
+  const hub = join(root, c.hub);
+  if (!/^[^/]+\/\d{2}-[^/]+\/README\.md$/.test(c.hub)) {
+    err(`第 ${c.ch} 章导读路径不符合「部/章文件夹/README.md」：${c.hub}`);
+  }
   if (!existsSync(hub)) {
-    err(`缺章导读：${dir}/_chapter.md`);
+    err(`缺章导读：${c.hub}`);
     continue;
   }
   const md = readFileSync(hub, 'utf8');
@@ -147,7 +146,7 @@ else {
   const banner = `4 部 / ${chapters.length} 章 / ${sections.length} 节`;
   if (!readme.includes(banner)) err(`README 缺规模声明「${banner}」`);
   for (const c of chapters) {
-    if (!readme.includes(`_chapter.md`)) break;
+    if (!readme.includes(`](${c.hub})`)) err(`README 缺章导读链接：${c.hub}`);
     if (!readme.includes(`（${sections.filter((s) => s.ch === c.ch && s.status === '已写').length}/${c.count} 节`)) {
       err(`README 缺第 ${c.ch} 章进度`);
     }
@@ -161,12 +160,8 @@ else {
 // ---------- 节页脚 ----------
 const order = [...sections].sort((a, b) => a.section.localeCompare(b.section));
 const idx = new Map(order.map((s, i) => [s.section, i]));
-const linkOf = (from, to) => {
-  const fromDir = from.file.split('/')[1];
-  const toDir = to.file.split('/')[1];
-  const href = fromDir === toDir ? to.file.split('/')[2] : `../${toDir}/${to.file.split('/')[2]}`;
-  return `${to.section} ${to.title}](${href})`;
-};
+const linkOf = (from, to) =>
+  `${to.section} ${to.title}](${relative(dirname(from.file), to.file)})`;
 let footerChecked = 0;
 for (const s of sections.filter((x) => x.status === '已写')) {
   const md = readFileSync(join(root, s.file), 'utf8');
@@ -176,7 +171,10 @@ for (const s of sections.filter((x) => x.status === '已写')) {
     continue;
   }
   footerChecked += 1;
-  if (!m[1].includes('[本章目录](_chapter.md)')) err(`节 ${s.section} 页脚缺本章目录链接`);
+  const hub = chapters.find((c) => c.ch === s.ch).hub;
+  if (!m[1].includes(`[本章目录](${relative(dirname(s.file), hub)})`)) {
+    err(`节 ${s.section} 页脚缺本章目录链接`);
+  }
   const noCode = md.replace(/```[\s\S]*?```/g, '');
   if (noCode.match(/^# /gm)?.length !== 1) err(`节 ${s.section} H1 数量不为 1`);
   else if (!noCode.startsWith(`# ${s.section} `)) err(`节 ${s.section} H1 不以「# ${s.section} 」开头`);

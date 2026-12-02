@@ -23,10 +23,10 @@
 
 ## 如何使用本教程
 
-1. 全书 **4 部 / 21 章 / 264 节**。每章先读 `_chapter.md` 导读（这一章解决什么问题、验收清单），再按顺序读节。
+1. 全书 **4 部 / 21 章 / 264 节**。每章一个文件夹，先读其中的 `README.md` 导读（这一章解决什么问题、验收清单），再按顺序读节。
 2. 所有代码以 ESM + strict TS 编写，示例项目在 `apps/nest_example/`，随项目章节逐步完善。
 3. 每节文末给出上一节/下一节与本章目录；版本冲突时以最新 v12 文档为准。
-4. **篇幅由内容决定，不凑字数**：讲清一个问题即收尾，不做注水扩写；概念章至少一张图（Mermaid 优先），流程/架构类必须有图。
+4. **篇幅由内容决定，不凑字数**：讲清一个问题即收尾，不做注水扩写；概念章至少一张真实图片，流程/架构类必须有图，Mermaid 只作草图。
 
 ## 学习路线
 
@@ -114,73 +114,73 @@
 
 ## 第 1 部 · 基础：语言、框架与运行环境（5 章 / 34 节，已写 34）
 
-- ✅ **[第 1 章 导学、CLI 与调试](book/ch-01-导学与CLI/_chapter.md)**（6/6 节 · 约 7 学时）
-  - ✅ [01.01 开篇词](book/ch-01-导学与CLI/01.01-开篇词.md)
-  - ✅ [01.02 给你5个学习Nest的理由，你会心动么](book/ch-01-导学与CLI/01.02-给你5个学习Nest的理由，你会心动么.md)
-  - ✅ [01.03 快速掌握NestCLI](book/ch-01-导学与CLI/01.03-快速掌握NestCLI.md)
-  - ✅ [01.04 5种HTTP数据传输方式](book/ch-01-导学与CLI/01.04-5种HTTP数据传输方式.md)
-  - ✅ [01.05 IoC解决了什么痛点问题](book/ch-01-导学与CLI/01.05-IoC解决了什么痛点问题.md)
-  - ✅ [01.06 如何调试Nest项目](book/ch-01-导学与CLI/01.06-如何调试Nest项目.md)
+- ✅ **[第 1 章 导学、CLI 与调试](01-入门篇/01-导学与CLI/README.md)**（6/6 节 · 约 7 学时）
+  - ✅ [01.01 什么是NestJS](01-入门篇/01-导学与CLI/01-什么是NestJS.md)
+  - ✅ [01.02 NestJS解决了什么问题](01-入门篇/01-导学与CLI/02-NestJS解决了什么问题.md)
+  - ✅ [01.03 创建第一个Nest项目](01-入门篇/01-导学与CLI/03-创建第一个Nest项目.md)
+  - ✅ [01.04 第一个接口与5种数据入口](01-入门篇/01-导学与CLI/04-第一个接口与5种数据入口.md)
+  - ✅ [01.05 依赖注入：对象由谁创建](01-入门篇/01-导学与CLI/05-IoC解决了什么痛点问题.md)
+  - ✅ [01.06 调试：断点为什么打不中](01-入门篇/01-导学与CLI/06-如何调试Nest项目.md)
 
-- ✅ **[第 2 章 Nest 核心：模块、依赖注入与生命周期](book/ch-02-核心概念/_chapter.md)**（10/10 节 · 约 12 学时）
-  - ✅ [02.01 使用多种Provider，灵活注入对象](book/ch-02-核心概念/02.01-使用多种Provider，灵活注入对象.md)
-  - ✅ [02.02 全局模块和生命周期](book/ch-02-核心概念/02.02-全局模块和生命周期.md)
-  - ✅ [02.03 AOP架构有什么好处](book/ch-02-核心概念/02.03-AOP架构有什么好处.md)
-  - ✅ [02.04 一网打尽Nest全部装饰器](book/ch-02-核心概念/02.04-一网打尽Nest全部装饰器.md)
-  - ✅ [02.05 ExecutionContext：切换不同上下文](book/ch-02-核心概念/02.05-ExecutionContext：切换不同上下文.md)
-  - ✅ [02.06 Nest如何自定义装饰器](book/ch-02-核心概念/02.06-Nest如何自定义装饰器.md)
-  - ✅ [02.07 Metadata和Reflector](book/ch-02-核心概念/02.07-Metadata和Reflector.md)
-  - ✅ [02.08 Module和Provider的循环依赖怎么处理](book/ch-02-核心概念/02.08-Module和Provider的循环依赖怎么处理.md)
-  - ✅ [02.09 如何创建动态模块](book/ch-02-核心概念/02.09-如何创建动态模块.md)
-  - ✅ [02.10 图解串一串Nest核心概念](book/ch-02-核心概念/02.10-图解串一串Nest核心概念.md)
+- ✅ **[第 2 章 Nest 核心：模块、依赖注入与生命周期](01-入门篇/02-核心概念/README.md)**（10/10 节 · 约 12 学时）
+  - ✅ [02.01 Provider：对象由谁创建、怎么创建](01-入门篇/02-核心概念/01-使用多种Provider，灵活注入对象.md)
+  - ✅ [02.02 全局模块与关闭钩子](01-入门篇/02-核心概念/02-全局模块和生命周期.md)
+  - ✅ [02.03 AOP：把横切逻辑从业务里拿出来](01-入门篇/02-核心概念/03-AOP架构有什么好处.md)
+  - ✅ [02.04 装饰器：写便签的人和读便签的人](01-入门篇/02-核心概念/04-一网打尽Nest全部装饰器.md)
+  - ✅ [02.05 ExecutionContext：切换不同上下文](01-入门篇/02-核心概念/05-ExecutionContext：切换不同上下文.md)
+  - ✅ [02.06 Nest如何自定义装饰器](01-入门篇/02-核心概念/06-Nest如何自定义装饰器.md)
+  - ✅ [02.07 Metadata和Reflector](01-入门篇/02-核心概念/07-Metadata和Reflector.md)
+  - ✅ [02.08 Module和Provider的循环依赖怎么处理](01-入门篇/02-核心概念/08-Module和Provider的循环依赖怎么处理.md)
+  - ✅ [02.09 如何创建动态模块](01-入门篇/02-核心概念/09-如何创建动态模块.md)
+  - ✅ [02.10 图解串一串Nest核心概念](01-入门篇/02-核心概念/10-图解串一串Nest核心概念.md)
 
-- ✅ **[第 3 章 请求链路：AOP、管道与过滤器](book/ch-03-请求链路/_chapter.md)**（6/6 节 · 约 7 学时）
-  - ✅ [03.01 Nest和Express的关系，如何切到fastify](book/ch-03-请求链路/03.01-Nest和Express的关系，如何切到fastify.md)
-  - ✅ [03.02 Nest的Middleware](book/ch-03-请求链路/03.02-Nest的Middleware.md)
-  - ✅ [03.03 RxJS和Interceptor](book/ch-03-请求链路/03.03-RxJS和Interceptor.md)
-  - ✅ [03.04 内置Pipe和自定义Pipe](book/ch-03-请求链路/03.04-内置Pipe和自定义Pipe.md)
-  - ✅ [03.05 如何用StandardSchema校验post请求参数](book/ch-03-请求链路/03.05-如何用StandardSchema校验post请求参数.md)
-  - ✅ [03.06 如何自定义ExceptionFilter](book/ch-03-请求链路/03.06-如何自定义ExceptionFilter.md)
+- ✅ **[第 3 章 请求链路：AOP、管道与过滤器](01-入门篇/03-请求链路/README.md)**（6/6 节 · 约 7 学时）
+  - ✅ [03.01 Nest和Express的关系，如何切到fastify](01-入门篇/03-请求链路/01-Nest和Express的关系，如何切到fastify.md)
+  - ✅ [03.02 Nest的Middleware](01-入门篇/03-请求链路/02-Nest的Middleware.md)
+  - ✅ [03.03 RxJS和Interceptor](01-入门篇/03-请求链路/03-RxJS和Interceptor.md)
+  - ✅ [03.04 内置Pipe和自定义Pipe](01-入门篇/03-请求链路/04-内置Pipe和自定义Pipe.md)
+  - ✅ [03.05 如何用StandardSchema校验post请求参数](01-入门篇/03-请求链路/05-如何用StandardSchema校验post请求参数.md)
+  - ✅ [03.06 如何自定义ExceptionFilter](01-入门篇/03-请求链路/06-如何自定义ExceptionFilter.md)
 
-- ✅ **[第 4 章 文件、日志与运行时诊断](book/ch-04-文件与日志/_chapter.md)**（6/6 节 · 约 7 学时）
-  - ✅ [04.01 Express如何使用multer实现文件上传](book/ch-04-文件与日志/04.01-Express如何使用multer实现文件上传.md)
-  - ✅ [04.02 Nest如何使用multer实现文件上传](book/ch-04-文件与日志/04.02-Nest如何使用multer实现文件上传.md)
-  - ✅ [04.03 大文件分片上传](book/ch-04-文件与日志/04.03-大文件分片上传.md)
-  - ✅ [04.04 Nest里如何打印日志](book/ch-04-文件与日志/04.04-Nest里如何打印日志.md)
-  - ✅ [04.05 为什么Node里要用Winston打印日志](book/ch-04-文件与日志/04.05-为什么Node里要用Winston打印日志.md)
-  - ✅ [04.06 Nest集成日志框架Winston](book/ch-04-文件与日志/04.06-Nest集成日志框架Winston.md)
+- ✅ **[第 4 章 文件、日志与运行时诊断](02-工程化篇/04-文件与日志/README.md)**（6/6 节 · 约 7 学时）
+  - ✅ [04.01 Express如何使用multer实现文件上传](02-工程化篇/04-文件与日志/01-Express如何使用multer实现文件上传.md)
+  - ✅ [04.02 Nest如何使用multer实现文件上传](02-工程化篇/04-文件与日志/02-Nest如何使用multer实现文件上传.md)
+  - ✅ [04.03 大文件分片上传](02-工程化篇/04-文件与日志/03-大文件分片上传.md)
+  - ✅ [04.04 Nest里如何打印日志](02-工程化篇/04-文件与日志/04-Nest里如何打印日志.md)
+  - ✅ [04.05 为什么Node里要用Winston打印日志](02-工程化篇/04-文件与日志/05-为什么Node里要用Winston打印日志.md)
+  - ✅ [04.06 Nest集成日志框架Winston](02-工程化篇/04-文件与日志/06-Nest集成日志框架Winston.md)
 
-- ✅ **[第 5 章 容器化与进程管理](book/ch-05-容器化/_chapter.md)**（6/6 节 · 约 7 学时）
-  - ✅ [05.01 通过Desktop学Docker也太简单了](book/ch-05-容器化/05.01-通过Desktop学Docker也太简单了.md)
-  - ✅ [05.02 你的第一个Dockerfile](book/ch-05-容器化/05.02-你的第一个Dockerfile.md)
-  - ✅ [05.03 Nest项目如何编写Dockerfile](book/ch-05-容器化/05.03-Nest项目如何编写Dockerfile.md)
-  - ✅ [05.04 提升Dockerfile水平的5个技巧](book/ch-05-容器化/05.04-提升Dockerfile水平的5个技巧.md)
-  - ✅ [05.05 Docker是怎么实现的](book/ch-05-容器化/05.05-Docker是怎么实现的.md)
-  - ✅ [05.06 为什么Node应用要用PM2来跑](book/ch-05-容器化/05.06-为什么Node应用要用PM2来跑.md)
+- ✅ **[第 5 章 容器化与进程管理](02-工程化篇/05-容器化/README.md)**（6/6 节 · 约 7 学时）
+  - ✅ [05.01 通过Desktop学Docker也太简单了](02-工程化篇/05-容器化/01-通过Desktop学Docker也太简单了.md)
+  - ✅ [05.02 你的第一个Dockerfile](02-工程化篇/05-容器化/02-你的第一个Dockerfile.md)
+  - ✅ [05.03 Nest项目如何编写Dockerfile](02-工程化篇/05-容器化/03-Nest项目如何编写Dockerfile.md)
+  - ✅ [05.04 提升Dockerfile水平的5个技巧](02-工程化篇/05-容器化/04-提升Dockerfile水平的5个技巧.md)
+  - ✅ [05.05 Docker是怎么实现的](02-工程化篇/05-容器化/05-Docker是怎么实现的.md)
+  - ✅ [05.06 为什么Node应用要用PM2来跑](02-工程化篇/05-容器化/06-为什么Node应用要用PM2来跑.md)
 
 ## 第 2 部 · 数据与工程：数据库、缓存、认证与工程化（6 章 / 88 节，已写 50）
 
-- 🟡 **[第 6 章 PostgreSQL 与 SQL](book/ch-06-PostgreSQL与SQL/_chapter.md)**（9/11 节 · 约 13 学时）
-  - ✅ [06.01 快速入门PostgreSQL](book/ch-06-PostgreSQL与SQL/06.01-快速入门PostgreSQL.md)
-  - ✅ [06.02 SQL查询语句的所有语法和函数PostgreSQL版](book/ch-06-PostgreSQL与SQL/06.02-SQL查询语句的所有语法和函数PostgreSQL版.md)
-  - ✅ [06.03 一对一、JOIN查询与级联](book/ch-06-PostgreSQL与SQL/06.03-一对一、JOIN查询与级联.md)
-  - ✅ [06.04 一对多、多对多的表设计](book/ch-06-PostgreSQL与SQL/06.04-一对多、多对多的表设计.md)
-  - ✅ [06.05 子查询和EXISTS](book/ch-06-PostgreSQL与SQL/06.05-子查询和EXISTS.md)
-  - ✅ [06.06 SQL综合练习](book/ch-06-PostgreSQL与SQL/06.06-SQL综合练习.md)
-  - ✅ [06.07 PostgreSQL的事务和隔离级别](book/ch-06-PostgreSQL与SQL/06.07-PostgreSQL的事务和隔离级别.md)
-  - ✅ [06.08 PostgreSQL的视图、存储过程和函数](book/ch-06-PostgreSQL与SQL/06.08-PostgreSQL的视图、存储过程和函数.md)
-  - ✅ [06.09 使用Node操作PostgreSQL的两种方式](book/ch-06-PostgreSQL与SQL/06.09-使用Node操作PostgreSQL的两种方式.md)
+- 🟡 **[第 6 章 PostgreSQL 与 SQL](02-工程化篇/06-PostgreSQL与SQL/README.md)**（9/11 节 · 约 13 学时）
+  - ✅ [06.01 快速入门PostgreSQL](02-工程化篇/06-PostgreSQL与SQL/01-快速入门PostgreSQL.md)
+  - ✅ [06.02 SQL查询语句的所有语法和函数PostgreSQL版](02-工程化篇/06-PostgreSQL与SQL/02-SQL查询语句的所有语法和函数PostgreSQL版.md)
+  - ✅ [06.03 一对一、JOIN查询与级联](02-工程化篇/06-PostgreSQL与SQL/03-一对一、JOIN查询与级联.md)
+  - ✅ [06.04 一对多、多对多的表设计](02-工程化篇/06-PostgreSQL与SQL/04-一对多、多对多的表设计.md)
+  - ✅ [06.05 子查询和EXISTS](02-工程化篇/06-PostgreSQL与SQL/05-子查询和EXISTS.md)
+  - ✅ [06.06 SQL综合练习](02-工程化篇/06-PostgreSQL与SQL/06-SQL综合练习.md)
+  - ✅ [06.07 PostgreSQL的事务和隔离级别](02-工程化篇/06-PostgreSQL与SQL/07-PostgreSQL的事务和隔离级别.md)
+  - ✅ [06.08 PostgreSQL的视图、存储过程和函数](02-工程化篇/06-PostgreSQL与SQL/08-PostgreSQL的视图、存储过程和函数.md)
+  - ✅ [06.09 使用Node操作PostgreSQL的两种方式](02-工程化篇/06-PostgreSQL与SQL/09-使用Node操作PostgreSQL的两种方式.md)
   - ⬜ 06.10 数据库选型-为什么公司里选择PostgreSQL作为主库（待写）
   - ⬜ 06.11 PostgreSQL和MySQL的区别（待写）
 
-- 🟡 **[第 7 章 Prisma 8 与 ORM 选型](book/ch-07-Prisma8与选型/_chapter.md)**（7/18 节 · 约 21.5 学时）
-  - ✅ [07.01 快速掌握Prisma8](book/ch-07-Prisma8与选型/07.01-快速掌握Prisma8.md)
-  - ✅ [07.02 Prisma8一对一映射与关联CRUD](book/ch-07-Prisma8与选型/07.02-Prisma8一对一映射与关联CRUD.md)
-  - ✅ [07.03 Prisma8一对多映射与关联CRUD](book/ch-07-Prisma8与选型/07.03-Prisma8一对多映射与关联CRUD.md)
-  - ✅ [07.04 Prisma8多对多映射与关联CRUD](book/ch-07-Prisma8与选型/07.04-Prisma8多对多映射与关联CRUD.md)
-  - ✅ [07.05 Prisma8常用命令与迁移工作流](book/ch-07-Prisma8与选型/07.05-Prisma8常用命令与迁移工作流.md)
-  - ✅ [07.06 Prisma8知识点查缺补漏](book/ch-07-Prisma8与选型/07.06-Prisma8知识点查缺补漏.md)
-  - ✅ [07.07 在Nest里集成Prisma8](book/ch-07-Prisma8与选型/07.07-在Nest里集成Prisma8.md)
+- 🟡 **[第 7 章 Prisma 8 与 ORM 选型](02-工程化篇/07-Prisma8与选型/README.md)**（7/18 节 · 约 21.5 学时）
+  - ✅ [07.01 快速掌握Prisma8](02-工程化篇/07-Prisma8与选型/01-快速掌握Prisma8.md)
+  - ✅ [07.02 Prisma8一对一映射与关联CRUD](02-工程化篇/07-Prisma8与选型/02-Prisma8一对一映射与关联CRUD.md)
+  - ✅ [07.03 Prisma8一对多映射与关联CRUD](02-工程化篇/07-Prisma8与选型/03-Prisma8一对多映射与关联CRUD.md)
+  - ✅ [07.04 Prisma8多对多映射与关联CRUD](02-工程化篇/07-Prisma8与选型/04-Prisma8多对多映射与关联CRUD.md)
+  - ✅ [07.05 Prisma8常用命令与迁移工作流](02-工程化篇/07-Prisma8与选型/05-Prisma8常用命令与迁移工作流.md)
+  - ✅ [07.06 Prisma8知识点查缺补漏](02-工程化篇/07-Prisma8与选型/06-Prisma8知识点查缺补漏.md)
+  - ✅ [07.07 在Nest里集成Prisma8](02-工程化篇/07-Prisma8与选型/07-在Nest里集成Prisma8.md)
   - ⬜ 07.08 Prisma8架构与contract模型深入（待写）
   - ⬜ 07.09 Prisma8的全部命令（待写）
   - ⬜ 07.10 Prisma8的全部contract语法（待写）
@@ -193,10 +193,10 @@
   - ⬜ 07.17 MongoDB进阶（待写）
   - ⬜ 07.18 TypeORM迁移深水区与Prisma对照（待写）
 
-- 🟡 **[第 8 章 Redis、缓存与消息](book/ch-08-Redis与缓存/_chapter.md)**（3/16 节 · 约 19 学时）
-  - ✅ [08.01 快速入门Redis](book/ch-08-Redis与缓存/08.01-快速入门Redis.md)
-  - ✅ [08.02 在Nest里操作Redis](book/ch-08-Redis与缓存/08.02-在Nest里操作Redis.md)
-  - ✅ [08.03 为什么推荐ioredis而不是cache-manager操作Redis](book/ch-08-Redis与缓存/08.03-为什么推荐ioredis而不是cache-manager操作Redis.md)
+- 🟡 **[第 8 章 Redis、缓存与消息](02-工程化篇/08-Redis与缓存/README.md)**（3/16 节 · 约 19 学时）
+  - ✅ [08.01 快速入门Redis](02-工程化篇/08-Redis与缓存/01-快速入门Redis.md)
+  - ✅ [08.02 在Nest里操作Redis](02-工程化篇/08-Redis与缓存/02-在Nest里操作Redis.md)
+  - ✅ [08.03 为什么推荐ioredis而不是cache-manager操作Redis](02-工程化篇/08-Redis与缓存/03-为什么推荐ioredis而不是cache-manager操作Redis.md)
   - ⬜ 08.04 使用Sequelize做ORM框架（待写）
   - ⬜ 08.05 Prisma8、TypeORM、Sequelize三大ORM框架对比（待写）
   - ⬜ 08.06 为什么前端监控系统要用RabbitMQ（待写）
@@ -211,13 +211,13 @@
   - ⬜ 08.15 基于Redis实现uv计数（待写）
   - ⬜ 08.16 面试题：说说Redis的应用场景（待写）
 
-- 🟡 **[第 9 章 认证、授权与安全](book/ch-09-认证与安全/_chapter.md)**（6/18 节 · 约 21.5 学时）
-  - ✅ [09.01 两种登录状态保存方式：JWT、Session](book/ch-09-认证与安全/09.01-两种登录状态保存方式：JWT、Session.md)
-  - ✅ [09.02 Nest里实现Session和JWT](book/ch-09-认证与安全/09.02-Nest里实现Session和JWT.md)
-  - ✅ [09.03 PostgreSQL+Prisma8+JWT实现登录注册](book/ch-09-认证与安全/09.03-PostgreSQL+Prisma8+JWT实现登录注册.md)
-  - ✅ [09.04 基于ACL实现权限控制](book/ch-09-认证与安全/09.04-基于ACL实现权限控制.md)
-  - ✅ [09.05 基于RBAC实现权限控制](book/ch-09-认证与安全/09.05-基于RBAC实现权限控制.md)
-  - ✅ [09.06 基于access_token和refresh_token实现无感刷新登录状态](book/ch-09-认证与安全/09.06-基于access_token和refresh_token实现无感刷新登录状态.md)
+- 🟡 **[第 9 章 认证、授权与安全](02-工程化篇/09-认证与安全/README.md)**（6/18 节 · 约 21.5 学时）
+  - ✅ [09.01 两种登录状态保存方式：JWT、Session](02-工程化篇/09-认证与安全/01-两种登录状态保存方式：JWT、Session.md)
+  - ✅ [09.02 Nest里实现Session和JWT](02-工程化篇/09-认证与安全/02-Nest里实现Session和JWT.md)
+  - ✅ [09.03 PostgreSQL+Prisma8+JWT实现登录注册](02-工程化篇/09-认证与安全/03-PostgreSQL+Prisma8+JWT实现登录注册.md)
+  - ✅ [09.04 基于ACL实现权限控制](02-工程化篇/09-认证与安全/04-基于ACL实现权限控制.md)
+  - ✅ [09.05 基于RBAC实现权限控制](02-工程化篇/09-认证与安全/05-基于RBAC实现权限控制.md)
+  - ✅ [09.06 基于access_token和refresh_token实现无感刷新登录状态](02-工程化篇/09-认证与安全/06-基于access_token和refresh_token实现无感刷新登录状态.md)
   - ⬜ 09.07 使用passport做身份认证（待写）
   - ⬜ 09.08 实现单点登录（待写）
   - ⬜ 09.09 如何用OAuth2.0做三方授权（待写）
@@ -231,48 +231,48 @@
   - ⬜ 09.17 OWASP-API-Top10与安全审计（待写）
   - ⬜ 09.18 依赖供应链与依赖安全（待写）
 
-- ✅ **[第 10 章 配置、Compose 与 Nginx](book/ch-10-配置与部署/_chapter.md)**（11/11 节 · 约 13 学时）
-  - ✅ [10.01 如何动态读取不同环境的配置](book/ch-10-配置与部署/10.01-如何动态读取不同环境的配置.md)
-  - ✅ [10.02 为什么要使用DockerCompose](book/ch-10-配置与部署/10.02-为什么要使用DockerCompose.md)
-  - ✅ [10.03 Docker容器通信的最简单方式：桥接网络](book/ch-10-配置与部署/10.03-Docker容器通信的最简单方式：桥接网络.md)
-  - ✅ [10.04 Docker支持重启策略，是否还需要PM2](book/ch-10-配置与部署/10.04-Docker支持重启策略，是否还需要PM2.md)
-  - ✅ [10.05 搭建私有Docker镜像仓库](book/ch-10-配置与部署/10.05-搭建私有Docker镜像仓库.md)
-  - ✅ [10.06 快速掌握Nginx的2大核心用法](book/ch-10-配置与部署/10.06-快速掌握Nginx的2大核心用法.md)
-  - ✅ [10.07 基于Nginx实现灰度系统](book/ch-10-配置与部署/10.07-基于Nginx实现灰度系统.md)
-  - ✅ [10.08 Nginx的全部配置](book/ch-10-配置与部署/10.08-Nginx的全部配置.md)
-  - ✅ [10.09 基于Redis实现分布式session](book/ch-10-配置与部署/10.09-基于Redis实现分布式session.md)
-  - ✅ [10.10 Redis+高德地图，实现附近的充电宝](book/ch-10-配置与部署/10.10-Redis+高德地图，实现附近的充电宝.md)
-  - ✅ [10.11 基于Redis实现王者荣耀段位排行榜](book/ch-10-配置与部署/10.11-基于Redis实现王者荣耀段位排行榜.md)
+- ✅ **[第 10 章 配置、Compose 与 Nginx](02-工程化篇/10-配置与部署/README.md)**（11/11 节 · 约 13 学时）
+  - ✅ [10.01 如何动态读取不同环境的配置](02-工程化篇/10-配置与部署/01-如何动态读取不同环境的配置.md)
+  - ✅ [10.02 为什么要使用DockerCompose](02-工程化篇/10-配置与部署/02-为什么要使用DockerCompose.md)
+  - ✅ [10.03 Docker容器通信的最简单方式：桥接网络](02-工程化篇/10-配置与部署/03-Docker容器通信的最简单方式：桥接网络.md)
+  - ✅ [10.04 Docker支持重启策略，是否还需要PM2](02-工程化篇/10-配置与部署/04-Docker支持重启策略，是否还需要PM2.md)
+  - ✅ [10.05 搭建私有Docker镜像仓库](02-工程化篇/10-配置与部署/05-搭建私有Docker镜像仓库.md)
+  - ✅ [10.06 快速掌握Nginx的2大核心用法](02-工程化篇/10-配置与部署/06-快速掌握Nginx的2大核心用法.md)
+  - ✅ [10.07 基于Nginx实现灰度系统](02-工程化篇/10-配置与部署/07-基于Nginx实现灰度系统.md)
+  - ✅ [10.08 Nginx的全部配置](02-工程化篇/10-配置与部署/08-Nginx的全部配置.md)
+  - ✅ [10.09 基于Redis实现分布式session](02-工程化篇/10-配置与部署/09-基于Redis实现分布式session.md)
+  - ✅ [10.10 Redis+高德地图，实现附近的充电宝](02-工程化篇/10-配置与部署/10-Redis+高德地图，实现附近的充电宝.md)
+  - ✅ [10.11 基于Redis实现王者荣耀段位排行榜](02-工程化篇/10-配置与部署/11-基于Redis实现王者荣耀段位排行榜.md)
 
-- ✅ **[第 11 章 工程化设施](book/ch-11-工程化/_chapter.md)**（14/14 节 · 约 17 学时）
-  - ✅ [11.01 用Swagger自动生成api文档](book/ch-11-工程化/11.01-用Swagger自动生成api文档.md)
-  - ✅ [11.02 用Scalar、Redoc美化API文档与契约交付](book/ch-11-工程化/11.02-用Scalar、Redoc美化API文档与契约交付.md)
-  - ✅ [11.03 使用compodoc生成文档](book/ch-11-工程化/11.03-使用compodoc生成文档.md)
-  - ✅ [11.04 Node如何发邮件](book/ch-11-工程化/11.04-Node如何发邮件.md)
-  - ✅ [11.05 实现基于邮箱验证码的登录](book/ch-11-工程化/11.05-实现基于邮箱验证码的登录.md)
-  - ✅ [11.06 使用阿里云的邮件和短信服务](book/ch-11-工程化/11.06-使用阿里云的邮件和短信服务.md)
-  - ✅ [11.07 定时任务+Redis实现阅读量计数](book/ch-11-工程化/11.07-定时任务+Redis实现阅读量计数.md)
-  - ✅ [11.08 Nest的3种定时任务](book/ch-11-工程化/11.08-Nest的3种定时任务.md)
-  - ✅ [11.09 短链服务自己写一个](book/ch-11-工程化/11.09-短链服务自己写一个.md)
-  - ✅ [11.10 Nest实现ServerSentEvent数据推送](book/ch-11-工程化/11.10-Nest实现ServerSentEvent数据推送.md)
-  - ✅ [11.11 基于sharp实现gif压缩工具](book/ch-11-工程化/11.11-基于sharp实现gif压缩工具.md)
-  - ✅ [11.12 实现扫二维码登录](book/ch-11-工程化/11.12-实现扫二维码登录.md)
-  - ✅ [11.13 Nest的REPL模式](book/ch-11-工程化/11.13-Nest的REPL模式.md)
-  - ✅ [11.14 使用Prometheus实现Node性能监控](book/ch-11-工程化/11.14-使用Prometheus实现Node性能监控.md)
+- ✅ **[第 11 章 工程化设施](02-工程化篇/11-工程化/README.md)**（14/14 节 · 约 17 学时）
+  - ✅ [11.01 用Swagger自动生成api文档](02-工程化篇/11-工程化/01-用Swagger自动生成api文档.md)
+  - ✅ [11.02 用Scalar、Redoc美化API文档与契约交付](02-工程化篇/11-工程化/02-用Scalar、Redoc美化API文档与契约交付.md)
+  - ✅ [11.03 使用compodoc生成文档](02-工程化篇/11-工程化/03-使用compodoc生成文档.md)
+  - ✅ [11.04 Node如何发邮件](02-工程化篇/11-工程化/04-Node如何发邮件.md)
+  - ✅ [11.05 实现基于邮箱验证码的登录](02-工程化篇/11-工程化/05-实现基于邮箱验证码的登录.md)
+  - ✅ [11.06 使用阿里云的邮件和短信服务](02-工程化篇/11-工程化/06-使用阿里云的邮件和短信服务.md)
+  - ✅ [11.07 定时任务+Redis实现阅读量计数](02-工程化篇/11-工程化/07-定时任务+Redis实现阅读量计数.md)
+  - ✅ [11.08 Nest的3种定时任务](02-工程化篇/11-工程化/08-Nest的3种定时任务.md)
+  - ✅ [11.09 短链服务自己写一个](02-工程化篇/11-工程化/09-短链服务自己写一个.md)
+  - ✅ [11.10 Nest实现ServerSentEvent数据推送](02-工程化篇/11-工程化/10-Nest实现ServerSentEvent数据推送.md)
+  - ✅ [11.11 基于sharp实现gif压缩工具](02-工程化篇/11-工程化/11-基于sharp实现gif压缩工具.md)
+  - ✅ [11.12 实现扫二维码登录](02-工程化篇/11-工程化/12-实现扫二维码登录.md)
+  - ✅ [11.13 Nest的REPL模式](02-工程化篇/11-工程化/13-Nest的REPL模式.md)
+  - ✅ [11.14 使用Prometheus实现Node性能监控](02-工程化篇/11-工程化/14-使用Prometheus实现Node性能监控.md)
 
 ## 第 3 部 · 项目实战：从需求到上线（3 章 / 31 节，已写 8）
 
-- ✅ **[第 12 章 项目一：会议室预订系统](book/ch-12-项目一会议室/_chapter.md)**（8/8 节 · 约 9.5 学时）
-  - ✅ [12.01 需求分析与原型](book/ch-12-项目一会议室/12.01-需求分析与原型.md)
-  - ✅ [12.02 技术方案与数据库设计](book/ch-12-项目一会议室/12.02-技术方案与数据库设计.md)
-  - ✅ [12.03 项目骨架与工程约定](book/ch-12-项目一会议室/12.03-项目骨架与工程约定.md)
-  - ✅ [12.04 用户管理模块](book/ch-12-项目一会议室/12.04-用户管理模块.md)
-  - ✅ [12.05 会议室管理模块](book/ch-12-项目一会议室/12.05-会议室管理模块.md)
-  - ✅ [12.06 预订管理模块](book/ch-12-项目一会议室/12.06-预订管理模块.md)
-  - ✅ [12.07 统计管理模块](book/ch-12-项目一会议室/12.07-统计管理模块.md)
-  - ✅ [12.08 部署、验收与复盘](book/ch-12-项目一会议室/12.08-部署、验收与复盘.md)
+- ✅ **[第 12 章 项目一：会议室预订系统](03-实战篇/12-项目一会议室/README.md)**（8/8 节 · 约 9.5 学时）
+  - ✅ [12.01 需求分析与原型](03-实战篇/12-项目一会议室/01-需求分析与原型.md)
+  - ✅ [12.02 技术方案与数据库设计](03-实战篇/12-项目一会议室/02-技术方案与数据库设计.md)
+  - ✅ [12.03 项目骨架与工程约定](03-实战篇/12-项目一会议室/03-项目骨架与工程约定.md)
+  - ✅ [12.04 用户管理模块](03-实战篇/12-项目一会议室/04-用户管理模块.md)
+  - ✅ [12.05 会议室管理模块](03-实战篇/12-项目一会议室/05-会议室管理模块.md)
+  - ✅ [12.06 预订管理模块](03-实战篇/12-项目一会议室/06-预订管理模块.md)
+  - ✅ [12.07 统计管理模块](03-实战篇/12-项目一会议室/07-统计管理模块.md)
+  - ✅ [12.08 部署、验收与复盘](03-实战篇/12-项目一会议室/08-部署、验收与复盘.md)
 
-- ⬜ **[第 13 章 项目二/三：电商与大众点评](book/ch-13-项目二三/_chapter.md)**（0/10 节 · 约 12 学时）
+- ⬜ **[第 13 章 项目二/三：电商与大众点评](03-实战篇/13-项目二三/README.md)**（0/10 节 · 约 12 学时）
   - ⬜ 13.01 电商：需求分析与核心域（待写）
   - ⬜ 13.02 电商：数据库设计（待写）
   - ⬜ 13.03 电商：微服务拆分与技术集成（待写）
@@ -284,7 +284,7 @@
   - ⬜ 13.09 点评：后端开发（待写）
   - ⬜ 13.10 点评：前端与验收（待写）
 
-- ⬜ **[第 14 章 项目四/五：聊天室、教育平台与博客](book/ch-14-项目四五/_chapter.md)**（0/13 节 · 约 15.5 学时）
+- ⬜ **[第 14 章 项目四/五：聊天室、教育平台与博客](03-实战篇/14-项目四五/README.md)**（0/13 节 · 约 15.5 学时）
   - ⬜ 14.01 聊天室：需求分析与原型（待写）
   - ⬜ 14.02 聊天室：数据库设计（待写）
   - ⬜ 14.03 聊天室：微服务拆分（待写）
@@ -301,7 +301,7 @@
 
 ## 第 4 部 · 进阶：分布式、可观测与工程深度（7 章 / 111 节，已写 0）
 
-- ⬜ **[第 15 章 微服务与分布式架构](book/ch-15-微服务/_chapter.md)**（0/21 节 · 约 25 学时）
+- ⬜ **[第 15 章 微服务与分布式架构](04-进阶篇/15-微服务/README.md)**（0/21 节 · 约 25 学时）
   - ⬜ 15.01 Nest如何创建微服务（待写）
   - ⬜ 15.02 Nest的Monorepo和Library（待写）
   - ⬜ 15.03 用Etcd实现微服务配置中心和注册中心（待写）
@@ -324,7 +324,7 @@
   - ⬜ 15.20 AsyncProvider与InjectionScope（待写）
   - ⬜ 15.21 CLI-Libraries与Monorepo进阶（待写）
 
-- ⬜ **[第 16 章 实时通信、GraphQL 与全文检索](book/ch-16-实时通信与GraphQL/_chapter.md)**（0/17 节 · 约 20.5 学时）
+- ⬜ **[第 16 章 实时通信、GraphQL 与全文检索](04-进阶篇/16-实时通信与GraphQL/README.md)**（0/17 节 · 约 20.5 学时）
   - ⬜ 16.01 什么时候需要WebSocket（待写）
   - ⬜ 16.02 用Node.js手写WebSocket协议（待写）
   - ⬜ 16.03 MongoDB快速入门（待写）
@@ -343,7 +343,7 @@
   - ⬜ 16.16 Nest集成ElasticSearch（待写）
   - ⬜ 16.17 什么是Kubenetes（待写）
 
-- ⬜ **[第 17 章 可靠性工程](book/ch-17-可靠性工程/_chapter.md)**（0/8 节 · 约 9.5 学时）
+- ⬜ **[第 17 章 可靠性工程](04-进阶篇/17-可靠性工程/README.md)**（0/8 节 · 约 9.5 学时）
   - ⬜ 17.01 幂等键（待写）
   - ⬜ 17.02 事务与消息一致性Outbox模式（待写）
   - ⬜ 17.03 Outbox实战（待写）
@@ -353,7 +353,7 @@
   - ⬜ 17.07 熔断超时限流与降级（待写）
   - ⬜ 17.08 健康检查与优雅停机（待写）
 
-- ⬜ **[第 18 章 可观测性](book/ch-18-可观测性/_chapter.md)**（0/7 节 · 约 8.5 学时）
+- ⬜ **[第 18 章 可观测性](04-进阶篇/18-可观测性/README.md)**（0/7 节 · 约 8.5 学时）
   - ⬜ 18.01 OpenTelemetry与observability-SDK（待写）
   - ⬜ 18.02 分布式追踪（待写）
   - ⬜ 18.03 指标与告警（待写）
@@ -362,7 +362,7 @@
   - ⬜ 18.06 生产规则SLO与Dashboard（待写）
   - ⬜ 18.07 CICD从GitHubActions到发布（待写）
 
-- ⬜ **[第 19 章 HTTP、任务、事件与全栈交付](book/ch-19-HTTP与全栈交付/_chapter.md)**（0/17 节 · 约 20.5 学时）
+- ⬜ **[第 19 章 HTTP、任务、事件与全栈交付](05-原理与求职篇/19-HTTP与全栈交付/README.md)**（0/17 节 · 约 20.5 学时）
   - ⬜ 19.01 Webhooks签名验签与防重放（待写）
   - ⬜ 19.02 API版本化与兼容策略（待写）
   - ⬜ 19.03 CookieSession与安全属性（待写）
@@ -381,7 +381,7 @@
   - ⬜ 19.16 实时看板SSE与WebSocket联调（待写）
   - ⬜ 19.17 部署Vercel与Docker与Nginx（待写）
 
-- ⬜ **[第 20 章 框架原理与 AI 工程](book/ch-20-原理与AI/_chapter.md)**（0/16 节 · 约 19 学时）
+- ⬜ **[第 20 章 框架原理与 AI 工程](05-原理与求职篇/20-原理与AI/README.md)**（0/16 节 · 约 19 学时）
   - ⬜ 20.01 如何调试Nest源码（待写）
   - ⬜ 20.02 NestIOC实现原理（待写）
   - ⬜ 20.03 手写Nest的IOC容器（待写）
@@ -399,7 +399,7 @@
   - ⬜ 20.15 MCP接入实战（待写）
   - ⬜ 20.16 AI工程化（待写）
 
-- ⬜ **[第 21 章 求职冲刺与实战补遗](book/ch-21-求职与补遗/_chapter.md)**（0/25 节 · 约 30 学时）
+- ⬜ **[第 21 章 求职冲刺与实战补遗](05-原理与求职篇/21-求职与补遗/README.md)**（0/25 节 · 约 30 学时）
   - ⬜ 21.01 pgvector与RAG（待写）
   - ⬜ 21.02 GraphQL联邦（待写）
   - ⬜ 21.03 CQRS与事件溯源（待写）
@@ -459,7 +459,7 @@
 | 21 | 求职冲刺与实战补遗 | 第 4 部 | 0 / 25 | 256、257、258、265、266、267、268、269、270、271、272、273、274、275、276、277、278、280、281、282、283、284、285、286、287 |
 
 - 当前已写 **92 / 264** 节（21 章）。
-- 写作规范见 [STYLE-GUIDE.md](STYLE-GUIDE.md)；结构由 `_meta/build-structure.mjs` 生成，门禁见 `_meta/check-structure.mjs`、`_meta/validate-chapters.mjs`。
+- 写作规范见 [STYLE-GUIDE.md](STYLE-GUIDE.md)；结构由 `scripts/docs/nest/build-structure.mjs` 生成，门禁见 `scripts/docs/nest/check-structure.mjs`、`scripts/docs/nest/validate-chapters.mjs`。
 
 ## 资料与致谢
 

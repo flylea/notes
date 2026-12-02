@@ -60,16 +60,16 @@
 
 ## 技术栈（硬约束）
 
-- NestJS **12.6.x** + Node 22/24/26 LTS + TypeScript 6.0.x strict + **ESM**（相对导入带 `.js`）+ pnpm 11。
+- NestJS **12.6.x** + Node 22/24/26 LTS + TypeScript 6.0.x strict + **ESM**（相对导入带 `.js`）+ pnpm 12。
 - 数据库：**PostgreSQL 17**（不使用 MySQL）；ORM：**Prisma 8（RC）**，`prisma@8.0.0-rc.34` + `@prisma/orm-postgres@8.0.0-rc.24`（必须配对；8.0 仍未 GA）。
-  - 版本矩阵尚未冻结：`example/package.json` 仍是 `^12.3.3` + `rc.29/rc.21`。冻结前不要把两套版本混写成同一个实测环境。
+  - 版本矩阵已冻结并验证：`apps/nest_example/package.json` 使用 Nest `^12.6.0` + Prisma `rc.34` / `rc.24`，`db:emit`、`typecheck`、`build`、启动与 `/api/health` 均通过。
   - 契约 `prisma/contract.prisma` 首行 `// use prisma-8`；`pnpm prisma contract emit` 生成 `contract.json`/`contract.d.ts`。
   - 运行时 `postgres({ contract, url })`，`db.orm.public.User`，链式 `.where/.select/.orderBy/.limit/.all/.create/.createAll/.updateAll/.deleteAll`；事务 `db.transaction`。
   - 配置根 `prisma.config.ts`（`definePrismaConfig` + `@prisma/orm-postgres/config`）。
 - Redis 8 + ioredis；RabbitMQ 4 / Kafka 4 / RocketMQ。
 - **本期不写测试内容**：不展开 Vitest/Jest/单测/e2e/压测；验证用命令、curl、构建结果、SQL。
 - `main.ts` 用 top-level await bootstrap；命令与依赖版本写明确。
-- 参考实现：`example/`（会议室预订系统，PG17 + Prisma 8），代码命名与之保持一致。
+- 参考实现：`apps/nest_example/`（会议室预订系统，PG17 + Prisma 8），代码命名与之保持一致。
 
 ## 内容约束
 

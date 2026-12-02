@@ -32,7 +32,7 @@
 - **开头必须是真实入口**：命令、真实输出、可复现故障或可核对的技术事实；禁止虚构人物、对话、时间线。每节最多引入 3 个新术语。
 - **代码块 8–16 个**，全部可复制；shell 命令必须给预期输出或失败现象。
 - 版本一律写真实值：Nest 12.6.x、Node 22/24/26 LTS、TS 6.0.x、Prisma 8 `rc.34` + `@prisma/orm-postgres` `rc.24`、`@nestjs/jwt` 12.0.x、`express-session` 1.19、`connect-redis` 11（peer 是 node-redis，用 ioredis 自写 store 时要说明）。
-  - 版本矩阵尚未冻结：`example/package.json` 仍是 `^12.3.3` + `rc.29/rc.21`。冻结前不要把两套版本混写成同一个实测环境。
+  - 版本矩阵已冻结：`apps/nest_example/package.json` 为 Nest `^12.6.0` + `rc.34/rc.24`，已验证 `db:emit`、`typecheck`、`build`、启动与 `/api/health`。
 - ESM 口径：相对导入带 `.js`、`main.ts` 顶层 `await`、`package.json` `"type": "module"`。
 - Prisma 8 口径：`contract.prisma` 首行 `// use prisma-8`、`prisma contract emit`、`postgres({ contract, url })`、`db.orm.public.X`、`db.transaction`。
 - 每节至少 1 个 **checkpoint**（可粘贴命令 + 期望输出），让读者能停下来验证。
