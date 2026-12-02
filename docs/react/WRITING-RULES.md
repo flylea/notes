@@ -91,7 +91,7 @@
 - `综上所述`
 - `从本质上讲`
 
-不要在正文中写“对应小册第 N 章”。来源只放在 `_meta` 或章末的来源记录中。
+不要在正文中写“对应小册第 N 章”。来源只放在 `scripts/docs/react/` 或章末的来源记录中。
 
 ## 6. 代码和输出
 
@@ -118,7 +118,7 @@
 - Mermaid 只做源文件，不能作为正文唯一图片。
 - 图片放在 `assets/篇章名/ch-NN/`。
 - 图片必须有替代文字和题注。
-- 复用参考图片时保存到 `assets/reference/`，并在 `_meta/images.tsv` 记录出处。
+- 复用参考图片时保存到 `assets/`，并在 `scripts/docs/react/images.tsv` 记录出处。
 - 不直接热链远程图片。
 
 ## 8. 篇幅
@@ -132,15 +132,15 @@
 - 官方文档优先于 GitHub 教程，GitHub 教程优先于掘金材料。
 - 参考材料只提供学习路径、问题清单和教学思路。
 - 正文必须重写。可复用短句、示例思路和图片，但必须记录来源。
-- 过时写法只在 `_meta/sources.tsv` 标记，不写版本迁移专题。
+- 过时写法只在 `scripts/docs/react/sources.tsv` 标记，不写版本迁移专题。
 
 ## 10. 每章完成条件
 
-- 标题、编号、文件路径与 `_meta/chapters.tsv` 一致。
+- 标题、编号、文件路径与 `scripts/docs/react/chapters.tsv` 一致。
 - 开头有真实入口。
 - 至少一个可运行示例、可核对事实或真实界面截图；当前阶段不要求自动化测试。
 - 至少一张实际图片，题注和替代文字齐全。
-- `pnpm check:writing`、`pnpm check:figures`、`pnpm check:links` 通过。
+- `pnpm docs:react:check` 通过。
 
 ## 11. 当前阶段的内容边界
 

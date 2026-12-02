@@ -83,7 +83,7 @@ const validIds = selectedIds.filter(Boolean);
 
 selector 应该是廉价、稳定的读取，不要在里面对大数组排序、深拷贝或发请求。Zustand 每次状态变化都会重新执行 selector，昂贵逻辑会放大每次更新的成本。
 
-![selector 决定组件订阅哪一段状态](../assets/工程化篇/ch-36/zustand-global-state-concept.svg)
+![selector 决定组件订阅哪一段状态](../assets/zustand-global-state-concept.svg)
 
 *图 36-1：store 保存客户端状态，selector 只把需要的字段交给组件。*
 

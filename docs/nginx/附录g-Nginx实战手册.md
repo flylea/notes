@@ -8,7 +8,7 @@
 
 Nginx 采用 **master + worker** 多进程模型：master 负责读配置、管理 worker；worker 用异步事件驱动（Linux 上是 epoll）处理连接，一个 worker 可以同时盯着上万个 socket，不会为每个连接开一个线程。
 
-![图 G-1 Nginx 的 master-worker 与事件循环](assets/chD/chD-nginx-master.svg)
+![图 G-1 Nginx 的 master-worker 与事件循环](assets/chD-nginx-master.svg)
 
 图 G-1 Nginx 的 master-worker 与事件循环。结论：`worker_processes auto` 通常等于 CPU 核数；瓶颈通常在磁盘、后端或带宽，而不是 worker 数量。
 
@@ -48,7 +48,7 @@ sudo systemctl reload nginx
 
 ## G.3 配置模型
 
-![图 G-2 Nginx 配置层级与请求落点](assets/chD/chD-nginx-conf.svg)
+![图 G-2 Nginx 配置层级与请求落点](assets/chD-nginx-conf.svg)
 
 图 G-2 Nginx 配置层级与请求落点。结论：`server` 管“哪个域名/端口”，`location` 管“哪个路径”；指令按层级继承，子级覆盖父级。
 
@@ -400,4 +400,4 @@ server {
 
 官方资料：<https://nginx.org/en/docs/> · 中文文档：<https://nginx.org/cn/docs/>
 
-上一章：[第 15 章 集群与高可用](15-集群与高可用.md) · 返回：[README](README.md)
+上一章：[第 15 章 集群与高可用](15-集群与高可用.md) · 返回：[教程首页](01-走进Nginx世界.md)

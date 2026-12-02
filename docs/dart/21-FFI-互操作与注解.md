@@ -1,6 +1,6 @@
 # 21 FFI、互操作与注解
 
-> 前置：[20 类型系统深入](20-类型系统深入.md) ｜ 下一章：[22 从 Dart 到 Flutter](22-从Dart到Flutter.md) ｜ 代码：`docs/dart/examples/ch21`
+> 前置：[20 类型系统深入](20-类型系统深入.md) ｜ 下一章：[22 从 Dart 到 Flutter](22-从Dart到Flutter.md) ｜ 代码：`apps/dart_examples/ch21`
 
 ## 什么时候需要跨出 Dart
 
@@ -13,7 +13,7 @@
 
 这一章只讲边界和选型，不写完整原生工程。真正落地时，优先找成熟插件。
 
-![Dart 与外部世界的边界](assets/images/ch21-interop.png)
+![Dart 与外部世界的边界](assets/ch21-interop.png)
 
 图 21-1 四种互操作通道（自绘）
 
@@ -796,7 +796,7 @@ class User { ... }
 ## 检查点
 
 ```bash
-cd docs/dart/examples/ch21
+cd apps/dart_examples/ch21
 dart analyze
 dart run main.dart
 ```

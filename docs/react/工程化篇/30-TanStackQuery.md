@@ -103,7 +103,7 @@ function TaskListPage({ filter }: { filter: string }) {
 
 `isPending` 表示还没有数据，`isFetching` 表示正在后台刷新。已有缓存但正在更新时，页面不应该退回骨架屏。区分这两个状态，才能做“保留旧数据、右上角转圈”的体验。
 
-![服务端数据的缓存与失效循环](../assets/工程化篇/ch-30/tanstack-query-basics-concept.svg)
+![服务端数据的缓存与失效循环](../assets/tanstack-query-basics-concept.svg)
 
 *图 30-1：查询命中缓存直接渲染，过期后后台刷新，写入成功后按 key 失效。*
 

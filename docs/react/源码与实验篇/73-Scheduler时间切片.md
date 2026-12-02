@@ -20,7 +20,7 @@ grep -n "frameInterval = 5\|MessageChannel\|shouldYieldToHost" \
 
 `frameInterval` 是 5 毫秒，`MessageChannel` 负责把工作切成多个消息。React 的并发渲染就建立在这套机制上。
 
-![Scheduler 的一轮工作循环](../assets/源码与实验篇/ch-73/scheduler-loop-concept.svg)
+![Scheduler 的一轮工作循环](../assets/scheduler-loop-concept.svg)
 
 *图 73-1：任务按过期时间排序，时间片用完就保存进度，下一条消息继续。*
 

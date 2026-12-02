@@ -2,8 +2,27 @@
   "name": "tech-lab",
   "private": true,
   "description": "Personal Tech Lab - 学习笔记 & 练手项目",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.0.0",
+    "pnpm": ">=12.0.0"
+  },
   "scripts": {
-    "docs:dev": "echo 'docs 目录存放学习笔记，直接编辑 Markdown 文件即可'",
+    "docs:check": "node scripts/check-docs-layout.mjs && node scripts/check-docs-links.mjs",
+    "docs:links": "node scripts/check-docs-links.mjs",
+    "docs:react:build": "node scripts/docs/react/build-structure.mjs && node scripts/docs/react/build-figures.mjs",
+    "docs:react:check": "node scripts/docs/react/check-sources.mjs && node scripts/docs/react/check-chapters.mjs && node scripts/docs/react/check-writing.mjs && node scripts/docs/react/check-figures.mjs && node scripts/docs/react/check-links.mjs && node scripts/docs/react/check-policy.mjs",
+    "typecheck": "pnpm -r run --if-present typecheck",
+    "build": "pnpm -r run --if-present build",
+    "test": "pnpm -r run --if-present test",
+    "lint": "eslint .",
     "apps:list": "ls apps/"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript-eslint": "8.74.0"
   }
 }

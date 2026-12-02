@@ -73,7 +73,7 @@ Hooks 只能在组件函数或自定义 Hook 的顶层调用，不能放进条�
 
 浏览器 API、第三方 store 这类 React 之外的数据源，可以用 `useSyncExternalStore` 订阅。它保证服务端渲染和客户端水合读到一致的快照，不需要自己用 Effect 维护一份镜像 state。
 
-![从问题类型选择常用 Hook](../assets/入门篇/ch-21/hooks-overview-concept.svg)
+![从问题类型选择常用 Hook](../assets/hooks-overview-concept.svg)
 
 *图 21-1：先判断是状态、外部同步、DOM、跨层数据还是异步提交，再选择对应 Hook。*
 
@@ -103,7 +103,7 @@ function Counter() {
 
 只要每次渲染的调用顺序一致，槽位就能和变量对应上。顺序一变，游标就会读错位置。
 
-![Hook 按调用顺序对应状态槽位，条件调用会让后续槽位错位](../assets/入门篇/ch-21/hook-slots-concept.svg)
+![Hook 按调用顺序对应状态槽位，条件调用会让后续槽位错位](../assets/hook-slots-concept.svg)
 
 *图 21-2：React 依靠固定顺序把 Hook 调用映射到组件实例的状态槽位。*
 

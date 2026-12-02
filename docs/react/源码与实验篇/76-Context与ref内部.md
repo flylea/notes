@@ -32,7 +32,7 @@ ThemeContext.Consumer;        // 旧式消费组件
 
 `_currentValue` 保存当前正在渲染的树里最近一次 Provider 的值。它不是全局变量，渲染时会随 Provider 入栈、出栈。
 
-![Context 的读取与传播](../assets/源码与实验篇/ch-76/context-propagation-concept.svg)
+![Context 的读取与传播](../assets/context-propagation-concept.svg)
 
 *图 76-1：只有真正读取过 value 的组件才会被标记更新，中间层可以跳过。*
 

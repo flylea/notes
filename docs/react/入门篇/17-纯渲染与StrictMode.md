@@ -150,7 +150,7 @@ analytics.track("task_saved");
 
 StrictMode 还会在开发环境重新执行 Effect：先执行一次，立刻清理，再执行一次。看到“连接、断开、连接”是正常的；看到“连接、连接”而没有断开，才是需要修的泄漏。
 
-![render 负责计算，commit 负责写 DOM，Effect 负责同步外部系统](../assets/入门篇/ch-17/pure-render-strictmode-concept.svg)
+![render 负责计算，commit 负责写 DOM，Effect 负责同步外部系统](../assets/pure-render-strictmode-concept.svg)
 
 *图 17-1：render 可以重复执行，外部写入集中到 commit 之后的 Effect。*
 

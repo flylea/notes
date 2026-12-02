@@ -1,6 +1,6 @@
 # 22 从 Dart 到 Flutter
 
-> 前置：[21 FFI](21-FFI-互操作与注解.md) ｜ 下一章：[Flutter 01][next] ｜ 代码：`docs/dart/examples/ch22`
+> 前置：[21 FFI](21-FFI-互操作与注解.md) ｜ 下一章：[Flutter 01][next] ｜ 代码：`apps/dart_examples/ch22`
 
 [next]: ../flutter/Part-01-起步/01-Flutter-是什么.md
 
@@ -10,7 +10,7 @@
 
 这一章做两件事：把 Dart 知识映射到 Flutter，再跑起一个最小程序。
 
-![Dart 知识映射到 Flutter](assets/images/ch22-mapping.png)
+![Dart 知识映射到 Flutter](assets/ch22-mapping.png)
 
 图 22-1 语言概念在框架里的落点（自绘）
 
@@ -225,7 +225,7 @@ class HomePage extends StatelessWidget {
 }
 ```
 
-![最小 Flutter 程序的三层](assets/images/ch22-widget-tree.png)
+![最小 Flutter 程序的三层](assets/ch22-widget-tree.png)
 
 图 22-2 runApp、MaterialApp、Scaffold 的层次（自绘）
 
@@ -625,7 +625,7 @@ Flutter 3.50.x • channel stable
 
 应用启动后显示“名言卡片”标题和一段文字。如果导入 `material_ui` 报找不到包，先确认 Flutter 版本，并执行 `flutter pub add material_ui`。
 
-本章 `main.dart` 是 Flutter 代码，Dart SDK 单独无法解析 Material 依赖，`dart analyze` 不适用。按 `examples/ch22/README.md` 建好 Flutter 工程后，再执行：
+本章 `main.dart` 是 Flutter 代码，Dart SDK 单独无法解析 Material 依赖，`dart analyze` 不适用。按 `apps/dart_examples/ch22/README.md` 建好 Flutter 工程后，再执行：
 
 ```bash
 flutter analyze

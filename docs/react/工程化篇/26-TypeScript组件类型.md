@@ -147,7 +147,7 @@ type ActionProps =
 
 `kind` 决定哪些字段合法。`kind: "link"` 时没有 `onClick`，`kind: "button"` 时没有 `href`。组件里用 `switch` 分支，TypeScript 会收窄类型。这比在运行时猜哪个字段存在更清楚。
 
-![宽泛的 props 与明确的组件 API](../assets/工程化篇/ch-26/typescript-component-types-concept.svg)
+![宽泛的 props 与明确的组件 API](../assets/typescript-component-types-concept.svg)
 
 *图 26-1：类型把调用约定写进编辑器，组件内部不再靠猜字段。*
 

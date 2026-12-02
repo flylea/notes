@@ -204,7 +204,7 @@ function Card({ title, children }: { title: string; children: ReactNode }) {
 
 这五步能覆盖大多数组合问题。不要一上来怀疑 React 没有更新，先确认内容有没有进入组件、有没有被渲染到 DOM。
 
-![卡片组件通过 children 接收标题、正文和按钮](../assets/入门篇/ch-08/children-composition-concept.svg)
+![卡片组件通过 children 接收标题、正文和按钮](../assets/children-composition-concept.svg)
 
 *图 8-1：布局组件负责外层，children 负责填入内容，数据和结构各归其位。*
 

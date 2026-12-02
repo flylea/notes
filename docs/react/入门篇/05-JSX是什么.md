@@ -435,7 +435,7 @@ JSX 源码
 
 执行转换的可能是 esbuild、SWC 或 Babel，取决于构建工具和插件配置。它们都遵循同一套 JSX 运行时约定，所以换工具通常不需要改业务代码。
 
-![JSX 从源码转换成元素对象，再渲染成页面](../assets/入门篇/ch-05/jsx-what-is-concept.svg)
+![JSX 从源码转换成元素对象，再渲染成页面](../assets/jsx-what-is-concept.svg)
 
 *图 5-1：JSX 只是源代码写法，浏览器最终拿到的是转换后的 JavaScript 和 DOM 操作。*
 
@@ -593,7 +593,7 @@ React 的 JSX 走的是另一条路。JSX 没有独立的模板解析器，本�
 | 灵活性 | 受模板语法约束 | 可使用完整 JavaScript |
 | 常见错误 | 指令拼写、模板结构 | 表达式类型、组件导入 |
 
-![Vue 模板与 React JSX 的编译路线对比](../assets/入门篇/ch-05/template-vs-jsx-concept.svg)
+![Vue 模板与 React JSX 的编译路线对比](../assets/template-vs-jsx-concept.svg)
 
 *图 5-2：两条路线都产出界面描述，但模板在编译期掌握了更多结构信息。*
 

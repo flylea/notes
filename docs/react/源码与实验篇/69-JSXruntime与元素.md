@@ -2,7 +2,7 @@
 
 # JSX runtime、createElement 与 ReactElement
 
-在项目里执行：
+在仓库根目录执行：
 
 ```bash
 cd apps/react_lab
@@ -47,6 +47,8 @@ const view = _jsx("button", { className: "primary", children: "保存" });
 `jsx` 的签名是 `jsx(type, props, key)`。`key` 单独作为第三个参数，不放进 `props`，因为 React 用它判断列表项身份，而不是把它传给组件。
 
 编译器的输出可以直接看。用项目里的 `tsc` 编译一个临时文件：
+
+以下命令回到仓库根目录执行：
 
 ```bash
 mkdir -p /tmp/jsxdemo
@@ -291,7 +293,7 @@ items.map((item) => _jsx(Row, { data: item }, item.id));
 
 ## 从元素到 Fiber
 
-![从 JSX 到元素对象](../assets/源码与实验篇/ch-69/jsx-to-element-concept.svg)
+![从 JSX 到元素对象](../assets/jsx-to-element-concept.svg)
 
 *图 69-1：编译器产出 jsx 调用，运行时生成元素对象，渲染器再把元素转成 Fiber。*
 

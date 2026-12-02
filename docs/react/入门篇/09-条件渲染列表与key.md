@@ -189,7 +189,7 @@ function TaskRows({ tasks }: { tasks: Task[] }) {
 
 删除第一项时，React 按 `task.id` 找到对应节点，其他项仍然保持自己的身份。输入内容不会错位。
 
-![index key 与稳定 id 在删除和重排时的不同结果](../assets/入门篇/ch-09/conditional-lists-keys-concept.svg)
+![index key 与稳定 id 在删除和重排时的不同结果](../assets/conditional-lists-keys-concept.svg)
 
 *图 9-1：key 不是给循环消警告，而是决定列表项的身份。*
 

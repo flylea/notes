@@ -53,7 +53,7 @@ function TaskSearch({ tasks }: { tasks: Task[] }) {
 
 `useDeferredValue` 不会减少总计算量，只是调整优先级。列表本身非常重时，还要配合分页、虚拟列表或服务端搜索。React 19 的 `useDeferredValue(value, initialValue)` 还能为首次渲染提供初始值，适合首屏不希望出现空列表的场景。
 
-![紧急输入与延迟结果的时间线](../assets/工程化篇/ch-34/transition-deferred-concept.svg)
+![紧急输入与延迟结果的时间线](../assets/transition-deferred-concept.svg)
 
 *图 34-1：输入先提交，列表在后台追赶，旧结果可以暂时保留。*
 

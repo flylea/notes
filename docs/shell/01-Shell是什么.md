@@ -20,7 +20,7 @@ echo $SHELL
 
 关系是：终端把按键交给 Shell，Shell 解析后通过系统调用请内核干活，内核把结果交回 Shell，Shell 再打印到终端。
 
-![图 1-1 终端、Shell、内核的分工](assets/ch01/ch01-shell-layer.svg)
+![图 1-1 终端、Shell、内核的分工](assets/ch01-shell-layer.svg)
 
 图 1-1 终端、Shell、内核的分工。结论：换终端不会改变 Shell 语法；换 Shell 才会改变提示符、补全和部分语法。
 
@@ -99,7 +99,7 @@ echo "source 之后：$(pwd)，DEMO=${DEMO:-unset}"
 - `bash where.sh` 之后，当前目录没变，`DEMO` 是 `unset`。
 - `source where.sh` 之后，当前目录变成 `/tmp`，`DEMO` 是 `inside`。
 
-![图 1-2 子进程执行与 source 执行的区别](assets/ch01/ch01-exec-modes.svg)
+![图 1-2 子进程执行与 source 执行的区别](assets/ch01-exec-modes.svg)
 
 图 1-2 子进程执行与 source 执行的区别。结论：`bash script.sh` 和 `./script.sh` 都在子进程里跑，脚本里的 `cd`、变量不会影响父 Shell；`source` 在当前 Shell 里跑，会留下副作用。
 

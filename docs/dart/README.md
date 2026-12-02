@@ -93,4 +93,4 @@ dart run 01_hello.dart
 
 ## 写作状态
 
-22 章已完成审查。示例代码在 `examples/`，可直接用 `dart run` 运行。
+22 章已完成审查。示例代码在 `apps/dart_examples/`，可直接用 `dart run` 运行。

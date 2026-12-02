@@ -144,7 +144,7 @@ function FilterButtons() {
 
 如果读写放在同一个 Context 里，每次状态变化都会创建新 value，所有消费者一起重渲染。任务量大时，这种差别会很明显。
 
-![Provider 向下提供值，消费者按边界重渲染](../assets/工程化篇/ch-35/context-state-sharing-concept.svg)
+![Provider 向下提供值，消费者按边界重渲染](../assets/context-state-sharing-concept.svg)
 
 *图 35-1：Context 省掉中间层转发，但值变化仍会通知所有消费者。*
 

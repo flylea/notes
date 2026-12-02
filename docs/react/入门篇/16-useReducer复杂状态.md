@@ -129,7 +129,7 @@ return {
 
 `useReducer` 不是“高级版 useState”。它适合把复杂变化集中起来，不适合把所有小组件都改造成 reducer。
 
-![事件发送 action，reducer 计算新状态，组件重新渲染](../assets/入门篇/ch-16/usereducer-complex-state-concept.svg)
+![事件发送 action，reducer 计算新状态，组件重新渲染](../assets/usereducer-complex-state-concept.svg)
 
 *图 16-1：dispatch 发送动作，reducer 返回完整的新状态，组件只负责显示。*
 

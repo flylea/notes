@@ -116,7 +116,7 @@ if (error) {
 
 插入附件记录也要经过 RLS，确认当前用户有 `attachment:upload` 能力。Storage 策略和表策略是两道门，不能只开一道。
 
-![私有附件的上传与下载](../assets/实战篇/ch-58/storage-attachments-concept.svg)
+![私有附件的上传与下载](../assets/storage-attachments-concept.svg)
 
 *图 58-1：对象放在私有 bucket，Storage 策略检查路径，下载使用短时签名 URL。*
 

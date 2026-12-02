@@ -30,7 +30,7 @@
 
 这三条不是缺陷，是选择。理解了代价，才知道什么时候不该用它。
 
-![Flutter 的三层结构](../assets/images/ch01-layers.png)
+![Flutter 的三层结构](../assets/ch01-layers.png)
 
 图 01-1 Framework、Engine、Embedder（自绘）
 
@@ -81,7 +81,7 @@ Kotlin Multiplatform 共享业务逻辑，UI 各写各的。适合已经有成�
 
 ## 一套代码，六个目标
 
-![一套代码，六个目标](../assets/images/ch01-platforms.png)
+![一套代码，六个目标](../assets/ch01-platforms.png)
 
 图 01-2 三端矩阵（自绘）
 

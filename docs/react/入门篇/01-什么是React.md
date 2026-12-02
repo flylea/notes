@@ -150,7 +150,7 @@ function Counter() {
 
 表里的性能对比，比较的是手写 DOM 和 React 这类运行时方案，不是说所有声明式实现都更慢。
 
-![命令式逐步修改节点，声明式提交数据后由 React 计算变化](../assets/入门篇/ch-01/imperative-vs-declarative-concept.svg)
+![命令式逐步修改节点，声明式提交数据后由 React 计算变化](../assets/imperative-vs-declarative-concept.svg)
 
 *图 1-1：两种写法面对同一个状态变化时，关注点和维护成本不同。*
 
@@ -318,7 +318,7 @@ React 核心不直接认识 `document`。它定义“有哪些元素、哪些组
 
 render 阶段只负责计算，可能被重复执行，也可能因为更高优先级的更新而中途放弃。commit 阶段才会写入 DOM，所以 `ref` 和 Effect 都要等到提交之后才有意义。把这条链路记住，后面遇到“组件执行了两次”“Effect 执行顺序不对”“ref 还是 null”时，就知道该看哪一段。
 
-![一次状态更新经过调度、render、比较和 commit](../assets/入门篇/ch-01/update-pipeline-concept.svg)
+![一次状态更新经过调度、render、比较和 commit](../assets/update-pipeline-concept.svg)
 
 *图 1-2：声明式的更新请求，最终仍由渲染器落实成命令式的宿主操作。*
 
@@ -356,7 +356,7 @@ React 的思路不是“再写一套更快的 DOM 操作”，而是让组件根
 - 2024 年，React 19 加入 Actions、`use`、`useOptimistic` 和服务端组件支持。
 - 2026 年，本教程固定在 React 19.3.1。
 
-![React 从 2013 年开源到 19.3 的六个关键节点](../assets/入门篇/ch-01/what-is-react-concept.svg)
+![React 从 2013 年开源到 19.3 的六个关键节点](../assets/what-is-react-concept.svg)
 
 *图 1-3：React 的版本演进。每个节点都扩展了组件或渲染能力。*
 
@@ -418,7 +418,7 @@ function App() {
 
 浏览器会显示一个标题、一行任务总数，以及两条带状态的任务。`tasks` 是写在模块里的固定数组，修改源码并保存，开发服务器才会刷新页面；运行时要让列表变化，需要 state，第 13 章会讲。这里还没有点击按钮、输入框和状态保存，但已经能看出 React 的基本工作方式：数据决定界面，界面由组件返回。
 
-![任务板运行界面，包含输入框、剩余计数和两条任务](../assets/入门篇/ch-01/task-board.png)
+![任务板运行界面，包含输入框、剩余计数和两条任务](../assets/task-board.png)
 
 *图 1-4：入门篇最后会完成一张可添加、可勾选的任务板。*
 

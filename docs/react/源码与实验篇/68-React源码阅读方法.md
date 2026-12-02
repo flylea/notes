@@ -6,7 +6,7 @@
 node -p "require('./apps/react_lab/node_modules/react/package.json').version"
 ```
 
-当前项目安装的版本输出：
+在仓库根目录执行，当前项目安装的版本输出：
 
 ```text
 19.3.1
@@ -34,7 +34,7 @@ pnpm install
 
 ## 仓库的五层分工
 
-![React 仓库的五层分工](../assets/源码与实验篇/ch-68/source-repo-layers-concept.svg)
+![React 仓库的五层分工](../assets/source-repo-layers-concept.svg)
 
 *图 68-1：入口包、协调器、宿主实现、调度器和共享层各自负责一段链路。*
 

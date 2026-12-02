@@ -85,7 +85,7 @@ const [tasks, setTasks] = useState<Task[]>([]);
 
 这和普通变量赋值不同。普通赋值是“现在就改”，状态更新是“把新值交给 React，等下一次渲染再使用”。
 
-![点击按钮后，setCount 安排新状态，React 重新渲染并更新页面](../assets/入门篇/ch-13/state-driven-ui-concept.svg)
+![点击按钮后，setCount 安排新状态，React 重新渲染并更新页面](../assets/state-driven-ui-concept.svg)
 
 *图 13-1：事件处理函数更新 state，React 用新状态重新计算界面。*
 

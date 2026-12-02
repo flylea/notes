@@ -20,11 +20,11 @@
 
 装完把 SDK 路径记下来。换终端、换 IDE、写 CI，都要用到。
 
-![环境配置的推进顺序](../assets/images/ch02-env-check.png)
+![环境配置的推进顺序](../assets/ch02-env-check.png)
 
 图 02-1 一次只推进一个平台（自绘）
 
-![从零到第一个界面](../assets/images/ch02-toolchain.png)
+![从零到第一个界面](../assets/ch02-toolchain.png)
 
 图 02-2 安装、检查、创建、运行（自绘）
 

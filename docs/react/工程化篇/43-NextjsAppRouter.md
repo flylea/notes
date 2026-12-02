@@ -74,7 +74,7 @@ export default async function TaskPage({ params }: TaskPageProps) {
 
 `searchParams` 同样是 Promise。分页和筛选条件从 URL 读取，服务端页面根据参数请求数据，刷新和分享链接都能保持结果。
 
-![App Router 的布局、页面与状态文件](../assets/工程化篇/ch-43/nextjs-app-router-concept.svg)
+![App Router 的布局、页面与状态文件](../assets/nextjs-app-router-concept.svg)
 
 *图 43-1：布局包住页面，loading 和 error 在路由段内接管等待与失败。*
 

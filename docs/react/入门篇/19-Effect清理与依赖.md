@@ -157,7 +157,7 @@ Effect 内部调用 `onMessage` 时，它能读到最新的 `theme`，但 `theme
 
 Effect Event 只能在 Effect 或另一个 Effect Event 内调用。不要把它作为普通事件处理函数传给按钮、子组件或外部库的长期回调。它和 DOM 事件处理函数的职责不同：前者服务于 Effect 的同步逻辑，后者响应用户操作。
 
-![依赖变化时先清理旧订阅，再建立新订阅](../assets/入门篇/ch-19/effects-cleanup-concept.svg)
+![依赖变化时先清理旧订阅，再建立新订阅](../assets/effects-cleanup-concept.svg)
 
 *图 19-1：每次同步都有对应的撤销，依赖变化时先清理旧连接。*
 

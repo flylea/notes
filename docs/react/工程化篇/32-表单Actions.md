@@ -73,7 +73,7 @@ action 的第一个参数是上一次结果，第二个是表单数据。返回�
 
 `isPending` 由 `useActionState` 提供，能直接控制按钮。表单字段仍然使用 `name`，action 通过 `FormData` 读取。这个约定和普通 HTML 表单一致，服务端 Action 也能复用。
 
-![Action 提交、pending 与结果回写的闭环](../assets/工程化篇/ch-32/actions-forms-advanced-concept.svg)
+![Action 提交、pending 与结果回写的闭环](../assets/actions-forms-advanced-concept.svg)
 
 *图 32-1：表单提交进入 action，React 管理等待，返回值驱动错误或成功界面。*
 

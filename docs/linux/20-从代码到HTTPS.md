@@ -37,7 +37,7 @@ Browser
 
 Node 不直接对公网开放。Nginx 负责 TLS、静态文件、反向代理和访问日志；Node 只监听回环地址，处理 `/api/` 和 `/healthz`。
 
-![图 20-1 HTTPS 请求的最终落点](assets/ch20/ch20-request-path.svg)
+![图 20-1 HTTPS 请求的最终落点](assets/ch20-request-path.svg)
 
 图 20-1 HTTPS 请求的最终落点。结论：公网只暴露 80/443；Nginx 终止 TLS；静态文件和 API 分流；Node 只监听 `127.0.0.1:3000`。
 
@@ -170,7 +170,7 @@ Nginx 以 `www-data` 运行，必须能穿过 `/opt/notes-demo` 并读取 `curre
 
 ## 20.5 签发证书，再加 443
 
-![图 20-2 证书签发与续期链路](assets/ch20/ch20-cert-renew.svg)
+![图 20-2 证书签发与续期链路](assets/ch20-cert-renew.svg)
 
 图 20-2 证书签发与续期链路。结论：HTTP-01 需要 80 端口可达，续期失败先查 80 和 DNS。
 
@@ -248,7 +248,7 @@ curl -I https://notes.example.com/
 openssl s_client -connect notes.example.com:443 -servername notes.example.com </dev/null 2>/dev/null | openssl x509 -noout -dates
 ```
 
-![图 20-3 certbot 的 HTTP-01 验证与续期](assets/ch20/ch20-cert.svg)
+![图 20-3 certbot 的 HTTP-01 验证与续期](assets/ch20-cert.svg)
 
 图 20-3 certbot 的 HTTP-01 验证与续期。结论：证书不是“装一次就完了”；DNS、80 端口和 Nginx challenge 三者都通，才能签发和续期。
 
@@ -301,7 +301,7 @@ sudo setfacl -R -d -m u:www-data:rX /opt/notes-demo/current/public
 sudo -u www-data test -r /opt/notes-demo/current/public/index.html
 ```
 
-![图 20-4 从代码到 HTTPS 的部署流水线](assets/ch20/ch20-deploy-pipeline.svg)
+![图 20-4 从代码到 HTTPS 的部署流水线](assets/ch20-deploy-pipeline.svg)
 
 图 20-4 从代码到 HTTPS 的部署流水线。结论：部署脚本负责 release 和 current；systemd 负责进程；Nginx 负责 TLS 和路由；健康检查负责发现坏版本并触发回滚。
 

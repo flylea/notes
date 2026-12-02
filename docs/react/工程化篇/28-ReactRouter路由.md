@@ -90,7 +90,7 @@ function AppLayout() {
 
 没有 `path` 的路由只参与组件嵌套，不改变 URL。适合统一外壳、权限包装和多层布局。不要为了共享一个 `div` 就写无路径路由，先确认布局是否真的需要在多个页面之间保持挂载。
 
-![布局、子路由与 URL 参数的对应关系](../assets/工程化篇/ch-28/react-router-basics-concept.svg)
+![布局、子路由与 URL 参数的对应关系](../assets/react-router-basics-concept.svg)
 
 *图 28-1：父路由提供持久布局，子路由占住 Outlet，动态段从 URL 进入页面。*
 

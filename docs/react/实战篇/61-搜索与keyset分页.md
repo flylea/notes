@@ -116,7 +116,7 @@ const query = useInfiniteQuery({
 
 请求函数接收 `signal`，新关键词出现时取消旧请求。旧响应回来不能覆盖新结果。
 
-![keyset 分页怎样继续下一页](../assets/实战篇/ch-61/search-keyset-pagination-concept.svg)
+![keyset 分页怎样继续下一页](../assets/search-keyset-pagination-concept.svg)
 
 *图 61-1：排序键和 id 组成游标，下一页从游标之后继续扫描索引。*
 

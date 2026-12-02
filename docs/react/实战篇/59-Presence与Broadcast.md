@@ -71,7 +71,7 @@ channel.on("broadcast", { event: "typing" }, ({ payload }) => {
 
 输入提示要按任务区分。用户在任务 A 输入，不应该在任务 B 显示。payload 带 taskId，接收方只处理当前任务。
 
-![在线状态与输入提示的生命周期](../assets/实战篇/ch-59/presence-typing-broadcast-concept.svg)
+![在线状态与输入提示的生命周期](../assets/presence-typing-broadcast-concept.svg)
 
 *图 59-1：Presence 随连接加入和离开，typing 只广播瞬时事件，断线后重新建立。*
 

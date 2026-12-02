@@ -55,7 +55,7 @@ Promise 应该在稳定位置创建，不能每次渲染都新建。否则组件
 
 fallback 要和最终布局接近。整页突然变成一句“加载中”，内容出现后布局大幅跳动，体验比保留骨架更差。列表页可以用行骨架，详情页可以保留标题和侧栏。
 
-![加载失败与渲染失败需要不同边界](../assets/工程化篇/ch-33/suspense-lazy-error-boundary-concept.svg)
+![加载失败与渲染失败需要不同边界](../assets/suspense-lazy-error-boundary-concept.svg)
 
 *图 33-1：Suspense 处理等待，Error Boundary 处理抛错，两者不能互相替代。*
 

@@ -61,7 +61,7 @@ pnpm dlx supabase gen types typescript --linked > /tmp/database.types.ts
 
 生产迁移前先备份或确认可恢复点。大表变更拆成多条迁移，避免一次锁表太久。迁移失败时停止后续部署，不要继续发布依赖新结构的前端。
 
-![一次安全发布的顺序](../assets/实战篇/ch-66/cicd-vercel-supabase-concept.svg)
+![一次安全发布的顺序](../assets/cicd-vercel-supabase-concept.svg)
 
 *图 66-1：先验证代码与迁移，再推送数据库，最后部署前端并做发布检查。*
 

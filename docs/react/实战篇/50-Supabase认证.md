@@ -248,7 +248,7 @@ Supabase 客户端监听 localStorage 中的会话变化。一个标签页退出
 
 如果应用自己缓存了用户资料，也要按用户 id 区分 queryKey。不要把“当前用户资料”放在一个固定 key 里，否则切换账号时会读到上一个人的名字和头像。
 
-![Supabase 会话的生命周期](../assets/实战篇/ch-50/supabase-auth-concept.svg)
+![Supabase 会话的生命周期](../assets/supabase-auth-concept.svg)
 
 *图 50-1：登录得到会话，客户端持久化并刷新，路由读取用户，退出时清理。*
 

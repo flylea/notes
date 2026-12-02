@@ -20,7 +20,7 @@ type -a node
 
 `command -v node` 告诉你最终会执行哪个文件；`type -a node` 把所有能找到的都列出来。装了 nvm 的机器上，`type -a` 经常能看到两三个 `node`，这解释了很多“版本怎么又变了”的问题。
 
-![图 10-1 PATH 是从左到右的第一个命中](assets/ch10/ch10-path.svg)
+![图 10-1 PATH 是从左到右的第一个命中](assets/ch10-path.svg)
 
 图 10-1 `PATH` 从左到右查找，第一个命中就停止。结论：同名程序装了两份时，赢的是排在前面的目录，不是版本更新的那个。
 
@@ -54,7 +54,7 @@ env | grep '^NAME=' # 查看已经导出的变量
 
 SSH 登录、`su -`、`sudo -i` 启动的是**登录 Shell**；在图形界面开终端、执行 `bash -c`、运行脚本启动的是**非登录 Shell**。两者读的文件不一样：
 
-![图 10-2 登录与非登录 Shell 的启动文件](assets/ch10/ch10-shell-load.svg)
+![图 10-2 登录与非登录 Shell 的启动文件](assets/ch10-shell-load.svg)
 
 图 10-2 登录 Shell 先读 `/etc/profile`，再读用户目录的 profile 文件；非登录交互 Shell 读 `.bashrc`。结论：把环境变量只写进 `.bashrc`，登录时反而不一定生效。
 
@@ -99,7 +99,7 @@ systemd 启动服务时不会读任何用户的 `.bashrc`、`.profile`，也不�
 
 这就是“终端里 `node -v` 正常，服务报找不到 node”的根因。
 
-![图 10-3 systemd 不经过 Shell，环境由 unit 决定](assets/ch10/ch10-systemd-env.svg)
+![图 10-3 systemd 不经过 Shell，环境由 unit 决定](assets/ch10-systemd-env.svg)
 
 图 10-3 systemd 直接 `exec` 可执行文件，不启动交互 Shell。结论：unit 里要么写绝对路径，要么显式声明 `Environment=PATH=...`。
 

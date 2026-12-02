@@ -1,6 +1,6 @@
 # 17 Record 与 sealed class
 
-> 前置：[16 枚举与模式匹配](16-枚举与模式匹配.md) ｜ 下一章：[18 扩展方法与扩展类型](18-扩展方法与扩展类型.md) ｜ 代码：`docs/dart/examples/ch17`
+> 前置：[16 枚举与模式匹配](16-枚举与模式匹配.md) ｜ 下一章：[18 扩展方法与扩展类型](18-扩展方法与扩展类型.md) ｜ 代码：`apps/dart_examples/ch17`
 
 ## 两个小工具，解决两类建模问题
 
@@ -8,7 +8,7 @@
 
 Record 和 sealed class 分别解决这两件事。
 
-![用 sealed class 描述有限状态](assets/images/ch17-adt.png)
+![用 sealed class 描述有限状态](assets/ch17-adt.png)
 
 图 17-1 封闭类型与穷尽检查（自绘）
 
@@ -1311,7 +1311,7 @@ Result<User>.err('失败');
 ## 检查点
 
 ```bash
-cd docs/dart/examples/ch17
+cd apps/dart_examples/ch17
 dart analyze
 dart run main.dart
 ```

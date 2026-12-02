@@ -73,7 +73,7 @@ return <p>{mounted ? `${window.innerWidth}px` : "测量中"}</p>;
 
 这样服务端和首次客户端渲染都输出“测量中”，挂载后 Effect 再更新。不要把 `suppressHydrationWarning` 当万能补丁，它只适合时间戳等极少数明确场景。
 
-![服务端 HTML 到浏览器 hydration 的交接](../assets/工程化篇/ch-41/ssr-hydration-concept.svg)
+![服务端 HTML 到浏览器 hydration 的交接](../assets/ssr-hydration-concept.svg)
 
 *图 41-1：服务端先生成结构，浏览器接收 HTML，hydrateRoot 复用节点并接上事件。*
 

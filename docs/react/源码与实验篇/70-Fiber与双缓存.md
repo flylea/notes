@@ -245,7 +245,7 @@ console.log(fiber.return?.type, fiber.child?.type, fiber.sibling?.type);
 
 ## 双缓存
 
-![current 树与 workInProgress 树](../assets/源码与实验篇/ch-70/fiber-double-buffer-concept.svg)
+![current 树与 workInProgress 树](../assets/fiber-double-buffer-concept.svg)
 
 *图 70-1：两棵树通过 alternate 互相引用，提交时整体切换。*
 

@@ -28,7 +28,7 @@
        └─ /api/*        → 127.0.0.1:3000 或 3001 的 Node
 ```
 
-![图 1-1 一次请求在 nginx-lab 里的落点](assets/ch01/ch01-request-path.svg)
+![图 1-1 一次请求在 nginx-lab 里的落点](assets/ch01-request-path.svg)
 
 图 1-1 一次请求在 nginx-lab 里的落点。结论：浏览器只认识 8080 端口；静态文件和动态接口由 Nginx 在内部拆分。
 
@@ -46,7 +46,7 @@ Nginx 站在前面，把“网络入口”和“业务计算”拆开。它不�
 
 Nginx 的选择是事件驱动：少量 worker 进程通过 `epoll`（Linux）或 `kqueue`（macOS/BSD）同时等待大量 socket，哪个连接有数据就处理哪个，不为每个连接常驻一个线程。
 
-![图 1-2 多进程模型与事件驱动模型的差别](assets/ch01/ch01-c10k.svg)
+![图 1-2 多进程模型与事件驱动模型的差别](assets/ch01-c10k.svg)
 
 图 1-2 多进程模型与事件驱动模型的差别。结论：C10K 的关键不是“进程越多越好”，而是避免为每个空闲连接保留昂贵资源。
 
@@ -69,7 +69,7 @@ ps -eo pid,ppid,cmd | grep '[n]ginx'
 
 通常会看到一个 master 和一到多个 worker。`worker_processes auto;` 让 worker 数量跟随 CPU 核心数；但 worker 多不等于吞吐一定高，瓶颈可能在磁盘、后端或带宽。
 
-![图 1-3 master 与 worker 的职责边界](assets/ch01/ch01-master-worker.svg)
+![图 1-3 master 与 worker 的职责边界](assets/ch01-master-worker.svg)
 
 图 1-3 master 与 worker 的职责边界。结论：改配置时是 master 拉起新 worker，再让旧 worker 优雅退出；不是所有进程一起重启。
 
@@ -77,7 +77,7 @@ ps -eo pid,ppid,cmd | grep '[n]ginx'
 
 一个 worker 内部有一个事件循环。它维护监听 socket、已建立连接、可读事件、可写事件和定时器。请求到达时，worker 不需要“守着一个连接等数据”，而是把连接注册到事件机制里，等内核通知。
 
-![图 1-4 worker 的事件循环](assets/ch01/ch01-event-loop.svg)
+![图 1-4 worker 的事件循环](assets/ch01-event-loop.svg)
 
 图 1-4 worker 的事件循环。结论：一个 worker 可以同时管理很多连接；慢后端仍会占住请求，所以代理超时和连接池同样重要。
 
@@ -101,7 +101,7 @@ Nginx 的功能按模块拆分，常见的有：
 | 缓存、压缩、限流 | 承担数据库事务 |
 | 统一入口、访问日志 | 编写大型业务工作流 |
 
-![图 1-5 Nginx 在应用架构中的位置](assets/ch01/ch01-roles.svg)
+![图 1-5 Nginx 在应用架构中的位置](assets/ch01-roles.svg)
 
 图 1-5 Nginx 在应用架构中的位置。结论：Nginx 是入口和流量治理层，不是业务层；把它当成“万能后端”会让配置越来越难维护。
 
@@ -115,7 +115,7 @@ Nginx 的功能按模块拆分，常见的有：
 - 需要访问日志、限流、缓存或统一安全头。
 - 需要让部署和重启不直接暴露给用户。
 
-![图 1-6 引入 Nginx 的决策路径](assets/ch01/ch01-choose.svg)
+![图 1-6 引入 Nginx 的决策路径](assets/ch01-choose.svg)
 
 图 1-6 引入 Nginx 的决策路径。结论：先看是否真的存在“入口治理”需求；只有一台静态页服务器时，Nginx 也可能只是增加一层。
 

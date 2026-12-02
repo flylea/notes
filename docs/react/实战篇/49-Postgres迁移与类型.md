@@ -216,7 +216,7 @@ const { data, error } = await supabase
 
 `data` 的字段来自生成类型。列名拼错时 TypeScript 会报错，新增列后类型也会跟着出现。类型只描述数据库形状，不描述业务规则；标题长度、角色能力和状态转换仍然要在 SQL 与前端共同校验。
 
-![schema 迁移与类型生成的顺序](../assets/实战篇/ch-49/postgres-schema-migrations-concept.svg)
+![schema 迁移与类型生成的顺序](../assets/postgres-schema-migrations-concept.svg)
 
 *图 49-1：迁移是结构事实，生成类型只是把这份事实带进 TypeScript。*
 

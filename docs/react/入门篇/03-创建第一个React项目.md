@@ -184,7 +184,7 @@ pnpm preview
 
 `vite preview` 只是在本地把 `dist/` 当成静态目录提供服务，不是生产服务器。它不会处理真实域名、HTTPS、缓存头和反向代理。预览通过只说明静态资源能加载，不代表部署环境已经配置正确。
 
-![从创建项目到浏览器显示页面的最小闭环](../assets/入门篇/ch-03/first-react-project-concept.svg)
+![从创建项目到浏览器显示页面的最小闭环](../assets/first-react-project-concept.svg)
 
 *图 3-1：脚手架、安装、入口文件、根渲染和浏览器页面构成一个最小闭环。*
 

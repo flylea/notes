@@ -28,9 +28,9 @@
 
 > 原则：**以官方最新文档为准**。本地已备好 v12 文档源文档（见 §5），写作前先查，不确定的 API 宁可标注版本差异也不要臆造。
 >
-> 版本口径只从本表取。当前 `example/package.json` 仍是 Nest `^12.3.3`、Prisma `rc.29 + rc.21`，与本表尚未统一；冻结前不得把两套版本混写成同一个实测环境。
+> 版本口径只从本表取。当前 `apps/nest_example/package.json` 仍是 Nest `^12.3.3`、Prisma `rc.29 + rc.21`，与本表尚未统一；冻结前不得把两套版本混写成同一个实测环境。
 >
-> Prisma 8 用法速记：`contract.prisma` 首行 `// use prisma-8`；`pragma contract emit` 生成 `contract.json`/`contract.d.ts`；运行时 `postgres({ contract, url })`，模型访问 `db.orm.public.User`，链式 `.where/.select/.orderBy/.limit/.all/.create/.createAll/.updateAll/.deleteAll`；配置在根 `prisma.config.ts`（`definePrismaConfig` + `@prisma/orm-postgres/config`）。约定写法见 `example/`。
+> Prisma 8 用法速记：`contract.prisma` 首行 `// use prisma-8`；`pragma contract emit` 生成 `contract.json`/`contract.d.ts`；运行时 `postgres({ contract, url })`，模型访问 `db.orm.public.User`，链式 `.where/.select/.orderBy/.limit/.all/.create/.createAll/.updateAll/.deleteAll`；配置在根 `prisma.config.ts`（`definePrismaConfig` + `@prisma/orm-postgres/config`）。约定写法见 `apps/nest_example/`。
 
 ## 2. 叙事结构（像掘金小册那样讲，必读）
 
@@ -61,7 +61,7 @@
 
 **篇幅**：由内容决定，**不凑字数**——讲清一个问题就收尾，不做注水扩写。参考区间：概念章通常 1500–2500 汉字，实操/项目章 2000–3500 汉字；内容需要可以更长，前提是每一段都有新信息。
 
-**配图**：架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题必须有实际图片文件，不能只放 Mermaid 代码块。图片放在 `assets/ch-NN/`，正文用 `![图 NN.MM-K 一句说明](../../assets/ch-NN/NNMM-K-slug.svg)` 嵌入；Mermaid 只作草图或源文件，放在 `assets/ch-NN/source/`。其他章节有图更好，不强制。**不要写「这张图在说什么」这类解读段**，图后直接进入正文。图不能替代文字解释。题注格式统一为 `> **图 NN.MM-K** 一句说明`（NN.MM 是本节编号，K 从 1 连续，如 `图 03.01-1`）；正文引用同一节插图时写「图 03.01-1」，跨节引用写「图 05.02-3」。`_meta/check-structure.mjs` 只校验题注编号与正文引用；实际图片文件存在性由后续 `check-figures` 校验。
+**配图**：架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题必须有实际图片文件，不能只放 Mermaid 代码块。图片平铺在 `assets/`，正文用 `![图 NN.MM-K 一句说明](../assets/chNN-NNMM-K-slug.svg)` 嵌入；Mermaid 只作草图或源文件，放在 `scripts/docs/nest/source/`。其他章节有图更好，不强制。**不要写「这张图在说什么」这类解读段**，图后直接进入正文。图不能替代文字解释。题注格式统一为 `> **图 NN.MM-K** 一句说明`（NN.MM 是本节编号，K 从 1 连续，如 `图 03.01-1`）；正文引用同一节插图时写「图 03.01-1」，跨节引用写「图 05.02-3」。`scripts/docs/nest/check-structure.mjs` 只校验题注编号与正文引用；实际图片文件存在性由后续 `check-figures` 校验。
 
 ## 2.1 原创表达与配图（必读，优先级同红线）
 
@@ -74,9 +74,9 @@
 **配图（按需）**：架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题必须有实际图片文件；其他章节有图更好，不强制。
 - Mermaid 只作草图/源文件，最终必须渲染成实际图片并嵌入正文。正文不能只放一个 Mermaid 代码块。
 - 实际图片优先用 `.svg`；真实截图、界面图和插画可用 `.png` / `.webp`。每章至少有一张不是流程图的视觉材料。
-- 文件名统一为 `assets/ch-NN/NNMM-K-slug.svg`；Mermaid 源文件放 `assets/ch-NN/source/NNMM-K-slug.mmd`，生成脚本放同目录。
-- 正文嵌入格式：`![图 NN.MM-K 一句说明](../../assets/ch-NN/NNMM-K-slug.svg)`，图片下方保留 `> **图 NN.MM-K** 一句说明` 题注。
-- 空间/形象类概念可用生成插图：存放 `assets/ch-NN/NNMM-K-slug.png`，命名如 `assets/ch-03/0302-1-aop-order.png`；正文用 `![题注](<../../assets/ch-03/0302-1-aop-order.png>)` 引用相对路径。
+- 文件名统一为 `assets/chNN-NNMM-K-slug.svg`；Mermaid 源文件放 `scripts/docs/nest/source/NNMM-K-slug.mmd`，生成脚本放同目录。
+- 正文嵌入格式：`![图 NN.MM-K 一句说明](../assets/chNN-NNMM-K-slug.svg)`，图片下方保留 `> **图 NN.MM-K** 一句说明` 题注。
+- 空间/形象类概念可用生成插图：存放 `assets/chNN-NNMM-K-slug.png`，命名如 `assets/ch03-0302-1-aop-order.png`；正文用 `![题注](../assets/ch03-0302-1-aop-order.png)` 引用相对路径。
 - 生成插图前先读 `agnes-image` skill（DSH 图像生成）；一次只生成必要的一张，控制成本。
 - 每张图给一句题注即可（只是说明图是什么）；**不要写「这张图在说什么」这类解读段**，图后直接进入正文；图不能替代文字解释。
 - 一张合格的图必须回答一个具体问题：结构、流向、层级、对比或排错路径；不能只是把几个名词装进方框。
@@ -130,14 +130,14 @@
 
 ## 6. 项目章节约定（与 example 保持一致）
 
-- 参考项目：`example/`，主线为 **会议室预订系统**（ch12 后端 + ch19 的 Next.js 前端）（Nest 12 + ESM + **PostgreSQL 17 + Prisma 8** + Redis 8 + JWT + Swagger + Docker Compose），前端在 `example/meeting-booking-web/`（React 19 + Vite + TanStack Query + Ant Design）。
+- 参考项目：`apps/nest_example/`，主线为 **会议室预订系统**（ch12 后端 + ch19 的 Next.js 前端）（Nest 12 + ESM + **PostgreSQL 17 + Prisma 8** + Redis 8 + JWT + Swagger + Docker Compose），前端在 `apps/nest_example/meeting-booking-web/`（React 19 + Vite + TanStack Query + Ant Design）。
 - 统一命名：
   - 模块：`AuthModule`、`UsersModule`、`RoomsModule`、`BookingsModule`、`StatsModule`、`UploadsModule`、`CommonModule`。
   - 数据模型：`User`、`Room`、`Booking`（表名 `users`/`rooms`/`bookings`），Prisma contract 中使用 PascalCase 模型名 + `@@map`。
   - 角色：`Role.ADMIN` / `Role.USER`；预订状态：`PENDING/APPROVED/REJECTED/CANCELLED`。
   - API 前缀 `/api`，响应包装 `{ data, meta? }`，错误 `{ statusCode, message, error, requestId }`。
-- 项目章节的每个代码片段都要能在 `example/` 找到对应文件；文件名与路径在正文中标注。
-- `example/` 本期不包含测试代码与测试依赖。
+- 项目章节的每个代码片段都要能在 `apps/nest_example/` 找到对应文件；文件名与路径在正文中标注。
+- `apps/nest_example/` 本期不包含测试代码与测试依赖。
 
 ## 7. Skill 方法论（写章节前先读并执行）
 

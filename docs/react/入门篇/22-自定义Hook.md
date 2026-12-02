@@ -155,7 +155,7 @@ function useDraft(initial: string) {
 
 这通常没问题，因为事件处理函数拿到的是当前渲染的 `save`。如果把它传给长时间存在的订阅，就要注意闭包可能过期。Effect 内部需要最新值时，用 `useEffectEvent`。
 
-![两个组件调用同一自定义 Hook，各自拥有独立状态](../assets/入门篇/ch-22/custom-hooks-concept.svg)
+![两个组件调用同一自定义 Hook，各自拥有独立状态](../assets/custom-hooks-concept.svg)
 
 *图 22-1：自定义 Hook 复用逻辑，不共享 state；每个调用点都有自己的 Hooks 链。*
 

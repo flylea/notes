@@ -18,7 +18,7 @@ grep -n "function beginWork\|function completeWork" \
 
 一次渲染就是反复调用这两个函数。向下时 `beginWork`，向上时 `completeWork`，直到回到根节点。
 
-![一次深度优先的 render 遍历](../assets/源码与实验篇/ch-71/render-traversal-concept.svg)
+![一次深度优先的 render 遍历](../assets/render-traversal-concept.svg)
 
 *图 71-1：beginWork 向下，completeWork 向上，兄弟节点处理完再回到父节点。*
 

@@ -1,6 +1,6 @@
 # 10 继承、接口与 Mixin
 
-> 前置：[09 类与对象](09-类与对象.md) ｜ 下一章：[11 泛型](11-泛型.md) ｜ 代码：`docs/dart/examples/ch10`
+> 前置：[09 类与对象](09-类与对象.md) ｜ 下一章：[11 泛型](11-泛型.md) ｜ 代码：`apps/dart_examples/ch10`
 
 ## 复用代码有三种方式
 
@@ -8,7 +8,7 @@
 
 Dart 提供三条复用路径：
 
-![复用代码的三条路](assets/images/ch10-inheritance.png)
+![复用代码的三条路](assets/ch10-inheritance.png)
 
 图 10-1 extends、implements、with 的分工（自绘）
 
@@ -971,7 +971,7 @@ class Dog extends Animal {
 ## 检查点
 
 ```bash
-cd docs/dart/examples/ch10
+cd apps/dart_examples/ch10
 dart analyze
 dart run main.dart
 ```

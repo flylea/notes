@@ -25,7 +25,7 @@ export default App;
 
 这张表先记住结论：元素是描述，Fiber 是工作记录，DOM 是最终结果。后面按顺序展开。
 
-![元素、Fiber 与 DOM 分布在不同的层](../assets/入门篇/ch-06/element-fiber-dom-concept.svg)
+![元素、Fiber 与 DOM 分布在不同的层](../assets/element-fiber-dom-concept.svg)
 
 *图 6-1：从源码到宿主结果，中间还有描述层和内部工作层。*
 
@@ -129,7 +129,7 @@ createRoot(container).render(<App />);
 
 `root.render` 可以多次调用。每次调用都相当于提交一份新的界面描述。
 
-![JSX 从函数调用变成元素对象，再提交为 DOM](../assets/入门篇/ch-06/jsx-render-concept.svg)
+![JSX 从函数调用变成元素对象，再提交为 DOM](../assets/jsx-render-concept.svg)
 
 *图 6-2：JSX、元素、render 和 DOM 是四层不同的东西。*
 

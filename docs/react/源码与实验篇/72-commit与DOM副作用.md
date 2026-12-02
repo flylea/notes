@@ -31,7 +31,7 @@ grep -n "function commitRoot\|function commitMutationEffectsOnFiber\|function co
 
 ## 四个阶段
 
-![commit 的三个同步阶段](../assets/源码与实验篇/ch-72/commit-phases-concept.svg)
+![commit 的三个同步阶段](../assets/commit-phases-concept.svg)
 
 *图 72-1：beforeMutation、mutation、layout 同步执行，passive Effect 在绘制后异步执行。*
 

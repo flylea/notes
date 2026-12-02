@@ -1,6 +1,6 @@
 # 01 什么是 Dart
 
-> 前置：无 ｜ 下一章：[02 环境与工具](02-环境与工具.md) ｜ 代码：`docs/dart/examples/ch01`
+> 前置：无 ｜ 下一章：[02 环境与工具](02-环境与工具.md) ｜ 代码：`apps/dart_examples/ch01`
 
 ## 先看一段代码
 
@@ -69,7 +69,7 @@ Dart 代码可以编译成三种目标：
 - 发布时用 AOT（提前编译），生成机器码，启动快，运行快。
 - Web 端编译成 JavaScript 或 WebAssembly，在浏览器里跑。
 
-![Dart 的三条执行路径](assets/images/ch01-execution-model.png)
+![Dart 的三条执行路径](assets/ch01-execution-model.png)
 
 图 01-1 Dart 源码的三条执行路径（自绘）
 
@@ -435,7 +435,7 @@ Dart SDK version: 3.14.1 (stable) ...
 运行示例：
 
 ```bash
-cd docs/dart/examples/ch01
+cd apps/dart_examples/ch01
 dart run main.dart
 ```
 

@@ -106,7 +106,7 @@ function Greeting({ name }: { name: string }) {
 
 服务端数据通常交给路由 loader 或 TanStack Query。它们负责缓存、去重、失效和错误状态。`useEffect` 里手写 fetch 只适合很小的实验，不适合作为整个应用的数据层。
 
-![Effect 在页面提交后同步外部系统](../assets/入门篇/ch-18/effects-basics-concept.svg)
+![Effect 在页面提交后同步外部系统](../assets/effects-basics-concept.svg)
 
 *图 18-1：render 只算界面，Effect 等提交完成后再修改标题、订阅或连接外部系统。*
 

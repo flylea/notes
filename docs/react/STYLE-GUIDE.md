@@ -4,7 +4,7 @@
 
 ## 1. 版本基线
 
-版本从 `_meta/VERSION-MATRIX.md` 读取。正文不写“最新版”，只写矩阵中的精确版本。
+版本从 `scripts/docs/react/VERSION-MATRIX.md` 读取。正文不写“最新版”，只写矩阵中的精确版本。
 
 Node.js 使用 26.14.0，pnpm 使用 12.23.0。项目统一使用 pnpm workspace。
 
@@ -15,23 +15,19 @@ docs/react/
   README.md
   WRITING-RULES.md
   STYLE-GUIDE.md
-  _meta/
   入门篇/
   工程化篇/
   实战篇/
   源码与实验篇/
   assets/
-  apps/react_collab/
-  apps/react_lab/
-  apps/auth_lab/
-  packages/react_ui/
-  packages/mini_react/
-  supabase/
+apps/react_collab/
+apps/react_lab/
+scripts/docs/react/
 ```
 
 章节文件使用 `NN-中文短名.md`。篇章目录只放章节和篇章 README，不放图片或其他资源。
 
-图片按篇章放在与章节目录同级的 `assets/篇章名/ch-NN/`，正文用相对路径 `../assets/篇章名/ch-NN/文件名` 引用。`assets/` 只存图片，不写 Markdown 文件；复用参考图片时保存到 `assets/reference/`，并在 `_meta/images.tsv` 记录出处。
+图片平铺在 `docs/react/assets/`，正文用相对路径 `../assets/文件名` 引用。`assets/` 只存图片，不写 Markdown 文件。文件名在本教程内必须唯一，新图片使用 `chNN-slug.svg` 或 `chNN-slug.png`。复用参考图片时在同一目录保存，并在 `scripts/docs/react/images.tsv` 记录出处。
 
 ## 3. React
 
@@ -102,7 +98,7 @@ Signals 默认使用 `useSignals()`。`@preact/signals-react-transform` 只允�
 
 当前阶段正文不引入自动化验证工具。界面行为用浏览器操作和截图核对，工程结果用类型检查、构建输出和内容门禁核对。仓库里已有的验证设施不写入章节正文。
 
-每篇结束运行 `pnpm check`、`pnpm typecheck` 和 `pnpm build`。
+每篇结束在仓库根目录运行 `pnpm docs:react:check`、`pnpm typecheck` 和 `pnpm build`。
 
 ## 10. 内容门禁
 

@@ -70,7 +70,7 @@ export function TaskFilter({ initialFilter }: { initialFilter: string }) {
 
 客户端组件可以接收服务端组件传来的 props，但 props 必须可序列化。普通对象、数组、字符串、数字、布尔值、`null`、`Date`、`Map`、`Set` 和 JSX 通常可以传递；函数、类实例和数据库连接不行。Server Function 是例外，它可以作为 action 传给客户端。
 
-![服务端组件与客户端组件的边界](../assets/工程化篇/ch-42/rsc-server-functions-concept.svg)
+![服务端组件与客户端组件的边界](../assets/rsc-server-functions-concept.svg)
 
 *图 42-1：服务端读数据并渲染静态结构，客户端只接管需要交互的部分。*
 

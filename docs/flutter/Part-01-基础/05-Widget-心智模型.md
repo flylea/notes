@@ -71,7 +71,7 @@ UI = f(state)
 
 状态变，重新调用 `f`，得到新树。框架对比新旧树，把差异应用到屏幕上。你不需要持有控件的引用，也不需要在改完状态后手动刷新。
 
-![Widget 树是组合出来的](../assets/images/ch05-widget-tree.png)
+![Widget 树是组合出来的](../assets/ch05-widget-tree.png)
 
 图 05-1 卡片由小 Widget 组合（自绘）
 
@@ -152,7 +152,7 @@ Widget 轻量到什么程度？一个页面每秒重建几十次，创建几千�
 
 `UI = f(state)` 背后有三层对象，分工完全不同：
 
-![三棵树](../assets/images/ch05-three-trees.png)
+![三棵树](../assets/ch05-three-trees.png)
 
 图 05-2 Widget、Element、RenderObject 的分工（自绘）
 

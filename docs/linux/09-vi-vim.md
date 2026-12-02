@@ -41,7 +41,7 @@ cat ~/vim-practice.txt
 | `:wq` | `write` + `quit` | 保存并退出 |
 | `:q!` | 不保存，强制退出 | `!` 表示“我确定不要这些修改” |
 
-![图 9-1 vim 的四个模式](assets/ch09/ch09-vim-modes.svg)
+![图 9-1 vim 的四个模式](assets/ch09-vim-modes.svg)
 
 图 9-1 vim 的四个模式。结论：普通模式负责“编辑动作”，插入模式负责“输入文字”，命令行模式负责“保存、替换、退出”；按 `Esc` 永远是回到普通模式的第一步。
 

@@ -1,6 +1,6 @@
 # 19 Isolate 与并发
 
-> 前置：[18 扩展方法与扩展类型](18-扩展方法与扩展类型.md) ｜ 下一章：[20 类型系统深入](20-类型系统深入.md) ｜ 代码：`docs/dart/examples/ch19`
+> 前置：[18 扩展方法与扩展类型](18-扩展方法与扩展类型.md) ｜ 下一章：[20 类型系统深入](20-类型系统深入.md) ｜ 代码：`apps/dart_examples/ch19`
 
 ## 异步不等于并行
 
@@ -8,7 +8,7 @@
 
 要真正用上多核，得开 Isolate。
 
-![Isolate 不共享内存](assets/images/ch19-isolate.png)
+![Isolate 不共享内存](assets/ch19-isolate.png)
 
 图 19-1 主 Isolate 与工作 Isolate 的消息传递（自绘）
 
@@ -831,7 +831,7 @@ Isolate.run(() => parse(this.state));
 ## 检查点
 
 ```bash
-cd docs/dart/examples/ch19
+cd apps/dart_examples/ch19
 dart analyze
 dart run main.dart
 ```

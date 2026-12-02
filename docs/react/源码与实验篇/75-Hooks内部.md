@@ -19,7 +19,7 @@ grep -n "function renderWithHooks\|function mountStateImpl\|function updateWorkI
 
 `renderWithHooks` 负责进入组件，`mountStateImpl` 创建状态，`updateWorkInProgressHook` 在更新时找到对应的 Hook。三个函数连起来就是 Hooks 的主链路。
 
-![Hooks 的四层结构](../assets/源码与实验篇/ch-75/hook-list-layers-concept.svg)
+![Hooks 的四层结构](../assets/hook-list-layers-concept.svg)
 
 *图 75-1：调用顺序、Dispatcher、Hook 链表与更新队列共同决定状态归属。*
 

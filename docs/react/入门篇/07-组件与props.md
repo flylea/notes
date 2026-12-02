@@ -96,7 +96,7 @@ TaskCard.open = false;
 
 需要跨渲染保存的数据用 state，需要保存但不触发界面的值用 ref。组件函数本身不是数据容器。
 
-![同一个组件接收不同 props，显示不同任务](../assets/入门篇/ch-07/components-props-concept.svg)
+![同一个组件接收不同 props，显示不同任务](../assets/components-props-concept.svg)
 
 *图 7-1：同一个组件类型，被调用多次后形成多个独立的组件实例。*
 

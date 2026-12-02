@@ -143,7 +143,7 @@ pnpm dlx supabase migration list
 
 列表里本地有、远端没有的迁移就是尚未部署的部分。预览环境部署前先确认这条差异，避免前端已经使用新列，数据库还没有加。
 
-![Supabase 项目的四层配置](../assets/实战篇/ch-48/supabase-cloud-cli-concept.svg)
+![Supabase 项目的四层配置](../assets/supabase-cloud-cli-concept.svg)
 
 *图 48-1：云端项目、CLI、迁移目录和环境变量必须指向同一个 project ref。*
 

@@ -177,7 +177,7 @@ with check (
 
 不能让客户端自己决定 `author_id`。即使前端传了当前用户 id，策略仍然要再检查一次。数据库不信任请求体。
 
-![RLS 在请求链中的位置](../assets/实战篇/ch-53/rls-policies-concept.svg)
+![RLS 在请求链中的位置](../assets/rls-policies-concept.svg)
 
 *图 53-1：请求带 JWT 进入 PostgREST，策略通过私有 helper 查成员关系，未通过的行不可见。*
 

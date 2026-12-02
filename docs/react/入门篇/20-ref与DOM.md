@@ -130,7 +130,7 @@ useEffect(() => {
 
 读取尺寸后写 state 会再触发一次渲染。对频繁变化的尺寸，考虑 `ResizeObserver` 或测量库，不要在每次渲染里反复读取布局。
 
-![父组件通过 ref prop 把 DOM 节点交给子组件](../assets/入门篇/ch-20/refs-dom-concept.svg)
+![父组件通过 ref prop 把 DOM 节点交给子组件](../assets/refs-dom-concept.svg)
 
 *图 20-1：ref 从父组件传到宿主节点，提交后才能读写 current。*
 

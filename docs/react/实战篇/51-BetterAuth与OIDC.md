@@ -126,7 +126,7 @@ using (
 
 不要在策略里直接信任 JWT 里的 `role` 或 `org_id`。这些声明可能过期，用户被移出组织后，旧 token 在过期前仍然带着旧角色。成员表是当前事实，JWT 只提供身份。
 
-![第三方 OIDC 到 Supabase 的验签链](../assets/实战篇/ch-51/better-auth-oidc-concept.svg)
+![第三方 OIDC 到 Supabase 的验签链](../assets/better-auth-oidc-concept.svg)
 
 *图 51-1：Better Auth 签发 token，Supabase 按 issuer 与 JWKS 验签，RLS 读取 sub 判定成员关系。*
 

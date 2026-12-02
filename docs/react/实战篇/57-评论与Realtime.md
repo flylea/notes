@@ -143,7 +143,7 @@ Realtime 连接可能因为网络切换、休眠或服务端维护断开。订�
 
 界面可以显示“正在重新连接”，但不要阻塞已经加载的评论。旧评论仍然可读，新消息恢复后再合并。
 
-![一条评论从数据库到页面](../assets/实战篇/ch-57/comments-realtime-concept.svg)
+![一条评论从数据库到页面](../assets/comments-realtime-concept.svg)
 
 *图 57-1：写入评论后，Realtime 推送变更，客户端按 id 去重并合并到当前任务缓存。*
 

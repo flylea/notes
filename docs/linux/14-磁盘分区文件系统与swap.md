@@ -22,7 +22,7 @@ sudo blkid
 
 `blkid` 输出每个文件系统的 UUID 和类型。`/etc/fstab` 里用 UUID 而不是 `/dev/sda1`，因为设备名可能变，UUID 不会。
 
-![图 14-1 磁盘、分区、文件系统、挂载点四层](assets/ch14/ch14-disk-layers.svg)
+![图 14-1 磁盘、分区、文件系统、挂载点四层](assets/ch14-disk-layers.svg)
 
 图 14-1 一块盘从设备到目录要经过四层。结论：`df` 看的是文件系统，`lsblk` 看的是设备树，两者对不上时先查挂载。
 
@@ -101,7 +101,7 @@ findmnt /mnt/data
 
 `mount -a` 会按 fstab 重新挂载所有条目。写错时它会立刻报错，而不是等到重启失败进救援模式。
 
-![图 14-2 fstab 把设备 UUID 固定到挂载点](assets/ch14/ch14-fstab.svg)
+![图 14-2 fstab 把设备 UUID 固定到挂载点](assets/ch14-fstab.svg)
 
 图 14-2 `fstab` 用 UUID 把文件系统固定到挂载点。结论：设备名会变，UUID 不会；写完先 `mount -a` 验证。
 
@@ -125,7 +125,7 @@ sudo resize2fs /dev/data-vg/data-lv
 
 xfs 用 `xfs_growfs /mnt/data`，而且只能扩不能缩。
 
-![图 14-3 LVM 的 PV、VG、LV 三层](assets/ch14/ch14-lvm.svg)
+![图 14-3 LVM 的 PV、VG、LV 三层](assets/ch14-lvm.svg)
 
 图 14-3 LVM 在磁盘和文件系统之间加了一层卷管理。结论：扩容先扩 LV，再扩文件系统，两步都做才算完成。
 
@@ -158,7 +158,7 @@ free -h
 - `swappiness` 控制换出倾向，`sysctl vm.swappiness` 查看，数据库机器通常调低。
 - 用了 swap 不代表性能没问题。`vmstat 1` 里 `si`、`so` 持续大于 0，说明已经在频繁换页，先查内存泄漏。
 
-![图 14-4 swap 文件与内存页的交换](assets/ch14/ch14-swap.svg)
+![图 14-4 swap 文件与内存页的交换](assets/ch14-swap.svg)
 
 图 14-4 内存压力大时，内核把冷页换到 swap。结论：swap 是缓冲，不是扩容；持续换页说明内存真的不够。
 

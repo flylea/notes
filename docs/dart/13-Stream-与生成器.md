@@ -1,6 +1,6 @@
 # 13 Stream 与生成器
 
-> 前置：[12 异步基础](12-异步基础.md) ｜ 下一章：[14 异常处理](14-异常处理.md) ｜ 代码：`docs/dart/examples/ch13`
+> 前置：[12 异步基础](12-异步基础.md) ｜ 下一章：[14 异常处理](14-异常处理.md) ｜ 代码：`apps/dart_examples/ch13`
 
 ## Future 只给一个结果，Stream 给一串
 
@@ -8,7 +8,7 @@
 
 `Stream` 就是异步的序列。
 
-![Stream 的生命周期](assets/images/ch13-stream-lifecycle.png)
+![Stream 的生命周期](assets/ch13-stream-lifecycle.png)
 
 图 13-1 Stream 从创建到关闭（自绘）
 
@@ -1084,7 +1084,7 @@ void initState() {
 ## 检查点
 
 ```bash
-cd docs/dart/examples/ch13
+cd apps/dart_examples/ch13
 dart analyze
 dart run main.dart
 ```

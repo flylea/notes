@@ -24,7 +24,7 @@
 ## 如何使用本教程
 
 1. 全书 **4 部 / 21 章 / 264 节**。每章先读 `_chapter.md` 导读（这一章解决什么问题、验收清单），再按顺序读节。
-2. 所有代码以 ESM + strict TS 编写，示例项目在 `example/`，随项目章节逐步完善。
+2. 所有代码以 ESM + strict TS 编写，示例项目在 `apps/nest_example/`，随项目章节逐步完善。
 3. 每节文末给出上一节/下一节与本章目录；版本冲突时以最新 v12 文档为准。
 4. **篇幅由内容决定，不凑字数**：讲清一个问题即收尾，不做注水扩写；概念章至少一张图（Mermaid 优先），流程/架构类必须有图。
 
@@ -40,8 +40,8 @@
 
 | 项目 | 章节 | 位置 |
 | --- | --- | --- |
-| 会议室预订系统（主线） | ch12 | `example/`（Nest 12 + Prisma 8 后端） |
-| 会议室预订系统前端 | ch19 | `example/meeting-booking-web/`（Next.js 16 + shadcn，规划中） |
+| 会议室预订系统（主线） | ch12 | `apps/nest_example/`（Nest 12 + Prisma 8 后端） |
+| 会议室预订系统前端 | ch19 | `apps/nest_example/meeting-booking-web/`（Next.js 16 + shadcn，规划中） |
 | 电商系统 | ch13 | 章节内实现 |
 | 大众点评系统 | ch13 | 章节内实现 |
 | 聊天室 | ch14 | 章节内实现 |

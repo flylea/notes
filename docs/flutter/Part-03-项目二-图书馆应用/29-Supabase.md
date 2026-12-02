@@ -8,7 +8,7 @@ Supabase 提供 Postgres、认证、对象存储和实时订阅。对独立开�
 
 这一章建表、配权限、传文件、订阅变化。
 
-![图书馆的几张表](../assets/images/ch29-er.png)
+![图书馆的几张表](../assets/ch29-er.png)
 
 图 29-1 profiles、books、loans 三张表与 Storage 对象存储（自绘）
 
@@ -253,7 +253,7 @@ raise exception '库存不足' using errcode = 'P0001';
 
 ## 文件上传
 
-![封面上传的五个步骤](../assets/images/ch29-upload.png)
+![封面上传的五个步骤](../assets/ch29-upload.png)
 
 图 29-2 从选择到展示（自绘）
 
@@ -304,7 +304,7 @@ final signed = await supabase.storage
 
 ## 实时
 
-![实时只做通知](../assets/images/ch29-realtime.png)
+![实时只做通知](../assets/ch29-realtime.png)
 
 图 29-3 变更经过复制与过滤到达客户端（自绘）
 

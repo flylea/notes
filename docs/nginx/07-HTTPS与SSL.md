@@ -22,7 +22,7 @@ HTTP 明文传输，链路上的代理、Wi-Fi 和设备都能看到内容。TLS
 - **完整性**：内容被篡改会被发现。
 - **身份认证**：客户端确认证书确实属于目标域名。
 
-![图 7-1 TLS 握手与证书校验](assets/ch07/ch07-tls-handshake.svg)
+![图 7-1 TLS 握手与证书校验](assets/ch07-tls-handshake.svg)
 
 图 7-1 TLS 握手与证书校验。结论：浏览器先验证证书链和域名，再协商密钥；Nginx 负责出示证书并完成握手。
 
@@ -37,7 +37,7 @@ ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
 
 `fullchain.pem` 包含服务器证书和中间证书；`privkey.pem` 是私钥。只配服务器证书，部分客户端会报“证书链不完整”。
 
-![图 7-2 证书链的组成](assets/ch07/ch07-cert-chain.svg)
+![图 7-2 证书链的组成](assets/ch07-cert-chain.svg)
 
 图 7-2 证书链的组成。结论：浏览器信任根证书，服务器必须提供“站点证书 + 中间证书”，私钥只留在服务器。
 
@@ -83,7 +83,7 @@ sudo certbot renew --dry-run
 
 前提是域名 A/AAAA 记录已经指向这台机器，80 端口能从公网访问。没有域名时，可以用 `<公网IP>.sslip.io` 做练习，但它不适合长期生产。
 
-![图 7-3 证书签发与续期流程](assets/ch07/ch07-renew.svg)
+![图 7-3 证书签发与续期流程](assets/ch07-renew.svg)
 
 图 7-3 证书签发与续期流程。结论：HTTP-01 验证依赖 80 端口；续期要由 timer 自动完成，并定期用 dry-run 验证。
 

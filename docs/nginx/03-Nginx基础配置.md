@@ -41,7 +41,7 @@ http {
 }
 ```
 
-![图 3-1 Nginx 配置的层级](assets/ch03/ch03-config-tree.svg)
+![图 3-1 Nginx 配置的层级](assets/ch03-config-tree.svg)
 
 图 3-1 Nginx 配置的层级。结论：`http` 管全局 HTTP 行为，`server` 管一个监听地址和域名，`location` 管路径。
 
@@ -80,7 +80,7 @@ nginx -T -c /tmp/nginx-lab/conf/nginx.conf
 3. `location ~ regex` / `~* regex`：正则匹配，按出现顺序。
 4. `location /prefix/`：普通前缀，取最长匹配。
 
-![图 3-2 请求路径的匹配顺序](assets/ch03/ch03-request-match.svg)
+![图 3-2 请求路径的匹配顺序](assets/ch03-request-match.svg)
 
 图 3-2 请求路径的匹配顺序。结论：能用精确匹配和普通前缀解决时，不要用一堆正则；正则越多，排错越难。
 
@@ -136,7 +136,7 @@ try_files $uri $uri/ /index.html;
 
 ## 3.6 reload 到底做了什么
 
-![图 3-3 reload 时新旧 worker 的交替](assets/ch03/ch03-reload.svg)
+![图 3-3 reload 时新旧 worker 的交替](assets/ch03-reload.svg)
 
 图 3-3 reload 时新旧 worker 的交替。结论：reload 让新 worker 读取新配置，旧 worker 处理完现有连接后退出；它不是把进程杀死重来。
 

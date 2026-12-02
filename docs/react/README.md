@@ -30,17 +30,17 @@
 
 - [写作规则](WRITING-RULES.md)
 - [技术规范](STYLE-GUIDE.md)
-- [版本矩阵](_meta/VERSION-MATRIX.md)
-- [来源审计](_meta/sources.tsv)
-- [来源审计说明](_meta/source-audit.md)
-- [章节计划](_meta/chapters.tsv)
+- [版本矩阵](../../scripts/docs/react/VERSION-MATRIX.md)
+- [来源审计](../../scripts/docs/react/sources.tsv)
+- [来源审计说明](../../scripts/docs/react/source-audit.md)
+- [章节计划](../../scripts/docs/react/chapters.tsv)
 
 ## 验证
 
 ```bash
 pnpm install
-pnpm build:meta
-pnpm check
+pnpm docs:react:build
+pnpm docs:react:check
 pnpm typecheck
 pnpm build
 ```
