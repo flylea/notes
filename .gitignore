@@ -48,6 +48,9 @@ next-env.d.ts
 # agent instructions
 AGENTS.md
 
+# local documentation tooling
+scripts/
+
 # IDE
 .idea/
 *.swp
