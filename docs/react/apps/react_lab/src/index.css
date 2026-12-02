@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f0e6;
+  --color-paper-deep: #ebe2d2;
+  --color-ink: #1c1b18;
+  --color-ink-soft: #59544a;
+  --color-accent: #b45309;
+  --color-accent-soft: #f3d6b3;
+  --color-line: #d6cbb8;
+  --font-display: "Iowan Old Style", "Songti SC", "STSong", serif;
+}
+
+html {
+  color-scheme: light;
+  background: var(--color-paper);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--color-ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgb(255 255 255 / 65%), transparent 36rem),
+    var(--color-paper);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  color: var(--color-ink);
+  background: var(--color-accent-soft);
+}

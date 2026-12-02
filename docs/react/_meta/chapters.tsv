@@ -1,0 +1,91 @@
+volume	chapter	title	slug	file	artifact	question	tests	status
+foundations	01	什么是 React：简介、特点、起源与第一个实例	what-is-react	入门篇/01-什么是React.md	apps/react_lab/src/chapters/ch-01	React 是什么、为什么出现、能解决什么问题，现在有多少人在用	typecheck,build	verified
+foundations	02	准备开发环境：Node、pnpm、编辑器和浏览器	environment-setup	入门篇/02-准备开发环境.md	apps/react_lab	怎样把写 React 所需的 Node、pnpm、编辑器和浏览器准备好	typecheck,build	verified
+foundations	03	创建第一个 React 19 项目	first-react-project	入门篇/03-创建第一个React项目.md	apps/react_lab	怎样从空目录启动一个能修改、能构建的 React 19 项目	typecheck,build	verified
+foundations	04	项目结构：每个文件负责什么	project-structure	入门篇/04-项目结构.md	apps/react_lab	入口 HTML、main.tsx、App.tsx、样式和配置文件各自负责什么	typecheck,build	verified
+foundations	05	JSX 是什么：写法、特点和与 HTML 的区别	jsx-what-is	入门篇/05-JSX是什么.md	apps/react_lab/src/chapters/ch-05	为什么 React 把页面结构写进 JavaScript，JSX 又和 HTML 差在哪里	typecheck,build	verified
+foundations	06	从 JSX 到页面：元素树、虚拟 DOM、render 与 commit	jsx-render	入门篇/06-从JSX到页面.md	apps/react_lab/src/chapters/ch-06	一段 JSX 从源文件到浏览器页面，中间经过了哪些对象和步骤	typecheck,build	verified
+foundations	07	组件与 props：把页面拆成可复用的块	components-props	入门篇/07-组件与props.md	apps/react_lab/src/chapters/ch-07	怎样把重复的页面结构收成组件，再通过 props 传入不同数据	typecheck,build	verified
+foundations	08	children 与组合：组件怎样包住另一块界面	children-composition	入门篇/08-children与组合.md	apps/react_lab/src/chapters/ch-08	卡片、弹窗和布局组件怎样接收并使用嵌套在内部的界面	typecheck,build	verified
+foundations	09	条件渲染、列表与 key	conditional-lists-keys	入门篇/09-条件渲染列表与key.md	apps/react_lab/src/chapters/ch-09	怎样根据数据显示不同内容，并用稳定的 key 保住每一项自己的状态	typecheck,build	verified
+foundations	10	样式基础：className、Tailwind 4 与条件类名	styling-basics	入门篇/10-样式基础.md	apps/react_lab/src/chapters/ch-10	React 组件怎样加样式，动态状态又怎样变成不同的类名	typecheck,build	verified
+foundations	11	事件处理：点击、输入、传参与冒泡	event-handling	入门篇/11-事件处理.md	apps/react_lab/src/chapters/ch-11	按钮和输入框的事件怎样接到函数上，为什么不能直接调用处理函数	typecheck,build	verified
+foundations	12	组件事件：子组件怎样通知父组件	component-events	入门篇/12-组件事件.md	apps/react_lab/src/chapters/ch-12	子组件不能修改父组件的数据时，怎样把用户操作传回去	typecheck,build	verified
+foundations	13	state：让界面跟着数据变化	state-driven-ui	入门篇/13-state与界面更新.md	apps/react_lab/src/chapters/ch-13	普通变量为什么记不住点击结果，useState 又怎样让页面重新显示	typecheck,build	verified
+foundations	14	表单基础：受控、非受控与 FormData	forms-basics	入门篇/14-表单基础.md	apps/react_lab/src/chapters/ch-14	输入框的值应该由 React 保存，还是提交时再向 DOM 读取	typecheck,build	verified
+foundations	15	状态结构：提升、重置与不可变更新	state-structure	入门篇/15-状态结构.md	apps/react_lab/src/chapters/ch-15	多个组件要共享数据时放到哪里，对象和数组又该怎样更新	typecheck,build	verified
+foundations	16	复杂状态：useReducer 与状态机	usereducer-complex-state	入门篇/16-useReducer复杂状态.md	apps/react_lab/src/chapters/ch-16	状态变化开始互相牵制时，怎样把多个写入收成一组明确的动作	typecheck,build	verified
+foundations	17	纯渲染与 StrictMode：render 里为什么不能写副作用	pure-render-strictmode	入门篇/17-纯渲染与StrictMode.md	apps/react_lab/src/chapters/ch-17	为什么开发环境会执行两次组件函数，哪些代码不能放在渲染过程中	typecheck,build	verified
+foundations	18	Effect 基础：把 React 和外部世界连起来	effects-basics	入门篇/18-Effect基础.md	apps/react_lab/src/chapters/ch-18	什么时候真的需要 useEffect，哪些事情不该交给它	typecheck,build	verified
+foundations	19	Effect 清理、依赖与 useEffectEvent	effects-cleanup	入门篇/19-Effect清理与依赖.md	apps/react_lab/src/chapters/ch-19	订阅、计时器和连接为什么会泄漏，依赖数组又该怎样写	typecheck,build	verified
+foundations	20	ref 与 DOM：焦点、滚动和命令式操作	refs-dom	入门篇/20-ref与DOM.md	apps/react_lab/src/chapters/ch-20	什么时候必须拿到真实 DOM，ref 和 state 的区别是什么	typecheck,build	verified
+foundations	21	Hooks 规则与常用 Hooks 选择	hooks-overview	入门篇/21-Hooks规则.md	apps/react_lab/src/chapters/ch-21	Hooks 为什么只能在顶层调用，遇到问题时该先想到哪一个	typecheck,build	verified
+foundations	22	自定义 Hook：复用逻辑，不共享状态	custom-hooks	入门篇/22-自定义Hook.md	apps/react_lab/src/chapters/ch-22	怎样把重复的 state 和 Effect 逻辑抽出来，又不会让两个组件共用同一份数据	typecheck,build	verified
+foundations	23	组件分类与设计：页面、业务、UI 与有无状态	component-classification	入门篇/23-组件分类.md	apps/react_lab/src/chapters/ch-23	组件应该怎样命名和分层，什么该放进页面，什么该下沉到通用组件	typecheck,build	verified
+foundations	24	组件复用模式：组合、headless、render props 与 HOC	reuse-patterns-hoc	入门篇/24-组件复用模式.md	apps/react_lab/src/chapters/ch-24	除了抽组件和 Hook，还有哪些复用方式，旧项目里的 HOC 又该怎样读懂	typecheck,build	verified
+foundations	25	小项目：从零完成一张可交互任务板	mini-project-task-board	入门篇/25-任务板小项目.md	apps/react_lab/src/chapters/ch-25	把组件、props、事件、state、表单和列表串起来，做成一个完整的小应用	typecheck,build	verified
+engineering	26	TypeScript 组件类型：props、事件与公共 API	typescript-component-types	工程化篇/26-TypeScript组件类型.md	apps/react_collab/src/features	怎样给组件输入和输出加上清楚的类型，又不把内部实现暴露出去	typecheck,build	verified
+engineering	27	目录结构与功能切片	directory-feature-slices	工程化篇/27-目录结构与功能切片.md	apps/react_collab/src/features	项目变大后，按文件类型分层为什么会失控，功能切片怎样约束依赖方向	typecheck,build	verified
+engineering	28	React Router 8：路由表、嵌套路由与页面跳转	react-router-basics	工程化篇/28-ReactRouter路由.md	apps/react_collab/src/app/router.tsx	多页面应用怎样把 URL 映射到组件，又让公共布局只渲染一次	typecheck,build	verified
+engineering	29	路由数据：loader、错误页与导航状态	react-router-data	工程化篇/29-路由数据.md	apps/react_collab/src/app/router.tsx	页面数据应该在组件渲染前取，还是在 Effect 里取	typecheck,build	verified
+engineering	30	TanStack Query：服务端数据、缓存与失效	tanstack-query-basics	工程化篇/30-TanStackQuery.md	apps/react_collab/src/lib/query-client.ts	服务端数据为什么不该塞进全局状态，queryKey 又怎样决定缓存身份	typecheck,build	verified
+engineering	31	数据写入：Mutation、缓存更新与乐观更新	mutations-cache-optimistic	工程化篇/31-数据写入与乐观更新.md	apps/react_collab/src/features/tasks/mutations.ts	提交成功后该改哪份缓存，失败时又该怎样回滚界面	typecheck,build	verified
+engineering	32	表单进阶：Actions、useActionState 与 useFormStatus	actions-forms-advanced	工程化篇/32-表单Actions.md	apps/react_collab/src/features/tasks/task-form.tsx	异步提交为什么需要 Action，pending、错误和结果该放在哪里	typecheck,build	verified
+engineering	33	Suspense、lazy 与 Error Boundary	suspense-lazy-error-boundary	工程化篇/33-Suspense与错误边界.md	apps/react_collab/src/app	页面加载和渲染失败应该由哪一层接住	typecheck,build	verified
+engineering	34	Transition 与 Deferred：让慢更新不阻塞输入	transition-deferred	工程化篇/34-Transition与Deferred.md	apps/react_collab/src/features/search	搜索和筛选很慢时，怎样让输入框先响应，再显示新结果	typecheck,build	verified
+engineering	35	Context：跨层传值与重渲染边界	context-state-sharing	工程化篇/35-Context.md	apps/react_collab/src/app	深层组件需要主题或当前用户时，怎样避免一层层传 props	typecheck,build	verified
+engineering	36	Zustand：全局客户端状态与选择器	zustand-global-state	工程化篇/36-Zustand.md	apps/react_collab/src/stores/ui-store.ts	哪些数据应该放进全局 store，选择器为什么会影响重渲染	typecheck,build	verified
+engineering	37	性能：Profiler、memo、useMemo 与 React Compiler	performance-profiler-memo	工程化篇/37-性能优化.md	apps/react_collab	页面卡顿时先看什么，什么时候才需要手动缓存	typecheck,build	verified
+engineering	38	样式体系：Tailwind 4、设计令牌与组件变体	tailwind-style-system	工程化篇/38-样式体系.md	packages/react_ui/src/styles.css	多人协作时，怎样让颜色、间距和组件状态保持同一套规则	typecheck,build	verified
+engineering	39	可访问性：语义、焦点与键盘操作	accessibility	工程化篇/39-可访问性.md	packages/react_ui/src/components	只用鼠标能完成的界面，为什么键盘用户可能用不了	typecheck,build	verified
+engineering	40	组件库：公共 API、ref as prop 与文档	component-library	工程化篇/40-组件库.md	packages/react_ui	一个组件从项目内部走向多人复用时，需要补齐哪些边界	typecheck,build	verified
+engineering	41	SSR 与 hydration：服务端 HTML 怎样变得可交互	ssr-hydration	工程化篇/41-SSR与hydration.md	apps/react_collab	服务端先生成 HTML 后，浏览器里的 React 怎样接管它	typecheck,build	verified
+engineering	42	RSC 与 Server Functions：客户端和服务端边界	rsc-server-functions	工程化篇/42-RSC与ServerFunctions.md	apps/react_collab	哪些代码应该留在服务端，哪些组件必须送到浏览器	typecheck,build	verified
+engineering	43	Next.js 16 App Router 与 React 19.3	nextjs-app-router	工程化篇/43-NextjsAppRouter.md	apps/react_collab	Next.js 怎样组织服务端组件、路由、缓存和表单提交	typecheck,build	verified
+engineering	44	错误边界、错误上报与可观测性	error-observability	工程化篇/44-错误与可观测性.md	apps/react_collab/src/app	渲染、事件和请求错误分别该在哪里被接住，线上又怎样定位	typecheck,build	verified
+engineering	45	构建、代码分割与部署	build-deploy	工程化篇/45-构建与部署.md	apps/react_collab	开发环境能跑的 React 应用，怎样变成可发布、可缓存的静态资源	typecheck,build	verified
+collaboration	46	项目协作台：需求、角色与验收场景	collab-requirements	实战篇/46-协作台需求与验收.md	apps/react_collab/docs/requirements.md	一个多租户协作台先要固定哪些角色、数据和失败场景	typecheck	verified
+collaboration	47	路由树、状态边界与目录落地	routing-state-boundaries	实战篇/47-路由与状态边界.md	apps/react_collab/src/app	路由层级、URL 状态和 Query 缓存怎样对应业务边界	typecheck,build	verified
+collaboration	48	Supabase 云端项目、CLI 与环境变量	supabase-cloud-cli	实战篇/48-Supabase云端与CLI.md	supabase	本地 CLI、云端项目和前端环境变量怎样保持同一套迁移	typecheck	verified
+collaboration	49	Postgres schema、迁移与类型生成	postgres-schema-migrations	实战篇/49-Postgres迁移与类型.md	supabase/migrations	表、枚举、触发器和生成类型怎样随迁移一起演进	db	verified
+collaboration	50	Auth：Supabase 邮箱密码与 GitHub OAuth	supabase-auth	实战篇/50-Supabase认证.md	apps/react_collab/src/features/auth	邮箱确认、密码重置、OAuth 回调和会话刷新怎样串起来	typecheck,vitest	verified
+collaboration	51	Auth 变体：Better Auth OIDC 与 Supabase 第三方认证	better-auth-oidc	实战篇/51-BetterAuth与OIDC.md	apps/auth_lab	怎样让 Better Auth 签发的 JWT 通过 Supabase Custom OIDC 验签	typecheck,test	verified
+collaboration	52	组织、成员、邀请与角色	organizations-members-invites	实战篇/52-组织成员与邀请.md	apps/react_collab/src/features/organizations	多租户角色变更和邀请过期怎样在数据库里保证一致	typecheck,vitest,db	verified
+collaboration	53	RLS：策略、私有 helper 与越权测试	rls-policies	实战篇/53-RLS策略.md	supabase/migrations	RLS 策略怎样同时约束读、写和跨租户访问	db	planned
+collaboration	54	项目、项目成员与权限矩阵	projects-permissions	实战篇/54-项目权限矩阵.md	apps/react_collab/src/features/projects	组织角色和项目角色叠加后，一个按钮该不该出现	typecheck,vitest,db	planned
+collaboration	55	任务 CRUD、看板与筛选	tasks-crud-board	实战篇/55-任务看板与筛选.md	apps/react_collab/src/features/tasks	任务列表、看板列和 URL 筛选怎样共享同一份查询	typecheck,vitest,playwright	planned
+collaboration	56	拖拽排序、并发更新与冲突恢复	drag-sort-concurrency	实战篇/56-拖拽与并发冲突.md	apps/react_collab/src/features/tasks/move-task.ts	两个人同时拖动任务时，position 和 version 怎样防止覆盖	typecheck,vitest,db	planned
+collaboration	57	评论、Realtime 与订阅清理	comments-realtime	实战篇/57-评论与Realtime.md	apps/react_collab/src/features/comments	Realtime 消息为什么会重复，退订失败会留下什么	typecheck,vitest	planned
+collaboration	58	附件、私有 Storage 与签名 URL	storage-attachments	实战篇/58-附件与Storage.md	apps/react_collab/src/features/attachments	私有附件怎样上传、授权下载并阻止跨租户路径	typecheck,vitest,db	planned
+collaboration	59	Presence、typing 与 Broadcast	presence-typing-broadcast	实战篇/59-Presence与Broadcast.md	apps/react_collab/src/features/presence	在线状态和输入提示怎样做到可丢弃、可重连	typecheck,vitest	planned
+collaboration	60	通知、活动日志与未读数	notifications-activity	实战篇/60-通知与活动日志.md	apps/react_collab/src/features/notifications	活动日志为什么由数据库追加，未读数怎样避免全表扫描	typecheck,vitest,db	planned
+collaboration	61	搜索、keyset 分页与大数据列表	search-keyset-pagination	实战篇/61-搜索与keyset分页.md	apps/react_collab/src/features/search	模糊搜索和组合筛选怎样分页而不重复、不遗漏	typecheck,vitest,db	planned
+collaboration	62	性能、可访问性与国际化收口	performance-a11y-i18n	实战篇/62-性能无障碍与国际化.md	apps/react_collab	主项目怎样用真实指标定位性能和无障碍问题	typecheck,playwright	planned
+collaboration	63	批量操作、导出与长任务反馈	bulk-actions-export	实战篇/63-批量操作与导出.md	apps/react_collab/src/features/tasks/bulk-actions.ts	批量修改、导出和长时间任务怎样给出一致的结果与进度	typecheck	planned
+collaboration	64	邀请邮件、通知偏好与投递失败	email-preferences-delivery	实战篇/64-邀请邮件与通知偏好.md	apps/react_collab/src/features/notifications/email-preferences.ts	邀请和提醒邮件怎样可靠投递，失败后怎样重试而不重复	typecheck	planned
+collaboration	65	多标签页会话、离线与重连	multi-tab-offline-session	实战篇/65-多标签页与离线.md	apps/react_collab/src/features/auth/session-sync.ts	退出登录、断网和恢复连接时，多个标签页怎样保持一致	typecheck	planned
+collaboration	66	CI/CD、Vercel 与 Supabase 部署	cicd-vercel-supabase	实战篇/66-CICD与部署.md	apps/react_collab	迁移、类型生成、构建和预览部署怎样按安全顺序执行	typecheck,build	planned
+collaboration	67	监控、故障演练与发布复盘	monitoring-drills	实战篇/67-监控与故障演练.md	apps/react_collab	线上白屏、鉴权失败和 Realtime 断线怎样定位	typecheck,build	planned
+internals	68	React 仓库结构、版本标签与源码阅读方法	react-repo-source-reading	源码与实验篇/68-React源码阅读方法.md	packages/mini_react/docs/source-map.md	面对 7,222 个源文件，怎样从调用栈定位到真正的实现	typecheck	planned
+internals	69	JSX runtime、createElement 与 ReactElement	jsx-runtime-element	源码与实验篇/69-JSXruntime与元素.md	packages/mini_react/src/create-element.ts	jsx()、createElement() 和 ReactElement 之间是什么关系	vitest,typecheck	planned
+internals	70	Fiber：节点、树与双缓存	fiber-tree-double-buffer	源码与实验篇/70-Fiber与双缓存.md	packages/mini_react/src/fiber.ts	Fiber 节点保存了什么，current 和 workInProgress 为什么成对出现	vitest,typecheck	planned
+internals	71	beginWork、completeWork 与协调	beginwork-completework	源码与实验篇/71-beginWork与completeWork.md	packages/mini_react/src/reconcile.ts	一次渲染怎样从根节点走到叶子，再把结果拼回来	vitest,typecheck	planned
+internals	72	commit：副作用、DOM 与布局	commit-effects-dom	源码与实验篇/72-commit与DOM副作用.md	packages/mini_react/src/commit.ts	为什么 DOM 修改必须集中在 commit，布局读取为什么不能乱放	vitest,typecheck	planned
+internals	73	Scheduler：时间切片与任务队列	scheduler-time-slicing	源码与实验篇/73-Scheduler时间切片.md	packages/mini_react/src/scheduler.ts	浏览器什么时候让出主线程，过期任务为什么必须先执行	vitest,typecheck	planned
+internals	74	Lane、位运算与更新优先级	lanes-priorities	源码与实验篇/74-Lane与更新优先级.md	packages/mini_react/src/lane.ts	一个整数怎样同时表示批次、优先级和挂起状态	vitest,typecheck	planned
+internals	75	Hooks 内部：链表、Dispatcher 与队列	hooks-internals	源码与实验篇/75-Hooks内部.md	packages/mini_react/src/hooks.ts	useState 的值存在哪里，Hook 顺序为什么不能变	vitest,typecheck	planned
+internals	76	Context、ref 与 useSyncExternalStore 内部	context-ref-sync-external-store	源码与实验篇/76-Context与ref内部.md	packages/mini_react/src/context.ts	Context 的依赖传播、ref 的挂载时机和外部 store 的快照怎样对齐	vitest,typecheck	planned
+internals	77	Suspense、Offscreen 与 Activity 内部	suspense-offscreen-activity	源码与实验篇/77-Suspense与Offscreen.md	packages/mini_react/src/suspense.ts	挂起、隐藏和恢复界面时，树和 Effect 发生了什么	vitest,typecheck	planned
+internals	78	React 事件系统	event-system	源码与实验篇/78-React事件系统.md	packages/mini_react/src/events.ts	事件为什么挂在根容器，捕获和冒泡顺序怎样还原	vitest,typecheck	planned
+internals	79	Concurrent、Transition 与 Actions 内部	concurrent-transition-actions	源码与实验篇/79-Concurrent与Actions内部.md	packages/mini_react/src/transition.ts	startTransition、Action 队列和 Suspense 怎样协同	vitest,typecheck	planned
+internals	80	RSC、Flight、cache 与流式协议	rsc-flight-streaming	源码与实验篇/80-RSC与Flight协议.md	packages/mini_react/src/flight.ts	服务端组件树怎样序列化成可流式消费的载荷	vitest,typecheck	planned
+internals	81	Mini React 设计：最小机制	mini-react-design	源码与实验篇/81-MiniReact设计.md	packages/mini_react/src/index.ts	实现一个能解释 React 的 Mini 版本，最少需要哪些机制	vitest,typecheck	planned
+internals	82	Mini React：createElement、render 与 Fiber	mini-react-element-fiber	源码与实验篇/82-MiniReact元素与Fiber.md	packages/mini_react/src/render.ts	元素树怎样转成可调度的 Fiber 树	vitest,typecheck	planned
+internals	83	Mini React：reconcile、commit 与 key	mini-react-reconcile-commit	源码与实验篇/83-MiniReact协调与提交.md	packages/mini_react/src/reconcile.ts	Diff、删除和移动怎样在 commit 阶段落到 DOM	vitest,typecheck	planned
+internals	84	Mini React：Hooks 与更新队列	mini-react-hooks	源码与实验篇/84-MiniReactHooks.md	packages/mini_react/src/hooks.ts	怎样让 useState、useReducer 和 useEffect 在链表上正确排队	vitest,typecheck	planned
+internals	85	Mini React：Scheduler 与 concurrent	mini-react-scheduler	源码与实验篇/85-MiniReact调度.md	packages/mini_react/src/scheduler.ts	怎样用 MessageChannel 和 Lane 做一个可中断的更新循环	vitest,typecheck	planned
+internals	86	Mini React 与 React 19.3 对照	mini-react-vs-react19	源码与实验篇/86-MiniReact与React19对照.md	packages/mini_react/docs/parity.md	Mini 版本省略了哪些真实 React 必须处理的边界	vitest,typecheck	planned
+internals	87	Playground：编辑器、编译与沙箱	playground-editor-sandbox	源码与实验篇/87-Playground编辑器.md	apps/react_lab/src/playground	浏览器里编译 TSX、执行代码并隔离错误，最小闭环是什么	typecheck,vitest,build	planned
+internals	88	低代码编辑器：JSON、拖拽与属性面板	low-code-editor	源码与实验篇/88-低代码编辑器.md	apps/react_lab/src/low-code	组件 schema、画布和属性面板怎样保持单一数据源	typecheck,vitest	planned
+internals	89	React Flow 与 Web Audio	react-flow-web-audio	源码与实验篇/89-ReactFlow与WebAudio.md	apps/react_lab/src/flow-audio	节点图、连接校验和音频节点生命周期怎样对齐	typecheck,vitest	planned
+internals	90	Three.js 与 React Three Fiber	three-react	源码与实验篇/90-Threejs与ReactThreeFiber.md	apps/react_lab/src/three	声明式 3D 场景怎样处理资源释放和逐帧更新	typecheck,build	planned

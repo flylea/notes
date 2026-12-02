@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">在线状态与输入提示的生命周期</title>
+  <desc id="desc">Presence 随连接加入和离开，typing 只广播瞬时事件，断线后全部重建。</desc>
+  
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1b18" />
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1c1b18" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="#f5f0e6" />
+  <g opacity="0.34"><line x1="24" y1="0" x2="24" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="70" y1="0" x2="70" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="116" y1="0" x2="116" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="162" y1="0" x2="162" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="208" y1="0" x2="208" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="254" y1="0" x2="254" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="300" y1="0" x2="300" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="346" y1="0" x2="346" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="392" y1="0" x2="392" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="438" y1="0" x2="438" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="484" y1="0" x2="484" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="530" y1="0" x2="530" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="576" y1="0" x2="576" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="622" y1="0" x2="622" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="668" y1="0" x2="668" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="714" y1="0" x2="714" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="760" y1="0" x2="760" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="806" y1="0" x2="806" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="852" y1="0" x2="852" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="898" y1="0" x2="898" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="944" y1="0" x2="944" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="990" y1="0" x2="990" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1036" y1="0" x2="1036" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1082" y1="0" x2="1082" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1128" y1="0" x2="1128" y2="675" stroke="#d6cbb8" stroke-width="0.5" /><line x1="1174" y1="0" x2="1174" y2="675" stroke="#d6cbb8" stroke-width="0.5" /></g>
+  
+  <text x="64" y="70" fill="#1c1b18" font-size="34" font-weight="600" font-family="Iowan Old Style, Songti SC, serif">在线状态与输入提示的生命周期</text>
+  <text x="64" y="104" fill="#59544a" font-size="16" font-family="PingFang SC, Noto Sans CJK SC, sans-serif">Presence 随连接加入和离开，typing 只广播瞬时事件，断线后全部重建。</text>
+  <text x="64" y="131" fill="#b45309" font-size="12" font-weight="600" letter-spacing="2" font-family="ui-monospace, SFMono-Regular, monospace">CHAPTER 59</text>
+  <line x1="64" y1="149" x2="1136" y2="149" stroke="#d6cbb8" />
+
+  
+      <g filter="url(#shadow)">
+        <rect x="64" y="208" width="340" height="170" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="94" cy="242" r="17" fill="#b45309" />
+        <text x="94" y="248" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">1</text>
+        <text x="120" y="248" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="120" dy="0">建立频道</tspan></text>
+        <text x="86" y="297" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="86" dy="0">用户加入项目房间</tspan></text>
+      </g>
+    <line x1="407" y1="293" x2="425" y2="293" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" />
+      <g filter="url(#shadow)">
+        <rect x="430" y="208" width="340" height="170" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="460" cy="242" r="17" fill="#b45309" />
+        <text x="460" y="248" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">2</text>
+        <text x="486" y="248" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="486" dy="0">track</tspan></text>
+        <text x="452" y="297" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="452" dy="0">发布在线用户元数据</tspan></text>
+      </g>
+    <line x1="773" y1="293" x2="791" y2="293" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" />
+      <g filter="url(#shadow)">
+        <rect x="796" y="208" width="340" height="170" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="826" cy="242" r="17" fill="#b45309" />
+        <text x="826" y="248" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">3</text>
+        <text x="852" y="248" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="852" dy="0">广播输入</tspan></text>
+        <text x="818" y="297" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="818" dy="0">节流发送 typing 事件</tspan></text>
+      </g>
+    
+      <g filter="url(#shadow)">
+        <rect x="64" y="436" width="340" height="170" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="94" cy="470" r="17" fill="#b45309" />
+        <text x="94" y="476" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">4</text>
+        <text x="120" y="476" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="120" dy="0">同步状态</tspan></text>
+        <text x="86" y="525" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="86" dy="0">join、leave、sync 更新列表</tspan></text>
+      </g>
+    <line x1="407" y1="521" x2="425" y2="521" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" />
+      <g filter="url(#shadow)">
+        <rect x="430" y="436" width="340" height="170" rx="14" fill="#fffdf8" stroke="#d6cbb8" />
+        <circle cx="460" cy="470" r="17" fill="#b45309" />
+        <text x="460" y="476" fill="#f5f0e6" font-size="14" font-weight="700" text-anchor="middle" font-family="ui-monospace, monospace">5</text>
+        <text x="486" y="476" fill="#1c1b18" font-size="18" font-weight="600" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="486" dy="0">断线重连</tspan></text>
+        <text x="452" y="525" fill="#59544a" font-size="14" font-weight="400" text-anchor="start" font-family="PingFang SC, Noto Sans CJK SC, sans-serif"><tspan x="452" dy="0">重新 track 并清理旧状态</tspan></text>
+      </g>
+    <path d="M 966 378 L 966 396 L 234 396 L 234 434" fill="none" stroke="#1c1b18" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="4 4" />
+  
+  <line x1="64" y1="606" x2="1136" y2="606" stroke="#d6cbb8" />
+  <text x="64" y="634" fill="#59544a" font-size="14" font-family="PingFang SC, Noto Sans CJK SC, sans-serif">在线和输入提示是可丢弃状态，不要写入主数据库当作事实。</text>
+
+</svg>

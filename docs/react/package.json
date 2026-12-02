@@ -1,0 +1,33 @@
+{
+  "name": "react-notes",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=26.0.0",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "build:meta": "node _meta/build-structure.mjs && node _meta/build-sources.mjs && node _meta/build-coverage.mjs",
+    "build:figures": "node _meta/build-figures.mjs",
+    "check:sources": "node _meta/check-sources.mjs",
+    "check:chapters": "node _meta/check-chapters.mjs",
+    "check:writing": "node _meta/check-writing.mjs",
+    "check:figures": "node _meta/check-figures.mjs",
+    "check:links": "node _meta/check-links.mjs",
+    "check:policy": "node _meta/check-policy.mjs",
+    "check": "pnpm check:sources && pnpm check:chapters && pnpm check:writing && pnpm check:figures && pnpm check:links && pnpm check:policy",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "typescript-eslint": "8.74.0"
+  }
+}
