@@ -1,0 +1,5 @@
+名称	URL	用途	核实日期	备注
+PostgreSQL 版本策略	https://www.postgresql.org/support/versioning/	版本基线与 EOL	2026-12-03	19.x 为当前主版本
+PostgreSQL 19 文档首页	https://www.postgresql.org/docs/19/	全部章节	2026-12-03	以官方 19 文档为准
+PostgreSQL 19 备份	https://www.postgresql.org/docs/19/backup.html	pg_dump/PITR	2026-12-03	第 08 章
+PostgreSQL 19 复制	https://www.postgresql.org/docs/19/warm-standby.html	流复制	2026-12-03	第 09 章

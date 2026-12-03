@@ -1,6 +1,6 @@
 # 第 18 章 可观测性
 
-> 第 4 部 · 7 节 · 约 8.5 学时 · 已写 0 节
+> 第 4 部 · 7 节 · 约 8.5 学时 · 已写 6 节
 
 ## 这一章解决什么问题
 
@@ -33,12 +33,12 @@ flowchart TD
 
 ## 节清单
 
-- ⬜ 18.01 OpenTelemetry与observability-SDK（待写）
-- ⬜ 18.02 分布式追踪（待写）
-- ⬜ 18.03 指标与告警（待写）
-- ⬜ 18.04 结构化日志与日志聚合（待写）
-- ⬜ 18.05 错误监控与APM接入（待写）
-- ⬜ 18.06 生产规则SLO与Dashboard（待写）
+- ✅ [18.01 OpenTelemetry与observability-SDK](01-OpenTelemetry与observability-SDK.md)
+- ✅ [18.02 分布式追踪](02-分布式追踪.md)
+- ✅ [18.03 指标与告警](03-指标与告警.md)
+- ✅ [18.04 结构化日志与日志聚合](04-结构化日志与日志聚合.md)
+- ✅ [18.05 错误监控与APM接入](05-错误监控与APM接入.md)
+- ✅ [18.06 生产规则SLO与Dashboard](06-生产规则SLO与Dashboard.md)
 - ⬜ 18.07 CICD从GitHubActions到发布（待写）
 
 ---

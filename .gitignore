@@ -55,3 +55,4 @@ scripts/
 .idea/
 *.swp
 *.swo
+apps/sql_lab/data.sqlite

@@ -50,7 +50,7 @@ upload(@UploadedFile() file: Express.Multer.File) {
 
 ## 两行装饰器背后是一个拦截器
 
-这层壳由 `@nestjs/platform-express` 提供。
+这层壳由 HTTP 适配器对应的平台包提供：Express 用 `@nestjs/platform-express`，NodeAdapter 用 `@nestjs/platform-node`。两者导出的 `FileInterceptor`、`MulterModule` 用法一致。
 它本身不解析 multipart（第 4 章（04.01）讲的那种分箱打包），只把 multer 中间件包进 Interceptor：壳里调 `multer.single(fieldName)`，解析完把结果挂到请求上，再让 `@UploadedFile()` 取出来。
 
 所以第 4 章（04.01）讲的 boundary、limits、storage 全部作数，Nest 只是换了挂载位置。
@@ -64,7 +64,7 @@ upload(@UploadedFile() file: Express.Multer.File) {
 - `FileFieldsInterceptor([{ name, maxCount }], options?)` → `.fields()`，不同字段各收各的。
 - `AnyFilesInterceptor(options?)` → `.any()`，不限字段名。
 
-它们都来自 `@nestjs/platform-express`；而 `@UploadedFile()`、`@UploadedFiles()`、`ParseFilePipe` 来自 `@nestjs/common`。
+它们都来自对应的平台包（`@nestjs/platform-express` 或 `@nestjs/platform-node`）；而 `@UploadedFile()`、`@UploadedFiles()`、`ParseFilePipe` 来自 `@nestjs/common`。
 如果你用 Fastify 适配器，这一组要换成 `@nestjs/platform-fastify` 的版本（底层是 `@fastify/multipart`），连 `Express.Multer.File` 这个类型都不存在。
 
 ## 内存还是磁盘，决定了 Pipe 能看见什么
@@ -128,7 +128,7 @@ Nest 默认用 `memoryStorage`。
 // src/upload/upload.module.ts
 import { Module, UnsupportedMediaTypeException } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { MulterModule } from '@nestjs/platform-express';
+import { MulterModule } from '@nestjs/platform-node';
 import { diskStorage } from 'multer';
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';

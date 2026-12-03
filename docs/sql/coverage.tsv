@@ -1,0 +1,98 @@
+来源	章节	标题	URL	决策	落点	备注
+W3Schools	sql-home	SQL Tutorial	https://www.w3schools.com/sql/	不写	—	目录页
+W3Schools	sql-intro	SQL Introduction	https://www.w3schools.com/sql/sql_intro.asp	精讲	01	SQL、RDBMS 与数据库产品
+W3Schools	sql-syntax	SQL Syntax	https://www.w3schools.com/sql/sql_syntax.asp	精讲	02	关键字、字符串、注释
+W3Schools	sql-select	SQL SELECT	https://www.w3schools.com/sql/sql_select.asp	精讲	02（深入 05）	
+W3Schools	sql-where	SQL WHERE	https://www.w3schools.com/sql/sql_where.asp	精讲	02（深入 05）	
+W3Schools	sql-orderby	SQL ORDER BY	https://www.w3schools.com/sql/sql_orderby.asp	精讲	02（深入 06）	
+W3Schools	sql-distinct	SQL DISTINCT	https://www.w3schools.com/sql/sql_distinct.asp	精讲	02（深入 06）	
+W3Schools	sql-insert	SQL INSERT INTO	https://www.w3schools.com/sql/sql_insert.asp	精讲	02（深入 11）	
+W3Schools	sql-update	SQL UPDATE	https://www.w3schools.com/sql/sql_update.asp	精讲	02（深入 11）	
+W3Schools	sql-delete	SQL DELETE	https://www.w3schools.com/sql/sql_delete.asp	精讲	02（深入 11）	
+W3Schools	sql-create-table	SQL CREATE TABLE	https://www.w3schools.com/sql/sql_create_table.asp	精讲	02（深入 04）	
+菜鸟教程	sql-tutorial	SQL	https://www.runoob.com/sql/sql-tutorial.html	不写	—	索引页或测验
+菜鸟教程	sql-intro	SQL 简介	https://www.runoob.com/sql/sql-intro.html	精讲	01	
+菜鸟教程	sql-syntax	SQL 语法	https://www.runoob.com/sql/sql-syntax.html	精讲	02	
+菜鸟教程	sql-select	SQL SELECT	https://www.runoob.com/sql/sql-select.html	精讲	02（深入 05）	
+菜鸟教程	sql-distinct	SQL SELECT DISTINCT	https://www.runoob.com/sql/sql-distinct.html	精讲	02（深入 06）	
+菜鸟教程	sql-where	SQL WHERE	https://www.runoob.com/sql/sql-where.html	精讲	02（深入 05）	
+菜鸟教程	sql-and-or	SQL AND & OR	https://www.runoob.com/sql/sql-and-or.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-orderby	SQL ORDER BY	https://www.runoob.com/sql/sql-orderby.html	精讲	02（深入 06）	
+菜鸟教程	sql-insert	SQL INSERT INTO	https://www.runoob.com/sql/sql-insert.html	精讲	02（深入 11）	
+菜鸟教程	sql-update	SQL UPDATE	https://www.runoob.com/sql/sql-update.html	精讲	02（深入 11）	
+菜鸟教程	sql-delete	SQL DELETE	https://www.runoob.com/sql/sql-delete.html	精讲	02（深入 11）	
+菜鸟教程	sql-top	SQL SELECT TOP	https://www.runoob.com/sql/sql-top.html	带过	附录 C	SQL Server 语法，MySQL 用 LIMIT
+菜鸟教程	sql-like	SQL LIKE	https://www.runoob.com/sql/sql-like.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-wildcards	SQL 通配符	https://www.runoob.com/sql/sql-wildcards.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-in	SQL IN	https://www.runoob.com/sql/sql-in.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-between	SQL BETWEEN	https://www.runoob.com/sql/sql-between.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-alias	SQL 别名	https://www.runoob.com/sql/sql-alias.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-join	SQL 连接(JOIN)	https://www.runoob.com/sql/sql-join.html	精讲	07	
+菜鸟教程	sql-join-inner	SQL INNER JOIN	https://www.runoob.com/sql/sql-join-inner.html	精讲	07	
+菜鸟教程	sql-join-left	SQL LEFT JOIN	https://www.runoob.com/sql/sql-join-left.html	精讲	07	
+菜鸟教程	sql-join-right	SQL RIGHT JOIN	https://www.runoob.com/sql/sql-join-right.html	精讲	07	
+菜鸟教程	sql-join-full	SQL FULL JOIN	https://www.runoob.com/sql/sql-join-full.html	精讲	07	MySQL 不支持 FULL JOIN，书中标为方言差异
+菜鸟教程	sql-union	SQL UNION	https://www.runoob.com/sql/sql-union.html	带过	07	放到附录 C 速查
+菜鸟教程	sql-select-into	SQL SELECT INTO	https://www.runoob.com/sql/sql-select-into.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-insert-into-select	SQL INSERT INTO SELECT	https://www.runoob.com/sql/sql-insert-into-select.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-create-db	SQL CREATE DATABASE	https://www.runoob.com/sql/sql-create-db.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-create-table	SQL CREATE TABLE	https://www.runoob.com/sql/sql-create-table.html	精讲	02（深入 04）	
+菜鸟教程	sql-constraints	SQL 约束	https://www.runoob.com/sql/sql-constraints.html	精讲	04	
+菜鸟教程	sql-notnull	SQL NOT NULL	https://www.runoob.com/sql/sql-notnull.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-unique	SQL UNIQUE	https://www.runoob.com/sql/sql-unique.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-primarykey	SQL PRIMARY KEY	https://www.runoob.com/sql/sql-primarykey.html	精讲	01	
+菜鸟教程	sql-foreignkey	SQL FOREIGN KEY	https://www.runoob.com/sql/sql-foreignkey.html	精讲	01（深入 13）	
+菜鸟教程	sql-check	SQL CHECK	https://www.runoob.com/sql/sql-check.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-default	SQL DEFAULT	https://www.runoob.com/sql/sql-default.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-create-index	SQL CREATE INDEX	https://www.runoob.com/sql/sql-create-index.html	精讲	12	放到附录 C 速查
+菜鸟教程	sql-drop	SQL DROP	https://www.runoob.com/sql/sql-drop.html	带过	04	放到附录 C 速查
+菜鸟教程	sql-alter	SQL ALTER	https://www.runoob.com/sql/sql-alter.html	带过	04	放到附录 C 速查
+菜鸟教程	sql-autoincrement	SQL Auto Increment	https://www.runoob.com/sql/sql-autoincrement.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-view	SQL 视图	https://www.runoob.com/sql/sql-view.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-dates	SQL 日期	https://www.runoob.com/sql/sql-dates.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-null-values	SQL NULL 值	https://www.runoob.com/sql/sql-null-values.html	精讲	06	
+菜鸟教程	sql-isnull	SQL NULL 函数	https://www.runoob.com/sql/sql-isnull.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-datatypes-general	SQL 通用数据类型	https://www.runoob.com/sql/sql-datatypes-general.html	精讲	04	
+菜鸟教程	sql-datatypes	SQL DB 数据类型	https://www.runoob.com/sql/sql-datatypes.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-function	SQL 函数	https://www.runoob.com/sql/sql-function.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-avg	SQL AVG()	https://www.runoob.com/sql/sql-func-avg.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-count	SQL COUNT()	https://www.runoob.com/sql/sql-func-count.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-first	SQL FIRST()	https://www.runoob.com/sql/sql-func-first.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-last	SQL LAST()	https://www.runoob.com/sql/sql-func-last.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-max	SQL MAX()	https://www.runoob.com/sql/sql-func-max.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-min	SQL MIN()	https://www.runoob.com/sql/sql-func-min.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-sum	SQL SUM()	https://www.runoob.com/sql/sql-func-sum.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-groupby	SQL GROUP BY	https://www.runoob.com/sql/sql-groupby.html	精讲	08	
+菜鸟教程	sql-having	SQL HAVING	https://www.runoob.com/sql/sql-having.html	精讲	08	
+菜鸟教程	sql-exists	SQL EXISTS	https://www.runoob.com/sql/sql-exists.html	精讲	09	放到附录 C 速查
+菜鸟教程	sql-func-ucase	SQL UCASE()	https://www.runoob.com/sql/sql-func-ucase.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-lcase	SQL LCASE()	https://www.runoob.com/sql/sql-func-lcase.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-mid	SQL MID()	https://www.runoob.com/sql/sql-func-mid.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-len	SQL LEN()	https://www.runoob.com/sql/sql-func-len.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-round	SQL ROUND()	https://www.runoob.com/sql/sql-func-round.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-now	SQL NOW()	https://www.runoob.com/sql/sql-func-now.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-func-format	SQL FORMAT()	https://www.runoob.com/sql/sql-func-format.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-quickref	SQL 快速参考	https://www.runoob.com/sql/sql-quickref.html	带过	附录 C	速查，不单独成节
+菜鸟教程	sql-injection	SQL 注入	https://www.runoob.com/sql/sql-injection.html	带过	附录 C	只讲原理与参数化查询，实验放 mysql/11
+菜鸟教程	sql-quiz2	SQL 测验	https://www.runoob.com/sql/sql-quiz2.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-hosting	SQL 主机	https://www.runoob.com/sql/sql-hosting.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sql-summary	SQL 总结	https://www.runoob.com/sql/sql-summary.html	不写	—	索引页或测验
+菜鸟教程	mysql-tutorial	MySQL 教程	https://www.runoob.com/mysql/mysql-tutorial.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	postgresql-tutorial	PostgreSQL 教程	https://www.runoob.com/postgresql/postgresql-tutorial.html	带过	附录 C	放到附录 C 速查
+菜鸟教程	sqlite-tutorial	SQLite 教程	https://www.runoob.com/sqlite/sqlite-tutorial.html	带过	附录 C	放到附录 C 速查
+postgresql-19	tutorial	PostgreSQL 19 Tutorial	https://www.postgresql.org/docs/19/tutorial.html	精讲	03	官方入门路径
+postgresql-19	tutorial-concepts	Concepts	https://www.postgresql.org/docs/19/tutorial-concepts.html	精讲	01	表、行、列的定义
+postgresql-19	tutorial-createdb	Creating a Database	https://www.postgresql.org/docs/19/tutorial-createdb.html	带过	03	安装与建库
+postgresql-19	tutorial-table	Creating a New Table	https://www.postgresql.org/docs/19/tutorial-table.html	精讲	04	建表与类型
+postgresql-19	tutorial-populate	Populating a Table	https://www.postgresql.org/docs/19/tutorial-populate.html	带过	04	INSERT
+postgresql-19	tutorial-select	Querying a Table	https://www.postgresql.org/docs/19/tutorial-select.html	精讲	05	SELECT/WHERE
+postgresql-19	tutorial-join	Joins Between Tables	https://www.postgresql.org/docs/19/tutorial-join.html	精讲	07	JOIN
+postgresql-19	tutorial-agg	Aggregate Functions	https://www.postgresql.org/docs/19/tutorial-agg.html	精讲	08	聚合
+mysql-9.7	tutorial	Tutorial	https://dev.mysql.com/doc/refman/9.7/en/tutorial.html	精讲	03	与 SQLite 对照
+mysql-9.7	data-types	Data Types	https://dev.mysql.com/doc/refman/9.7/en/data-types.html	精讲	04	类型差异
+mysql-9.7	sql-statements	SQL Statements	https://dev.mysql.com/doc/refman/9.7/en/sql-statements.html	带过	附录 C	语法速查
+mysql-9.7	functions	Functions and Operators	https://dev.mysql.com/doc/refman/9.7/en/functions.html	带过	附录 C	函数差异
+GitHub	Learn-SQL	WebDevSimplified/Learn-SQL：12 道练习 + 官方解答	https://github.com/WebDevSimplified/Learn-SQL	带过	17	借鉴练习组织方式，commit 5d15ce0
+SQLite	windowfunctions	Window Functions	https://www.sqlite.org/windowfunctions.html	精讲	10	窗口函数与帧
+MySQL 9.7	window-functions	Window Functions	https://dev.mysql.com/doc/refman/9.7/en/window-functions.html	精讲	10	窗口函数与版本差异
+PostgreSQL 19	window-functions	Window Functions	https://www.postgresql.org/docs/19/functions-window.html	精讲	10	窗口函数语义

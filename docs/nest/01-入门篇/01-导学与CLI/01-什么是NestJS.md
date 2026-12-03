@@ -137,9 +137,9 @@ const app = await NestFactory.create<NestFastifyApplication>(
 await app.listen(3000);
 ```
 
-从 v12.3 起，官方还推荐第三种选择：直接跑在 Node 自带的 `node:http` 上，也就是 `NodeAdapter`。官方基准测试里，它比纯 Fastify 少约 3% 的每秒请求数，比纯 Express 多约 50%。这个差距只说明框架本身没有明显拖慢吞吐，业务代码的性能仍然取决于查询、序列化和外部服务。
+从 v12.3 起，官方给出的首选是第三种：直接跑在 Node 自带的 `node:http` 上，也就是 `NodeAdapter`（`@nestjs/platform-node`）。官方性能文档的基准里，它是三个适配器中最快的：比 `ExpressAdapter` 多约 50% 的每秒请求数，比 `FastifyAdapter` 多约 5%，并计划在 v13 成为默认。
 
-新项目想少一层依赖，又需要 Express 风格的 `req.get()`、`res.json()` 助手时，可以选它。已有的 Express 中间件大多能继续用。边界在私有行为：依赖 Express 内部实现的中间件，接入前要先跑一遍。
+新项目想少一层依赖，又需要 Express 风格的 `req.get()`、`res.json()` 助手时，可以选它。只依赖 `(req, res, next)` 的中间件通常能继续用；依赖 Express 私有 API 的，接入前要在 NodeAdapter 上逐个验证。
 
 ## Nest 补的是架构
 

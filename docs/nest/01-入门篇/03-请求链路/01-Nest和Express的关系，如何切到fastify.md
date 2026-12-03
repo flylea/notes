@@ -27,11 +27,11 @@
 
 | 适配器 | 包 | 底层 |
 | --- | --- | --- |
-| `ExpressAdapter` | `@nestjs/platform-express` | Express 5，默认 |
+| `ExpressAdapter` | `@nestjs/platform-express` | Express 5，v12 默认 |
 | `FastifyAdapter` | `@nestjs/platform-fastify` | Fastify 5 |
-| `NodeAdapter` | `@nestjs/platform-node` | `node:http`，v12.3 起推荐 |
+| `NodeAdapter` | `@nestjs/platform-node` | `node:http`，v12.3 起推荐，v13 默认 |
 
-不传适配器时 Nest 会去找 `@nestjs/platform-express`。找不到就启动失败，这就是“卸了 Express 却忘了传 `new FastifyAdapter()`”那条报错的来源。
+v12 不传适配器时，Nest 会去找 `@nestjs/platform-express`，找不到就启动失败，这就是“卸了 Express 却忘了传 `new FastifyAdapter()`”那条报错的来源。v13 起默认改成 `NodeAdapter`，这条默认规则会随之变化。
 
 ![图 03.01-1 请求从 node:http 经适配器进入 Nest 管线](../../assets/0301-1-adapter-layers.svg)
 

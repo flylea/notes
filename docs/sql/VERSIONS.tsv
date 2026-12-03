@@ -1,0 +1,6 @@
+组件	版本	来源	查证日期	影响章节	复核方式
+Node	26.14.0	本机 node -v	2026-12-03	全部	升级后重跑 pnpm all
+SQLite	随 node:sqlite 内置	https://nodejs.org/api/sqlite.html	2026-12-03	全部	打印 sqlite_version()
+MySQL	9.7	https://dev.mysql.com/doc/refman/9.7/en/	2026-12-03	03、附录 C	对照官方手册
+PostgreSQL	19	https://www.postgresql.org/docs/19/	2026-12-03	附录 C	对照官方手册
+DB-Engines 排名	2026 年 12 月	https://db-engines.com/en/ranking	2026-12-03	01	每月复核

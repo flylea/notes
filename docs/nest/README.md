@@ -10,8 +10,9 @@
 | --- | --- | --- |
 | NestJS | 12.6.x | 官方文档 v12（2026-11-20 快照）；ESM 为 CLI 默认 |
 | Node.js | 22 / 24 / 26 LTS | 当前 LTS 为 26（Lithium）；运行需 v20.19+，CLI 生成器需 v22.22.3+/v24.15+/v26+ |
+| HTTP 适配器 | **`NodeAdapter`（`@nestjs/platform-node`）** | v12.3 起官方推荐，三个适配器中吞吐最高；v13 成为默认。Express 仅用于迁移对照 |
 | TypeScript | 6.0.x | 脚手架默认 strict；**暂不升 7.0**（`@nestjs/graphql` peer 仅 ^5.5 || ^6） |
-| 数据库 | **PostgreSQL 17** | 主库统一用 PostgreSQL |
+| 数据库 | **PostgreSQL 17（示例工程）** | 示例工程与 Compose 固定 17 保证可复现 |
 | ORM | **Prisma 8**（RC） | `prisma@8.0.0-rc.34` + `@prisma/orm-postgres@8.0.0-rc.24`，版本必须配对；8.0 仍未 GA；另含 TypeORM / Drizzle / MikroORM / MongoDB 对照章节 |
 | 缓存/队列 | Redis 8、RabbitMQ 4、Kafka 4、RocketMQ | 含选型对比 |
 | 实时 | WebSocket（ws 8 / socket.io 4）、SSE | Nest 12 网关支持请求作用域与断连原因 |
@@ -353,13 +354,13 @@
   - ⬜ 17.07 熔断超时限流与降级（待写）
   - ⬜ 17.08 健康检查与优雅停机（待写）
 
-- ⬜ **[第 18 章 可观测性](04-进阶篇/18-可观测性/README.md)**（0/7 节 · 约 8.5 学时）
-  - ⬜ 18.01 OpenTelemetry与observability-SDK（待写）
-  - ⬜ 18.02 分布式追踪（待写）
-  - ⬜ 18.03 指标与告警（待写）
-  - ⬜ 18.04 结构化日志与日志聚合（待写）
-  - ⬜ 18.05 错误监控与APM接入（待写）
-  - ⬜ 18.06 生产规则SLO与Dashboard（待写）
+- ✅ **[第 18 章 可观测性](04-进阶篇/18-可观测性/README.md)**（6/7 节 · 约 8.5 学时）
+  - ✅ [18.01 OpenTelemetry与observability-SDK](04-进阶篇/18-可观测性/01-OpenTelemetry与observability-SDK.md)
+  - ✅ [18.02 分布式追踪](04-进阶篇/18-可观测性/02-分布式追踪.md)
+  - ✅ [18.03 指标与告警](04-进阶篇/18-可观测性/03-指标与告警.md)
+  - ✅ [18.04 结构化日志与日志聚合](04-进阶篇/18-可观测性/04-结构化日志与日志聚合.md)
+  - ✅ [18.05 错误监控与APM接入](04-进阶篇/18-可观测性/05-错误监控与APM接入.md)
+  - ✅ [18.06 生产规则SLO与Dashboard](04-进阶篇/18-可观测性/06-生产规则SLO与Dashboard.md)
   - ⬜ 18.07 CICD从GitHubActions到发布（待写）
 
 - ⬜ **[第 19 章 HTTP、任务、事件与全栈交付](05-原理与求职篇/19-HTTP与全栈交付/README.md)**（0/17 节 · 约 20.5 学时）

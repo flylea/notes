@@ -4,7 +4,7 @@
 
 问题不在代码，在「交付物」：你交的是**源码**，运行它的环境还留在你机器上。Dockerfile 要交的是**源码 + 运行环境 + 启动方式**，三样写进一份可以重复执行的文本（[Dockerfile reference](https://docs.docker.com/reference/dockerfile/) 是完整指令表）。`docker build` 出来的镜像在谁的机器上都一样——镜像和容器的关系，第 5 章（05.01）第一次讲过：镜像是模具，容器是照着模具做出来的那一份。
 
-这一章从一个不依赖任何第三方库的小服务开始，写完第一份 Dockerfile。本机没有 Docker，所以 `docker build`/`docker run` 的输出都标了「示例输出，未实测」；前半段在宿主机上跑服务的输出是真跑过的。
+这一章从一个不依赖任何第三方库的小服务开始，写完第一份 Dockerfile。宿主机部分已经在 `apps/docker_first` 里跑过，HTTP 响应和退出日志标为【实测】；本机没有 Docker，构建与容器相关结果统一标为【预期输出】，你可以按项目里的文件复现。
 
 ## 先写服务，先在宿主机跑通
 
@@ -86,15 +86,11 @@ kill -TERM $(lsof -ti:3100)
 
 跳过这一步，容器起不来时你分不清是代码问题、镜像问题还是端口问题。
 
+本章的练习项目放在 `apps/docker_first`，`package.json` 里只留一个 `start` 脚本，目的是让构建过程尽量短。你可以在仓库根目录执行 `cd apps/docker_first`，再用上面的命令启动它。服务故意只实现 `/health` 和默认 404，这样后面排查端口、信号和文件复制时，不会被业务代码干扰。真实项目里还要处理日志、配置和优雅关闭，这里先只保留最小闭环：能启动、能访问、能收到退出信号。
+
 ## 第一份 Dockerfile
 
-先分清三个词，它们后面会一直出现。
-
-**基础镜像**（`FROM`）是起点，像买现成的毛坯房：里面已经有一套能跑 Node 的完整用户空间，你只是在它上面添家具。没有它，你得从空内核开始装系统，那就不是写 Dockerfile 了。
-
-**层**（layer）是每条指令的产出，像千层饼，一层压一层。Docker 会缓存没变化的层，所以指令顺序直接决定一次构建是几秒还是几分钟。它和「镜像」的区别是：镜像是整块饼，层是做饼时留下的每一层。
-
-**构建上下文**（`docker build` 最后那个 `.`）是你送进车间的材料目录，`COPY` 只能从里面取文件。它决定要传多少数据，也决定会不会把 `.env`、`.git` 打进镜像。
+先分清三个词，它们后面会一直出现。基础镜像（`FROM`）是起点，像买现成的毛坯房：里面已经有一套能跑 Node 的完整用户空间，你只是在它上面添家具。没有它，你得从空内核开始装系统，那就不是写 Dockerfile 了。层（layer）是每条指令的产出，像千层饼，一层压一层。Docker 会缓存没变化的层，所以指令顺序直接决定一次构建是几秒还是几分钟。它和「镜像」的区别是：镜像是整块饼，层是做饼时留下的每一层。构建上下文（`docker build` 最后那个 `.`）是你送进车间的材料目录，`COPY` 只能从里面取文件。它决定要传多少数据，也决定会不会把 `.env`、`.git` 打进镜像。
 
 还有两个阶段别混：`docker build` 只产出镜像，`docker run` 才把镜像跑成容器。Dockerfile 不管镜像推到哪、也不管多机编排，那是第 5 章（05.03、05.06）和后面部署章的事。
 
@@ -132,35 +128,20 @@ CMD ["node", "server.js"]
 - `USER node`：切到基础镜像自带的非 root 用户（UID 1000）。容器被攻破时，攻击者拿到的不是 root。
 - `ENTRYPOINT` 固定入口，`CMD` 默认参数。都用 exec 数组形式，进程才能直接收到信号。
 
-构建、运行：
+构建、运行。下面两条命令先给出入口，成功结果用文字说明，避免把没有执行过的终端画面伪造成截图：
 
 ```bash
 docker build -t docker-first:0.1.0 .
 ```
 
-```text
-[+] Building 12.4s (9/9) FINISHED
- => [1/5] FROM docker.io/library/node:24-alpine
- => [2/5] RUN apk add --no-cache tini
- => [3/5] WORKDIR /app
- => [4/5] COPY --chown=node:node package.json ./
- => [5/5] COPY --chown=node:node server.js ./
- => exporting to image
- => => naming to docker.io/library/docker-first:0.1.0
-```
-
-（示例输出，未实测。）
+构建成功时，最后会看到镜像标签 `docker-first:0.1.0`。【预期输出】
 
 ```bash
 docker run -d --name docker-first -p 3000:3000 docker-first:0.1.0
 curl -s http://localhost:3000/health
 ```
 
-```text
-{"status":"ok","uptime":2}
-```
-
-（示例输出，未实测。）
+容器启动后，健康检查应返回 `{"status":"ok","uptime":2}` 这样的 JSON，其中 `uptime` 会随启动时长变化。【预期输出】
 
 `-d` 后台运行，`--name` 给容器起名方便后面 `exec`/`logs`，`-p 3000:3000` 把宿主机 3000 映射到容器 3000。调试时常用 `--rm` 让容器退出后自动删除，免得堆一堆 `Exited` 的记录。
 
@@ -180,12 +161,7 @@ docker exec docker-first cat /proc/1/comm
 docker exec docker-first id -un
 ```
 
-```text
-tini
-node
-```
-
-（示例输出，未实测。）
+第一条命令应输出 `tini`，第二条应输出 `node`，说明 PID 1 是 `tini`，Node 是它的子进程。【预期输出】
 
 ## 为什么要有 tini 这一层
 
@@ -203,7 +179,7 @@ CMD npm start
 
 PID 1 就变成了 `/bin/sh -c "npm start"`。`docker stop` 发的 SIGTERM 打到 shell 上，shell 不会转发给 node，等满 10 秒后 Docker 发 SIGKILL，退出码 137。日志里看不到你写的 `SIGTERM received, closing`，数据库连接、在途请求全部硬断。
 
-`tini` 就是这个「专职传话、顺手收尸」的角色。它解决两件事：转发信号给子进程、回收孤儿进程，代价是一个很小的二进制。判断标准很简单——**只要启动命令不是 exec 数组形式，或者进程本身不处理信号，就该加**。
+`tini` 就是这个「专职传话、顺手收尸」的角色。它解决两件事：转发信号给子进程、回收孤儿进程，代价是一个很小的二进制。判断标准很简单：只要启动命令不是 exec 数组形式，或者进程本身不处理信号，就该加。
 
 ```mermaid
 flowchart LR
@@ -232,16 +208,7 @@ flowchart LR
 docker build --progress=plain -t docker-first:0.1.0 .
 ```
 
-```text
-#8 [2/5] RUN apk add --no-cache tini
-#8 CACHED
-#10 [4/5] COPY --chown=node:node package.json ./
-#10 CACHED
-#11 [5/5] COPY --chown=node:node server.js ./
-#11 DONE 0.0s
-```
-
-（示例输出，未实测。）`RUN apk add` 和 `COPY package.json` 都是 `CACHED`，只有 `server.js` 那一层重跑。原因很直接：后面的层依赖前面的结果，`server.js` 变了，它之后不可信；`package.json` 没变，前面就不用重来。
+构建日志里，`RUN apk add` 和 `COPY package.json` 会显示 `CACHED`，只有 `server.js` 那一层重跑。【预期输出】原因很直接：后面的层依赖前面的结果，`server.js` 变了，它之后不可信；`package.json` 没变，前面就不用重来。
 
 这也解释了为什么「装依赖」必须单独占一层，并且放在复制源码之前。写成这样：
 
@@ -253,6 +220,10 @@ RUN pnpm install --frozen-lockfile
 你改任何一个 `.ts` 文件，`COPY . .` 的缓存就失效，`pnpm install` 跟着重跑。依赖没变却每次等几分钟，这是最典型的 Dockerfile 写坏的方式。
 
 缓存也不是永久有效：换基础镜像、改构建参数、加 `--no-cache` 都会让它失效；CI 里想跨机器复用，还得配 cache backend，第 5 章（05.03）会讲。想只让某一层重跑，Docker 28 还支持 `--no-cache-filter=<stage>`，调试构建阶段时比整个 `--no-cache` 省时间。
+
+![图 05.02-1 层缓存命中的范围](../../assets/0502-1-layer-cache.svg)
+
+> **图 05.02-1** 改业务代码时，只有它后面的层需要重算；改依赖清单时，依赖层和它后面的层都会重算。图只说明失效范围，不表示真实耗时。
 
 ## 构建上下文和 .dockerignore
 
@@ -292,10 +263,10 @@ coverage
 
 再补几条：
 
-- **`EXPOSE` 只是元数据**，不发布端口、也不改运行时行为；端口靠 `-p` 映射。同理 `STOPSIGNAL` 只换信号，进程不处理 `SIGTERM` 的话，`docker stop` 照样等满 10 秒再 137。
-- **别在 `RUN`/`ENV`/`ARG` 里写密钥**。镜像层会保留历史，`docker history` 能看到；`ARG` 也会进镜像元数据。运行时用 `-e`、secret mount 或编排平台的 Secret。
-- **alpine 不是所有依赖都能装**。带原生扩展的包要针对 musl 编译，`sharp`、`bcrypt` 这类先确认有没有预编译版本，再决定换不换 `slim`。第 5 章（05.03）会具体算这笔账。
-- **tag 别只用 `latest`**。`docker-first:0.1.0` 至少能让你知道线上跑的是哪次构建，回滚有坐标。
+- `EXPOSE` 只是元数据，不发布端口、也不改运行时行为；端口靠 `-p` 映射。同理 `STOPSIGNAL` 只换信号，进程不处理 `SIGTERM` 的话，`docker stop` 照样等满 10 秒再 137。
+- 别在 `RUN`/`ENV`/`ARG` 里写密钥。镜像层会保留历史，`docker history` 能看到；`ARG` 也会进镜像元数据。运行时用 `-e`、secret mount 或编排平台的 Secret。
+- alpine 不是所有依赖都能装。带原生扩展的包要针对 musl 编译，`sharp`、`bcrypt` 这类先确认有没有预编译版本，再决定换不换 `slim`。第 5 章（05.03）会具体算这笔账。
+- tag 别只用 `latest`。`docker-first:0.1.0` 至少能让你知道线上跑的是哪次构建，回滚有坐标。
 
 一个小服务能跑起来之后，Nest 项目会多出四件事：TypeScript 要先编译、pnpm 依赖要分层、Prisma 8 的契约产物要带上、非 root 用户要能写日志目录。下一章把这些一次理顺。
 

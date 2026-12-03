@@ -1,0 +1,3 @@
+名称	URL	用途	核实日期	备注
+Amazon S3 API	https://docs.aws.amazon.com/AmazonS3/latest/API/Welcome.html	预签名/分片上传	2026-12-03	协议基准
+MinIO 文档	https://min.io/docs/minio/linux/index.html	本地部署	2026-12-03	第 02 章

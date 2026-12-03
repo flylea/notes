@@ -1,0 +1,4 @@
+名称	URL	用途	核实日期	备注
+RabbitMQ 文档	https://www.rabbitmq.com/docs	交换机/确认/死信	2026-12-03	4.x
+Kafka 文档	https://kafka.apache.org/documentation/	分区与消费者组	2026-12-03	4.x
+RocketMQ 文档	https://rocketmq.apache.org/docs/	事务/延迟消息	2026-12-03	对照

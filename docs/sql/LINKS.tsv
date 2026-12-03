@@ -1,0 +1,29 @@
+URL	状态	日期	用途
+https://www.runoob.com/sql/sql-tutorial.html	200	2026-12-03	目录
+https://www.runoob.com/sql/sql-intro.html	200	2026-12-03	SQL 简介与历史
+https://www.w3schools.com/sql/	已验证	2026-12-03	W3Schools SQL 目录
+https://www.w3schools.com/sql/sql_intro.asp	已验证	2026-12-03	SQL 简介
+https://www.w3schools.com/sql/sql_syntax.asp	已验证	2026-12-03	SQL 语法与关键字大小写
+https://www.w3schools.com/sql/sql_select.asp	已验证	2026-12-03	SELECT 入门
+https://www.w3schools.com/sql/sql_where.asp	已验证	2026-12-03	WHERE 入门
+https://www.w3schools.com/sql/sql_orderby.asp	已验证	2026-12-03	ORDER BY 入门
+https://www.w3schools.com/sql/sql_distinct.asp	已验证	2026-12-03	DISTINCT 入门
+https://www.w3schools.com/sql/sql_insert.asp	已验证	2026-12-03	INSERT 入门
+https://www.w3schools.com/sql/sql_update.asp	已验证	2026-12-03	UPDATE 入门
+https://www.w3schools.com/sql/sql_delete.asp	已验证	2026-12-03	DELETE 入门
+https://www.w3schools.com/sql/sql_create_table.asp	已验证	2026-12-03	CREATE TABLE 入门
+https://www.runoob.com/mysql/mysql-tutorial.html	200	2026-12-03	MySQL 目录
+https://dev.mysql.com/doc/refman/9.7/en/	200	2026-12-03	MySQL 手册入口
+https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	200	2026-12-03	max_connections
+https://dev.mysql.com/doc/refman/9.7/en/sql-mode.html	200	2026-12-03	ANSI_QUOTES
+https://www.postgresql.org/docs/19/tutorial.html	200	2026-12-03	PG 入门
+https://www.postgresql.org/docs/19/tutorial-concepts.html	200	2026-12-03	表与关系
+https://www.sqlite.org/wal.html	200	2026-12-03	WAL
+https://www.sqlite.org/about.html	已验证	2026-12-03	SQLite 嵌入式定位
+https://nodejs.org/api/sqlite.html	200	2026-12-03	node:sqlite
+https://nodejs.org/api/errors.html	200	2026-12-03	错误码
+https://sidorares.github.io/node-mysql2/docs	200	2026-12-03	mysql2 连接池
+https://db-engines.com/en/ranking	200	2026-12-03	使用量排名
+https://www.sqlite.org/windowfunctions.html	200	2026-12-03	SQLite 窗口函数
+https://dev.mysql.com/doc/refman/9.7/en/window-functions.html	200	2026-12-03	MySQL 窗口函数
+https://www.postgresql.org/docs/19/functions-window.html	200	2026-12-03	PostgreSQL 窗口函数

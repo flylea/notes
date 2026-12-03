@@ -216,3 +216,9 @@ curl -s http://localhost:9090/api/v1/rules | jq '.data.groups[].rules[] | {name,
 > **Checkpoint**：把 1 小时窗口的 burn rate 阈值临时改成 `0.01`，触发一次 `page`，确认 Alertmanager 收到通知；再改回去，确认收到 resolved。只验证「能告警」不够，恢复链路也要走一遍。
 
 下一节把代码从提交送到 VPS：CI 负责构建和检查，CD 负责发布和回滚，发布记录则反过来给 Dashboard 提供标记。SLO 定好了，发布才有节奏；没有 SLO，发布只能靠感觉。
+
+<!-- chapter-nav:start -->
+---
+
+← [18.05 错误监控与APM接入](05-错误监控与APM接入.md) · [本章目录](README.md)
+<!-- chapter-nav:end -->

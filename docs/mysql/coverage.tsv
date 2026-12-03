@@ -1,0 +1,42 @@
+来源	章节	标题	URL	决策	落点	备注
+MySQL 9.7 手册	introduction	General Information	https://dev.mysql.com/doc/refman/9.7/en/introduction.html	带过	01	
+MySQL 9.7 手册	installing	Installing MySQL	https://dev.mysql.com/doc/refman/9.7/en/installing.html	精讲	02	
+MySQL 9.7 手册	upgrading	Upgrading MySQL	https://dev.mysql.com/doc/refman/9.7/en/upgrading.html	带过	附录 C	
+MySQL 9.7 手册	downgrading	Downgrading MySQL	https://dev.mysql.com/doc/refman/9.7/en/downgrading.html	不写	—	
+MySQL 9.7 手册	tutorial	Tutorial	https://dev.mysql.com/doc/refman/9.7/en/tutorial.html	精讲	02	
+MySQL 9.7 手册	programs	MySQL Programs	https://dev.mysql.com/doc/refman/9.7/en/programs.html	带过	02	
+MySQL 9.7 手册	server-administration	MySQL Server Administration	https://dev.mysql.com/doc/refman/9.7/en/server-administration.html	精讲	15	
+MySQL 9.7 手册	security	Security	https://dev.mysql.com/doc/refman/9.7/en/security.html	精讲	11	
+MySQL 9.7 手册	backup-and-recovery	Backup and Recovery	https://dev.mysql.com/doc/refman/9.7/en/backup-and-recovery.html	精讲	11	
+MySQL 9.7 手册	optimization	Optimization	https://dev.mysql.com/doc/refman/9.7/en/optimization.html	精讲	10	
+MySQL 9.7 手册	language-structure	Language Structure	https://dev.mysql.com/doc/refman/9.7/en/language-structure.html	带过	04	
+MySQL 9.7 手册	charset	Character Sets, Collations, Unicode	https://dev.mysql.com/doc/refman/9.7/en/charset.html	精讲	02	
+MySQL 9.7 手册	data-types	Data Types	https://dev.mysql.com/doc/refman/9.7/en/data-types.html	精讲	03	
+MySQL 9.7 手册	functions	Functions and Operators	https://dev.mysql.com/doc/refman/9.7/en/functions.html	带过	附录 C	
+MySQL 9.7 手册	sql-statements	SQL Statements	https://dev.mysql.com/doc/refman/9.7/en/sql-statements.html	带过	附录 C	
+MySQL 9.7 手册	data-dictionary	MySQL Data Dictionary	https://dev.mysql.com/doc/refman/9.7/en/data-dictionary.html	带过	15	
+MySQL 9.7 手册	innodb-storage-engine	The InnoDB Storage Engine	https://dev.mysql.com/doc/refman/9.7/en/innodb-storage-engine.html	精讲	07	
+MySQL 9.7 手册	storage-engines	Alternative Storage Engines	https://dev.mysql.com/doc/refman/9.7/en/storage-engines.html	带过	01	
+MySQL 9.7 手册	replication	Replication	https://dev.mysql.com/doc/refman/9.7/en/replication.html	精讲	12	
+MySQL 9.7 手册	group-replication	Group Replication	https://dev.mysql.com/doc/refman/9.7/en/group-replication.html	带过	12	
+MySQL 9.7 手册	mysql-shell-userguide	MySQL Shell	https://dev.mysql.com/doc/refman/9.7/en/mysql-shell-userguide.html	带过	附录 C	
+MySQL 9.7 手册	document-store	Using MySQL as a Document Store	https://dev.mysql.com/doc/refman/9.7/en/document-store.html	不写	—	
+MySQL 9.7 手册	mysql-innodb-cluster-introduction	InnoDB Cluster	https://dev.mysql.com/doc/refman/9.7/en/mysql-innodb-cluster-introduction.html	带过	12	
+MySQL 9.7 手册	mysql-innodb-replicaset-introduction	InnoDB ReplicaSet	https://dev.mysql.com/doc/refman/9.7/en/mysql-innodb-replicaset-introduction.html	带过	12	
+MySQL 9.7 手册	mysql-cluster	MySQL NDB Cluster	https://dev.mysql.com/doc/refman/9.7/en/mysql-cluster.html	不写	—	
+MySQL 9.7 手册	partitioning	Partitioning	https://dev.mysql.com/doc/refman/9.7/en/partitioning.html	精讲	13	
+MySQL 9.7 手册	stored-objects	Stored Objects	https://dev.mysql.com/doc/refman/9.7/en/stored-objects.html	带过	附录 C	
+MySQL 9.7 手册	information-schema	INFORMATION_SCHEMA	https://dev.mysql.com/doc/refman/9.7/en/information-schema.html	带过	15	
+MySQL 9.7 手册	performance-schema	Performance Schema	https://dev.mysql.com/doc/refman/9.7/en/performance-schema.html	精讲	15	
+MySQL 9.7 手册	sys-schema	MySQL sys Schema	https://dev.mysql.com/doc/refman/9.7/en/sys-schema.html	精讲	15	
+MySQL 9.7 手册	connectors-apis	Connectors and APIs	https://dev.mysql.com/doc/refman/9.7/en/connectors-apis.html	带过	14	
+MySQL 9.7 手册	mysql-enterprise	MySQL Enterprise Edition	https://dev.mysql.com/doc/refman/9.7/en/mysql-enterprise.html	不写	—	
+MySQL 9.7 手册	workbench	MySQL Workbench	https://dev.mysql.com/doc/refman/9.7/en/workbench.html	带过	02	
+MySQL 9.7 手册	mysql-oci-marketplace	MySQL on OCI Marketplace	https://dev.mysql.com/doc/refman/9.7/en/mysql-oci-marketplace.html	不写	—	
+MySQL 9.7 手册	telemetry	Telemetry	https://dev.mysql.com/doc/refman/9.7/en/telemetry.html	不写	—	
+MySQL 9.7 手册	faqs	MySQL 9.7 FAQ	https://dev.mysql.com/doc/refman/9.7/en/faqs.html	带过	附录 C	
+MySQL 9.7 手册	error-handling	Error Messages and Common Problems	https://dev.mysql.com/doc/refman/9.7/en/error-handling.html	精讲	附录 B	
+MySQL 9.7 手册	indexes	Indexes (manual)	https://dev.mysql.com/doc/refman/9.7/en/indexes.html	带过	—	
+MySQL 9.7 手册	glossary	MySQL Glossary	https://dev.mysql.com/doc/refman/9.7/en/glossary.html	带过	附录 A	
+MySQL 9.7 手册	preface	Preface and Legal Notices	https://dev.mysql.com/doc/refman/9.7/en/preface.html	不写	—	
+GitHub	mysql-tutorial	jaywcjlove/mysql-tutorial：17 章中文教程	https://github.com/jaywcjlove/mysql-tutorial	带过	01	借鉴「什么是 MySQL」的章节顺序，commit 5ab6d6d

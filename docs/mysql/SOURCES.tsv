@@ -1,0 +1,7 @@
+名称	URL	用途	核实日期	备注
+MySQL 9.7 手册	https://dev.mysql.com/doc/refman/9.7/en/	全部章节	2026-12-03	章级目录 40 条全部进覆盖表
+MySQL 9.7 系统变量	https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	max_connections 等默认值	2026-12-03	实测默认 151
+MySQL 9.7 SQL 模式	https://dev.mysql.com/doc/refman/9.7/en/sql-mode.html	ANSI_QUOTES 等	2026-12-03	第 04 章
+菜鸟教程 MySQL	https://www.runoob.com/mysql/mysql-tutorial.html	入门顺序	2026-12-03	41 个小节全部进覆盖表
+jaywcjlove/mysql-tutorial	https://github.com/jaywcjlove/mysql-tutorial	章节结构参考	2026-12-03	commit 5ab6d6d
+MySQL 9.7 InnoDB 锁	https://dev.mysql.com/doc/refman/9.7/en/innodb-locking.html	行锁与间隙锁	2026-12-03	第 09 章

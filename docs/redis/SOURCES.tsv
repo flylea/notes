@@ -1,0 +1,4 @@
+名称	URL	用途	核实日期	备注
+Redis 文档	https://redis.io/docs/latest/	命令与数据结构	2026-12-03	8.x
+Redis 发布记录	https://redis.io/releases/	版本基线	2026-12-03	8.12
+Redis 持久化	https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/	RDB/AOF	2026-12-03	第 05 章

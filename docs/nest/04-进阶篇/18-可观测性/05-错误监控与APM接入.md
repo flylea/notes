@@ -272,3 +272,9 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/api/boom
 > **Checkpoint**：把 `release` 从当前 sha 改成 `test-release`，再触发一次 500，确认错误平台出现一个新 issue；改回 sha，确认旧 issue 不再增长。两条都过，说明 release 真的参与了分组，而不是只写在配置里。
 
 下一节把这些信号收束成 SLO：不是「CPU 高了就告警」，而是「用户能感知的成功率掉到多少，才算违约」。错误监控回答「哪里坏了」，SLO 回答「坏到什么程度需要停下来」。
+
+<!-- chapter-nav:start -->
+---
+
+← [18.04 结构化日志与日志聚合](04-结构化日志与日志聚合.md) · [本章目录](README.md) · [18.06 生产规则SLO与Dashboard](06-生产规则SLO与Dashboard.md) →
+<!-- chapter-nav:end -->

@@ -1,0 +1,12 @@
+名称	URL	用途	核实日期	备注
+菜鸟教程 SQL	https://www.runoob.com/sql/sql-tutorial.html	目录与入门顺序	2026-12-03	73 个小节全部进覆盖表
+W3Schools SQL	https://www.w3schools.com/sql/	英文目录与语法顺序	2026-12-03	对照 SELECT、WHERE、ORDER BY、DML 的编排
+PostgreSQL 19 Tutorial	https://www.postgresql.org/docs/19/tutorial.html	官方入门路径与示例	2026-12-03	8 节，方言基准
+MySQL 9.7 Tutorial	https://dev.mysql.com/doc/refman/9.7/en/tutorial.html	官方入门路径	2026-12-03	用于对照 SQLite
+MySQL 9.7 Data Types	https://dev.mysql.com/doc/refman/9.7/en/data-types.html	类型差异	2026-12-03	第 04 章
+SQLite WAL	https://www.sqlite.org/wal.html	并发模型	2026-12-03	第 03 章
+SQLite About	https://www.sqlite.org/about.html	嵌入式定位	2026-12-03	第 01 章
+Node node:sqlite	https://nodejs.org/api/sqlite.html	练习环境	2026-12-03	外键默认开启
+DB-Engines	https://db-engines.com/en/ranking	使用量排名	2026-12-03	2026 年 12 月榜
+WebDevSimplified/Learn-SQL	https://github.com/WebDevSimplified/Learn-SQL	练习组织	2026-12-03	commit 5d15ce0
+廖雪峰 SQL 教程	https://liaoxuefeng.com/books/sql/index.html	中文入门顺序、MySQL 管理与事务章节对照	2026-12-03	9 章；无视图、存储过程、触发器、权限章节

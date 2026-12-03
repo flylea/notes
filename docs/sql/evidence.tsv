@@ -1,0 +1,170 @@
+章节	声明	来源	锚点	核实日期	方式
+01	第一条查询返回张伟/厦门、李娜/福州、王强/厦门	apps/sql_lab/results/ch01-first-query.txt	第 3-5 行	2026-12-03	执行 pnpm all
+01	orders 24 行、order_items 49 行	apps/sql_lab/results/ch01-table-counts.txt	第 3 行	2026-12-03	执行 pnpm all
+01	JOIN 后 49 行	apps/sql_lab/results/ch01-join-preview.txt	第 3 行	2026-12-03	执行 pnpm all
+01	去重后 COUNT(DISTINCT o.id) 为 24	apps/sql_lab/results/ch01-count-distinct.txt	第 3 行	2026-12-03	执行 pnpm all
+01	状态写入非法值报 CHECK constraint failed	seed.sql 中的 CHECK 约束	status IN (...)	2026-12-03	node:sqlite 实际执行
+01	外键指向不存在的客户报 FOREIGN KEY constraint failed	seed.sql 中的外键定义	orders.customer_id	2026-12-03	node:sqlite 实际执行
+01	SQL 1970 年提出关系模型，1986 年成为 ANSI 标准	https://www.runoob.com/sql/sql-intro.html	SQL 发展历史	2026-12-03	抓取页面
+01	SQL 是语言，MySQL/PostgreSQL/SQLite 是数据库产品	https://www.w3schools.com/sql/sql_intro.asp	What is SQL?	2026-12-03	web_search 摘要
+01	SQLite 是嵌入式数据库，不需要单独服务器	https://www.sqlite.org/about.html	About SQLite	2026-12-03	官方文档
+01	2026 年 12 月排名：MySQL 第 2、PostgreSQL 第 4、SQLite 第 11	https://db-engines.com/en/ranking	2026 年 12 月榜	2026-12-03	抓取页面
+02	价格最高的 3 个商品是升降桌、27 寸显示器、人体工学椅	apps/sql_lab/results/ch02-first-query.txt	第 3-5 行	2026-12-03	执行 pnpm all
+02	SELECT DISTINCT city 返回 6 个城市	apps/sql_lab/results/ch02-distinct.txt	第 3-8 行	2026-12-03	执行 pnpm all
+02	SQL 关键字不区分大小写	https://www.w3schools.com/sql/sql_syntax.asp	SQL Syntax	2026-12-03	web_search 摘要
+02	SQLite 的字符串字面量用单引号	https://www.sqlite.org/lang_expr.html	Literal values	2026-12-03	官方文档
+02	MySQL 默认把双引号当字符串，PostgreSQL 当标识符	https://dev.mysql.com/doc/refman/9.7/en/sql-mode.html	ANSI_QUOTES	2026-12-03	官方文档
+02	LIMIT 不带 ORDER BY 时顺序没有保证	https://www.sqlite.org/lang_select.html	ORDER BY	2026-12-03	官方文档
+02	practice_notes 经过 INSERT/UPDATE/DELETE 后只剩 id=1、done=1	apps/sql_lab/checks/ch02.json	第 4 项	2026-12-03	执行 pnpm check 02
+03	MySQL max_connections 默认 151	https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	sysvar_max_connections	2026-12-03	官方文档
+03	mysql2 连接池参数 connectionLimit/connectTimeout	https://sidorares.github.io/node-mysql2/docs	Pool options	2026-12-03	官方文档
+03	本机 1 次 JOIN 0.20 ms，1+24 次查询 0.09 ms	apps/sql_lab 内 node 脚本	运行输出	2026-12-03	实际执行
+03	连接失败常见错误码 ECONNREFUSED/ETIMEDOUT/ER_ACCESS_DENIED_ERROR	https://nodejs.org/api/errors.html	Common system errors	2026-12-03	官方文档
+04	SQLite 只有 NULL/INTEGER/REAL/TEXT/BLOB 五种存储类型，声明类型只决定亲和性	https://www.sqlite.org/datatype3.html	3. Type Affinity	2026-12-03	官方文档
+04	SQLite 的 VARCHAR(3) 不限制长度，可存入 6 个汉字	apps/sql_lab 内 node 脚本	length(name)=6	2026-12-03	实际执行
+04	SQLite 中 0.1+0.2 等于 0.30000000000000004	apps/sql_lab 内 node 脚本	SELECT 0.1+0.2	2026-12-03	实际执行
+04	SQLite 的 UNIQUE 列允许多个 NULL	apps/sql_lab 内 node 脚本	两行 NULL 均插入成功	2026-12-03	实际执行
+04	SQLite 外键约束默认关闭，需每条连接 PRAGMA foreign_keys=ON	https://www.sqlite.org/foreignkeys.html	2. Enabling Foreign Key Support	2026-12-03	官方文档
+04	SQLite ALTER TABLE 只支持改名、加列、删列、改列名	https://www.sqlite.org/lang_altertable.html	2. ALTER TABLE	2026-12-03	官方文档
+04	MySQL character_set_server 默认 utf8mb4	https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	character_set_server	2026-12-03	官方文档
+04	MySQL sql_mode 默认包含 STRICT_TRANS_TABLES 与 ONLY_FULL_GROUP_BY	https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	sql_mode	2026-12-03	官方文档
+04	utf8mb4 的默认排序规则是 utf8mb4_0900_ai_ci	https://dev.mysql.com/doc/refman/9.7/en/charset-server.html	Character Set Configuration	2026-12-03	官方文档
+04	MySQL 的 BOOL/BOOLEAN 是 TINYINT(1) 的同义词	https://dev.mysql.com/doc/refman/9.7/en/numeric-type-syntax.html	BOOL, BOOLEAN	2026-12-03	官方文档
+04	MySQL 的 VARCHAR(M) 中 M 是最大字符数	https://dev.mysql.com/doc/refman/9.7/en/char.html	13.3.2 The CHAR and VARCHAR Types	2026-12-03	官方文档
+05	演示库 24 单：paid 15、shipped 6、cancelled 3；无括号条件命中 16，加括号命中 4	apps/sql_lab/results	实际查询	2026-12-03	执行 node 查询
+05	100 万行：city 等值 1.96 ms，substr(city) 27.19 ms	/tmp/bench5.mjs	EXPLAIN QUERY PLAN	2026-12-03	实际执行
+05	100 万行：created_at 范围 0.92 ms，LIKE 前缀 21.24 ms，substr 28.15 ms	/tmp/bench5.mjs	EXPLAIN QUERY PLAN	2026-12-03	实际执行
+05	SQLite 开启 case_sensitive_like 后 LIKE 前缀 1.17 ms，GLOB 1.12 ms	/tmp/bench5b.mjs	耗时对比	2026-12-03	实际执行
+05	表达式索引把 substr(created_at,1,7) 从 28.15 ms 降到 1.28 ms	/tmp/t5.mjs	idx_month	2026-12-03	实际执行
+05	SQLite 中 '10' > '9' 为假，'ABC' = 'abc' 为假	apps/sql_lab 内 node 脚本	比较表达式	2026-12-03	实际执行
+05	SQLite 中 1 NOT IN (2, NULL) 返回空集	apps/sql_lab 内 node 脚本	三值逻辑	2026-12-03	实际执行
+05	SQLite 中 1/0 返回 NULL 而不报错	apps/sql_lab 内 node 脚本	除零	2026-12-03	实际执行
+05	MySQL 字符串与数字比较时按浮点数比较	https://dev.mysql.com/doc/refman/9.7/en/type-conversion.html	Type Conversion in Expression Evaluation	2026-12-03	官方文档
+05	MySQL 8.0 支持函数索引（functional key parts）	https://dev.mysql.com/doc/refman/9.7/en/create-index.html	Functional Key Parts	2026-12-03	官方文档
+05	SQLite LIKE 默认对 ASCII 大小写不敏感，GLOB 区分大小写	https://www.sqlite.org/lang_expr.html	LIKE and GLOB	2026-12-03	官方文档
+06	100 万行 OFFSET 0/100k/300k/500k/900k/990k 分别 0.01/0.76/2.19/3.53/6.40/6.99 ms	/tmp/bench6b.mjs	宽列查询	2026-12-03	实际执行
+06	100 万行 ORDER BY code 用临时 B 树，29.52 ms；ORDER BY created_at 0.00 ms	/tmp/bench6.mjs	EXPLAIN QUERY PLAN	2026-12-03	实际执行
+06	100 万行 keyset（id > 990000）0.01 ms；OFFSET 990000 6.99 ms	/tmp/bench6b.mjs	耗时对比	2026-12-03	实际执行
+06	100 万行 DISTINCT city 17.59 ms，GROUP BY city 20.54 ms	/tmp/bench6.mjs	耗时对比	2026-12-03	实际执行
+06	SQLite 认为 NULL 小于任何值，升序在最前，并支持 NULLS LAST	https://www.sqlite.org/lang_select.html	ORDER BY	2026-12-03	官方文档
+06	MySQL 中 ORDER BY 的 NULL 升序在前、降序在后；DISTINCT/GROUP BY 视 NULL 相等	https://dev.mysql.com/doc/refman/9.7/en/problems-with-null.html	Working with NULL Values	2026-12-03	官方文档
+06	PostgreSQL 默认 NULL 视为最大，ASC 在最后、DESC 在最前，支持 NULLS FIRST/LAST	https://www.postgresql.org/docs/19/queries-order.html	ORDER BY Clause	2026-12-03	官方文档
+06	COUNT(*) 数行，COUNT(col)/AVG 跳过 NULL，SUM 对空集返回 NULL	apps/sql_lab 内 node 脚本	demo_sort	2026-12-03	实际执行
+06	SQLite 支持 LIMIT m, n 与 LIMIT n OFFSET m 两种写法	apps/sql_lab 内 node 脚本	LIMIT 2, 3	2026-12-03	实际执行
+07	12 个客户 LEFT JOIN 已付款条件写在 ON 得 12 行，写在 WHERE 得 10 行	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+07	12 个客户 × 24 张订单的笛卡尔积是 288 行	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+07	订单连明细 49 行，COUNT(DISTINCT o.id) 为 24	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+07	订单 1 明细 3 行、收款 2 行，连接后 6 行；明细合计由 78600 变 157200，收款由 78600 变 235800	apps/sql_lab 内 node 脚本	payments 临时表	2026-12-03	实际执行
+07	演示库 orders.customer_id 无索引时，LEFT JOIN 计划出现 AUTOMATIC COVERING INDEX	EXPLAIN QUERY PLAN	实际查询	2026-12-03	实际执行
+07	10 万客户、50 万订单：连接计数 9.1 ms；加 status 过滤 22.2 ms，复合索引后 12.2 ms	/tmp/bench7.mjs	耗时对比	2026-12-03	实际执行
+07	SQLite 3.54.1 支持 FULL JOIN	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+07	MySQL 不支持 FULL OUTER JOIN	https://dev.mysql.com/doc/refman/9.7/en/join.html	JOIN Clause	2026-12-03	官方文档
+08	6 个城市客户数为厦门 4、福州 2、杭州 2、上海 2、深圳 1、北京 1	apps/sql_lab 内 node 脚本	GROUP BY city	2026-12-03	实际执行
+08	HAVING COUNT(*) > 1 后只剩 4 个城市	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+08	「新品」标签 LEFT JOIN 后 COUNT(*) 为 1、COUNT(product_id) 为 0	apps/sql_lab 内 node 脚本	空组	2026-12-03	实际执行
+08	SQLite 中 1/2 为 0，1.0*1/2 为 0.5	apps/sql_lab 内 node 脚本	整数除法	2026-12-03	实际执行
+08	各城市 GMV 合计 3633800 分，厦门占比 34.45%	apps/sql_lab 内 node 脚本	分组报表	2026-12-03	实际执行
+08	SQLite 允许 SELECT 未分组列，返回组内任意一行的值	apps/sql_lab 内 node 脚本	GROUP BY city	2026-12-03	实际执行
+08	MySQL 默认 sql_mode 含 ONLY_FULL_GROUP_BY	https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	sql_mode	2026-12-03	官方文档
+08	100 万行 GROUP BY city 21.7 ms；GROUP BY city || '' 同 6 组但 130.4 ms，出现临时 B 树	/tmp/bench8.mjs	EXPLAIN QUERY PLAN	2026-12-03	实际执行
+08	100 万行 WHERE city='厦门' 4.6 ms，HAVING city='厦门' 4.2 ms，优化器均下推到索引	/tmp/bench8b.mjs	EXPLAIN QUERY PLAN	2026-12-03	实际执行
+08	100 万行 COUNT(DISTINCT city) 18.1 ms	/tmp/bench8.mjs	耗时	2026-12-03	实际执行
+08	厦门 4 客户 12 订单：COUNT(*) 12、COUNT(DISTINCT c.id) 4、COUNT(DISTINCT o.id) 12	apps/sql_lab 内 node 脚本	JOIN + GROUP BY	2026-12-03	实际执行
+08	NULL 分组键归为同一组，两条 NULL 的 SUM 合并为 3	apps/sql_lab 内 node 脚本	demo_group	2026-12-03	实际执行
+08	SQLite 3.54 不支持 GROUP BY ... WITH ROLLUP，报 near WITH 语法错误	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+08	三种“每组最新一条”写法在演示库上返回一致结果	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+09	SQLite 对标量子查询返回多行不报错，取第一行	apps/sql_lab 内 node 脚本	SELECT (SELECT id ...)	2026-12-03	实际执行
+09	厦门 4 个客户，标量子查询只取第一行时订单数为 4	apps/sql_lab 内 node 脚本	实际查询	2026-12-03	实际执行
+09	NOT IN 遇 NULL 返回空集，NOT EXISTS 不受影响	apps/sql_lab 内 node 脚本	三值逻辑	2026-12-03	实际执行
+09	递归 CTE 展开 8 个员工，最大深度 4	apps/sql_lab 内 node 脚本	WITH RECURSIVE	2026-12-03	实际执行
+09	MySQL 8.0 起支持 CTE，5.7 不支持	https://dev.mysql.com/doc/refman/8.4/en/with.html	WITH Syntax	2026-12-03	官方文档
+09	PostgreSQL 支持递归 CTE 与 CYCLE 子句	https://www.postgresql.org/docs/19/queries-with.html	WITH Queries	2026-12-03	官方文档
+10	COUNT(*) OVER () 在 5 行订单结果上每行都返回 24	apps/sql_lab 内 node 脚本	COUNT(*) OVER ()	2026-12-03	实际执行
+10	并列分数 100、100、90、80 下 ROW_NUMBER 为 1,2,3,4，RANK 为 1,1,3,4，DENSE_RANK 为 1,1,2,3	apps/sql_lab 内 node 脚本	窗口排名	2026-12-03	实际执行
+10	按城市取销售额前两名返回 10 行	apps/sql_lab 内 node 脚本	ROW_NUMBER + PARTITION BY	2026-12-03	实际执行
+10	月订单数为 2、3、4、4、5、6，累计为 2、5、9、13、18、24	apps/sql_lab 内 node 脚本	SUM OVER	2026-12-03	实际执行
+10	三个月移动平均依次为 2.00、2.50、3.00、3.67、4.33、5.00	apps/sql_lab 内 node 脚本	ROWS BETWEEN	2026-12-03	实际执行
+10	LAG 的 prev_orders 首行为 NULL，五个月环比差值合计为 4	apps/sql_lab 内 node 脚本	LAG	2026-12-03	实际执行
+10	每个客户最新一单返回 12 行，客户 1 为订单 21，客户 7 为订单 24	apps/sql_lab 内 node 脚本	ROW_NUMBER 去重	2026-12-03	实际执行
+10	SQLite 窗口函数从 3.25.0 开始支持	https://www.sqlite.org/windowfunctions.html	Window Functions	2026-12-03	官方文档
+10	MySQL 8.0 起支持窗口函数	https://dev.mysql.com/doc/refman/9.7/en/window-functions.html	Window Functions	2026-12-03	官方文档
+10	PostgreSQL 支持 ROWS、RANGE、GROUPS 窗口帧	https://www.postgresql.org/docs/19/sql-expressions.html	Window Function Calls	2026-12-03	官方文档
+10	NTILE(2) 把四行平均分成 1,1,2,2 两桶	apps/sql_lab/results/ch10-ntile.txt	第 3-6 行	2026-12-03	执行 pnpm all
+10	默认帧 RANGE 让 1 月两行都得到 n=2，2 月两行得到 4	apps/sql_lab/results/ch10-default-frame.txt	第 3-6 行	2026-12-03	执行 pnpm all
+10	上海两名客户占城市销售额 73.3% 和 26.7%	apps/sql_lab/results/ch10-share.txt	第 3-4 行	2026-12-03	执行 pnpm all
+10	LAST_VALUE 默认帧逐行返回当前行，写完 UNBOUNDED FOLLOWING 后全列为 6	apps/sql_lab/results/ch10-first-last.txt	第 3-8 行	2026-12-03	执行 pnpm all
+10	SQLite 对 WHERE 里引用窗口别名报 misuse of aliased window function	apps/sql_lab/results/ch10-where-window.fail.txt	第 1 行	2026-12-03	执行 pnpm all
+10	SQLite 整数相除截断，100.0 强制走小数	https://www.sqlite.org/lang_expr.html	Operators, division	2026-12-03	官方文档
+10	MySQL 的 / 返回小数，不做整数截断	https://dev.mysql.com/doc/refman/9.7/en/arithmetic-functions.html	Division operator	2026-12-03	官方文档
+10	PostgreSQL 整数除法截断	https://www.postgresql.org/docs/19/functions-math.html	Mathematical Operators	2026-12-03	官方文档
+11	SQLite 默认每条语句自动提交	https://www.sqlite.org/lang_transaction.html	Transactions	2026-12-03	官方文档
+11	回滚后库存从 35 回到 40	apps/sql_lab/tx-demo.mjs	实验 1	2026-12-03	执行 pnpm tx
+11	保存点只撤销后一段，提交后库存 38	apps/sql_lab/tx-demo.mjs	实验 2	2026-12-03	执行 pnpm tx
+11	第二个连接写入报 database is locked，busy_timeout=200 时等待约 230 ms	apps/sql_lab/tx-demo.mjs	实验 3	2026-12-03	执行 pnpm tx
+11	未提交的改动对另一个连接不可见（A 看到 37，B 看到 38）	apps/sql_lab/tx-demo.mjs	实验 3	2026-12-03	执行 pnpm tx
+11	条件更新库存不足时 changes 为 0，够时为 1	apps/sql_lab/tx-demo.mjs	实验 4	2026-12-03	执行 pnpm tx
+11	幂等键第一次插入 changes 为 1，第二次为 0	apps/sql_lab/tx-demo.mjs	实验 5	2026-12-03	执行 pnpm tx
+11	UPDATE RETURNING 返回扣减后的 id、名称和库存	apps/sql_lab/tx-demo.mjs	实验 5	2026-12-03	执行 pnpm tx
+11	SQLite 没有 SELECT FOR UPDATE，写锁由 BEGIN IMMEDIATE 提前获取	https://www.sqlite.org/lang_transaction.html	BEGIN IMMEDIATE	2026-12-03	官方文档
+11	SQLite 不提供 SQL 标准的隔离级别开关	https://www.sqlite.org/isolation.html	Isolation	2026-12-03	官方文档
+11	MySQL InnoDB 默认 REPEATABLE READ	https://dev.mysql.com/doc/refman/9.7/en/innodb-transaction-isolation-levels.html	Transaction Isolation Levels	2026-12-03	官方文档
+11	PostgreSQL 默认 READ COMMITTED	https://www.postgresql.org/docs/19/transaction-iso.html	Transaction Isolation	2026-12-03	官方文档
+11	MySQL 执行 DDL 前隐式提交当前事务	https://dev.mysql.com/doc/refman/9.7/en/implicit-commit.html	Statements That Cause an Implicit Commit	2026-12-03	官方文档
+11	MySQL 死锁错误码 1213	https://dev.mysql.com/doc/refman/9.7/en/innodb-deadlocks.html	Deadlocks	2026-12-03	官方文档
+11	PostgreSQL 死锁 SQLSTATE 40P01	https://www.postgresql.org/docs/19/errcodes-appendix.html	Class 40	2026-12-03	官方文档
+11	MySQL 用 SELECT FOR UPDATE 做悲观锁	https://dev.mysql.com/doc/refman/9.7/en/innodb-locking-reads.html	Locking Reads	2026-12-03	官方文档
+11	PostgreSQL 用 SELECT FOR UPDATE 做悲观锁	https://www.postgresql.org/docs/19/sql-select.html	The Locking Clause	2026-12-03	官方文档
+11	PostgreSQL 用 ON CONFLICT DO NOTHING 跳过冲突	https://www.postgresql.org/docs/19/sql-insert.html	ON CONFLICT	2026-12-03	官方文档
+11	MySQL 用 ON DUPLICATE KEY UPDATE 处理冲突	https://dev.mysql.com/doc/refman/9.7/en/insert-on-duplicate.html	INSERT ON DUPLICATE KEY UPDATE	2026-12-03	官方文档
+11	SQLite 的 RETURNING 从 3.35.0 开始支持	https://www.sqlite.org/lang_returning.html	RETURNING	2026-12-03	官方文档
+11	innodb_flush_log_at_trx_commit 默认值为 1	https://dev.mysql.com/doc/refman/9.7/en/innodb-parameters.html	sysvar_innodb_flush_log_at_trx_commit	2026-12-03	官方文档
+11	MySQL 用间隙锁阻止幻读	https://dev.mysql.com/doc/refman/9.7/en/innodb-locking.html	Gap Locks	2026-12-03	官方文档
+11	SQLite 用 busy_timeout 控制锁等待	https://www.sqlite.org/pragma.html	busy_timeout	2026-12-03	官方文档
+12	100 万行查 city，全表扫描 21.43 ms，走索引 1.89 ms	apps/sql_lab/bench/scan.mjs	基础对比、覆盖索引	2026-12-03	执行 pnpm bench
+12	count(*) 走覆盖索引 1.89 ms，count(amount) 回表 17.34 ms	apps/sql_lab/bench/scan.mjs	回表	2026-12-03	执行 pnpm bench
+12	只有 city 索引时 ORDER BY amount 出现 TEMP B-TREE，18.57 ms	apps/sql_lab/bench/scan.mjs	排序	2026-12-03	执行 pnpm bench
+12	联合索引 (city, amount) 后同一查询 0.01 ms，临时 B 树消失	apps/sql_lab/bench/scan.mjs	排序	2026-12-03	执行 pnpm bench
+12	status 无索引 20.79 ms，有索引 10.40 ms，只快一倍	apps/sql_lab/bench/scan.mjs	低基数	2026-12-03	执行 pnpm bench
+12	InnoDB 默认页大小 16 KB	https://dev.mysql.com/doc/refman/9.7/en/innodb-page-size.html	innodb_page_size	2026-12-03	官方文档
+12	InnoDB 聚簇索引叶子存整行，二级索引叶子存主键	https://dev.mysql.com/doc/refman/9.7/en/innodb-index-types.html	Clustered and Secondary Indexes	2026-12-03	官方文档
+12	MySQL EXPLAIN 的 type、key、rows、Extra 列含义	https://dev.mysql.com/doc/refman/9.7/en/explain-output.html	EXPLAIN Output Columns	2026-12-03	官方文档
+12	PostgreSQL 用 EXPLAIN ANALYZE 查看实际耗时	https://www.postgresql.org/docs/19/sql-explain.html	EXPLAIN	2026-12-03	官方文档
+12	SQLite 用 EXPLAIN QUERY PLAN 查看访问方式	https://www.sqlite.org/eqp.html	EXPLAIN QUERY PLAN	2026-12-03	官方文档
+12	联合索引按最左前缀生效	https://dev.mysql.com/doc/refman/9.7/en/multiple-column-indexes.html	Multiple-Column Indexes	2026-12-03	官方文档
+12	覆盖索引指查询的列全部在索引中	https://dev.mysql.com/doc/refman/9.7/en/glossary.html	covering index	2026-12-03	官方文档
+12	MySQL 用索引条件下推减少回表	https://dev.mysql.com/doc/refman/9.7/en/index-condition-pushdown-optimization.html	Index Condition Pushdown	2026-12-03	官方文档
+12	MySQL 8.0 起支持真正的降序索引	https://dev.mysql.com/doc/refman/9.7/en/descending-indexes.html	Descending Indexes	2026-12-03	官方文档
+12	MySQL 支持前缀索引，SQLite 和 PostgreSQL 用表达式索引	https://dev.mysql.com/doc/refman/9.7/en/column-indexes.html	Prefix Indexes	2026-12-03	官方文档
+12	sys.schema_unused_indexes 列出未被使用的索引	https://dev.mysql.com/doc/refman/9.7/en/sys-schema-unused-indexes.html	schema_unused_indexes	2026-12-03	官方文档
+13	演示库 12 个客户、10 条档案、24 单、49 条明细、21 条标签关系、8 名员工	apps/sql_lab/checks/ch13.json	5 道验收题	2026-12-03	执行 pnpm check 13
+13	一对一违规 0 条、订单孤儿 0 条、明细孤儿 0 条、重复标签 0 条、员工孤儿 0 条	apps/sql_lab/checks/ch13.json	5 道验收题	2026-12-03	执行 pnpm check 13
+13	SQLite 默认不启用外键，需要 PRAGMA foreign_keys = ON	https://www.sqlite.org/foreignkeys.html	Enabling Foreign Key Support	2026-12-03	官方文档
+13	InnoDB 要求外键列有索引，没有会自动创建	https://dev.mysql.com/doc/refman/9.7/en/create-table-foreign-keys.html	FOREIGN KEY Constraints	2026-12-03	官方文档
+13	MySQL 支持 ON DELETE CASCADE、RESTRICT、SET NULL	https://dev.mysql.com/doc/refman/9.7/en/create-table-foreign-keys.html	Referential Actions	2026-12-03	官方文档
+13	MySQL 不支持延迟外键检查，PostgreSQL 支持 DEFERRABLE	https://www.postgresql.org/docs/19/sql-set-constraints.html	SET CONSTRAINTS	2026-12-03	官方文档
+13	MySQL 的 cte_max_recursion_depth 默认 1000	https://dev.mysql.com/doc/refman/9.7/en/server-system-variables.html	sysvar_cte_max_recursion_depth	2026-12-03	官方文档
+13	PostgreSQL 支持部分索引，只对满足条件的行建唯一约束	https://www.postgresql.org/docs/19/indexes-partial.html	Partial Indexes	2026-12-03	官方文档
+13	MySQL 不支持部分索引，唯一约束覆盖整列	https://dev.mysql.com/doc/refman/9.7/en/create-index.html	CREATE INDEX	2026-12-03	官方文档
+13	MySQL 的 DATETIME 不带时区，TIMESTAMP 随时区转换	https://dev.mysql.com/doc/refman/9.7/en/datetime.html	The DATE, DATETIME, and TIMESTAMP Types	2026-12-03	官方文档
+14	第一、第二、第三范式的定义与三种异常	https://en.wikipedia.org/wiki/Database_normalization	Normal forms	2026-12-03	参考条目
+14	BCNF 要求每个决定因素都是候选键	https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form	Boyce-Codd normal form	2026-12-03	参考条目
+14	反范式用冗余换查询性能	https://en.wikipedia.org/wiki/Denormalization	Denormalization	2026-12-03	参考条目
+14	PostgreSQL 支持物化视图并可刷新	https://www.postgresql.org/docs/19/sql-creatematerializedview.html	CREATE MATERIALIZED VIEW	2026-12-03	官方文档
+14	MySQL 只提供普通视图，没有原生物化视图	https://dev.mysql.com/doc/refman/9.7/en/views.html	Views	2026-12-03	官方文档
+14	演示库标签无逗号、商品 4 个分类、明细无冗余商品名	apps/sql_lab/checks/ch14.json	5 道验收题	2026-12-03	执行 pnpm check 14
+15	SQLite 的视图只读，写入报 cannot modify ... because it is a view	https://www.sqlite.org/lang_createview.html	Views are read-only	2026-12-03	官方文档 + 实测
+15	SQLite 执行计划用 CO-ROUTINE 展开视图	apps/sql_lab	EXPLAIN QUERY PLAN	2026-12-03	实测
+15	MySQL 可更新视图的条件清单	https://dev.mysql.com/doc/refman/9.7/en/view-updatability.html	Updatable and Insertable Views	2026-12-03	官方文档
+15	PostgreSQL 简单视图自动可更新及其四条条件	https://www.postgresql.org/docs/19/sql-createview.html	CREATE VIEW	2026-12-03	官方文档
+15	REFRESH MATERIALIZED VIEW CONCURRENTLY 需已填充且有 UNIQUE 索引	https://www.postgresql.org/docs/19/sql-refreshmaterializedview.html	REFRESH MATERIALIZED VIEW	2026-12-03	官方文档
+15	MySQL 存储过程参数 IN/OUT/INOUT，DELIMITER 是客户端命令	https://dev.mysql.com/doc/refman/9.7/en/create-procedure.html	CREATE PROCEDURE	2026-12-03	官方文档
+15	MySQL 触发器不能改触发它的表、不能用动态 SQL、不能 START TRANSACTION	https://dev.mysql.com/doc/refman/9.7/en/stored-program-restrictions.html	Restrictions on Stored Programs	2026-12-03	官方文档
+15	MySQL 8.0 起默认认证插件为 caching_sha2_password	https://dev.mysql.com/doc/refman/9.7/en/caching-sha2-pluggable-authentication.html	authentication_policy	2026-12-03	官方文档
+15	SQLite 不支持 CREATE PROCEDURE 与 GRANT	apps/sql_lab	probe15	2026-12-03	实测
+15	演示库视图金额与触发器审计结果	apps/sql_lab/checks/ch15.json	5 道验收题	2026-12-03	执行 pnpm check 15
+03	大多数数据库账号权限是库/表级，PostgreSQL 支持行级安全策略	https://www.postgresql.org/docs/19/ddl-rowsecurity.html	Row Security Policies	2026-12-03	官方文档
+04	SQLite 新建库默认 UTF-8，也支持 UTF-16	https://www.sqlite.org/pragma.html#pragma_encoding	PRAGMA encoding	2026-12-03	官方文档
+13	MySQL DATETIME 不做时区转换，TIMESTAMP 会按会话时区转换	https://dev.mysql.com/doc/refman/9.7/en/datetime.html	The DATE, DATETIME, and TIMESTAMP Types	2026-12-03	官方文档
+14	SQLite 没有独立 JSON 类型，用 JSON 函数处理 TEXT	https://www.sqlite.org/json1.html	JSON Functions	2026-12-03	官方文档
+14	MySQL 8.0.17 起支持 JSON 多值索引	https://dev.mysql.com/doc/refman/9.7/en/create-index.html	Multi-Valued Indexes	2026-12-03	官方文档
+14	PostgreSQL 可用 GIN 索引数组和 JSONB	https://www.postgresql.org/docs/19/gin.html	GIN Indexes	2026-12-03	官方文档

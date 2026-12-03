@@ -1,0 +1,5 @@
+名称	URL	用途	核实日期	备注
+Prometheus 文档	https://prometheus.io/docs/	指标模型/PromQL	2026-12-03	3.x
+Grafana 文档	https://grafana.com/docs/grafana/latest/	面板与告警	2026-12-03	12.x
+Loki 文档	https://grafana.com/docs/loki/latest/	日志聚合	2026-12-03	3.x
+OpenTelemetry 文档	https://opentelemetry.io/docs/	Trace/Span/SDK	2026-12-03	第 05/06 章
