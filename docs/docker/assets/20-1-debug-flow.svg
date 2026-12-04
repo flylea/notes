@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" role="img" aria-label="排障五步的顺序">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1240" height="560" fill="url(#bg)"/>
+  <text x="620" y="52" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">排障五步</text>
+  <text x="620" y="86" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">每一步都能定性，定性了就停，不用走完</text>
+
+  <rect x="40" y="150" width="200" height="140" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="140" y="184" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#1e293b" text-anchor="middle">① ps -a</text>
+  <text x="140" y="215" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="middle">状态与退出码</text>
+  <text x="140" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="middle">Exited (137)?</text>
+  <text x="140" y="265" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="middle">Up 还是 Restarting</text>
+
+  <rect x="270" y="150" width="200" height="140" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="370" y="184" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#312e81" text-anchor="middle">② logs</text>
+  <text x="370" y="215" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#312e81" text-anchor="middle">应用自己说了什么</text>
+  <text x="370" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#312e81" text-anchor="middle">--tail 200</text>
+  <text x="370" y="265" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#312e81" text-anchor="middle">报错原文在第一行</text>
+
+  <rect x="500" y="150" width="200" height="140" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="600" y="184" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#134e4a" text-anchor="middle">③ inspect</text>
+  <text x="600" y="215" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#134e4a" text-anchor="middle">配置与挂载</text>
+  <text x="600" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#134e4a" text-anchor="middle">镜像、Cmd、Mounts</text>
+  <text x="600" y="265" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#134e4a" text-anchor="middle">OOMKilled 在这里</text>
+
+  <rect x="730" y="150" width="200" height="140" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="830" y="184" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#78350f" text-anchor="middle">④ events</text>
+  <text x="830" y="215" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#78350f" text-anchor="middle">时间线</text>
+  <text x="830" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#78350f" text-anchor="middle">几点开始重启</text>
+  <text x="830" y="265" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#78350f" text-anchor="middle">谁发的 kill</text>
+
+  <rect x="960" y="150" width="200" height="140" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1060" y="184" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#4c1d95" text-anchor="middle">⑤ stats</text>
+  <text x="1060" y="215" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#4c1d95" text-anchor="middle">CPU 与内存</text>
+  <text x="1060" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#4c1d95" text-anchor="middle">贴着上限就是 OOM</text>
+  <text x="1060" y="265" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#4c1d95" text-anchor="middle">--no-stream 取一次</text>
+
+  <line x1="240" y1="220" x2="268" y2="220" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <line x1="470" y1="220" x2="498" y2="220" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <line x1="700" y1="220" x2="728" y2="220" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <line x1="930" y1="220" x2="958" y2="220" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+
+  <text x="620" y="345" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#0f172a" text-anchor="middle">范围逐层缩小：容器在不在 → 应用说了什么 → 环境给了什么 → 什么时候变的 → 资源够不够</text>
+  <text x="620" y="390" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">退出码 1 直接读日志；退出码 137 直接看资源；端口 125 直接查命令</text>
+
+  <rect x="220" y="420" width="800" height="86" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="620" y="452" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#881337" text-anchor="middle">反例：先改代码、先重启、先重装</text>
+  <text x="620" y="480" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#881337" text-anchor="middle">这三步会覆盖现场，重启之后 events 和日志都断了</text>
+</svg>

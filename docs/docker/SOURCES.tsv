@@ -1,4 +1,0 @@
-名称	URL	用途	核实日期	备注
-Docker Engine 文档	https://docs.docker.com/engine/	安装与配置	2026-12-03	29.x
-Dockerfile 参考	https://docs.docker.com/reference/dockerfile/	指令语义	2026-12-03	第 04 章
-Compose 参考	https://docs.docker.com/compose/	compose.yaml	2026-12-03	第 06 章

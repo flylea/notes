@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620" role="img" aria-label="镜像只构建一次，仓库是唯一来源">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1240" height="620" fill="url(#bg)"/>
+  <text x="620" y="52" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">镜像只构建一次，仓库是唯一来源</text>
+  <text x="620" y="86" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">构建机推一次，服务器和 CI 从仓库按标签或 digest 拉取</text>
+  <rect x="40" y="120" width="300" height="430" rx="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="58" y="146" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#475569" text-anchor="start">构建机</text>
+  <rect x="60" y="160" width="260" height="120" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="190" y="192" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#312e81" text-anchor="middle">docker build</text>
+  <text x="190" y="221" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#312e81" text-anchor="middle">产出 app:1.4.0</text>
+  <text x="190" y="245" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#312e81" text-anchor="middle">app:1.4.0-9f2c1ab</text>
+  <rect x="60" y="310" width="260" height="110" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="190" y="342" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#1e293b" text-anchor="middle">docker tag</text>
+  <text x="190" y="371" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#1e293b" text-anchor="middle">补全 [REGISTRY]/[项目]</text>
+  <rect x="60" y="450" width="260" height="80" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="190" y="482" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#78350f" text-anchor="middle">docker push</text>
+  <text x="190" y="511" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#78350f" text-anchor="middle">凭据在 ~/.docker</text>
+  <line x1="345" y1="250" x2="470" y2="250" stroke="#94a3b8" stroke-width="2.5"  marker-end="url(#arrowhead)"/>
+  <text x="407.5" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">push</text>
+  <rect x="485" y="165" width="300" height="200" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="635" y="197" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#4c1d95" text-anchor="middle">私有仓库</text>
+  <text x="635" y="226" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#4c1d95" text-anchor="middle">ghcr.io 或 Harbor</text>
+  <text x="635" y="250" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#4c1d95" text-anchor="middle">每个仓库多条标签</text>
+  <text x="635" y="274" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#4c1d95" text-anchor="middle">digest 固定一份内容</text>
+  <text x="635" y="390" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">标签会移动，digest 不变</text>
+  <line x1="790" y1="250" x2="900" y2="210" stroke="#94a3b8" stroke-width="2.5"  marker-end="url(#arrowhead)"/>
+  <text x="845" y="220" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">pull</text>
+  <line x1="790" y1="300" x2="900" y2="430" stroke="#94a3b8" stroke-width="2.5"  marker-end="url(#arrowhead)"/>
+  <text x="845" y="355" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">pull</text>
+  <rect x="915" y="140" width="280" height="130" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="1055" y="172" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#134e4a" text-anchor="middle">服务器</text>
+  <text x="1055" y="201" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#134e4a" text-anchor="middle">compose 里写 [TAG]</text>
+  <text x="1055" y="225" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#134e4a" text-anchor="middle">登录状态在本机</text>
+  <rect x="915" y="370" width="280" height="130" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="1055" y="402" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#134e4a" text-anchor="middle">CI 流水线</text>
+  <text x="1055" y="431" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#134e4a" text-anchor="middle">构建后按 sha 打标签</text>
+  <text x="620" y="585" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">latest 指向最后一次推送，谁也说不清是哪次提交</text>
+</svg>

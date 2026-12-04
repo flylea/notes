@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="520" viewBox="0 0 1240 520" role="img" aria-label="端口映射示意">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#94a3b8"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#eef2f7"/></linearGradient>
+  </defs>
+  <rect width="1240" height="520" fill="url(#bg)"/>
+  <text x="620" y="52" font-family="'PingFang SC',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">8080 端口打开之后发生了什么</text>
+  <text x="620" y="86" font-family="'PingFang SC',sans-serif" font-size="17" fill="#475569" text-anchor="middle">外面的请求先到宿主，再由 Docker 转发进容器</text>
+
+  <rect x="40" y="160" width="200" height="100" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="140" y="192" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#312e81" text-anchor="middle">浏览器</text>
+  <text x="140" y="222" font-family="'PingFang SC',sans-serif" font-size="15" fill="#312e81" text-anchor="middle">http://[VPS_IP]:8080</text>
+
+  <rect x="320" y="160" width="260" height="100" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="450" y="192" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#134e4a" text-anchor="middle">宿主机的 8080</text>
+  <text x="450" y="222" font-family="'PingFang SC',sans-serif" font-size="15" fill="#134e4a" text-anchor="middle">Docker 监听，iptables 转发</text>
+
+  <rect x="660" y="160" width="240" height="100" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="780" y="192" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#78350f" text-anchor="middle">容器的 80</text>
+  <text x="780" y="222" font-family="'PingFang SC',sans-serif" font-size="15" fill="#78350f" text-anchor="middle">自己的地址 172.17.x.x</text>
+
+  <rect x="960" y="160" width="220" height="100" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1070" y="192" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#4c1d95" text-anchor="middle">nginx</text>
+  <text x="1070" y="222" font-family="'PingFang SC',sans-serif" font-size="15" fill="#4c1d95" text-anchor="middle">镜像里的进程</text>
+
+  <line x1="240" y1="210" x2="315" y2="210" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="277" y="196" font-family="'PingFang SC',sans-serif" font-size="14" fill="#475569" text-anchor="middle">请求</text>
+  <line x1="580" y1="210" x2="655" y2="210" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="617" y="196" font-family="'PingFang SC',sans-serif" font-size="14" fill="#475569" text-anchor="middle">-p 8080:80</text>
+  <line x1="900" y1="210" x2="955" y2="210" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="927" y="196" font-family="'PingFang SC',sans-serif" font-size="14" fill="#475569" text-anchor="middle">交给</text>
+
+  <text x="620" y="330" font-family="'PingFang SC',sans-serif" font-size="17" fill="#475569" text-anchor="middle">nginx 返回的内容沿原路回到浏览器</text>
+  <text x="620" y="400" font-family="'PingFang SC',sans-serif" font-size="16" fill="#475569" text-anchor="middle">没有 -p 这一项，容器里的 80 端口从外面碰不到</text>
+</svg>

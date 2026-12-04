@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" role="img" aria-label="容器的数据落在哪">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1240" height="600" fill="url(#bg)"/>
+  <text x="620" y="52" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">容器的数据落在哪</text>
+  <text x="620" y="86" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">容器可写层跟着容器一起删，卷和绑定挂载才留得住</text>
+  <rect x="50" y="120" width="340" height="430" rx="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="68" y="146" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#475569" text-anchor="start">容器</text>
+  <rect x="70" y="145" width="300" height="90" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="220" y="177" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#1e293b" text-anchor="middle">可写层</text>
+  <text x="220" y="206" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#1e293b" text-anchor="middle">nginx 的临时文件</text>
+  <rect x="70" y="250" width="300" height="90" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="220" y="282" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#312e81" text-anchor="middle">只读镜像层</text>
+  <text x="220" y="311" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#312e81" text-anchor="middle">打包进去的配置</text>
+  <rect x="70" y="360" width="300" height="160" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+  <text x="220" y="392" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#881337" text-anchor="middle">挂载点 /data</text>
+  <text x="220" y="421" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#881337" text-anchor="middle">一删容器，可写层消失</text>
+  <text x="220" y="445" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#881337" text-anchor="middle">挂载进来的数据还在</text>
+  <line x1="400" y1="300" x2="520" y2="250" stroke="#94a3b8" stroke-width="2.5"  marker-end="url(#arrowhead)"/>
+  <text x="460" y="265" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">volume</text>
+  <line x1="400" y1="420" x2="520" y2="450" stroke="#94a3b8" stroke-width="2.5"  marker-end="url(#arrowhead)"/>
+  <text x="460" y="425" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="middle">bind</text>
+  <rect x="540" y="165" width="320" height="170" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="700" y="197" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#134e4a" text-anchor="middle">named volume</text>
+  <text x="700" y="226" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#134e4a" text-anchor="middle">/var/lib/docker/volumes/[NAME]</text>
+  <text x="700" y="250" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#134e4a" text-anchor="middle">由 Docker 管理</text>
+  <text x="700" y="274" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#134e4a" text-anchor="middle">docker volume rm 才删</text>
+  <rect x="540" y="380" width="320" height="170" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="700" y="412" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#78350f" text-anchor="middle">bind mount</text>
+  <text x="700" y="441" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#78350f" text-anchor="middle">宿主上的任意目录</text>
+  <text x="700" y="465" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#78350f" text-anchor="middle">你负责权限和备份</text>
+  <text x="700" y="489" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#78350f" text-anchor="middle">路径写错就挂上空目录</text>
+  <rect x="920" y="240" width="280" height="180" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1060" y="272" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#4c1d95" text-anchor="middle">备份的办法</text>
+  <text x="1060" y="301" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#4c1d95" text-anchor="middle">tar 打包 volume 目录</text>
+  <text x="1060" y="325" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#4c1d95" text-anchor="middle">或起一个临时容器挂载后导出</text>
+  <text x="1060" y="349" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" font-weight="400" fill="#4c1d95" text-anchor="middle">bind 直接 rsync</text>
+</svg>

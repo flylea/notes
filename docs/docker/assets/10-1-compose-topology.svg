@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620" role="img" aria-label="Compose 起三个服务">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#94a3b8"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#eef2f7"/></linearGradient>
+  </defs>
+  <rect width="1240" height="620" fill="url(#bg)"/>
+  <text x="620" y="52" font-family="'PingFang SC',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">Compose 起三个服务</text>
+  <text x="620" y="86" font-family="'PingFang SC',sans-serif" font-size="17" fill="#475569" text-anchor="middle">一条命令，服务名就是主机名，健康检查决定依赖顺序</text>
+
+  <rect x="40" y="190" width="220" height="100" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="150" y="222" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#1e293b" text-anchor="middle">compose.yaml</text>
+  <text x="150" y="252" font-family="'PingFang SC',sans-serif" font-size="15" fill="#1e293b" text-anchor="middle">一个文件描述三个服务</text>
+
+  <line x1="260" y1="240" x2="330" y2="240" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="295" y="228" font-family="'PingFang SC',sans-serif" font-size="13" fill="#475569" text-anchor="middle">up -d</text>
+
+  <rect x="350" y="130" width="850" height="370" rx="14" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="370" y="160" font-family="'PingFang SC',sans-serif" font-size="16" font-weight="600" fill="#475569" text-anchor="start">默认网络 [PROJECT]_default</text>
+
+  <rect x="390" y="190" width="280" height="120" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="530" y="222" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#312e81" text-anchor="middle">app</text>
+  <text x="530" y="252" font-family="'PingFang SC',sans-serif" font-size="15" fill="#312e81" text-anchor="middle">node:22-slim，3000</text>
+  <text x="530" y="278" font-family="'PingFang SC',sans-serif" font-size="15" fill="#312e81" text-anchor="middle">depends_on db healthy</text>
+
+  <rect x="760" y="190" width="280" height="120" rx="12" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+  <text x="900" y="222" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#134e4a" text-anchor="middle">db</text>
+  <text x="900" y="252" font-family="'PingFang SC',sans-serif" font-size="15" fill="#134e4a" text-anchor="middle">postgres:17，5432</text>
+  <text x="900" y="278" font-family="'PingFang SC',sans-serif" font-size="15" fill="#134e4a" text-anchor="middle">healthcheck pg_isready</text>
+
+  <rect x="390" y="380" width="280" height="100" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="530" y="412" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#78350f" text-anchor="middle">redis</text>
+  <text x="530" y="442" font-family="'PingFang SC',sans-serif" font-size="15" fill="#78350f" text-anchor="middle">redis:8，6379</text>
+
+  <rect x="760" y="380" width="280" height="100" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="900" y="412" font-family="'PingFang SC',sans-serif" font-size="19" font-weight="600" fill="#4c1d95" text-anchor="middle">volume</text>
+  <text x="900" y="442" font-family="'PingFang SC',sans-serif" font-size="15" fill="#4c1d95" text-anchor="middle">pgdata，redis-data</text>
+
+  <line x1="670" y1="250" x2="755" y2="250" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="712" y="238" font-family="'PingFang SC',sans-serif" font-size="13" fill="#475569" text-anchor="middle">5432</text>
+  <line x1="530" y1="310" x2="530" y2="375" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="548" y="345" font-family="'PingFang SC',sans-serif" font-size="13" fill="#475569" text-anchor="start">缓存</text>
+  <line x1="900" y1="310" x2="900" y2="375" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="918" y="345" font-family="'PingFang SC',sans-serif" font-size="13" fill="#475569" text-anchor="start">挂载</text>
+
+  <text x="620" y="560" font-family="'PingFang SC',sans-serif" font-size="16" fill="#475569" text-anchor="middle">只有 app 发布端口，db 和 redis 不对外</text>
+</svg>
