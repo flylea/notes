@@ -1,178 +1,186 @@
 # 第 1 章 为什么要学习 TypeScript
 
-你在维护一个几千行的 JavaScript 项目，改了函数参数顺序，测试没覆盖到的调用点一路跑到线上才报错。TypeScript 把这类检查提前到编辑器和 CI 里。这一章说明它解决什么问题、哪些项目值得引入，以及引入后要付什么代价。
+JavaScript 项目变大以后，函数怎么调用、对象有哪些字段，往往靠记忆和口头约定维持。调用点一多，改错一处很难及时发现。TypeScript 把这些约定写成类型，让检查器在代码运行前验证一遍。
 
-## 一句话说清
-
-类型只活在检查器里，产物里看不到。把类型想成上路前的检查站，车过站之后没有留下标记。
-
-```ts
-const port: number = 8080;
-```
-
-`tsc` 输出 `const port = 8080;`，冒号和类型都不见了（本书用 7.0.2 实测）。
-
-有几种语法不守这条规则：`enum`、带运行时逻辑的 `namespace`、构造函数参数属性、装饰器，它们会留下代码。Node 直接运行 `.ts` 时恰好不支持这几样，原因见第 33 章。
-
-`as` 断言也不改变运行时，它只让检查器放过这一次。报错来自工具，不来自运行时。
+这一章先说明 TypeScript 是什么、类型是什么，再对比 JavaScript 的动态类型和 TypeScript 的静态类型，最后讲这套检查带来的收益和代价。
 
 ## TypeScript 是什么
 
-TypeScript（简称 TS）是微软开发的开源编程语言。它在 JavaScript 的语法之上加了静态类型系统，通常被称为 JavaScript 的**超集（Superset）**。
+TypeScript（简称 TS）是微软开发的一种编程语言。它没有另起一套语法，而是在 JavaScript 之上加了一套类型系统。
 
-这个说法只到语法层，不等于接受所有 JavaScript 程序。严格模式禁用的写法在 TS 里直接报错，比如 `with` 报 TS1101，八进制字面量 `010` 报 TS1121。
+因此，TypeScript 被称为 JavaScript 的超集（superset）：所有 JavaScript 代码都可以当作 TypeScript 代码，只是加上类型检查后可能报错。
 
-```
-JavaScript + 类型系统 = TypeScript
-```
+它主要面向多人合作、需要长期维护的项目。小脚本也能用，但是否值得，讲完代价再判断。
 
-### 编译分四步，类型只在前三步
+TypeScript 于 2012 年公开发布，设计者是 Anders Hejlsberg。版本演进放在第 39 章。
 
-编译器读一份源码分四步：解析语法树、绑定名字、检查类型、输出 JavaScript。类型只在前三步的内存里存在，第四步写出的文件已经没有它们。
+## 类型是什么
 
-“语法超集”只承诺第一步：解析器接受 JavaScript 的写法。它不承诺通过第三步的检查。把 `function greet(name) { return name; }` 存成 `.ts` 文件，`noImplicitAny` 一开就报 TS7006，而这段代码在 JavaScript 里完全合法。反过来也做不到：如果为了兼容所有 JavaScript 而让隐式 `any` 不报错，检查器对没标注的地方就没有判断依据，类型系统会退化成注释。这也是 `.js` 文件默认不检查、要开 `checkJs` 才查的原因。
+类型（type）是一组具有共同特征的值。
 
-运行时也没有类型可查。`interface` 编译后不留痕迹，`instanceof` 需要类（类有运行时形态），`typeof` 只区分 JavaScript 的值。要在运行时区分两种形状，只能自己写判断函数或引校验库。
+`123` 和 `456` 都能做数值运算，所以都属于 `number` 类型。`"hello"` 和 `"world"` 都能做字符串操作，所以都属于 `string` 类型。
 
-依据：TS1101、TS1121 两条报错可在 7.0.2 下当场复现。`noImplicitAny` 的行为见这一章「起步最常撞的三个报错」。
+确定一个值的类型，也就确定了它能做哪些运算。`number` 能加减乘除，`string` 能拼接、取长度。把一种类型的值用到另一种类型的位置上，检查器就会报错。
 
-还有一个常见误解：类型错误也算编译错误，所以 `tsc` 不通过就没有产物。默认不是这样，`tsc` 遇到类型错误仍会写出 JavaScript，只有打开 `noEmitOnError` 才拦住。类型检查失败不阻止输出，反过来证明标注不进入运行，检查只是把问题提前。
+可以这样理解：类型是人为添加的约束和用法提示。它帮编译器和编辑器判断“这里能放什么、能做什么”。
 
-TypeScript 由 Anders Hejlsberg（也是 C# 和 Turbo Pascal 的设计者）主导开发，2012 年首次公开发布，2014 年发布 1.0 版本，2023 年 3 月发布 5.0，2026 年 3 月发布 6.0，同年 7 月发布 [7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)。本书写作时 npm 上的 latest 是 7.0.2，7.1 处于 beta。各版公告都在[官方博客](https://devblogs.microsoft.com/typescript/)上。
-
-## 为什么需要类型系统
-
-JavaScript 是一门**动态类型语言**，变量的类型在运行时才能确定：
-
-```javascript
-let message = "hello";
-message = 42;     // 完全合法，但可能埋下 bug
-message.foo();    // 运行时才会报错：TypeError  // error TS2339: Property 'foo' does not exist on type 'string'.
-```
-
-这种灵活性在小项目中有利于快速迭代，规模上来后问题变多。最常见的运行时错误集中在三处：
-
-- `Cannot read property 'xxx' of undefined`
-- `undefined is not a function`
-- `Cannot read property 'xxx' of null`
-
-这些错误大都和空值、拼错属性名有关，把值声明成具体类型就能在编译阶段拦住一部分。来自接口、表单、`localStorage` 的数据仍然要在运行时校验，类型不会替你做。
-
-TypeScript 的类型系统在**编译时**（而非运行时）检查代码，在你写下代码的瞬间就告诉你哪里可能出问题。同一段代码存成 `.ts` 文件，两个错误会立刻出现，真实输出与改法见这一章「起步最常撞的三个报错」。
-
-## TypeScript 的核心价值
-
-### 1. 提前发现错误
-
-类型系统在你的代码运行之前就验证数据类型流转是否正确，将大量运行时错误消灭在编码阶段。
-
-### 2. 强大的编辑器支持
-
-得益于类型信息，IDE 可以提供：
-
-- **智能补全**：输入 `.` 时精确提示可用的属性和方法
-- **重构支持**：安全地重命名变量、提取函数，自动更新所有引用
-- **即时代码提示**：鼠标悬停即可看到变量的完整类型信息
-- **跳转定义**：快速定位类型和函数的定义位置
-
-### 3. 代码即文档
-
-类型标注本身就是最好的文档：
-
-```typescript
-function fetchUser(id: number): Promise<{
-  name: string;
-  email: string;
-  createdAt: Date;
-}> {
-  // 返回类型写清楚，调用处不用翻实现
-  throw new Error("未实现");
-}
-```
-
-### 4. 更好的架构设计
-
-类型系统迫使你在编码前思考数据的结构，这自然引导出更好的模块设计和更清晰的接口边界。
-
-## 起步最常撞的三个报错
+看一个最小的例子：
 
 ```ts
-let message: string = "hello";
-message = 42;
-message.foo();
-function greet(name) {
-  return name;
+function addOne(n: number) {
+  return n + 1;
 }
+
+addOne("hello");
 ```
 
-编译这段代码，先撞 TS2322，再撞 TS2339，最后是 TS7006。原文照抄，文件名换成本书的示例文件：
+上面示例中，参数 `n` 标了 `number`，表示这个位置只接受数值。第二处调用传了字符串，检查器在运行前报错：
 
-- `e01.ts(2,1): error TS2322: Type 'number' is not assignable to type 'string'.` 赋值方向反了，右边的值必须能装进左边的类型。改法：确实要存两种类型就写 `string | number`，不然别中途塞数字。
-- `e01.ts(3,9): error TS2339: Property 'foo' does not exist on type 'string'.` 类型上没有这个成员。常见原因是拼错了，或者变量根本不是你以为的类型。改法：确认 `message` 的类型，删掉不存在的调用。
-- `e01.ts(4,16): error TS7006: Parameter 'name' implicitly has an 'any' type.` 参数没标注，`noImplicitAny` 拒绝替你猜。改法：写 `name: string`。
+【实测】
 
-## TypeScript 的代价
-
-几个绕不开的成本：
-
-- **学习曲线**：类型系统本身有相当的复杂度
-- **额外的类型代码**：需要编写类型标注和类型声明
-- **工具链**：类型检查要跑 `tsc`，CI 里多一步。Node 22.6 之后可以直接运行 `.ts`（见 [Node 的类型剥离文档](https://nodejs.org/api/typescript.html)），但只剥离类型、不检查类型，真正的检查仍要 `tsc`
-- **灵活性降低**：某些 JavaScript 的动态模式需要额外的类型体操来表达
-
-从项目整个生命周期看，这些投入在规模变大后会摊薄。
-
-## TypeScript 与 JavaScript 的关系
-
-TypeScript 对 JavaScript 的改动分为两部分：
-
-1. **类型部分**（编译时擦除）：类型标注、`interface`、泛型、类型工具等，编译后全部删除。例外是 `enum`、带运行时逻辑的 `namespace`、构造函数参数属性、装饰器，它们会留下代码
-2. **语法部分**（按 `--target` 决定）：可选链 `?.`、空值合并 `??`、`#private` 早已进入 ECMAScript 标准，`tsc` 只是根据目标决定降级还是原样输出。装饰器是例外，TS 的实现与 TC39 提案并不相同，Node 剥离也不支持
-
-最终运行的仍是 JavaScript：
-
-```
-TypeScript 源码 → tsc 编译 → JavaScript 代码
+```text
+add.ts(5,8): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.
 ```
 
-TypeScript 没有另起炉灶：标准库对象都有现成类型声明，语法上除严格模式禁用的少数写法外都能直接写。
+换成 JavaScript，这段代码不会报错。`addOne("hello")` 会返回字符串 `"hello1"`，错误被悄悄带进结果里。
 
-## 这本书怎么组织
+类型标注还有提示作用。编辑器看到 `n: number`，会提示你能对 `n` 做数值运算，而不是字符串运算。
 
-全书 49 章，分八部分：
+## 动态类型与静态类型
 
-| 部分 | 章节 | 讲什么 |
-|---|---|---|
-| 一 基础 | 01–08 | 类型标注、函数、接口、类 |
-| 二 类型进阶 | 09–13 | 断言、联合交叉、泛型 |
-| 三 类型编程 | 14–20 | 映射、条件、`infer`、工具类型 |
-| 四 工程实践 | 21–30 | 配置、模块、框架、ESLint |
-| 五 机制与诊断 | 31–34 | 报错、模块解析、Node 原生运行、类型性能 |
-| 六 交付与演进 | 35–40 | 发布类型、迁移、工具链、升级 |
-| 七 类型体操与元数据 | 41–46 | 递归、解析器、类型测试、装饰器元数据、运行时闭环、设计模式 |
-| 八 原理与心智模型 | 47–49 | 检查器内部、把类型当集合、7.0 的 Go 重写 |
+JavaScript 也有类型，但类型在运行时才确定，而且可以随时改变。这类语言叫动态类型语言。
 
-第一次读按顺序看前四部分。第 31 章之后是诊断手册，遇到具体问题再翻。
+看下面的代码：
 
-> 提示：遇到不理解的类型错误时，先看错误码，别急着用 `any`。第 31 章按错误码列了最小复现和改法。
+```js
+let x = 1;
+x = "hello";
 
-## 用不上的时候
+let y = { foo: 1 };
+delete y.foo;
+y.bar = 2;
+```
 
-### 一次性脚本与胶水代码
+例一里，`x` 先存数值，后面换成字符串，JavaScript 不报错。例二里，`y` 的属性可以删除，也可以新增。
 
-几十行、用完即弃的脚本，写 `.ts` 得配 `tsc`、`tsx` 或较新的 Node，收益抵不过成本。
+这两段代码都合法。问题在于，读代码的人无法提前知道 `x` 最终是什么类型，也无法知道 `y` 最后有哪些属性。
 
-### 类型声明长期没人维护
+同样的代码放进 TypeScript：
 
-声明包或手写类型落后于实现时，编辑器给出的类型是错的，比没有类型更容易误导人。
+```ts
+let x = 1;
+x = "hello";
 
-### 数据来自外部
+let y = { foo: 1 };
+delete y.foo;
+y.bar = 2;
+```
 
-接口返回值、表单、`localStorage` 的内容在运行时仍需校验。类型只覆盖编译期，`as` 不会替你检查。
+这段代码有三处会报错：
 
-## 参考
+【实测】
 
-- [TypeScript 7.0 公告](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)：6.0 默认值、7.0 移除清单，以及文中版本时间线的后续。
-- [TypeScript 5.0 公告](https://devblogs.microsoft.com/typescript/announcing-typescript-5-0/)：2023 年 3 月这一版的原始说明。
-- [Node.js 的类型剥离文档](https://nodejs.org/api/typescript.html)：哪些语法能直接跑、哪些不能，以及版本节点。
-- [TypeScript Handbook 开篇](https://www.typescriptlang.org/docs/handbook/intro.html)：官方对「TypeScript 是 JavaScript 的超集」的原始表述。
+```text
+dynamic.ts(2,1): error TS2322: Type 'string' is not assignable to type 'number'.
+dynamic.ts(5,8): error TS2790: The operand of a 'delete' operator must be optional.
+dynamic.ts(6,3): error TS2339: Property 'bar' does not exist on type '{ foo: number; }'.
+```
+
+第一处，`x` 声明时被推断为 `number`，后面不能再赋字符串。第二、三处，`y` 的形状在声明时确定：`foo` 是必填属性，不能删；`bar` 不在形状里，不能加。
+
+类型在检查阶段就确定，之后不能随意改变，这叫静态类型。注意，静态指的是类型不变，不是值不变。`x` 可以改成 `2`，只是不能改成字符串。
+
+类型只存在于检查和编译阶段。编译成 JavaScript 后，标注会被删掉，运行时不会再检查。具体过程在第 2 章和第 33 章。
+
+## 静态类型的优点
+
+静态类型带来的收益主要有五项。
+
+第一项是静态分析。不用运行代码，检查器就能确定变量和表达式的类型，进而判断有没有错误。项目越大，这一步越省时间。
+
+第二项是发现错误。下面三段代码都会在检查阶段报错。
+
+属性名拼错时：
+
+```ts
+let obj = { message: "" };
+console.log(obj.messege);
+```
+
+检查器会指出 `messege` 不存在，还会提示你可能想写 `message`。这类错误在 JavaScript 里要等到运行时才暴露。
+
+类型不匹配时：
+
+```ts
+const a = 0;
+const b = true;
+const result = a + b;
+```
+
+JavaScript 会算出 `1`，因为 `true` 被转成了 `1`。TypeScript 认为数值和布尔值相加没有意义，直接拒绝。
+
+调用不存在的方法时：
+
+```ts
+function hello() {
+  return "hello world";
+}
+
+hello().find("hello");
+```
+
+字符串没有 `find()`。JavaScript 要到运行时才抛 `TypeError`，TypeScript 在检查阶段就指出来。
+
+第三项是 IDE 支持。IDE（集成开发环境，例如 VS Code）能根据类型提示函数参数、对象字段和可用方法，也能在你输入一半时补全名字。
+
+第四项是代码文档。类型写清楚以后，调用方看签名就知道该传什么、会返回什么，不必先读实现。
+
+第五项是重构。只要参数和返回值的类型不变，改动函数内部通常不会影响调用方。配合测试，重构大型项目的风险会低很多。
+
+这些收益都发生在检查阶段。接口返回、表单输入这类外部数据，类型系统管不到，仍要在运行时校验。
+
+## 静态类型的缺点
+
+静态类型也有代价。
+
+第一，失去一部分灵活性。动态类型里可以随时换值、加属性，静态类型要求这些变化提前写进类型。
+
+第二，增加工作量。除了业务逻辑，还要写类型声明，处理类型报错。
+
+第三，学习成本更高。类型系统、泛型和各种类型运算，都需要时间掌握。
+
+第四，多一个编译步骤。JavaScript 可以直接运行，TypeScript 要先编译成 JavaScript。
+
+第五，生态兼容性。部分老库没有类型声明，接入时要自己补，或者找社区维护的声明文件。
+
+这些代价使 TypeScript 不一定适合小型、短期的个人项目。项目越大、参与的人越多、维护时间越长，静态检查越容易回本。
+
+## 怎么读这本书
+
+这本书假定你会 JavaScript：知道变量、函数、对象、数组和基本运算符。书里不重复讲这些语法，只讲 TypeScript 新增的类型系统。
+
+如果你还不熟 JavaScript，先补基础再回来。类型系统建立在 JavaScript 的语法之上，跳过前者会很难理解报错。
+
+本书共 49 章，完整路径表见 [README 的学习路径](README.md#学习路径)。三条常用路线：
+
+- 第一次学：按编号读 01–20，再读第 26 章和第 40 章。
+- 接入现有项目：从第 2 章开始，之后走 21–29、32–39。
+- 理解类型系统：从第 18 章开始，走 41–49。
+
+第 31 章按错误码整理常见报错，遇到具体问题时再查。第一次读不必先看它。
+
+下一章从安装开始，运行第一个 `.ts` 文件。
+
+## 你现在能做什么
+
+- 用一句话说明 TypeScript 和 JavaScript 的关系。
+- 解释“类型是一组具有共同特征的值”。
+- 区分动态类型和静态类型。
+- 说出静态类型的两项收益和两项代价。
+- 判断一个小型项目是否值得引入 TypeScript。
+
+参考资料：
+
+- [TypeScript Handbook 开篇](https://www.typescriptlang.org/docs/handbook/intro.html)：官方对 TypeScript 与 JavaScript 关系的说明。
+- [TypeScript 7.0 公告](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)：7.0 的变更和移除项。
+- [TypeScript Handbook：Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)：日常类型标注的完整说明。
