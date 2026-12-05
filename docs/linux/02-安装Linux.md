@@ -1,220 +1,200 @@
 # 第 2 章 安装 Linux
 
-纸上看得再多，也不如自己装一台。装完之后，你会有三个东西：一个能登录的账号、一台可以随便折腾的机器、一份随时能恢复的快照。后面所有章节都默认你已经拥有这三样。
+第一章讲了 Linux 是什么。这一章解决一个更实际的问题：这些代码跑在哪台机器上。
 
-这一章给三条安装路线：本地虚拟机、云服务器、Windows 的 WSL2。三条路最后都落到同一个结果——打开终端，能用普通用户执行 `sudo`，能用 SSH 连上去。
+你手上有一台 Windows 或 macOS 电脑。它可以装一个 Linux 环境，也可以远程连一台真正的 Linux 服务器。两种做法得到的命令基本一样，能练到的东西不同。
 
-## 2.1 三条路怎么选
+装坏能重来，比一次装对更重要。后面要改远程登录、防火墙和磁盘，没有退路时不要动手。
 
-| 路线 | 适合谁 | 优点 | 代价 | 能不能练 SSH |
-|---|---|---|---|---|
-| 本地虚拟机 | 第一次装、想练分区和救援 | 免费，快照随便打，装坏了删掉重来 | 占内存，需要下载 ISO | 能，走 NAT 端口转发或桥接 |
-| 云服务器 | 要练真实上线、域名、HTTPS | 有公网 IP，关机不丢数据，控制台能救援 | 每月几美元，误操作会影响线上 | 能，这是最真实的环境 |
-| WSL2 | Windows 用户、只想练命令 | 几分钟装好，和 Windows 文件互通 | 不是完整服务器，开机链路和网络与 VPS 不同 | 不建议，端口和 systemd 有差异 |
+## 2.1 三种做法，先选一条
 
-学习顺序建议：先用虚拟机或 WSL2 把命令练熟，再买一台最便宜的 VPS 做第 4 章之后的实验。只装 WSL2 也能学完前 19 章，但第 20 章的上线流程必须在真实公网机器上做。
+虚拟机是用软件模拟出来的一台电脑。你在 Windows 或 macOS 里打开虚拟机软件，它会分出一部分 CPU、内存和磁盘，在里面装 Linux。Linux 以为自己跑在一台真机器上。关机后，整台虚拟机是硬盘上的几个文件，删掉就没了。
 
-![图 2-1 三条安装路线都通向同一台可登录的 Ubuntu](assets/ch02-install-paths.svg)
+云服务器是机房里的一台真机器，你按月或按小时租用。它没有显示器和鼠标，你通过网络从自己的电脑登录进去。它有公网 IP，有防火墙，能挂域名，适合练上线。它要花钱，配置错了还可能连不上去。
 
-图 2-1 三条安装路线都通向同一台可登录的 Ubuntu。结论：路线可以不同，验收标准相同：普通用户能登录、能 `sudo`、能联网装包、能打快照。
+WSL2 是 Windows 自带的功能，能在 Windows 里运行一个 Linux 环境。它和 Windows 共用 CPU、内存和网络，启动只要几秒。装起来最快，适合练命令、脚本和 Node 开发。它没有真实的开机流程，也没有独立的磁盘分区，不适合练上线。
 
-## 2.2 路线一：本地虚拟机装 Ubuntu Server
+三种做法装出来的都是 Ubuntu。版本号可能不同，核心命令基本一致。`ls`、`cd`、`apt` 的用法一样，文件系统的结构也一样。差别在你能练到哪一层。
 
-准备三样东西：
+三条安装路线，最后都要过同一套验收。
 
-1. 虚拟化软件：macOS 用 UTM 或 VMware Fusion，Windows 用 VMware Workstation Player 或 VirtualBox。
-2. Ubuntu Server 24.04 LTS 的 ISO：到 <https://ubuntu.com/download/server> 下载，文件名类似 `ubuntu-24.04.3-live-server-amd64.iso`。
-3. 机器资源：2 核 CPU、4 GB 内存、25 GB 磁盘。低于 2 GB 内存，`apt` 和 Node 构建会很难受。
+那选哪条？看你现在有什么，想练什么。
 
-新建虚拟机时，几个选项这样选：
+Windows 用户可以先装 WSL2。免费，十分钟能用，足够学完命令和文件部分。第 3 到 7 章的重点是远程登录和防火墙，WSL2 只能练一部分。你可以先读，等有服务器再回来补。学到第 7 章时，再买一台最便宜的云服务器。
 
-| 选项 | 选什么 | 原因 |
-|---|---|---|
-| 固件 | UEFI | 和现在的 VPS 一致，后面讲 GRUB 时对得上 |
-| CPU / 内存 | 2 核 / 4 GB | 少于 2 GB，`npm ci` 容易 OOM |
-| 磁盘 | 25 GB，单文件 | 够装系统、Node、Nginx 和一个 SQLite 库 |
-| 网络 | NAT | 默认能出网；要从宿主机 SSH，需要加端口转发 |
-| 显示 | 不装桌面 | 服务器版只有文本界面，正好练命令行 |
+macOS 用户装虚拟机，或者直接买云服务器。macOS 没有 WSL2。
 
-启动后进入安装器，按下面的顺序走：
+如果你的目标是把项目部署上线，云服务器早晚要有一台。最便宜的入门配置就够，不用一上来买高配。买之前确认计费方式，能按月付就别按年付。
 
-1. 语言选 English。不是不能用中文，而是报错信息、日志、搜索结果都是英文，早适应早省事。
-2. 键盘布局默认即可。
-3. 安装类型选 `Ubuntu Server`，不要勾选额外的 snap 套件。
-4. 网络保持 DHCP，记下安装器显示的 IP。
-5. 存储选 `Use an entire disk`，并勾选 `Set up this disk as an LVM group`。LVM 后面可以在线扩容，第 14 章会用到。
-6. 设置用户名。不要用 `root`，填一个普通用户，例如 `deploy`，密码设长一点。
-7. 勾选 `Install OpenSSH server`。不勾的话，装完还要手动装。
-8. 不要选任何“Featured Server Snaps”，装完系统再说。
+## 2.2 虚拟机：装一台可以随便弄坏的机器
 
-安装完成后重启，用刚才的普通用户登录。先跑一组体检命令：
+macOS 用 UTM，Windows 用 VirtualBox。两个都免费。装好软件，新建一台 Linux 虚拟机。
 
-```bash
-whoami
-hostname
-ip -brief address
-df -h /
-free -h
-timedatectl
-systemctl --failed
-```
+先下载安装文件。Ubuntu 的安装文件是一个 ISO 文件，可以理解成一张光盘的镜像。打开 https://ubuntu.com/download/server，下载 Ubuntu Server 的 LTS 版本，这本书用 26.04。选 Server 版，不选 Desktop 版。这本书讲的是没有桌面的服务器。
 
-预期能看到：`whoami` 输出你的用户名；`ip` 里有一块 `enp0s1` 或 `ens33` 之类的主网卡；`df -h /` 的可用空间大于 15G；`free -h` 的内存接近 4G；`timedatectl` 显示 `System clock synchronized: yes`；`systemctl --failed` 输出 `0 loaded units listed`。
+给虚拟机 2 核 CPU、4 GB 内存、25 GB 磁盘。内存低于 2 GB，后面安装 Node 依赖时，进程可能被系统杀掉。25 GB 够装系统和几个运行时。
 
-有一项不对，先别往下走。时间不同步会让 HTTPS 证书校验失败，内存不足会让后面的构建莫名其妙被杀掉。
+在虚拟机软件里选择刚下载的 ISO 启动。看到安装界面后，大部分选项保持默认，只改四个地方。
 
-### 从宿主机 SSH 进虚拟机
+第一，语言选 English。报错信息、日志和搜索结果大多是英文，选英文能直接对照。
 
-NAT 模式下，宿主机不能直接访问虚拟机的 22 端口。以 VirtualBox 为例，在“设置 → 网络 → 高级 → 端口转发”加一条：
+第二，磁盘选整块盘，勾选 LVM。LVM 让磁盘分区以后还能调整大小，后面练扩容会用到。
 
-| 名称 | 协议 | 主机端口 | 子系统端口 |
-|---|---|---|---|
-| ssh | TCP | 2222 | 22 |
+第三，建一个普通用户，例如 `deploy`。不要直接用 root。root 是权限最高的账号。日常操作如果都用它，一次误操作就可能删掉系统文件。
 
-然后在宿主机执行：
+第四，勾选 `Install OpenSSH server`。SSH 是远程登录工具。装了它，你才能从自己的电脑用 `ssh` 连进这台机器，而不是只能待在虚拟机窗口里。第 3 章会详细讲。
 
-```bash
-ssh -p 2222 deploy@127.0.0.1
-```
+装完重启，用刚才建的 `deploy` 用户登录。登录成功后，先打一个快照，命名成 `clean-install`。快照记录整台机器当前的状态。后面改坏了，可以一键回到这里。
 
-第一次连接会问是否信任主机指纹，输入 `yes`。能进去，说明 SSH 服务正常，第 4 章的加固可以在这台机器上练。
+## 2.3 WSL2：Windows 上最快的一条路
 
-## 2.3 路线二：云服务器
+需要 Windows 10 2004 以上或 Windows 11。以管理员身份打开 PowerShell。PowerShell 是 Windows 的命令行窗口，在开始菜单里搜索就能找到，右键选择“以管理员身份运行”。
 
-买 VPS 时只看四个参数：镜像、区域、配置、计费方式。
-
-- 镜像选 Ubuntu 24.04 LTS 或 Debian 12，都是 64 位。不要选带面板的镜像，面板会遮住很多你正要学的东西。
-- 区域选离你近的，国内业务选国内或香港，练习选最便宜的机房即可。
-- 配置 1 核 1 GB 能跑通，但 `npm ci` 和 Docker 构建会吃紧，2 核 2 GB 更稳。
-- 计费选按月，练习完记得销毁实例，否则会一直扣费。
-
-创建实例时一般会让你选登录方式：
-
-1. **SSH 密钥**（推荐）：把本地公钥 `~/.ssh/id_ed25519.pub` 的内容粘贴进去；或者让平台生成一对，下载私钥。
-2. **密码**：平台把 root 密码发到邮箱或站内信。第一次能用它登录，之后应尽快改成密钥登录。
-
-创建完成后，在控制台做三件事：
-
-1. 找到“防火墙 / 安全组”，确认放行 22 端口。默认通常已放行，但有些平台只放行 ICMP。
-2. 给系统盘打一个快照，命名写清日期，例如 `2026-12-02-initial`。
-3. 记下公网 IP 和控制台的 VNC 入口。SSH 改坏时，VNC 是唯一的门。
-
-第一次登录：
-
-```bash
-ssh root@203.0.113.10
-```
-
-把示例 IP 换成你的公网 IP。登录后先看系统版本：
-
-```bash
-cat /etc/os-release
-uname -r
-```
-
-`/etc/os-release` 里的 `VERSION_ID` 应该是 `24.04` 或 `12`；`uname -r` 是内核版本，和发行版版本不是一回事，第 3 章会解释。
-
-> ⚠️ 不要在生产服务器上直接练分区、`mkfs`、`dd`。这些操作在虚拟机里做，云服务器只做能回滚的实验。
-
-## 2.4 路线三：Windows 的 WSL2
-
-Windows 10 2004 以上或 Windows 11，打开 PowerShell（管理员），执行：
+先看有哪些发行版可以装：
 
 ```powershell
-wsl --install -d Ubuntu-24.04
+wsl --list --online
 ```
 
-装完重启，按提示设置 Linux 用户名和密码。进入 Ubuntu 后先升级：
+输出里会列出可装的发行版和名字。记下 Ubuntu 那一行。
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+`-d` 表示指定发行版，后面跟发行版名字。装默认的 Ubuntu 就行。想指定版本，就换成列表里的名字，例如 `Ubuntu-26.04`。
+
+安装完成后重启电脑。第一次进入 Ubuntu 时，按提示设置用户名和密码。这个账号属于 Linux，和 Windows 用户是两套。
+
+WSL2 默认不启动 systemd，而第 23 章要用 `systemctl` 管理服务。打开 Ubuntu，执行：
 
 ```bash
-sudo apt update && sudo apt upgrade -y
+sudo nano /etc/wsl.conf
 ```
 
-WSL2 默认不启用 systemd，而第 12 章的 `systemctl` 需要它。较新的 WSL 支持在 `/etc/wsl.conf` 里打开：
+`nano` 是一个简单的文本编辑器，这里用它修改配置文件。在文件里写入：
 
 ```ini
 [boot]
 systemd=true
 ```
 
-保存后，在 PowerShell 执行 `wsl --shutdown`，再重新进入。验证：
+这两行的作用是让 WSL2 启动时拉起 systemd。按 `Ctrl + O` 保存，回车确认，再按 `Ctrl + X` 退出。在 PowerShell 里执行：
+
+```powershell
+wsl --shutdown
+```
+
+这条命令会关闭 WSL。下次打开时，它会重新读取配置。再重新打开 Ubuntu，验证：
 
 ```bash
 systemctl is-system-running
 ```
 
-输出 `running` 或 `degraded` 都说明 systemd 已经起来；输出 `offline` 说明没生效。
+输出 `running` 或 `degraded`，说明 systemd 已经启动。输出 `offline`，说明配置没生效，检查 `/etc/wsl.conf` 的拼写。
 
-WSL2 的三个限制要提前知道：
+WSL2 有三个限制：没有真实的 BIOS 和 GRUB 开机流程，和 Windows 共用网络，没有独立的磁盘分区。它能练命令、脚本和 Node 开发，练不了开机救援、分区和公网部署。
 
-- 它的“开机”不是真实 BIOS/GRUB 流程，第 3 章的开机链路只能在虚拟机或 VPS 上观察。
-- 它和 Windows 共用网络，`ip addr` 里的地址不是公网 IP，不能直接拿来练 DNS 和防火墙。
-- 它没有独立的磁盘分区，第 14 章的 `lsblk`、`fdisk` 结果会和服务器不同。
+## 2.4 云服务器：最接近真实上线的一条路
 
-所以 WSL2 适合练第 5 到 13 章的命令，不适合做上线演练。
+在任意一家主流云厂商买一台入门配置，例如阿里云、腾讯云、华为云，或者 DigitalOcean、Vultr。镜像选 Ubuntu 26.04 LTS，至少 2 核 2 GB，系统盘 25 GB 以上。下单前确认计费方式，能按月付就别按年付，先用一个月试试。
 
-## 2.5 安装后的统一验收
+机器创建好后，先做三件事，再登录。
 
-不管走哪条路，装完都做同一组检查。五项全过，才算“装好了”：
+第一，在控制台给系统盘打快照，命名成 `initial`。云服务器改坏了不一定能重装回原样，快照是第一条退路。
 
-| 检查 | 命令 | 通过标准 |
-|---|---|---|
-| 身份 | `id` | 有普通用户，uid 不是 0 |
-| 提权 | `sudo -v` | 输入自己的密码后无报错 |
-| 出网 | `curl -I https://ubuntu.com` | 返回 `HTTP/2 200` 或 `301/302` |
-| 包管理 | `sudo apt update` | 最后一行不是 `E:` 开头 |
-| 时间 | `timedatectl` | `System clock synchronized: yes` |
+第二，确认安全组放行 22 端口。安全组是云厂商提供的防火墙，22 是 SSH 的默认端口。不放行，你连不上。
 
-再确认 SSH 服务：
+第三，找到控制台里的 VNC 或救援终端入口。SSH 连不上时，这是唯一能进机器的通道。
+
+云厂商一般会给你 root 密码，或者要求你绑定密钥。按它给的方式登录：
 
 ```bash
-systemctl is-enabled ssh
-systemctl is-active ssh
-ss -lntp | grep ':22'
+ssh root@203.0.113.10
 ```
 
-`enabled` 表示开机自启，`active` 表示现在正在跑，`ss` 能看到 22 端口处于 `LISTEN`。三个结果都对，第 4 章才有意义。
+把 `203.0.113.10` 换成你的公网 IP。`ssh` 是远程登录工具，`root` 是最高权限账号，`root@` 表示用 root 身份登录。第一次用 root 只是为了完成初始化。第 5 章会建日常用户，并关掉 root 远程登录。
 
-## 2.6 安装阶段最容易踩的四个坑
+登录后确认版本：
 
-**装完重启，屏幕显示 `No bootable device`。** 虚拟机启动顺序不对，或者安装时把引导器写到了另一块盘。进固件设置，把系统盘放到第一启动项；还不行就重装，安装时确认引导盘选的是那块 25G 的磁盘。
+```bash
+cat /etc/os-release
+uname -r
+```
 
-**SSH 连接被拒绝（`Connection refused`）。** 服务没起来，或者端口没放行。先在控制台里执行 `systemctl status ssh`，再看云厂商安全组。`Connection refused` 是“有人拒绝”，`Connection timed out` 是“包没到”，两者排查方向不同，第 16 章会细讲。
+`/etc/os-release` 是一个文本文件，里面记录发行版信息。`VERSION_ID` 表示发行版版本，`uname -r` 输出内核版本。两者不是一回事。升级内核不会把 Ubuntu 26.04 变成别的发行版。
 
-**`sudo: command not found`。** 安装时没把用户加进 sudo 组，或者用的是极简镜像。用 root 执行 `usermod -aG sudo 你的用户名`，退出重新登录。
+不要在云服务器上练 `mkfs`、`dd` 或分区。这些命令会改写磁盘，在真服务器上执行，数据可能直接没了。要练，放到虚拟机里。
 
-**WSL2 里 `systemctl` 报 `System has not been booted with systemd`。** `/etc/wsl.conf` 没写对，或者改完没有 `wsl --shutdown`。改配置后必须完整重启 WSL，只关终端窗口不算。
+## 2.5 装完验收
 
-## 2.7 实验：装一台能反复重来的机器
+不管用哪条路，装完都跑一遍下面五项。全过，再往下学。
 
-**前置**：虚拟化软件或云账号；Ubuntu 24.04 ISO；30 分钟。
+前两项要求你已经是普通用户。云服务器刚买来时是 root，这两项等第 5 章建好日常用户再补；虚拟机和 WSL2 现在就能查。
 
-**步骤**：
+第一关，身份：
 
-1. 按 2.2 或 2.3 装好系统，创建普通用户 `deploy`。
-2. 执行 2.5 的五项检查，把输出贴到笔记里。
-3. 打一个快照，命名 `installed-clean`。
-4. 故意执行 `sudo systemctl stop ssh`，确认新 SSH 连接失败。
-5. 用控制台或快照恢复，确认能重新登录。
+```bash
+id
+```
 
-**预期**：第 4 步后 `ssh` 报 `Connection refused`；恢复后能正常登录。
+输出里有 `uid=1000` 之类的普通用户，不是 `uid=0`。`uid=0` 是 root。
 
-**验证**：`systemctl is-active ssh` 回到 `active`，`ss -lntp` 重新看到 22 端口。
+第二关，提权：
 
-这个实验的意义不是学会停服务，而是提前体验一次“改坏了怎么回来”。后面每次动 `sshd`、防火墙、分区之前，都先问自己：快照在哪，控制台能不能进。
+```bash
+sudo -v
+```
 
-## 2.8 自测
+输入密码后没有报错，说明这个用户能临时获得管理员权限。`sudo` 的用法在第 5 章展开。
 
-1. 虚拟机网络选 NAT 时，宿主机为什么要做端口转发才能 SSH？
-2. `uname -r` 和 `/etc/os-release` 里的版本号分别代表什么？
-3. WSL2 为什么不适合练第 3 章的开机链路？
-4. `Connection refused` 和 `Connection timed out` 的排查方向有什么不同？
-5. 安装完成后，哪五项检查能证明系统“真的可用”？
+第三关，出网：
 
-## 2.9 延伸阅读
+```bash
+curl -I https://ubuntu.com
+```
 
-- Ubuntu Server 官方安装文档：<https://ubuntu.com/server/docs/installation>
-- WSL 官方文档：<https://learn.microsoft.com/windows/wsl/>
-- Debian 安装手册：<https://www.debian.org/releases/stable/amd64/>
+输出第一行有 `200`、`301` 或 `302`，说明机器能访问外网。`curl` 是一个用命令行发 HTTP 请求的工具。
 
-上一章：[第 1 章 什么是 Linux](01-什么是Linux.md) · 下一章：[第 3 章 Linux 概述](03-Linux概述.md)
+第四关，装包：
+
+```bash
+sudo apt update
+```
+
+最后没有以 `E:` 开头的错误，说明包管理器和软件源正常。`apt` 是 Ubuntu 装软件的命令。
+
+第五关，时间：
+
+```bash
+timedatectl
+```
+
+输出里有 `System clock synchronized: yes`。时间不准会让 HTTPS 证书校验失败，后面配证书时会卡住。
+
+最后确认 SSH：
+
+```bash
+systemctl status ssh --no-pager | sed -n '1,4p'
+ss -tln | grep ':22'
+```
+
+`systemctl status` 的前几行会显示 `enabled` 和 `active`。`enabled` 表示开机自启，`active` 表示现在正在运行。`ss` 能看到 22 端口处于 `LISTEN`。两项都对，第 3 章才有意义。WSL2 默认没装 SSH 服务，最后这两条跳过。
+
+## 2.6 装坏了怎么重来
+
+虚拟机最省事。恢复到 `clean-install` 快照，或者删掉这台虚拟机重装。整台机器只是几个文件，删了不影响你的电脑。
+
+云服务器在控制台选择重装系统。重装前确认数据已经备份，重装会清空系统盘。如果有快照，也可以从快照恢复。
+
+WSL2 可以注销后重装：
+
+```powershell
+wsl --unregister Ubuntu
+```
+
+把 `Ubuntu` 换成你安装时的名字。这条命令会注销这个发行版，里面的所有文件都会被删除。执行前先确认没有要保留的内容。
+
+安装阶段最该记住的，是怎么回到干净状态。选项的细节可以查，退路要提前留。后面每次改配置前，先问自己一句：改坏了，我从哪里回去？
+
+下一章从按下电源到出现登录提示符，看这台机器到底经历了什么。
