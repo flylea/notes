@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="600" y="50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">从应用到三张表</text>
+  <text x="600" y="82" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">Nest 和 psql 走两条入口，最后都落到 booking 库的 public schema</text>
+
+  <rect x="40" y="150" width="170" height="80" rx="12" fill="#e0e7ff" stroke="#475569" stroke-width="2"/>
+  <text x="125" y="180" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#312e81" text-anchor="middle">Nest 应用</text>
+  <text x="125" y="207" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">业务请求</text>
+
+  <line x1="210" y1="190" x2="246" y2="190" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+
+  <rect x="250" y="150" width="170" height="80" rx="12" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="335" y="180" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#312e81" text-anchor="middle">pg.Pool</text>
+  <text x="335" y="207" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">max = 10</text>
+
+  <line x1="420" y1="190" x2="476" y2="190" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <text x="448" y="172" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#475569" text-anchor="middle">TCP</text>
+
+  <rect x="480" y="150" width="220" height="80" rx="12" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="590" y="180" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#78350f" text-anchor="middle">Docker 端口映射</text>
+  <text x="590" y="207" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">5432:5432</text>
+
+  <line x1="700" y1="190" x2="756" y2="190" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+
+  <rect x="760" y="150" width="200" height="80" rx="12" fill="#dcfce7" stroke="#475569" stroke-width="2"/>
+  <text x="860" y="180" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#14532d" text-anchor="middle">容器 pg17</text>
+  <text x="860" y="207" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">postgres:17</text>
+
+  <rect x="250" y="300" width="170" height="80" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="335" y="330" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#0f172a" text-anchor="middle">psql / 迁移脚本</text>
+  <text x="335" y="357" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">直接执行 SQL</text>
+
+  <line x1="420" y1="330" x2="756" y2="225" stroke="#475569" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arrowhead)"/>
+  <text x="578" y="276" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">docker exec</text>
+
+  <line x1="860" y1="230" x2="860" y2="286" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+
+  <rect x="760" y="290" width="200" height="80" rx="12" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="860" y="320" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#4c1d95" text-anchor="middle">database: booking</text>
+  <text x="860" y="347" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">一个数据库</text>
+
+  <line x1="860" y1="370" x2="860" y2="406" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+
+  <rect x="760" y="410" width="200" height="80" rx="12" fill="#fee2e2" stroke="#475569" stroke-width="2"/>
+  <text x="860" y="440" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#7f1d1d" text-anchor="middle">schema: public</text>
+  <text x="860" y="467" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">默认命名空间</text>
+
+  <line x1="860" y1="490" x2="860" y2="512" stroke="#475569" stroke-width="2.4"/>
+  <line x1="670" y1="512" x2="990" y2="512" stroke="#475569" stroke-width="2.4"/>
+  <line x1="670" y1="512" x2="670" y2="536" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <line x1="830" y1="512" x2="830" y2="536" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <line x1="990" y1="512" x2="990" y2="536" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+
+  <rect x="600" y="540" width="140" height="64" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="670" y="578" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">users</text>
+  <rect x="760" y="540" width="140" height="64" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="830" y="578" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">rooms</text>
+  <rect x="920" y="540" width="140" height="64" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="990" y="578" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">bookings</text>
+
+  <text x="40" y="640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#64748b" text-anchor="start">完整表名是 database.schema.table；不写 schema 时落在 public。</text>
+  <text x="1174" y="657" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">NestJS 12 学习记录</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Nest 补上的应用结构</title>
+  <desc id="desc">请求先进入控制器，再交给服务处理业务，最后通过数据访问层读写数据库；模块负责登记这些对象。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:600 24px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .body{font:18px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#334155}
+      .small{font:16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#475569}
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .blue{fill:#e0e7ff;stroke:#6366f1}
+      .violet{fill:#ede9fe;stroke:#7c3aed}
+      .green{fill:#dcfce7;stroke:#16a34a}
+      .amber{fill:#fef3c7;stroke:#d97706}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="60" y="70" class="title">一个请求在 Nest 里落到哪些层</text>
+  <text x="60" y="104" class="small">路由、业务、存储分开以后，改一层时不用把整条链路重写</text>
+
+  <rect x="55" y="170" width="210" height="110" rx="14" class="box blue"/>
+  <text x="90" y="214" class="title">HTTP 请求</text>
+  <text x="90" y="248" class="body">POST /bookings</text>
+
+  <rect x="340" y="170" width="220" height="110" rx="14" class="box violet"/>
+  <text x="375" y="214" class="title">控制器</text>
+  <text x="375" y="248" class="body">取参数、调服务</text>
+
+  <rect x="635" y="170" width="220" height="110" rx="14" class="box green"/>
+  <text x="670" y="214" class="title">服务</text>
+  <text x="670" y="248" class="body">业务规则与事务</text>
+
+  <rect x="930" y="170" width="210" height="110" rx="14" class="box amber"/>
+  <text x="965" y="214" class="title">数据访问层</text>
+  <text x="965" y="248" class="body">查询与写入</text>
+
+  <path d="M265 225 L336 225" class="line"/>
+  <path d="M560 225 L631 225" class="line"/>
+  <path d="M855 225 L926 225" class="line"/>
+
+  <rect x="340" y="380" width="515" height="120" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="375" y="422" class="title">模块与容器</text>
+  <text x="375" y="458" class="body">模块登记控制器和 Provider；容器创建对象并按构造器注入。</text>
+
+  <path d="M450 280 L450 376" class="line"/>
+  <path d="M745 280 L745 376" class="line"/>
+
+  <text x="60" y="565" class="body">Nest 负责把请求送到正确的方法，并把依赖对象送进构造器。</text>
+  <text x="60" y="598" class="body">数据库怎么查、业务规则怎么判断，仍然由你写。</text>
+</svg>

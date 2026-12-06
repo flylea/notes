@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">请求头校验的分流</title>
+  <desc id="desc">请求头先进入管道，缺失和版本不支持分别返回不同业务码，合法值才进入 handler。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:600 22px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .body{font:16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#334155}
+      .small{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#475569}
+      .code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#334155}
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .blue{fill:#e0e7ff;stroke:#6366f1}
+      .violet{fill:#ede9fe;stroke:#7c3aed}
+      .green{fill:#dcfce7;stroke:#16a34a}
+      .red{fill:#fee2e2;stroke:#dc2626}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="60" y="70" class="title">请求头也要在入口校验</text>
+  <text x="60" y="104" class="small">缺失和值不受支持是两种失败，前端要能分别处理</text>
+
+  <rect x="60" y="180" width="250" height="110" rx="14" class="box blue"/>
+  <text x="92" y="222" class="title">请求头</text>
+  <text x="92" y="256" class="code">x-api-version: 3</text>
+
+  <rect x="390" y="180" width="250" height="110" rx="14" class="box violet"/>
+  <text x="422" y="222" class="title">ApiVersionPipe</text>
+  <text x="422" y="256" class="body">存在？枚举内？</text>
+
+  <path d="M310 235 L386 235" class="line"/>
+
+  <rect x="770" y="110" width="320" height="100" rx="14" class="box red"/>
+  <text x="802" y="151" class="title">没有传</text>
+  <text x="802" y="184" class="code">API_VERSION_REQUIRED</text>
+
+  <rect x="770" y="250" width="320" height="100" rx="14" class="box red"/>
+  <text x="802" y="291" class="title">值不支持</text>
+  <text x="802" y="324" class="code">API_VERSION_UNSUPPORTED</text>
+
+  <rect x="770" y="390" width="320" height="100" rx="14" class="box green"/>
+  <text x="802" y="431" class="title">校验通过</text>
+  <text x="802" y="464" class="body">handler 收到枚举值</text>
+
+  <path d="M640 215 L766 164" class="line"/>
+  <path d="M640 245 L766 300" class="line"/>
+  <path d="M640 275 L766 438" class="line"/>
+
+  <rect x="60" y="390" width="540" height="150" rx="16" class="box"/>
+  <text x="92" y="432" class="title">响应里保留三层信息</text>
+  <text x="92" y="468" class="code">code：程序判断</text>
+  <text x="92" y="498" class="code">message：人看</text>
+  <text x="92" y="528" class="code">requestId：查日志</text>
+
+  <text x="60" y="620" class="small">缺请求头、登录失效、权限不足、资源不存在，状态码要分开，不要都返回 400。</text>
+</svg>

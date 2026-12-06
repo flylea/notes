@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">守卫的三级作用域</title>
+  <desc id="desc">方法级、控制器级和全局级守卫都能保护请求，公开接口需要显式放行。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:600 23px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .body{font:17px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#334155}
+      .small{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#475569}
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .blue{fill:#e0e7ff;stroke:#6366f1}
+      .violet{fill:#ede9fe;stroke:#7c3aed}
+      .green{fill:#dcfce7;stroke:#16a34a}
+      .red{fill:#fee2e2;stroke:#dc2626}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="60" y="70" class="title">守卫挂在哪一层，作用范围就管到哪一层</text>
+  <text x="60" y="104" class="small">默认拒绝比默认放行安全；公开接口要显式加 @Public()</text>
+
+  <rect x="60" y="150" width="320" height="120" rx="16" class="box blue"/>
+  <text x="92" y="192" class="title">方法级</text>
+  <text x="92" y="228" class="body">@UseGuards(AuthGuard)</text>
+  <text x="92" y="254" class="small">只保护当前 handler</text>
+
+  <rect x="60" y="300" width="320" height="120" rx="16" class="box violet"/>
+  <text x="92" y="342" class="title">控制器级</text>
+  <text x="92" y="378" class="body">@UseGuards(AuthGuard)</text>
+  <text x="92" y="404" class="small">保护这个控制器的全部接口</text>
+
+  <rect x="60" y="450" width="320" height="120" rx="16" class="box green"/>
+  <text x="92" y="492" class="title">全局级</text>
+  <text x="92" y="528" class="body">APP_GUARD</text>
+  <text x="92" y="554" class="small">默认保护所有接口</text>
+
+  <rect x="500" y="255" width="220" height="170" rx="16" class="box"/>
+  <text x="532" y="300" class="title">当前请求</text>
+  <text x="532" y="338" class="body">带 Authorization</text>
+  <text x="532" y="370" class="body">带路由元数据</text>
+
+  <path d="M380 210 L496 300" class="line"/>
+  <path d="M380 360 L496 350" class="line"/>
+  <path d="M380 510 L496 400" class="line"/>
+
+  <rect x="850" y="120" width="290" height="100" rx="16" class="box red"/>
+  <text x="882" y="161" class="title">没有登录</text>
+  <text x="882" y="196" class="body">抛 401 Unauthorized</text>
+
+  <rect x="850" y="275" width="290" height="100" rx="16" class="box red"/>
+  <text x="882" y="316" class="title">角色不够</text>
+  <text x="882" y="351" class="body">抛 403 Forbidden</text>
+
+  <rect x="850" y="430" width="290" height="100" rx="16" class="box green"/>
+  <text x="882" y="471" class="title">判断通过</text>
+  <text x="882" y="506" class="body">进入管道和 handler</text>
+
+  <path d="M724 300 L846 190" class="line"/>
+  <path d="M724 340 L846 325" class="line"/>
+  <path d="M724 380 L846 470" class="line"/>
+
+  <text x="60" y="620" class="small">守卫只回答“能不能进”。对象归属、库存是否足够，要等服务层查到数据后再判断。</text>
+</svg>

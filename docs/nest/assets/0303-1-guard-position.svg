@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">守卫在请求链路里的位置</title>
+  <desc id="desc">请求先经过中间件，再进入守卫，守卫通过后才会进入管道和 handler。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:600 22px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .body{font:16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#334155}
+      .small{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#475569}
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .blue{fill:#e0e7ff;stroke:#6366f1}
+      .violet{fill:#ede9fe;stroke:#7c3aed}
+      .green{fill:#dcfce7;stroke:#16a34a}
+      .red{fill:#fee2e2;stroke:#dc2626}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="60" y="70" class="title">守卫在中间件之后、管道之前</text>
+  <text x="60" y="104" class="small">它能看到当前控制器和方法，所以能读取 @Roles() 这类权限标记</text>
+
+  <rect x="45" y="180" width="190" height="110" rx="14" class="box blue"/>
+  <text x="76" y="222" class="title">Middleware</text>
+  <text x="76" y="256" class="body">请求 ID、日志</text>
+
+  <rect x="285" y="180" width="190" height="110" rx="14" class="box violet"/>
+  <text x="328" y="222" class="title">Guard</text>
+  <text x="316" y="256" class="body">身份与权限</text>
+
+  <rect x="525" y="180" width="190" height="110" rx="14" class="box"/>
+  <text x="568" y="222" class="title">Pipe</text>
+  <text x="550" y="256" class="body">转换与校验参数</text>
+
+  <rect x="765" y="180" width="190" height="110" rx="14" class="box green"/>
+  <text x="808" y="222" class="title">Handler</text>
+  <text x="792" y="256" class="body">业务方法</text>
+
+  <path d="M235 235 L281 235" class="line"/>
+  <path d="M475 235 L521 235" class="line"/>
+  <path d="M715 235 L761 235" class="line"/>
+
+  <rect x="285" y="390" width="430" height="120" rx="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="317" y="430" class="title">守卫能读到</text>
+  <text x="317" y="466" class="body">ExecutionContext、getHandler()、getClass()</text>
+  <text x="317" y="492" class="small">不能拿到已经解析好的 body 参数</text>
+
+  <path d="M380 290 L380 386" class="line"/>
+
+  <rect x="790" y="390" width="330" height="120" rx="16" class="box red"/>
+  <text x="822" y="430" class="title">拒绝时</text>
+  <text x="822" y="466" class="body">抛 401 或 403，或返回 false</text>
+  <text x="822" y="492" class="small">后面的 Pipe 和 Handler 都不执行</text>
+
+  <path d="M715 290 L790 386" class="line"/>
+
+  <text x="60" y="590" class="body">守卫只做进入判断。查对象归属、判断库存，要等服务层拿到记录后再做。</text>
+  <text x="60" y="623" class="small">全局守卫要显式放行登录、健康检查和公开文档，否则用户拿不到 token。</text>
+</svg>

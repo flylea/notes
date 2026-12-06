@@ -1,0 +1,30 @@
+claim	value	source	checked_at	note
+nest.version	NestJS 12.6.x	apps/nest_example/package.json（@nestjs/common ^12.6.0、@nestjs/core ^12.6.0）	2026-12-06	示例工程实际安装 12.6.3
+node.runtime	运行应用：@nestjs/core 12.6.3 要求 Node >= 20	apps/nest_example/node_modules/@nestjs/core/package.json engines；npm view @nestjs/core@12.6.3 engines	2026-12-06	运行应用的下限，与创建项目的下限分开
+node.nest_new	nest new、generate、upgrade 需要 Node 22.22.3+、24.15+ 或 26+	apps/nest_example/node_modules/@nestjs/schematics/package.json engines	2026-12-06	本地安装包
+node.nest_cli	@nestjs/cli 12.0.15 要求 Node >= 20.11	npm view @nestjs/cli@12.0.15 engines	2026-12-06	创建项目时的 CLI 下限
+adapter.nodeadapter_default	Nest 13 起 NodeAdapter 成为默认适配器	用户确认的项目基线（2026-12-06）	2026-12-06	发布前补官方链接
+nest.cookie_builtin	Nest 12.1 起内置 Cookie 支持	用户确认的项目基线；@nestjs/platform-node 依赖 cookie@0.7.2	2026-12-06	发布前补官方 changelog
+prisma.version	prisma 8.0.0-rc.40 + @prisma/orm-postgres 8.0.0-rc.28	apps/nest_example/package.json	2026-12-06	两个包必须配套
+prisma.transaction_isolation	db.transaction(fn, { isolationLevel }) 支持 ReadUncommitted、ReadCommitted、RepeatableRead、Serializable	apps/nest_example/node_modules/@prisma/orm-postgres/dist/stack-capabilities-*.d.mts；https://www.prisma.io/docs/orm/reference/transactions-and-runtime	2026-12-06	类型定义与官方文档
+redis.geosearch_complexity	GEOSEARCH 复杂度 O(N+log(M))	https://redis.io/docs/latest/commands/geosearch/	2026-12-06	N 是包围盒内元素数，M 是形状内元素数
+docker.buildkit_default	Docker Engine 23.0 起，Linux 默认使用 BuildKit	https://docs.docker.com/engine/release-notes/23.0/	2026-12-06	旧 builder 可用 DOCKER_BUILDKIT=0 退回
+nginx.location_order	先精确 =；再找最长前缀；^~ 跳过正则；否则按书写顺序试正则；都不中才用最长普通前缀	https://nginx.org/en/docs/http/ngx_http_core_module.html#location	2026-12-06	用于 10.08
+nest.route_specificity	NodeAdapter 按路径具体程度匹配：静态 > 参数 > 通配符；Express 默认按注册顺序	apps/nest_example/node_modules/@nestjs/platform-node/adapters/node-adapter.js（isRouteOrderSensitive）；apps/nest_example/node_modules/@nestjs/core/router/route-specificity-sorter.js	2026-12-06	只对 NodeAdapter 成立
+nest.scope_bubbling	请求作用域向消费者传播：依赖请求作用域 Provider 的类也会按请求作用域创建	apps/nest_example/node_modules/@nestjs/core/injector/instance-wrapper.js（isDependencyTreeStatic）	2026-12-06	不是向被依赖方传播
+nest.module_hook_order	模块初始化钩子按依赖深度从深到浅执行，全局模块最先；imports 数组顺序不是可靠控制手段	apps/nest_example/node_modules/@nestjs/core/nest-application-context.js（getModulesToTriggerHooksOn）；apps/nest_example/node_modules/@nestjs/core/scanner.js（calculateModulesDistance）	2026-12-06	对应 onModuleInit / onApplicationBootstrap
+nest.query_array	NodeAdapter 用 fast-querystring；?tag=a&tag=b 解析为 ['a','b']，tag[]=a 的键名保留为 tag[]	apps/nest_example/node_modules/@nestjs/platform-node/adapters/node-request.js；fast-querystring 1.1.2 实测	2026-12-06	查询串不做类型转换
+nest.cookie_secret	@SignedCookies() 需要 NestFactory.create() 的 cookies.secret 选项	apps/nest_example/node_modules/@nestjs/core/helpers/cookies/request-cookies.js	2026-12-06	未配置时报 Cannot read signed cookies
+nest.cli_options	nest new 支持 --minimal、--skip-tests、--no-observe、--skills、--type esm|cjs	apps/nest_example/node_modules/.bin/nest new --help	2026-12-06	Nest CLI 12.6.x
+nest.cli_noninteractive	非交互环境下 nest new 自动探测包管理器、默认接入 Observe、默认安装全部 agent skills	apps/nest_example/node_modules/@nestjs/cli/actions/new.action.js	2026-12-06	askForPackageManager / askForObservability / askForAgentSkills
+nest.standard_schema_pipe	StandardSchemaValidationPipe 从参数元数据读取 schema	apps/nest_example/node_modules/@nestjs/common/pipes/standard-schema-validation.pipe.d.ts	2026-12-06	@nestjs/common 12.6.x
+node.corepack	不能假设 Node 26 安装自带 Corepack；本机 Node 26.14 的安装目录没有 corepack，命令来自 /usr/local/bin	本机 which -a corepack / node -p process.execPath	2026-12-06	文档改为先检查再安装
+nest.res_passthrough	@Res() 默认接管响应；passthrough: true 时保留框架后续处理	apps/nest_example/node_modules/@nestjs/common/decorators/http/route-params.decorator.d.ts	2026-12-06	用于 01.06 措辞校准
+compodoc.version	@compodoc/compodoc 2.0.0 要求 Node ^20.19.0 || ^22.12.0 || >=24.0.0	npm view @compodoc/compodoc version engines	2026-12-06	用于 11.03
+prometheus.client	@prometheus-io/client 0.16.1 要求 Node ^22 || ^24 || >=26；prom-client 15.1.3 已被标记 deprecated	npm view @prometheus-io/client version engines；npm view prom-client version deprecated	2026-12-06	用于 11.14
+prometheus.nest	@willsoto/nestjs-prometheus 7.0.0 的 peerDependencies 为 @nestjs/common ^7-^12 与 @prometheus-io/client ^0.16.0	npm view @willsoto/nestjs-prometheus version peerDependencies	2026-12-06	用于 11.14
+pnpm.version	pnpm 12.23.0	npm view pnpm@12.23.0 version；本机 pnpm -v	2026-12-06	Dockerfile 固定同一版本
+docs.tooling	@nestjs/swagger 12.1.3、@scalar/nestjs-api-reference 1.2.47、@redocly/cli 2.87.0、openapi-typescript 7.13.0、orval 8.52.0	npm view 各包 version	2026-12-06	用于 11.01、11.02
+auth.jwt_packages	@nestjs/jwt 12.0.5、@nestjs/passport 12.0.0、passport 0.7.0、passport-jwt 4.0.1、@types/passport-jwt 4.0.1、bcryptjs 3.0.3	npm view 各包 version	2026-12-06	用于 09.02、09.03
+upload.multer	multer 2.5.0、@types/multer 2.3.0	npm view multer@2.5.0、@types/multer version	2026-12-06	platform-node 依赖 multer 2.5.0，示例需显式安装
+drizzle.version	drizzle-orm 0.45.4、drizzle-kit 0.31.11、pg 8.23.1	npm view drizzle-orm version；npm view drizzle-kit version；npm view pg version	2026-12-06	用于 07.08，安装时写精确版本

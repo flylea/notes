@@ -1,306 +1,305 @@
-# 11.07 定时任务+Redis实现阅读量计数
+# 11.07 定时任务 + Redis 实现阅读量计数
 
-阅读量看起来是最简单的功能：`UPDATE articles SET view_count = view_count + 1 WHERE id = $1`。写着写着就会发现它有两个问题：一是**写放大**，热门文章每被看一次就更新同一行，行锁把并发写全排成一条队；二是**计数器变成业务表的一部分**，一旦这行被别的事务锁住，阅读请求也跟着卡住。
+阅读量是每篇文章都要显示的计数。直觉写法是一条 SQL：
 
-这一节把阅读量从「写库」改成「先累加、后刷盘」，核心是三件事：Redis 怎么存、什么时候刷、刷丢了怎么办。
-
-## 一、先看清楚「一次浏览」写了几次库
-
-朴素写法的问题不在那条 SQL 本身，而在于它落在请求链路上：
-
-```mermaid
-sequenceDiagram
-    participant U as 用户
-    participant API as Nest
-    participant R as Redis
-    participant DB as PostgreSQL
-    U->>API: GET /api/articles/:id
-    API->>DB: SELECT 文章内容
-    API->>R: HINCRBY views:20261122 {id} 1
-    API-->>U: 200 内容 + 实时阅读量
-    Note over API,DB: 定时任务每 60s 把 Redis 增量刷进 DB
+```sql
+UPDATE articles SET view_count = view_count + 1 WHERE id = $1;
 ```
 
-如果把 `HINCRBY` 换成 `UPDATE ... view_count = view_count + 1`，这条 SQL 就变成全站最热的写操作：同一篇文章的所有请求都抢同一行的行锁，锁等待会把连接池占满，最后影响的是下单、登录这些真正的核心链路。
+文章不火时没问题。文章一火，同一行的锁会被所有请求排队争抢，连接池很快被占满。更糟的是，阅读量只是展示数据，却拖住了登录、下单这些真正重要的接口。
 
-所以计数必须**离开主写路径**，并且允许最终一致。
+这一节把阅读量从主写路径挪走：请求只写 Redis，定时任务再把增量批量刷回 PostgreSQL。代价是数字会延迟几秒到一分钟，换来的是主库写入不被计数拖垮。
 
-## 二、键设计：用日期做前缀，让刷盘和过期变简单
+## 一次浏览写到哪里
 
-计数键有两种常见形状：
+文章详情接口要查文章，也要返回阅读量。计数如果同步更新 `articles` 表，热门文章的每次浏览都会撞同一行。
 
-| 形状 | 示例 | 优点 | 问题 |
-| --- | --- | --- | --- |
-| 每篇一个 key | `views:{articleId}` | 定位简单 | 刷盘要 `SCAN` 全库，过期时间难以统一 |
-| 每天一个 Hash | `views:20261122`，field 是文章 id | 一次刷一天的增量，`HDEL` 精确取走，TTL 好设 | 单 key 可能变大，需要控制分片 |
+缓存模式解决的是同一类问题。下面这张图画的是 Cache-Aside：应用先问缓存，未命中再查数据库，查到后写回缓存。
 
-选第二种。它把「刷盘」变成「读一个 Hash、取走、批量 UPDATE」，也天然带上时间窗口——某天的计数刷完就该消失，不会留一堆永不清理的 key。
+![Cache-Aside 模式的读写路径](../../assets/1107-1-cache-aside.svg)
 
-```ts
-// src/views/views.constants.ts
-export const viewsKey = (date = new Date()): string =>
-  `views:${date.toISOString().slice(0, 10).replaceAll('-', '')}`;
+> **图 11.07-1** Cache-Aside 模式中，应用先读写缓存，缓存未命中时再访问数据存储。来源：[Microsoft Learn](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
 
-export const uvKey = (articleId: string, viewerId: string, date = new Date()): string =>
-  `uv:${date.toISOString().slice(0, 10).replaceAll('-', '')}:${articleId}:${viewerId}`;
+阅读量用的是写侧的变体，叫 write-behind。读路径仍然先查缓存，写路径不碰数据库，只累加 Redis。定时任务再把这一分钟的增量写回 `articles`。
+
+这样做的代价要提前说清：Redis 丢数据时，最多丢一个刷盘周期的阅读量。计数可以这样处理，余额、库存不行。
+
+## PV 和 UV 分开记
+
+产品说“阅读量”时，先确认口径。
+
+PV 是页面浏览量，同一个人刷新 10 次算 10 次。UV 是独立访客数，同一个人一天内只算 1 次。
+
+PV 用 Redis Hash 累加。每天一个 key，field 是文章 id，value 是当天的增量。
+
+```text
+views:20261206
+  6f1c2a...  3
+  9b04de...  1
 ```
 
-Hash 的 field 用文章 id，value 是增量。**不要**在 field 里塞用户 id，那样 key 会膨胀到百万级，刷盘和删除都会变慢。
-
-## 三、PV 和 UV：口径先定，别事后改
-
-「阅读量」至少有两种口径，产品说「阅读量」时一定要问清楚：
-
-- **PV**：每次打开算一次，同一个人刷新 10 次是 10；
-- **UV**：同一个人（按登录 `userId` 或匿名 `cookieId`）在当天算一次。
-
-PV 用 `HINCRBY` 就够；UV 必须去重，用 `SET NX EX` 抢一个标记，抢到才计数：
+UV 要先去重。用 `SET NX EX` 抢一个当天的标记，抢到才给 UV 加一。
 
 ```ts
 // src/views/views.service.ts
+import { Inject, Injectable } from '@nestjs/common';
+import type Redis from 'ioredis';
+import { REDIS_CLIENT } from '../redis/redis.constants.js';
+
+const DAY_FORMAT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+
+const day = (offset = 0): string =>
+  DAY_FORMAT.format(new Date(Date.now() + offset * 86_400_000)).replaceAll('-', '');
+
 @Injectable()
 export class ViewsService {
   constructor(@Inject(REDIS_CLIENT) private readonly redis: Redis) {}
 
-  /** 记录一次浏览：PV 无条件 +1，UV 靠 SETNX 去重。 */
   async record(articleId: string, viewerId: string): Promise<void> {
-    const pipeline = this.redis.pipeline();
-    pipeline.hincrby(viewsKey(), articleId, 1);
+    const today = day();
+    const pvKey = `views:${today}`;
+    const uvKey = `uv:${today}:${articleId}:${viewerId}`;
 
-    const fresh = await this.redis.set(uvKey(articleId, viewerId), '1', 'EX', 86_400, 'NX');
+    const fresh = await this.redis.set(uvKey, '1', 'EX', 93_600, 'NX');
+
+    const pipeline = this.redis.pipeline();
+    pipeline.hincrby(pvKey, articleId, 1);
     if (fresh === 'OK') {
-      pipeline.hincrby(`${viewsKey()}:uv`, articleId, 1);
+      pipeline.hincrby(`${pvKey}:uv`, articleId, 1);
     }
+    pipeline.expire(pvKey, 172_800, 'NX');
+    pipeline.expire(`${pvKey}:uv`, 172_800, 'NX');
     await pipeline.exec();
   }
 }
 ```
 
-两个提醒：匿名用户的 `viewerId` 用 cookie 里的随机 id，别用 IP——同一个出口 IP 背后可能是整栋楼；`SET NX EX` 的过期时间要比日切晚一点（比如 26 小时），否则跨零点前后会重复计数。
+`SET NX` 返回 `OK` 表示这个访客今天第一次看这篇文章，UV 才加一。返回 `null` 表示已经看过，只加 PV。
 
-## 四、累加时别忘了给 key 设过期
+`day()` 按 `Asia/Shanghai` 切日。直接用 `toISOString()` 是按 UTC 切，对北京时间来说是早上 8 点换 key，跨日那几分钟的浏览会记到错误的日期。
 
-`HINCRBY` 对不存在的 key 会直接创建，但**不会设 TTL**。如果你只在「第一次创建」时设过期，就要判断返回值；更稳的是用 Lua 把「累加 + 补过期」做成一个原子操作：
+UV 标记的过期时间设 26 小时，不是 24 小时。跨零点前后如果标记先过期，同一个人会被算成两次。
 
-```ts
-const HINCRBY_WITH_TTL = `
-local n = redis.call('HINCRBY', KEYS[1], ARGV[1], 1)
-if n == 1 then
-  redis.call('EXPIRE', KEYS[1], ARGV[2])
+`EXPIRE ... NX` 只在 key 没有过期时间时设置。`HINCRBY` 会创建 key，但不会带 TTL，所以每次写入都要补一次；`NX` 保证后续累加不会把过期时间越推越远。
+
+TTL 设 48 小时，是给刷盘失败留重试窗口。正常情况下一秒内就刷完，48 小时只是兜底。
+
+`viewerId` 用登录用户的 id，匿名用户用 cookie 里的随机 id。不要用 IP，同一个出口 IP 后面可能是整栋楼。
+
+Hash 的 field 只放文章 id。把用户 id 塞进 field，一天就能涨到百万级，`HGETALL` 会越来越慢。
+
+## 刷盘：先取走，再写库
+
+刷盘要解决一个顺序问题：先删 Redis 再写库，中途崩溃会丢数据；先写库再删 Redis，中途崩溃会重复累加。
+
+比较稳的做法是用 Lua 把“读出全部增量并删除 key”合成一步。取走之后写库失败，再把这批增量补回去。
+
+```lua
+local data = redis.call('HGETALL', KEYS[1])
+if #data == 0 then
+  return {}
 end
-return n
-`;
-
-await this.redis.eval(HINCRBY_WITH_TTL, 1, viewsKey(), articleId, 172_800);
+redis.call('DEL', KEYS[1])
+return data
 ```
 
-`if n == 1` 是关键：只有这个 field 第一次被创建时才设过期，后面的累加不刷新 TTL。设 48 小时是为了给刷盘失败留重试窗口——一天两次刷盘都没成功，数据才真的丢。
-
-如果直接在 `record()` 里写 `EXPIRE`，高并发下会有大量重复的过期命令；用 Lua 只有第一次生效，成本最低。
-
-## 五、刷盘：定时任务只做一件事
-
-定时任务用 `@nestjs/schedule`（12.0.4，依赖 `cron` 4.4.0）：
+返回的是扁平数组：`field1, value1, field2, value2, ...`。调用方两两一组还原成 `Map`。
 
 ```ts
 // src/views/views-flush.service.ts
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
+import { ViewsRepository } from './views.repository.js';
+import type Redis from 'ioredis';
+import { REDIS_CLIENT } from '../redis/redis.constants.js';
+
+const TAKE_HASH = `
+local data = redis.call('HGETALL', KEYS[1])
+if #data == 0 then
+  return {}
+end
+redis.call('DEL', KEYS[1])
+return data
+`;
 
 @Injectable()
 export class ViewsFlushService {
   private readonly logger = new Logger(ViewsFlushService.name);
 
-  constructor(private readonly views: ViewsService) {}
+  constructor(
+    @Inject(REDIS_CLIENT) private readonly redis: Redis,
+    private readonly repository: ViewsRepository,
+  ) {}
 
-  // 每分钟刷一次；上一轮没跑完就不再启动新的一轮
-  @Cron(CronExpression.EVERY_MINUTE, { waitForCompletion: true, name: 'views-flush' })
+  @Cron(CronExpression.EVERY_MINUTE, {
+    name: 'views-flush',
+    waitForCompletion: true,
+  })
   async flush(): Promise<void> {
-    const moved = await this.views.takeAndFlush();
-    if (moved > 0) this.logger.log({ moved }, 'views flushed');
+    for (const offset of [0, -1]) {
+      await this.flushKey(`views:${day(offset)}`);
+    }
+  }
+
+  private async flushKey(key: string): Promise<void> {
+    const flat = (await this.redis.eval(TAKE_HASH, 1, key)) as string[];
+    if (flat.length === 0) return;
+
+    const deltas = new Map<string, number>();
+    for (let i = 0; i < flat.length; i += 2) {
+      deltas.set(flat[i], Number(flat[i + 1]));
+    }
+
+    try {
+      const affected = await this.repository.addViewCounts(deltas);
+      this.logger.log({ articles: deltas.size, affected }, 'views flushed');
+    } catch (error) {
+      await this.restore(key, deltas);
+      this.logger.error({ err: error, articles: deltas.size }, 'views flush failed');
+      throw error;
+    }
+  }
+
+  private async restore(key: string, deltas: Map<string, number>): Promise<void> {
+    const pipeline = this.redis.pipeline();
+    for (const [id, delta] of deltas) {
+      pipeline.hincrby(key, id, delta);
+    }
+    pipeline.expire(key, 172_800, 'NX');
+    await pipeline.exec();
   }
 }
 ```
 
-`waitForCompletion: true` 很重要：刷盘慢的时候（比如数据库抖了），下一分钟的触发会直接跳过，而不是叠加执行。默认 `threshold` 是 250ms，超过这个延迟的错过触发会被丢弃并打警告——对「每分钟一次」的任务来说这是好事。
+`waitForCompletion: true` 表示上一轮没跑完时，下一分钟的触发直接跳过，不会叠加执行。刷盘变慢时，实际间隔会变长，但不会同时有两轮在写同一批数据。
 
-`name` 让任务可以在别处通过 `@InjectCronRef` 拿到引用做动态启停，这是 v12 的用法。
+`flush` 每分钟处理今天和昨天两个 key。跨日后的第一分钟，昨天 key 里还没刷走的增量仍会被取走，不会等到 48 小时后随 TTL 消失。
 
-## 六、「取走」必须原子，失败要能回补
-
-刷盘最怕的是「取了没写成功」。顺序有三种，只有一种是对的：
-
-| 顺序 | 崩溃点 | 结果 |
-| --- | --- | --- |
-| 先 `DEL` 再 UPDATE | DEL 之后崩 | 增量永久丢失 |
-| 先 UPDATE 再 `DEL` | UPDATE 之后崩 | 下次重复累加 |
-| Lua 原子取走，失败再回补 | 任意点 | 最多丢一个窗口，可观测 |
-
-用 Lua 把 `HGETALL` 和 `DEL` 合成一个操作：
-
-```ts
-const TAKE_HASH = `
-local data = redis.call('HGETALL', KEYS[1])
-if #data == 0 then return {} end
-redis.call('DEL', KEYS[1])
-return data
-`;
-```
-
-拿到 `[field1, value1, field2, value2, …]` 之后批量写库；写失败就把这批数用 `HINCRBY` 回补到当前分钟的 key 里，等下一轮再来。
-
-```ts
-async takeAndFlush(): Promise<number> {
-  const key = viewsKey();
-  const flat = (await this.redis.eval(TAKE_HASH, 1, key)) as string[];
-  if (flat.length === 0) return 0;
-
-  const deltas = new Map<string, number>();
-  for (let i = 0; i < flat.length; i += 2) {
-    deltas.set(flat[i], Number(flat[i + 1]));
-  }
-
-  try {
-    await this.repository.addViewCounts(deltas);
-    return deltas.size;
-  } catch (error) {
-    // 回补：失败不能静默吞掉，否则这一分钟的浏览就没了
-    const restore = this.redis.pipeline();
-    for (const [id, delta] of deltas) restore.hincrby(key, id, delta);
-    await restore.exec();
-    this.logger.error({ err: error, articles: deltas.size }, 'views flush failed, restored');
-    throw error;
-  }
-}
-```
-
-注意回补写回的 key 可能已经过期（极端情况下），回补时顺手补一个 `EXPIRE` 更稳。
-
-## 七、批量写库：一条 SQL，不要循环 update
-
-几百篇文章的增量逐条 `UPDATE` 就是几百次往返。用 `unnest` 把数组拆成行，一条语句搞定：
-
-```sql
-UPDATE articles AS a
-SET view_count = a.view_count + d.delta
-FROM unnest($1::uuid[], $2::bigint[]) AS d(id, delta)
-WHERE a.id = d.id;
-```
+写库用一条 SQL 完成，不要循环 `update`：
 
 ```ts
 // src/views/views.repository.ts
+import { Inject, Injectable } from '@nestjs/common';
+import { PRISMA } from '../../database/database.constants.js';
+import type { Database } from '../../database/prisma.js';
+
 @Injectable()
 export class ViewsRepository {
-  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+  constructor(@Inject(PRISMA) private readonly db: Database) {}
 
-  async addViewCounts(deltas: Map<string, number>): Promise<void> {
-    const ids = [...deltas.keys()];
-    const values = [...deltas.values()];
-    await this.pool.query(
-      `UPDATE articles AS a
-         SET view_count = a.view_count + d.delta
-         FROM unnest($1::uuid[], $2::bigint[]) AS d(id, delta)
-        WHERE a.id = d.id`,
-      [ids, values],
+  async addViewCounts(deltas: Map<string, number>): Promise<number> {
+    const payload = JSON.stringify(
+      [...deltas].map(([id, delta]) => ({ id, delta })),
     );
+
+    const { affectedRows } = await this.db.execute(
+      this.db.raw.sql`
+        UPDATE articles AS a
+        SET view_count = a.view_count + d.delta
+        FROM jsonb_to_recordset(${payload}::jsonb) AS d(id uuid, delta bigint)
+        WHERE a.id = d.id
+      `.affectedCount().build(),
+    );
+    return affectedRows;
   }
 }
 ```
 
-这里直接走 `pg` 的 `Pool`，而不是 Prisma 8 的链式 API：批量更新是几百行一条语句的场景，ORM 的逐条 `update` 只会更慢。Prisma 8 的 `postgres()` 恰好支持传入外部连接池（`postgres({ contract, pg: pool })`），所以两个客户端可以共用同一个池，不必多开一份连接。
+`jsonb_to_recordset` 把 JSON 数组展开成行，一条语句更新几百篇文章。`db.execute` 返回 `{ affectedRows }`，可以和 `deltas.size` 对比。
 
-顺便说清一个反直觉的点：**文章被删除了，UPDATE 就影响 0 行**。此时这批增量应当丢弃（文章都没了），而不是回补——回补会让 key 永远删不掉。判断方法很简单：看 `rowCount`，如果远小于 `deltas.size` 记一条日志即可。
+如果文章在刷盘前被删了，更新会影响 0 行。这批增量直接丢掉，不要回补。回补会让这个 field 永远存在，下一轮再失败一次。
 
-## 八、读的时候要不要实时
+回补也可能失败。Redis 不可用时，回补和刷盘一起失败，这一分钟的阅读量就真丢了。日志要记清文章数和增量，方便事后估算误差。
 
-用户打开文章时，页面上的阅读量应该是「库里已刷的 + Redis 里没刷的」：
+## 读、扩容与多副本
+
+页面上的阅读量应该是“库里已刷的 + Redis 里没刷的”：
 
 ```ts
 async readCount(articleId: string, dbValue: number): Promise<number> {
-  const pending = await this.redis.hget(viewsKey(), articleId);
-  return dbValue + Number(pending ?? 0);
+  try {
+    const pending = await this.redis.hget(`views:${day()}`, articleId);
+    return dbValue + Number(pending ?? 0);
+  } catch {
+    return dbValue;
+  }
 }
 ```
 
-这次 `HGET` 是一次额外的读，但它很便宜，而且不会失败——Redis 挂了就退回 `dbValue`，页面显示稍旧的数字，比接口 500 好得多。
+多一次 `HGET`，换来数字不滞后。Redis 挂了就返回数据库里的旧值，页面还能打开，比 500 好。
 
-如果产品要求「精确实时」，那就得在写入路径同步更新 `view_count`，前面所有优化都白做。先确认需求，再选架构。
+两个容量问题要提前知道：
 
-## 九、热点与容量
+- 大 key：一天的 Hash 可能有几十万个 field，`HGETALL` 会阻塞 Redis 主线程。field 超过一万就该考虑按小时切 key，或者按文章 id 取模分桶；
+- 热 key：单篇文章被刷屏时，一个 field 的写入会集中到一个分片。分桶能把写入摊开，代价是刷盘要读多个 key 再汇总。
 
-单篇文章刷屏时，`views:20261122` 这个 Hash 的一个 field 会被反复 `HINCRBY`，单 key 的写入能力就是 Redis 单线程的上限（十万级 QPS，通常够用）。真正要提前准备的是两件事：
+日活几万的站点通常碰不到这两个上限。先量再拆，不要一上来就分片。
 
-- **大 key**：一天的 Hash 可能积累几十万 field，`HGETALL` 会阻塞主线程。超过一万 field 就该考虑按小时切 key（`views:2026112213`），或者按文章 id 取模分桶（`views:20261122:{id % 8}`），刷盘时分别取、汇总后写库；
-- **热 key**：某篇文章瞬时百万 PV，单 key 会打到单分片。分桶同样能解决——`views:20261122:{hash(articleId) % 8}`，八个小 key 分摊写入。
+多副本部署时，每个进程都会跑 `@Cron`。Lua 保证只有一个实例能取到数据，但“取走、写库、失败回补”不是一段原子操作，两个实例交错时仍可能重复累加。
 
-分桶的代价是刷盘要多读几个 key、代码要处理「同一篇文章的增量分散在多个桶」，换来的是写入不被单分片卡住。十万级日活以下不必上，先量再改。
+Nest 12 可以用 `@nestjs/locks` 的 `@OnOneInstance()` 让任务只在一个实例上跑。它默认使用进程内存储，多副本要自己实现共享的 `LockStore`。也可以把刷盘拆成独立 worker，只部署一个副本。项目小的时候两种都够用。
 
-## 十、多副本下只有一台该刷盘
+## 验收与坑
 
-`@nestjs/schedule` 是进程内的定时器：起了 4 个副本，就是 4 个任务同时跑。它们会同时 `HGETALL` 同一个 key——Lua 保证只有一个能取到数据，其余拿到空数组，结果是对的，但白白多了三次 Redis 往返；更糟的是「回补」逻辑：A 取走、写库失败回补，B 同时取走又刷成功，增量会被算两次。
-
-两种处理方式，按规模选：
-
-- **分布式锁**：任务开头 `SET views:flush:lock <instanceId> NX EX 55`，抢不到就退出。锁的过期时间要略小于任务间隔，避免下一轮被死锁挡住；释放时用 Lua 比对 `instanceId` 再删，防止误删别人的锁。这是单机 Redis 最省事的做法；
-- **独立 worker**：刷盘任务从 API 进程里拿出来，单独起一个只跑定时任务的进程（`nest start --entryPoint worker` 或独立部署）。它天然只有一个实例，不需要锁，还能按需扩容而不影响 API。
-
-小项目用锁，中大型直接拆 worker。别指望「反正 Lua 是原子的」——原子的是取走，不是「取走 + 写库」这一整段。
-
-## 十一、刷盘间隔怎么定
-
-间隔是一个三边权衡：**丢失窗口**、**数据库写入量**、**Redis 内存**。
-
-- 每分钟：崩溃最多丢 1 分钟的量；一天 1440 次 UPDATE，每次几百行，数据库完全扛得住；
-- 每 5 分钟：写入次数降到 288 次，但崩溃丢 5 分钟，Redis 里攒的 field 也更多；
-- 每小时：适合超大规模（文章数千万），但丢失窗口和内存都要另做保障。
-
-不管选哪个，都要保证「刷盘耗时 < 间隔」。如果一轮要跑 90 秒、却配了 60 秒的 cron，`waitForCompletion` 会让它每隔一轮才执行一次，实际间隔变成 2 分钟——这不是 bug，是保护，但你得知道自己实际的间隔是多少。
-
-监控上加两个指标：**待刷增量的 field 数**（超阈值说明刷不过来）、**刷盘耗时**（接近间隔就要调大间隔或分片）。
-
-## 十二、防刷与对账
-
-阅读量是最容易被刷的指标：脚本循环请求，一分钟就能刷出十万。三层防护，按成本从低到高：
-
-1. **同一 viewer 同一文章 60 秒内只记一次**：`SET view:throttle:{articleId}:{viewerId} 1 NX EX 60`，抢不到就跳过计数。这一层几乎零成本；
-2. **同一 IP 每分钟上限**：`INCR view:ip:{ip}:{minute}`，超过 30 次直接不计数（或降级为只记 PV 不记 UV）；
-3. **异常检测**：某篇文章 5 分钟内增量超过历史同时段 10 倍，告警并人工确认，必要时临时把该文章的计数切到「只信登录用户」。
-
-对账则是另一件事：刷盘是「增量累加」，一旦某次回补或重复写导致数字漂移，只能靠日终对账发现。最简单的做法是每天凌晨用数据库的历史快照加当天的 PV 数重算一遍，和 `view_count` 比对，差异超过千分之一就记日志、人工处理——不要自动覆盖，因为覆盖会把你还没查到的问题一起抹掉。
-
-## 十三、Checkpoint
+下面这组命令假设本地已经跑着示例项目。
 
 ```bash
-# 1) 模拟三次浏览，看 Hash 里的增量
-for i in 1 2 3; do curl -s -o /dev/null localhost:3000/api/articles/$ID; done
-redis-cli HGETALL "views:$(date +%Y%m%d)"
+for i in 1 2 3; do
+  curl -s -o /dev/null localhost:3000/api/articles/$ID
+done
 
-# 2) 看 TTL 是否在（应该接近 48 小时）
+redis-cli HGETALL "views:$(date +%Y%m%d)"
 redis-cli TTL "views:$(date +%Y%m%d)"
 
-# 3) 手动触发一次刷盘（如果暴露了管理接口），再看库里是否增加
-psql "$DATABASE_URL" -c "SELECT id, view_count FROM articles WHERE id = '$ID';"
+psql "$DATABASE_URL" -c "SELECT view_count FROM articles WHERE id = '$ID';"
 
-# 4) 刷完之后 key 里的 field 应该被取走；库里数字与第 1 步看到的一致
 redis-cli HGETALL "views:$(date +%Y%m%d)"
 ```
 
-## 十四、坑表
+【预期输出】
+
+```text
+1) "6f1c2a7e-..."
+2) "3"
+(integer) 172800
+ view_count
+------------
+        103
+(0 fields)
+```
+
+前三次请求让 Hash 里的增量变成 3，TTL 接近 48 小时。刷盘后数据库加 3，Hash 被取空。
+
+常见失败与恢复：
+
+- 刷盘报错：看日志里的 `articles` 数量，确认回补成功，下一分钟会再刷；
+- 数字只增不减或明显偏高：查是否有多实例同时刷、是否重复回补，必要时按当天 PV 重算；
+- `HGETALL` 变慢：看 field 数量，超过阈值就分桶；
+- 阅读量要求强一致：这套方案不适用，只能在请求里同步更新，并接受锁竞争。
+
+常见坑：
 
 | 写法 | 后果 |
 | --- | --- |
-| 每次浏览 `UPDATE view_count = view_count + 1` | 热门行锁竞争，写链路被拖垮 |
-| `HINCRBY` 后不设 TTL | 计数器 key 永不过期，内存只增不减 |
-| 先 `DEL` 再 UPDATE | 中间崩溃，这一分钟的浏览永久丢失 |
-| 先 UPDATE 再 `DEL` | 中间崩溃，下次重复累加，数字虚高 |
-| 刷盘失败静默吞掉 | 数据丢了也没人知道，只能靠用户反馈发现 |
-| 逐条 update 刷盘 | 几百次往返，刷盘时间超过刷盘间隔 |
-| UV 用 IP 去重 | 整栋楼算一个人，或者一个人算十个 |
-| `HGETALL` 一天的大 Hash | 阻塞 Redis 主线程，所有请求一起变慢 |
-| 阅读量要求强一致 | 和「先累加后刷盘」的架构直接冲突，必须二选一 |
+| 每次浏览同步 `UPDATE` | 热门行锁竞争，拖慢核心接口 |
+| `HINCRBY` 后不设 TTL | 计数 key 永不过期，内存只增不减 |
+| 先 `DEL` 再写库 | 中途崩溃，这一分钟的增量永久丢失 |
+| 先写库再 `DEL` | 中途崩溃，下次重复累加 |
+| 刷盘失败静默吞掉 | 数据丢了没人知道，只能靠用户反馈发现 |
+| 逐条 `update` 刷盘 | 几百次往返，刷盘时间超过间隔 |
+| UV 用 IP 去重 | 整栋楼算一个人，或一个人算十个 |
+| 一天一个大 Hash 直接 `HGETALL` | 阻塞 Redis，所有请求一起变慢 |
+| 多副本同时刷盘 | 回补和写库交错，数字重复 |
+
+下一节把 Nest 里的三种定时任务拆开讲：cron、interval 和 timeout，各自适合什么场景。
 
 <!-- chapter-nav:start -->
 ---
 
-← [11.06 使用阿里云的邮件和短信服务](06-使用阿里云的邮件和短信服务.md) · [本章目录](README.md) · [11.08 Nest的3种定时任务](08-Nest的3种定时任务.md) →
+← [11.06 使用阿里云的邮件和短信服务](06-使用阿里云的邮件和短信服务.md) · [本章目录](README.md) · [11.08 Nest 的三种定时任务](08-Nest的三种定时任务.md) →
 <!-- chapter-nav:end -->

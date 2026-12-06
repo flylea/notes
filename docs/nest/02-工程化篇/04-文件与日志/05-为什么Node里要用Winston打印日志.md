@@ -1,35 +1,31 @@
-# 04.05 为什么Node里要用Winston打印日志
+# 04.05 为什么 Node 里要用 Winston 打印日志
 
 ## 日志写出来，不等于存下来
 
-先用一句话说清这件事：打印日志，是把「刚才发生了什么」交给进程之外的地方保存。你的程序只负责生产，保存是别人的事。
+先用一句话说清这件事：打印日志，是把“刚才发生了什么”交给进程之外的地方保存。你的程序只负责生产，保存是别人的事。
 
-`console.log` 默认写到进程的 `stdout`，Nest 的 `Logger` 默认把普通日志送 `stdout`、错误送 `stderr`（第 4 章（04.04）拆过这两条流）。这两条流都由父进程接管：终端、systemd、容器运行时。日志平台要拿到它们，中间得有一个采集程序把流读走、送到远端存储；存多久由平台的保留期决定，不由你的代码决定。容器一删，可写层没了，如果没人把 `stdout` 搬走，日志就真的没了。
+`console.log` 默认写到进程的 `stdout`，Nest 的 `Logger` 默认把普通日志送 `stdout`、错误送 `stderr`（04.04 节拆过这两条流）。这两条流都由父进程接管：终端、systemd、容器运行时。日志平台要拿到它们，中间得有一个采集程序把流读走、送到远端存储；存多久由平台的保留期决定，不由你的代码决定。容器一删，可写层没了，如果没人把 `stdout` 搬走，日志就真的没了。
 
-可以想成往楼下信箱投信：你只保证信投进去了，邮局收不收、存几天、会不会被当废纸处理，全看你跟谁签的合同。程序里的「合同」就是那条流接去了哪里。
-
-要把同一条日志同时送进控制台、本地文件和远端 Loki，还要在写出去之前脱敏，就需要一个能把「产生 → 过滤 → 格式化 → 输出」拆成多步的库。Winston 把这条管道做成可配置的：用 level 管过滤、用 format 管形状、用 transport 管目的地，一条日志可以同时进多个 transport。[Winston 的文档](https://github.com/winstonjs/winston) 把这三块分开讲得很清楚，[Node 的 process I/O 说明](https://nodejs.org/api/process.html#a-note-on-process-io) 则能补上 `stdout` 在终端和管道下行为不同的细节。
+要把同一条日志同时送进控制台、本地文件和远端 Loki，还要在写出去之前脱敏，就需要一个能把“产生 → 过滤 → 格式化 → 输出”拆成多步的库。Winston 把这条管道做成可配置的：用 level 管过滤、用 format 管形状、用 transport 管目的地，一条日志可以同时进多个 transport。[Winston 的文档](https://github.com/winstonjs/winston) 把这三块分开讲得很清楚，[Node 的 process I/O 说明](https://nodejs.org/api/process.html#a-note-on-process-io) 则能补上 `stdout` 在终端和管道下行为不同的细节。
 
 ### 两个具体问题
 
 先看日志保留期。
 
-需要回溯几个月前的操作记录时，日志平台的保留期可能只有几天。容器只往 `stdout` 写，节点一换，旧日志跟着没了。能回答的只有一句：「系统里查不到。」
+需要回溯几个月前的操作记录时，日志平台的保留期可能只有几天。容器只往 `stdout` 写，节点一换，旧日志跟着没了。能回答的只有一句：“系统里查不到。”
 
 另一个问题更日常：日志要同时进控制台、进本地文件、进远端的 Loki，还要在写出去之前把手机号脱敏。用内置 `Logger` 也不是不行：每个出口写一个自定义 `LoggerService`，里面调三种客户端。但很快你会发现，自己在重新实现一个日志库，而且实现得没别人好。
 
-所以把 Winston 理解成「更好的 console.log」是不对的。它是日志的路由器：一条日志从产生到落地，中间要过哪几道关、最后分到哪几个目的地，由你排。
+所以把 Winston 理解成“更好的 console.log”是不对的。它是日志的路由器：一条日志从产生到落地，中间要过哪几道关、最后分到哪几个目的地，由你排。
 
-## 日志不是打印，是事件流
+## 日志是一条事件流
 
-把日志当成一次 `print`，你的选择只有「打不打」。把它当成一条事件流，就会自然分出四段：
+把日志当成一次 `print`，你的选择只有“打不打”。把它当成一条事件流，就会自然分出四段：
 
 1. 产生：业务代码给出 `message` + 结构化字段 + 级别。
 2. 过滤：低于当前级别的直接丢，连格式化都不做。
 3. 格式化：时间戳、错误堆栈、脱敏、序列化成 JSON。
 4. 投递：写到控制台、文件、HTTP 端点、Kafka、Sentry。
-
-这四段像工厂流水线：原料进来，先过质检（过滤），再上包装（格式化），最后按订单发往不同仓库（投递）。只做「打印」的库，等于把原料直接扔出厂门。
 
 内置 logger 只做了 1 和 4 的一部分（只到 `stdout`/`stderr`）。Winston 把四段都做成可替换的零件：
 
@@ -42,7 +38,7 @@
 
 > **图 04.05-1** 产生、过滤、格式化、投递四段拆开，transport 决定一条日志写几处。
 
-控制台和文件里的日志格式可以不一样：`format` 既能挂在 logger 上，也能挂在单个 transport 上，后者覆盖前者。生产里常用这个特性：控制台给人看（彩色、单行），文件给机器看（JSON）。同一批货，给门店的贴中文标签，给仓库的贴条码，各取所需。
+控制台和文件里的日志格式可以不一样：`format` 既能挂在 logger 上，也能挂在单个 transport 上，后者覆盖前者。生产里常用这个特性：控制台给人看，文件给机器看。
 
 ## 最小可用的三件套
 
@@ -65,9 +61,16 @@ const logger = winston.createLogger({
 });
 
 logger.info('server started', { port: 3000, env: 'production' });
+logger.warn('slow query', { ms: 1200 });
+logger.error('payment failed upstream timeout', {
+  requestId: 'req_8f2c',
+  stack: new Error('upstream timeout').stack,
+});
 ```
 
-跑出来是这样（【实测】，控制台带颜色，文件是纯 JSON）：
+这段同时挂了控制台和文件两个 transport：控制台给人看，文件给机器读。两边格式不同，但写的是同一批日志。
+
+按上面的代码跑，输出应当类似下面这样。控制台带颜色，文件是纯 JSON：
 
 ```text
 info: server started {"env":"production","port":3000,"timestamp":"2026-11-06 23:47:27.519"}
@@ -80,17 +83,21 @@ error: payment failed upstream timeout {"requestId":"req_8f2c","stack":"Error: u
 {"level":"error","message":"payment failed upstream timeout","requestId":"req_8f2c","stack":"Error: upstream timeout\n    at ...","timestamp":"2026-11-06 23:47:27.519"}
 ```
 
+这两行来自文件 transport，字段已经摊平到根。控制台那一份仍然保留颜色和人读格式。
+
 三个细节值得停下来看。
 
 第一，`format.errors({ stack: true })` 必须放在 `json()` 前面。 它负责把 `Error` 对象的 `stack` 摊到顶层。顺序反了，`json()` 会先把 Error 序列化成 `{}`，堆栈直接消失：这是 Winston 最常见的一个坑，而且不报错，只是日志里少东西，等出事了才发现。
 
-第二，`meta` 会被摊平到根。 你传 `{ port: 3000 }`，输出是顶层 `"port":3000`，不是 `"meta":{"port":3000}`。这和 Nest 内置 logger 的 `params` 嵌套不同（第 4 章（04.04）那个格式），对接日志平台时字段路径要跟着改。
+第二，`meta` 会被摊平到根。 你传 `{ port: 3000 }`，输出是顶层 `"port":3000`，不是 `"meta":{"port":3000}`。这和 Nest 内置 logger 的 `params` 嵌套不同（04.04 节那个格式），对接日志平台时字段路径要跟着改。
 
 第三，`level` 是过滤阈值，不是标签。 设成 `info`，`logger.debug()` 连 format 都不会进。这意味着你可以放心在热路径写 `debug`，只要级别是 `info`，开销就是一次函数调用加一次比较。
 
-## child：把 requestId 绑到每条日志
+## requestId 与崩溃兜底
 
-一次请求会打十几条日志，逐条传 `requestId` 既啰嗦又容易漏。`child()` 派生一个带默认字段的 logger：像复印文件时先在纸上盖好一个章，后面每张复印件都自带。
+### child：把 requestId 绑到每条日志
+
+一次请求会打十几条日志，逐条传 `requestId` 既啰嗦又容易漏。`child()` 派生一个带默认字段的 logger，后面每条日志自动带上这些字段。
 
 ```ts
 const child = logger.child({ requestId: 'req_8f2c' });
@@ -105,15 +112,15 @@ child.error('payment failed', error);
 {"level":"error","message":"payment failed upstream timeout","requestId":"req_8f2c","stack":"Error: upstream timeout\n    at ...","timestamp":"..."}
 ```
 
-配合 `AsyncLocalStorage`，可以在请求入口把 `requestId` 存进去，在 logger 的 `format` 里读出来拼上：业务代码一行都不用改。Express/Nest 的中间件里 `als.run({ requestId }, next)`，日志格式化时 `als.getStore()?.requestId`。这是比「每个 service 手动传」干净得多的做法：相当于给每个进门的客人发个手环，后面谁经手都不用再问一遍名字。
+配合 `AsyncLocalStorage`，可以在请求入口把 `requestId` 存进去，在 logger 的 `format` 里读出来拼上：业务代码一行都不用改。Nest 的中间件里 `als.run({ requestId }, next)`，日志格式化时 `als.getStore()?.requestId`。这比每个 service 手动传更稳定。
 
 `child()` 的默认字段是浅合并的：子 logger 的字段会覆盖父 logger 的同名字段，但嵌套对象不会深合并。想加一个 `{ user: { id } }`，父级已有 `{ user: { name } }`，结果是只剩 `id`：整块被替换，不是拼在一起。
 
-## 崩溃时的最后一条日志
+### 崩溃时的最后一条日志
 
 这是内置 logger 和 Winston 差距最大的地方，也是很多团队换库的真正原因。
 
-进程抛未捕获异常时，默认行为是打印到 `stderr` 然后退出。问题是：退出前那次写可能还没落盘。文件流的缓冲、OS 的 page cache，都可能让最后一两条日志消失：而它们往往是最有价值的。像行车记录仪最后一段数据，偏偏是写入缓冲区还没存卡的那十秒。
+进程抛未捕获异常时，默认行为是打印到 `stderr` 然后退出。问题是：退出前那次写可能还没落盘。文件流的缓冲、OS 的 page cache，都可能让最后一两条日志消失。
 
 Winston 提供两个兜底 transport：
 
@@ -127,7 +134,7 @@ const logger = winston.createLogger({
 });
 ```
 
-我实际跑了一次：先 `logger.info('before crash')`，再 `Promise.reject(new Error('db connection lost'))`，50 ms 后定时器里再 `throw`。
+按下面的顺序跑一次：先 `logger.info('before crash')`，再 `Promise.reject(new Error('db connection lost'))`，50 ms 后定时器里再 `throw`。结果应当类似：
 
 ```bash
 node --import tsx wdemo2.ts
@@ -170,11 +177,11 @@ Node 生态里另一个主流选择是 pino。两者定位不同：
 
 一个粗略的经验：日志要写文件、要多个目的地、要复杂脱敏，选 Winston；只写 stdout、追求极致吞吐、日志由采集端统一处理，选 pino。后者的 `sonic-boom` 用异步缓冲写盘，还能把 transport 放进 worker 线程，压测时对主线程的影响明显更小。
 
-还有一个现实因素：如果你用 Nest，`nestjs-pino` 的集成比 Winston 更顺（官方推荐、自带请求日志），而 `nest-winston` 需要自己写 `LoggerService` 适配。这不是技术优劣，是生态现状。
+还有一个现实因素：如果你用 Nest，`nestjs-pino` 的集成比 Winston 更顺（官方推荐、自带请求日志），而 `nest-winston` 需要自己写 `LoggerService` 适配。这跟技术优劣无关，是生态现状。
 
 ## 什么时候根本不用换
 
-说回第 4 章（04.04）：如果你们的需求是「日志进 stdout，平台负责采集和保留」，那内置 `Logger` + JSON 输出就够了。上 Winston 只会多一层配置、多一个依赖、多一处可能配错的地方。
+说回 04.04 节：如果你们的需求是“日志进 stdout，平台负责采集和保留”，那内置 `Logger` + JSON 输出就够了。上 Winston 只会多一层配置、多一个依赖、多一处可能配错的地方。
 
 判断标准可以很具体：出现下面任意一条，才值得引入：
 
@@ -199,15 +206,13 @@ Node 生态里另一个主流选择是 pino。两者定位不同：
 
 还有 `DailyRotateFile` 的两个参数，配错了会悄悄丢日志：`maxsize` 和 `maxFiles` 必须同时给，只给 `maxsize` 会无限切文件不删；`zippedArchive: true` 只在文件切走时才压缩，当前文件永远不压。
 
-## 一条判断线
+内置 logger 的职责到 `stdout` 为止，Winston 补的是“出了进程之后”那一段：落盘、轮转、多目的地、兜底。要判断自己需不需要它，看你的日志有没有“出了进程还要负责”的部分：有就上，没有就别上。
 
-内置 logger 的职责到 `stdout` 为止，Winston 补的是「出了进程之后」那一段：落盘、轮转、多目的地、兜底。要判断自己需不需要它，看你的日志有没有「出了进程还要负责」的部分：有就上，没有就别上。
-
-下一篇把它接进 Nest。麻烦的地方不在 Winston 本身，而在两套日志体系的接缝：Nest 的启动日志、依赖注入、模块生命周期、请求上下文，都要在适配层里对齐。
+下一节把它接进 Nest。麻烦集中在两套日志体系的接缝：Nest 的启动日志、依赖注入、模块生命周期、请求上下文，都要在适配层里接起来。
 
 
 <!-- chapter-nav:start -->
 ---
 
-← [04.04 Nest里如何打印日志](04-Nest里如何打印日志.md) · [本章目录](README.md) · [04.06 Nest集成日志框架Winston](06-Nest集成日志框架Winston.md) →
+← [04.04 Nest 里如何打印日志](04-Nest里如何打印日志.md) · [本章目录](README.md) · [04.06 Nest 集成日志框架 Winston](06-Nest集成日志框架Winston.md) →
 <!-- chapter-nav:end -->

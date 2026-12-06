@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Drizzle 的 schema-first 工作流</title>
+  <desc id="desc">schema.ts 同时提供查询类型和迁移来源：drizzle-kit 生成可审查的 SQL 迁移，运行时用 drizzle(pool, schema) 连接 PostgreSQL。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="48" y="52" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Drizzle 的 schema-first 工作流</text>
+  <text x="48" y="84" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#475569">表结构写在 TypeScript 里；同一份 schema 既给查询提供类型，也给迁移提供来源。</text>
+
+  <rect x="48" y="132" width="250" height="120" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="68" y="166" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0f172a">src/db/schema.ts</text>
+  <text x="68" y="196" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">pgTable、pgEnum</text>
+  <text x="68" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">$inferSelect / $inferInsert</text>
+
+  <rect x="380" y="132" width="210" height="120" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="402" y="166" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#075985">drizzle-kit generate</text>
+  <text x="402" y="196" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#075985">对比 schema 与快照</text>
+  <text x="402" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#075985">不连接业务库</text>
+
+  <rect x="672" y="132" width="252" height="120" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <text x="694" y="166" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0f172a">drizzle/0000_init.sql</text>
+  <text x="694" y="196" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">建表、索引、外键</text>
+  <text x="694" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">可以直接逐行审查</text>
+
+  <rect x="1006" y="132" width="146" height="120" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="1026" y="166" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#9a3412">drizzle-kit</text>
+  <text x="1026" y="192" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#9a3412">migrate</text>
+  <text x="1026" y="222" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#9a3412">按顺序应用</text>
+
+  <line x1="298" y1="192" x2="372" y2="192" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="182" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">生成</text>
+  <line x1="590" y1="192" x2="664" y2="192" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="598" y="182" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">产出</text>
+  <line x1="924" y1="192" x2="998" y2="192" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="932" y="182" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">应用</text>
+
+  <line x1="176" y1="252" x2="176" y2="404" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="188" y="330" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">同一份 schema 提供查询类型</text>
+
+  <rect x="48" y="412" width="300" height="130" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="68" y="446" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0f172a">drizzle(pool, { schema })</text>
+  <text x="68" y="476" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">db.select().from(rooms)</text>
+  <text x="68" y="502" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">.where(eq(rooms.status, 'AVAILABLE'))</text>
+  <text x="68" y="526" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#6d28d9">查询构造器最后生成 SQL</text>
+
+  <rect x="438" y="428" width="180" height="98" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="462" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0f172a">pg.Pool</text>
+  <text x="460" y="492" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">连接池和协议</text>
+  <text x="460" y="514" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#475569">DATABASE_URL</text>
+
+  <rect x="708" y="428" width="216" height="98" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="730" y="462" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#166534">PostgreSQL 17</text>
+  <text x="730" y="492" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#166534">rooms、bookings</text>
+  <text x="730" y="514" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#166534">迁移和查询都落到这里</text>
+
+  <line x1="348" y1="477" x2="430" y2="477" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="618" y1="477" x2="700" y2="477" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="1006" y="404" width="146" height="146" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1026" y="438" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#991b1b">常见断点</text>
+  <text x="1026" y="468" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#991b1b">迁移没提交</text>
+  <text x="1026" y="492" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#991b1b">schema 没传给</text>
+  <text x="1026" y="512" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#991b1b">drizzle()</text>
+  <text x="1026" y="536" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#991b1b">push 代替 migrate</text>
+</svg>

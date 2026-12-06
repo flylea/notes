@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">异常过滤器的作用域</title>
+  <desc id="desc">同一个异常先匹配方法级过滤器，再匹配控制器级，最后落到全局过滤器。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:600 22px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .body{font:16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#334155}
+      .small{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#475569}
+      .code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#334155}
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .blue{fill:#e0e7ff;stroke:#6366f1}
+      .violet{fill:#ede9fe;stroke:#7c3aed}
+      .green{fill:#dcfce7;stroke:#16a34a}
+      .red{fill:#fee2e2;stroke:#dc2626}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="60" y="70" class="title">过滤器先看方法，再看控制器，最后看全局</text>
+  <text x="60" y="104" class="small">越具体的作用域优先级越高；不要让两个全局过滤器同时写同一个响应</text>
+
+  <rect x="50" y="180" width="250" height="110" rx="14" class="box red"/>
+  <text x="82" y="222" class="title">异常</text>
+  <text x="82" y="256" class="code">ConflictException</text>
+
+  <rect x="380" y="180" width="250" height="110" rx="14" class="box blue"/>
+  <text x="412" y="222" class="title">方法级</text>
+  <text x="412" y="256" class="code">@UseFilters(...)</text>
+
+  <rect x="710" y="180" width="250" height="110" rx="14" class="box violet"/>
+  <text x="742" y="222" class="title">控制器级</text>
+  <text x="742" y="256" class="code">@UseFilters(...)</text>
+
+  <rect x="710" y="365" width="250" height="110" rx="14" class="box green"/>
+  <text x="742" y="407" class="title">全局级</text>
+  <text x="742" y="441" class="code">APP_FILTER</text>
+
+  <path d="M300 235 L376 235" class="line"/>
+  <path d="M630 235 L706 235" class="line"/>
+  <path d="M835 290 L835 361" class="line"/>
+
+  <rect x="380" y="430" width="250" height="110" rx="14" class="box"/>
+  <text x="412" y="472" class="title">先匹配到就停</text>
+  <text x="412" y="506" class="body">不要再往下传</text>
+
+  <path d="M630 235 L500 426" class="line"/>
+
+  <text x="60" y="600" class="body">配置错时，同一个错误可能被捕获两次，响应格式互相覆盖。</text>
+  <text x="60" y="632" class="small">排查时先数清有几个 APP_FILTER，再看方法上有没有重复挂载。</text>
+</svg>

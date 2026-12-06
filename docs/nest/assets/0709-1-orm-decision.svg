@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Prisma 8 与 Drizzle 的判断顺序</title>
+  <desc id="desc">先问迁移是否要逐行审查，再问查询是否重度依赖 PostgreSQL 特性，最后问团队是否愿意维护 contract 生成物；前两问任一为是选 Drizzle，第三问为是选 Prisma 8。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="48" y="52" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#0f172a">Prisma 8 与 Drizzle 的判断顺序</text>
+  <text x="48" y="84" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="15" fill="#475569">按顺序问三个问题，先命中的条件决定结果；不要同时维护两套业务代码。</text>
+
+  <rect x="64" y="132" width="620" height="92" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="88" y="168" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#0f172a">① 迁移需要逐行审查 SQL？</text>
+  <text x="88" y="198" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">合规、审计或 DBA 要求每条变更都能直接读</text>
+
+  <rect x="780" y="132" width="356" height="92" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="804" y="168" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#065f46">是：选 Drizzle</text>
+  <text x="804" y="198" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#065f46">迁移就是一份可审查的 .sql</text>
+
+  <line x1="684" y1="178" x2="772" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="702" y="166" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">是</text>
+  <line x1="374" y1="224" x2="374" y2="272" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="386" y="254" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">否</text>
+
+  <rect x="64" y="280" width="620" height="92" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="88" y="316" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#0f172a">② 查询大量依赖窗口函数、CTE 或 PostgreSQL 特性？</text>
+  <text x="88" y="346" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">复杂报表、地理查询、递归查询占比较高</text>
+
+  <rect x="780" y="280" width="356" height="92" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="804" y="316" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#065f46">是：选 Drizzle</text>
+  <text x="804" y="346" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#065f46">查询写法贴着 SQL，少一层翻译</text>
+
+  <line x1="684" y1="326" x2="772" y2="326" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="702" y="314" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">是</text>
+  <line x1="374" y1="372" x2="374" y2="420" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="386" y="402" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">否</text>
+
+  <rect x="64" y="428" width="620" height="92" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="88" y="464" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#0f172a">③ 团队愿意维护 contract、emit 和迁移包？</text>
+  <text x="88" y="494" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#475569">有人负责版本配对、生成物提交和 CI 校验</text>
+
+  <rect x="780" y="428" width="356" height="92" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="804" y="464" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#065f46">否：选 Drizzle</text>
+  <text x="804" y="494" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="14" fill="#065f46">表定义和迁移都在仓库里，少一层生成</text>
+
+  <line x1="684" y1="474" x2="772" y2="474" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="702" y="462" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">否</text>
+  <line x1="374" y1="520" x2="374" y2="560" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="386" y="548" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">是</text>
+
+  <rect x="64" y="568" width="1072" height="72" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="88" y="612" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a">走到这里（①②为否、③为是）：选 Prisma 8。标准 CRUD 占多数时，contract 换来的是类型和迁移链路的统一。</text>
+</svg>

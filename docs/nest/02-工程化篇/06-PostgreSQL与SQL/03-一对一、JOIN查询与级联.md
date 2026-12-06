@@ -1,8 +1,8 @@
-# 06.03 一对一、JOIN查询与级联
+# 06.03 一对一、JOIN 查询与级联
 
 ## 详情页少了一间房
 
-你给会议室加了个详情页，要显示面积、窗户、隔音。SQL 写完，列表里五间房，详情页只认得四间——C101 不见了。它没有报错，也没有空值，是整行消失：维护中的 C101 从来没人录过详情。
+你给会议室加了个详情页，要显示面积、窗户、隔音。SQL 写完，列表里五间房，详情页只认得四间：C101 不见了。它没有报错，也没有空值，是整行消失。维护中的 C101 从来没人录过详情。
 
 查一下你写的那句：
 
@@ -12,19 +12,21 @@ FROM rooms r
 JOIN room_details d ON d.room_id = r.id;
 ```
 
-`JOIN` 只留下两边都匹配上的行，C101 在 `room_details` 里没有对应记录，整行就被扔了。（六种连接各留下谁：[JOIN 语法](https://www.postgresql.org/docs/17/queries-table-expressions.html)）这一章就沿着这条查询往下走：先看这两张表为什么拆成两张，再看一对一该怎么建、六种 JOIN 各留下谁，然后换成外连接把 C101 找回来，最后处理删房间时那一堆预订该不该跟着没，以及怎么用执行计划确认查询没在偷偷扫全表。
+`JOIN` 只留下两边都匹配上的行，C101 在 `room_details` 里没有对应记录，整行就被扔了。（常见连接各留下谁：[JOIN 语法](https://www.postgresql.org/docs/17/queries-table-expressions.html)）这一节就沿着这条查询往下走：先看这两张表为什么拆成两张，再看一对一该怎么建、常见 JOIN 各留下谁，然后换成外连接把 C101 找回来，最后处理删房间时那一堆预订该不该跟着没，以及怎么用执行计划确认查询没在偷偷扫全表。
 
-下面的输出都是**示例输出**，命令未实测——写作环境没连 PostgreSQL 17。
+下面的命令没有实际执行，写作环境没连 PostgreSQL 17。
 
-## 为什么把冷字段拆出去
+## 一对一怎么落到表上
 
-拆表不是为了「看起来规范」。列表页只要名称、容量、位置，详情字段（面积、窗户、隔音、备注）只有点进去才看。
+### 为什么把冷字段拆出去
 
-全塞在一张表里会怎么样？列表页每次查 20 行，都要拖着四个平时不用的列：单页能放的行数变少，同样的内存装下的缓存条目变少，命中率跟着掉。拆开之后 `rooms` 保持「窄而热」——列少、查得勤；`room_details` 「冷而宽」——列多、查得少，各取所需。
+拆表不是为了“看起来规范”。列表页只要名称、容量、位置，详情字段（面积、窗户、隔音、备注）只有点进去才看。
 
-代价是「取一条完整信息」要再拼一次，也就是 JOIN。另外还得提前回答一个问题：两行怎么算同一条？这就是**基数（cardinality）**，描述两张表行与行的对应关系——一间房最多一条详情是一对一，一间房多条预订是一对多。**外键**（第 6 章（06.01）讲过）是子表上的约束，声明「这一列的值必须能在父表主键里找到」，由数据库检查，应用绕不过去。
+全塞在一张表里会怎么样？列表页每次查 20 行，都要拖着四个平时不用的列：单页能放的行数变少，同样的内存装下的缓存条目变少，命中率跟着掉。拆开之后 `rooms` 保持“窄而热”：列少、查得勤；`room_details` “冷而宽”：列多、查得少，各取所需。
 
-## 一对一：让主键兼职外键
+代价是“取一条完整信息”要再拼一次，也就是 JOIN。另外还得提前回答一个问题：两行怎么算同一条？这就是基数（cardinality），描述两张表行与行的对应关系。一间房最多一条详情是一对一，一间房多条预订是一对多。外键（06.01 节讲过）是子表上的约束，声明“这一列的值必须能在父表主键里找到”，由数据库检查，应用绕不过去。
+
+### 一对一：让主键兼职外键
 
 ```sql
 CREATE TABLE room_details (
@@ -36,9 +38,9 @@ CREATE TABLE room_details (
 );
 ```
 
-看第一行：`room_id` 既是主键又是外键。
+这段 DDL 的关键在第一行：`room_id` 既是主键又是外键。
 
-主键的职责是「唯一标识一行」，一张表只能有一个，自带唯一索引；`REFERENCES` 的职责是「值必须存在于 rooms」，是个检查。两条约束落在同一列上，效果就是「这间房最多一条详情」——插第二条时主键当场拦下。类比：一张身份证只能对应一个人，同时这个人必须是户籍册里登记过的。
+主键的职责是“唯一标识一行”，一张表只能有一个，自带唯一索引；`REFERENCES` 的职责是“值必须存在于 rooms”，是个检查。两条约束落在同一列上，效果就是“这间房最多一条详情”，插第二条时主键当场拦下。
 
 换成普通 `id` 主键 + `room_id` 外键行不行？行，但必须再补 `UNIQUE (room_id)`，否则同一间房能插两条，一对一悄悄变成一对多。判断是不是真一对一，看约束，不看业务口头怎么说。
 
@@ -58,7 +60,7 @@ INSERT INTO room_details (room_id, area_sqm, has_window, soundproof, note) VALUE
   ('a4444444-4444-4444-8444-444444444444', 80.0, true,  false, '大屏在讲台左侧');
 ```
 
-回到开头那条查询，把 `JOIN` 换成 `LEFT JOIN`：
+这里故意漏掉 C101。回到开头那条查询，把 `JOIN` 换成 `LEFT JOIN`：
 
 ```sql
 SELECT r.name, r.capacity, d.area_sqm, d.has_window
@@ -66,6 +68,8 @@ FROM rooms r
 LEFT JOIN room_details d ON d.room_id = r.id
 ORDER BY r.name;
 ```
+
+查询结果是四间房带回详情，C101 保留为空：
 
 ```text
  name | capacity | area_sqm | has_window
@@ -78,9 +82,9 @@ ORDER BY r.name;
 (5 rows)
 ```
 
-C101 回来了，面积和窗户是空的。`LEFT JOIN` 的意思是「左表每一行都留着，右表配不上就补 `NULL`」。一对一不会像一对多那样放大行数（`room_id` 是主键，最多配一条），它只会让整行消失——所以「空也要显示」必须用外连接。
+C101 回来了，面积和窗户是空的。`LEFT JOIN` 的意思是“左表每一行都留着，右表配不上就补 `NULL`”。一对一不会像一对多那样放大行数（`room_id` 是主键，最多配一条），它只会让整行消失。所以“空也要显示”必须用外连接。
 
-想筛「没有详情的房」，条件不能写 `WHERE d.area_sqm <> 20`：`NULL <> 20` 的结果是 `unknown`，不是 `true`，C101 又会被过滤掉。正确写法是 `WHERE d.room_id IS NULL`。同理，`WHERE d.area_sqm > 20` 会把外连接主动退化成内连接——这是三值逻辑定的，不是优化器多事。
+想筛“没有详情的房”，条件不能写 `WHERE d.area_sqm <> 20`：`NULL <> 20` 的结果是 `unknown`，不是 `true`，C101 又会被过滤掉。正确写法是 `WHERE d.room_id IS NULL`。同理，`WHERE d.area_sqm > 20` 会把外连接主动退化成内连接，这是三值逻辑定的，不是优化器多事。
 
 约束也不是摆设。给 A301 再插一条详情，主键当场拦下：
 
@@ -88,6 +92,8 @@ C101 回来了，面积和窗户是空的。`LEFT JOIN` 的意思是「左表每
 INSERT INTO room_details (room_id, area_sqm)
 VALUES ('a1111111-1111-4111-8111-111111111111', 30.0);
 ```
+
+插入的结果是主键当场拒绝第二行：
 
 ```text
 ERROR:  duplicate key value violates unique constraint "room_details_pkey"
@@ -116,40 +122,34 @@ const { rows } = await pool.query<RoomDetailRow>(
 // rows[0].area_sqm 是 '28.5'（字符串）或 null，不是 number
 ```
 
-`numeric` 为了不丢精度，node-postgres 默认按字符串返回；只有 `int`、`float8` 会变成 JS 的 `number`（第 6 章（06.01）讲过这条）。前端拿 `'28.5'` 去调 `toFixed` 会直接抛错。要么在 SQL 里写 `d.area_sqm::float8`，要么在映射层 `Number()`；C101 那行是 `null`，类型必须写 `string | null`，别图省事写成 `number`——TypeScript 不会拦你，运行时才炸。
+`numeric` 为了不丢精度，node-postgres 默认按字符串返回；只有 `int`、`float8` 会变成 JS 的 `number`（06.01 节讲过这条）。前端拿 `'28.5'` 去调 `toFixed` 会直接抛错。要么在 SQL 里写 `d.area_sqm::float8`，要么在映射层 `Number()`；C101 那行是 `null`，类型必须写 `string | null`，别图省事写成 `number`。TypeScript 不会拦你，运行时才炸。
 
-这层代码的归位也顺手说一下：`room-detail.repository.ts` 就是第 6 章（06.01）说的 **Repository**——方法名按业务语义起（`findDetailByRoomId`），SQL 收在这里，`RoomsService` 只拿结果不拼 SQL。它返回的 `rows` 更接近表结构的 **PO**，要变成接口契约里的 DTO，还得显式映射一层（把 `area_sqm` 转成 `number`、补一个 `hasDetail` 布尔）。
+这层代码的归位也顺手说一下：`room-detail.repository.ts` 就是 06.01 节说的 Repository，方法名按业务语义起（`findDetailByRoomId`），SQL 收在这里，`RoomsService` 只拿结果不拼 SQL。它返回的 `rows` 更接近表结构的 PO，要变成接口契约里的 DTO，还得显式映射一层（把 `area_sqm` 转成 `number`、补一个 `hasDetail` 布尔）。
 
-## 六种 JOIN，先记保留谁
+### 常见的 JOIN，先记保留谁
 
-`JOIN` 按连接条件把两张表的行配对，输出两张表的列。它不改变表里的数据，只决定这次查询怎么拼。写法有六种，先记「保留谁」：
+`JOIN` 按连接条件把两张表的行配对，输出两张表的列。它不改变表里的数据，只决定这次查询怎么拼。常见连接先记“保留谁”；`LATERAL` 是加在右侧子查询上的写法，不是一种独立的连接类型，单独放在表尾。
 
-> **图 06.03-1** JOIN 类型决定没匹配上的行留不留
+![图 06.03-1 JOIN 各保留哪些行](../../assets/0603-1-sql-joins.png)
 
-```mermaid
-flowchart LR
-  R["rooms<br/>5 行"] --- J{"JOIN"}
-  D["room_details<br/>4 行"] --- J
-  J --> I["INNER<br/>只留两边都匹配：4 行"]
-  J --> L["LEFT<br/>保留全部 rooms：5 行"]
-  J --> F["FULL<br/>两边都保留：5 行"]
-  J --> C["CROSS<br/>笛卡尔积：5 × 4 = 20 行"]
-```
+> **图 06.03-1** 蓝色是结果保留的行：`INNER` 只留交集，`LEFT` 留左表全部，`RIGHT` 留右表全部，`FULL` 留两边。图源：[Wikimedia Commons, “SQL Joins”](https://commons.wikimedia.org/wiki/File:SQL_Joins.svg)
+
+下面按本项目的 5 间房、4 条详情，把行数算一遍。先看没匹配上的行留不留：
 
 | 写法 | 保留 | 什么时候用 |
 | --- | --- | --- |
 | `JOIN` / `INNER JOIN` | 只留匹配上的 | 确定两边都有数据 |
-| `LEFT JOIN` | 左表全部 | 列表要显示「没有子记录」的父行 |
+| `LEFT JOIN` | 左表全部 | 列表要显示“没有子记录”的父行 |
 | `RIGHT JOIN` | 右表全部 | 少见，把两张表调换写成 `LEFT` 更好读 |
 | `FULL JOIN` | 两边全部 | 对账、找孤儿数据 |
-| `CROSS JOIN` | 笛卡尔积 | 生成「房间 × 日期」这类矩阵 |
-| `LEFT JOIN LATERAL` | 左表全部，右侧逐行算 | 每间房取最近一条、Top-N-per-group |
+| `CROSS JOIN` | 笛卡尔积 | 生成“房间 × 日期”这类矩阵 |
+| `LEFT JOIN LATERAL`（变体） | 左表全部，右侧逐行算 | 每间房取最近一条、Top-N-per-group |
 
 `RIGHT JOIN` 不是新语法，`A RIGHT JOIN B` 等于 `B LEFT JOIN A`，结果一样，只是读的人要在脑子里翻个面。`NATURAL JOIN` 和 `USING` 这里没列：前者按同名列自动连，模式一变就连错；后者只是 `ON a.id = b.id` 的简写，列名不统一时反而更难读。
 
-执行层面，规划器会在三种算法里挑：**Nested Loop** 外层每取一行、拿连接键去内层查一次，外表小、内表有索引时最快，`loops` 就是内层跑了几次；**Hash Join** 把小表在内存里建哈希表，再扫大表逐行探测，两边都大且没有可用索引时常用，内存不够会落盘；**Merge Join** 两边先按连接键排好序再像拉链一样并起来。没有哪种绝对快——5 行的表全表扫比走索引更快，别看到 `Seq Scan` 就急着加索引。
+执行层面，规划器会在三种算法里挑：Nested Loop 外层每取一行、拿连接键去内层查一次，外表小、内表有索引时最快，`loops` 就是内层跑了几次；Hash Join 把小表在内存里建哈希表，再扫大表逐行探测，两边都大且没有可用索引时常用，内存不够会落盘；Merge Join 两边先按连接键排好序，再按顺序合并。没有哪种绝对快：5 行的表全表扫比走索引更快，别看到 `Seq Scan` 就急着加索引。
 
-找「有房没详情、有详情没房」的孤儿，用 `FULL JOIN`：
+找“有房没详情、有详情没房”的孤儿，用 `FULL JOIN`：
 
 ```sql
 SELECT r.name AS room, d.room_id AS detail_room
@@ -158,6 +158,8 @@ FULL JOIN room_details d ON d.room_id = r.id
 WHERE r.id IS NULL OR d.room_id IS NULL;
 ```
 
+输出只有 C101 缺详情：
+
 ```text
  room | detail_room
 ------+-------------
@@ -165,15 +167,17 @@ WHERE r.id IS NULL OR d.room_id IS NULL;
 (1 row)
 ```
 
-正常只会出现 C101 这种「有房没详情」。真出现第二行「有详情没房」，说明外键被绕过了，或者数据是从别处导进来的——比如导入时用 `session_replication_role = replica` 临时关掉了触发器，或者约束是 `NOT VALID` 之后忘了 `VALIDATE`。
+正常只会出现 C101 这种“有房没详情”。真出现第二行“有详情没房”，说明外键被绕过了，或者数据是从别处导进来的。比如导入时用 `session_replication_role = replica` 临时关掉了触发器，或者约束是 `NOT VALID` 之后忘了 `VALIDATE`。
 
-生成「每间房每天」的空矩阵，用 `CROSS JOIN` 配 `generate_series`：
+生成“每间房每天”的空矩阵，用 `CROSS JOIN` 配 `generate_series`：
 
 ```sql
 SELECT count(*) AS slots
 FROM rooms
 CROSS JOIN generate_series('2026-11-02'::date, '2026-11-04'::date, interval '1 day') AS d (day);
 ```
+
+结果是 5 间房乘 3 天，一共 15 行：
 
 ```text
  slots
@@ -183,7 +187,7 @@ CROSS JOIN generate_series('2026-11-02'::date, '2026-11-04'::date, interval '1 d
 
 5 间房 × 3 天 = 15 行。`CROSS JOIN` 没有 `ON`，两边行数上万时结果会爆炸（10 万 × 10 万是一百亿行），先用 `count(*)` 估一下再物化。
 
-「每间房最近一条预订」用 `LATERAL`：
+“每间房最近一条预订”用 `LATERAL`：
 
 ```sql
 SELECT r.name, last.start_time, last.status
@@ -199,6 +203,8 @@ LEFT JOIN LATERAL (
 ORDER BY r.name;
 ```
 
+输出里 C101 没有预订，也保留一行空值：
+
 ```text
  name |      start_time       |  status
 ------+-----------------------+----------
@@ -212,13 +218,15 @@ ORDER BY r.name;
 
 `LATERAL` 让右边的子查询能引用左边的 `r.id`，相当于对每间房各跑一次，`LIMIT 1` 只取最近一条。`ON true` 不是废话：`LEFT JOIN LATERAL` 必须有连接条件，而真正的条件已经在子查询里了。换成 `JOIN LATERAL`，C101 又会被丢掉。
 
-同一个需求上一章用窗口函数写过：先给所有行编号，再筛 `rn = 1`，`bookings` 只扫一遍，数据量大时通常更快；`LATERAL` 是每间房一次索引查找，房间少、每间房预订多时更划算。两种都对，取决于行数分布。
+同一个需求上一节用窗口函数写过：先给所有行编号，再筛 `rn = 1`，`bookings` 只扫一遍，数据量大时通常更快；`LATERAL` 是每间房一次索引查找，房间少、每间房预订多时更划算。两种都对，取决于行数分布。
 
-## 级联：删一间房，那堆预订去哪
+## 删除与执行计划
+
+### 级联：删一间房，那堆预订去哪
 
 详情页这条线走完了，删房的问题还在。
 
-第 6 章（06.01）建表时已经写死了两条规则：`bookings.room_id` 是 `ON DELETE RESTRICT`，有预订的会议室删不掉；`room_details.room_id` 是 `ON DELETE CASCADE`，房没了详情也没意义。
+06.01 节建表时已经写死了两条规则：`bookings.room_id` 是 `ON DELETE RESTRICT`，有预订的会议室删不掉；`room_details.room_id` 是 `ON DELETE CASCADE`，房没了详情也没意义。
 
 试删 A301：
 
@@ -226,14 +234,16 @@ ORDER BY r.name;
 DELETE FROM rooms WHERE name = 'A301';
 ```
 
+删除的结果是撞上外键：
+
 ```text
 ERROR:  update or delete on table "rooms" violates foreign key constraint "bookings_room_id_fkey" on table "bookings"
 DETAIL:  Key (id)=(a1111111-1111-4111-8111-111111111111) is still referenced from table "bookings".
 ```
 
-数据库在替业务踩刹车。要下线一间房，正确动作是把 `status` 改成 `MAINTENANCE`，而不是删行——历史预订、报表、审计都还要用它。这也是「加一个 `is_deleted` 列」在业务系统里比物理删除更常见的原因。
+数据库在替业务踩刹车。要下线一间房，正确动作是把 `status` 改成 `MAINTENANCE`，而不是删行，历史预订、报表、审计都还要用它。这也是“加一个 `is_deleted` 列”在业务系统里比物理删除更常见的原因。
 
-外键检查不是免费的。父行每删一次，PG 都要去子表确认「还有没有引用」；`bookings.room_id` 上没索引的话，这个确认就是全表扫，删一间房可能扫几百万行。PG **不会**自动给外键列建索引（MySQL 会），所以那个索引既服务「我的预订」，也服务删除和更新父行。
+外键检查不是免费的。父行每删一次，PG 都要去子表确认“还有没有引用”；`bookings.room_id` 上没索引的话，这个确认就是全表扫，删一间房可能扫几百万行。PG 不会自动给外键列建索引（MySQL 会），所以那个索引既服务“我的预订”，也服务删除和更新父行。
 
 再看 `CASCADE` 那一侧，删陈默会带走他的四条预订：
 
@@ -244,33 +254,35 @@ SELECT count(*) AS bookings_left FROM bookings;
 ROLLBACK;
 ```
 
+输出是 14 减 4，还剩 10 条：
+
 ```text
  bookings_left
 ---------------
             10
 ```
 
-14 减 4，对得上。这条规则适合「子行没有独立生命周期」的场景，比如订单明细；但用户注销就删预订，财务和审计多半不接受。生产里更常见的是软删：给 `users` 加 `deleted_at`，预订原样保留。`CASCADE` 是数据库给的能力，不是默认答案。
+14 减 4，对得上。这条规则适合“子行没有独立生命周期”的场景，比如订单明细；但用户注销就删预订，财务和审计多半不接受。生产里更常见的是软删：给 `users` 加 `deleted_at`，预订原样保留。`CASCADE` 是数据库给的能力，不是默认答案。
 
 | 动作 | 父行被删时 | 适用 |
 | --- | --- | --- |
 | `CASCADE` | 子行一起删 | 详情、明细、附属关系 |
 | `RESTRICT` | 有子行就报错，立即检查 | 历史数据、财务凭证 |
 | `NO ACTION` | 默认，检查可推迟到事务末尾 | 需要 `DEFERRABLE` 的事务内调整 |
-| `SET NULL` | 子行外键置空（列必须可空） | 「操作人删了，记录还在」 |
+| `SET NULL` | 子行外键置空（列必须可空） | “操作人删了，记录还在” |
 | `SET DEFAULT` | 子行外键改默认值 | 有兜底默认行时 |
 
 `RESTRICT` 和 `NO ACTION` 在不延迟时行为几乎一样，差别在时机：`RESTRICT` 在语句执行中立刻拒绝，`NO ACTION` 允许把检查推迟到事务提交（约束得声明成 `DEFERRABLE INITIALLY DEFERRED`）。批量换父行 id 这种操作，靠延迟检查才能过中间态；普通业务表用 `RESTRICT` 更直接，报错更早。
 
-`SET NULL` 下一章就会用到：`user_roles.granted_by` 指向授权人，人离职、账号被删，授权记录不该跟着消失，就把这一列置空——记录还在，只是不知道当初是谁批的。注意列必须允许 `NULL`，而且置空也会更新子表，量大的时候同样需要索引。
+`SET NULL` 下一节就会用到：`user_roles.granted_by` 指向授权人，人离职、账号被删，授权记录不该跟着消失，就把这一列置空。记录还在，只是不知道当初是谁批的。注意列必须允许 `NULL`，而且置空也会更新子表，量大的时候同样需要索引。
 
 `ON UPDATE` 支持同样五种动作。本项目主键是 `uuid`，不会变，所以用不上；如果拿 `slug` 这类自然键做外键，改名时就得靠 `ON UPDATE CASCADE` 同步子表。
 
 还有一个更狠的：`TRUNCATE rooms CASCADE` 会连 `bookings` 一起清空。它不触发 `DELETE` 触发器，也不走 `RESTRICT` 的逐行检查，生产环境别随手敲。
 
-## 回到详情页：看一眼执行计划
+### 回到详情页：看一眼执行计划
 
-C101 修好了，删房也想清楚了，还剩一件事：这条 `LEFT JOIN` 到底跑得快不快，有没有偷偷扫全表。**执行计划**就是数据库为一条 SQL 选的取数路径，`EXPLAIN` 把这条路径打印出来，加 `ANALYZE` 会真的执行并报告实际行数。
+C101 修好了，删房也想清楚了，还剩一件事：这条 `LEFT JOIN` 到底跑得快不快，有没有偷偷扫全表。执行计划就是数据库为一条 SQL 选的取数路径，`EXPLAIN` 把这条路径打印出来，加 `ANALYZE` 会真的执行并报告实际行数。
 
 ```sql
 EXPLAIN (ANALYZE, BUFFERS)
@@ -280,6 +292,8 @@ LEFT JOIN room_details d ON d.room_id = r.id
 WHERE r.status = 'AVAILABLE'
 ORDER BY r.name;
 ```
+
+读这段计划可以看到每一步实际走了多少行：
 
 ```text
 Nested Loop Left Join  (cost=0.15..31.85 rows=4) (actual time=0.038..0.050 rows=4 loops=1)
@@ -291,13 +305,13 @@ Planning Time: 0.074 ms
 Execution Time: 0.101 ms
 ```
 
-`cost=0.15..31.85` 是估算代价，前半是返回第一行前的启动成本，后半是返回全部的成本；单位是抽象的「页读取 + CPU」，不同机器、不同版本不可直接比较，别拿 `31.85` 和同事的 `28.4` 比谁快。能下结论的是 `actual rows`、`loops` 和连接方式。
+`cost=0.15..31.85` 是估算代价，前半是返回第一行前的启动成本，后半是返回全部的成本；单位是抽象的“页读取 + CPU”，不同机器、不同版本不可直接比较，别拿 `31.85` 和同事的 `28.4` 比谁快。能下结论的是 `actual rows`、`loops` 和连接方式。
 
-读法：外层 `rooms` 扫出 4 行，每行拿 `r.id` 去 `room_details` 的主键索引查一次，`loops=4` 就是查了四次。这是「小外表 + 内表连接键有索引」时最理想的 `Nested Loop`。估算 `rows=2`、实际 4，是因为表刚建完没跑统计信息，`ANALYZE rooms;` 之后估算会贴近。统计信息是规划器的输入，大批量写入后不更新，计划可能一直选错。
+读法：外层 `rooms` 扫出 4 行，每行拿 `r.id` 去 `room_details` 的主键索引查一次，`loops=4` 就是查了四次。这是“小外表 + 内表连接键有索引”时最理想的 `Nested Loop`。估算 `rows=2`、实际 4，是因为表刚建完没跑统计信息，`ANALYZE rooms;` 之后估算会贴近。统计信息是规划器的输入，大批量写入后不更新，计划可能一直选错。
 
-`BUFFERS` 会多打一行 `Buffers: shared hit=... read=...`：`hit` 是命中共享缓冲区，`read` 才是真的从磁盘读。`EXPLAIN ANALYZE` 会真的执行。对 `UPDATE`/`DELETE` 要看计划，先包在 `BEGIN; ... ROLLBACK;` 里，否则「分析」完数据也改完了。
+`BUFFERS` 会多打一行 `Buffers: shared hit=... read=...`：`hit` 是命中共享缓冲区，`read` 才是真的从磁盘读。`EXPLAIN ANALYZE` 会真的执行。对 `UPDATE`/`DELETE` 要看计划，先包在 `BEGIN; ... ROLLBACK;` 里，否则“分析”完数据也改完了。
 
-## 几个容易踩的边界
+### 几个容易踩的边界
 
 | 现象 | 原因 | 改法 |
 | --- | --- | --- |
@@ -310,11 +324,11 @@ Execution Time: 0.101 ms
 | `LATERAL` 报语法错 | 忘了 `ON true` 或没写括号别名 | `LEFT JOIN LATERAL (...) AS x ON true` |
 | 详情页 500 | `numeric` 被当 `number` 用 | SQL 里 `::float8`，或映射层 `Number()` |
 
-「空也要显示」翻译成 SQL 就是「以谁为主表，就用 `LEFT JOIN` 把谁保住」。这句话在下一章会更重要：一对多和多对多会把行数放大，主表保错了，合计和明细会一起错。
+“空也要显示”翻译成 SQL 就是“以谁为主表，就用 `LEFT JOIN` 把谁保住”。这句话在下一节会更重要：一对多和多对多会把行数放大，主表保错了，合计和明细会一起错。
 
 
 <!-- chapter-nav:start -->
 ---
 
-← [06.02 SQL查询语句的所有语法和函数PostgreSQL版](02-SQL查询语句的所有语法和函数PostgreSQL版.md) · [本章目录](README.md) · [06.04 一对多、多对多的表设计](04-一对多、多对多的表设计.md) →
+← [06.02 用会议室数据练习查询](02-用会议室数据练习查询.md) · [本章目录](README.md) · [06.04 一对多、多对多的表设计](04-一对多、多对多的表设计.md) →
 <!-- chapter-nav:end -->

@@ -7,7 +7,7 @@
   </defs>
   <rect width="1200" height="640" fill="#f8fafc"/>
   <text x="600" y="56" font-family="'PingFang SC',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">多阶段构建：只把运行时需要的东西带进镜像</text>
-  <text x="600" y="88" font-family="'PingFang SC',sans-serif" font-size="17" fill="#475569" text-anchor="middle">单阶段约 1.9GB → 多阶段约 220MB，差的不是磁盘，是构建工具链和它带来的 CVE</text>
+  <text x="600" y="88" font-family="'PingFang SC',sans-serif" font-size="17" fill="#475569" text-anchor="middle">单阶段 1GB 以上 → 多阶段约 220MB，差的不是磁盘，是构建工具链和它带来的 CVE</text>
 
   <rect x="60" y="150" width="180" height="90" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
   <text x="150" y="184" font-family="'PingFang SC',sans-serif" font-size="18" font-weight="600" fill="#312e81" text-anchor="middle">源码</text>
