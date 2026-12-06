@@ -269,5 +269,5 @@ source.close();
 <!-- chapter-nav:start -->
 ---
 
-← [11.09 实现一个短链服务](09-实现一个短链服务.md) · [本章目录](README.md) · [11.11 基于 sharp 实现 GIF 压缩工具](11-基于sharp实现gif压缩工具.md) →
+← [11.09 实现一个短链服务](09-实现一个短链服务.md) · [返回教程目录](../../README.md) · [11.11 基于 sharp 实现 GIF 压缩工具](11-基于sharp实现gif压缩工具.md) →
 <!-- chapter-nav:end -->

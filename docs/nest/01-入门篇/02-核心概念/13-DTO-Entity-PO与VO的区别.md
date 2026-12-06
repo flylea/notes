@@ -321,5 +321,5 @@ export function toBookingVo(
 <!-- chapter-nav:start -->
 ---
 
-← [02.12 启动阶段与请求阶段的区别](12-启动阶段与请求阶段.md) · [本章目录](README.md) · [03.01 Nest 和 HTTP 适配器：只用 NodeAdapter](../03-请求链路/01-Nest和HTTP适配器-只用NodeAdapter.md) →
+← [02.12 启动阶段与请求阶段的区别](12-启动阶段与请求阶段.md) · [返回教程目录](../../README.md) · [03.01 Nest 和 HTTP 适配器：只用 NodeAdapter](../03-请求链路/01-Nest和HTTP适配器-只用NodeAdapter.md) →
 <!-- chapter-nav:end -->

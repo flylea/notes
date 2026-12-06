@@ -1,5 +1,10 @@
 claim	value	source	checked_at	note
 nest.version	NestJS 12.6.x	apps/nest_example/package.json（@nestjs/common ^12.6.0、@nestjs/core ^12.6.0）	2026-12-06	示例工程实际安装 12.6.3
+adapter.node	官方从 Nest 12.3 起推荐 NodeAdapter，13 起设为默认	https://docs.nestjs.com/http/performance	2026-12-07	用于 01.01；包名 @nestjs/platform-node
+http.status_default	默认 200，POST 默认 201，可用 @HttpCode 修改	https://docs.nestjs.com/controllers	2026-12-07	用于 01.04；本地 12.6.3 实测一致
+nest.new.esm	CLI 12 默认生成 ESM 项目，可用 --type 指定	https://docs.nestjs.com/first-steps	2026-12-07	用于 01.01；脚手架实测 main.ts 使用 .js 后缀导入
+cli.new_flags	--skip-tests 不生成测试文件；--no-observe、--skills none 可跳过提示	https://docs.nestjs.com/cli/usages	2026-12-07	用于 01.01；本机 nest new 实测通过
+cors.node_adapter	app.enableCors() 在 NodeAdapter 下生效，响应头出现 Access-Control-Allow-Origin: *	本地 12.6.3 实测（curl -H 'Origin: http://localhost:5173'）	2026-12-07	用于 01.08；未启用时响应没有该头
 node.runtime	运行应用：@nestjs/core 12.6.3 要求 Node >= 20	apps/nest_example/node_modules/@nestjs/core/package.json engines；npm view @nestjs/core@12.6.3 engines	2026-12-06	运行应用的下限，与创建项目的下限分开
 node.nest_new	nest new、generate、upgrade 需要 Node 22.22.3+、24.15+ 或 26+	apps/nest_example/node_modules/@nestjs/schematics/package.json engines	2026-12-06	本地安装包
 node.nest_cli	@nestjs/cli 12.0.15 要求 Node >= 20.11	npm view @nestjs/cli@12.0.15 engines	2026-12-06	创建项目时的 CLI 下限

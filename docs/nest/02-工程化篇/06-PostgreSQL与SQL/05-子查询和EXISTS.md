@@ -383,5 +383,5 @@ Nested Loop Left Join
 <!-- chapter-nav:start -->
 ---
 
-← [06.04 一对多、多对多的表设计](04-一对多、多对多的表设计.md) · [本章目录](README.md) · [06.06 SQL 综合练习](06-SQL综合练习.md) →
+← [06.04 一对多、多对多的表设计](04-一对多、多对多的表设计.md) · [返回教程目录](../../README.md) · [06.06 SQL 综合练习](06-SQL综合练习.md) →
 <!-- chapter-nav:end -->

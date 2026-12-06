@@ -466,5 +466,5 @@ flowchart LR
 <!-- chapter-nav:start -->
 ---
 
-← [06.08 PostgreSQL 的视图、存储过程和函数](08-PostgreSQL的视图、存储过程和函数.md) · [本章目录](README.md)
+← [06.08 PostgreSQL 的视图、存储过程和函数](08-PostgreSQL的视图、存储过程和函数.md) · [返回教程目录](../../README.md)
 <!-- chapter-nav:end -->

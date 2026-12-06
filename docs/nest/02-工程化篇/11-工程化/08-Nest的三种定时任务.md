@@ -253,5 +253,5 @@ export class JobsAdminService {
 <!-- chapter-nav:start -->
 ---
 
-← [11.07 定时任务 + Redis 实现阅读量计数](07-定时任务+Redis实现阅读量计数.md) · [本章目录](README.md) · [11.09 实现一个短链服务](09-实现一个短链服务.md) →
+← [11.07 定时任务 + Redis 实现阅读量计数](07-定时任务+Redis实现阅读量计数.md) · [返回教程目录](../../README.md) · [11.09 实现一个短链服务](09-实现一个短链服务.md) →
 <!-- chapter-nav:end -->

@@ -288,5 +288,5 @@ curl -s http://127.0.0.1:8080/api/health
 <!-- chapter-nav:start -->
 ---
 
-← [10.05 搭建私有 Docker 镜像仓库](05-搭建私有Docker镜像仓库.md) · [本章目录](README.md) · [10.07 基于 Nginx 实现灰度系统](07-基于Nginx实现灰度系统.md) →
+← [10.05 搭建私有 Docker 镜像仓库](05-搭建私有Docker镜像仓库.md) · [返回教程目录](../../README.md) · [10.07 基于 Nginx 实现灰度系统](07-基于Nginx实现灰度系统.md) →
 <!-- chapter-nav:end -->

@@ -472,5 +472,5 @@ WHERE cardinality(pg_blocking_pids(pid)) > 0;
 <!-- chapter-nav:start -->
 ---
 
-← [06.06 SQL 综合练习](06-SQL综合练习.md) · [本章目录](README.md) · [06.08 PostgreSQL 的视图、存储过程和函数](08-PostgreSQL的视图、存储过程和函数.md) →
+← [06.06 SQL 综合练习](06-SQL综合练习.md) · [返回教程目录](../../README.md) · [06.08 PostgreSQL 的视图、存储过程和函数](08-PostgreSQL的视图、存储过程和函数.md) →
 <!-- chapter-nav:end -->

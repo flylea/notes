@@ -81,5 +81,5 @@ export class RolesGuard implements CanActivate {
 <!-- chapter-nav:start -->
 ---
 
-← [02.07 自定义装饰器](07-自定义装饰器.md) · [本章目录](README.md) · [02.09 循环依赖](09-循环依赖.md) →
+← [02.07 自定义装饰器](07-自定义装饰器.md) · [返回教程目录](../../README.md) · [02.09 循环依赖](09-循环依赖.md) →
 <!-- chapter-nav:end -->

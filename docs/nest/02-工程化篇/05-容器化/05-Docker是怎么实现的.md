@@ -258,5 +258,5 @@ overlay2 / 2 / 6.10.14-linuxkit
 <!-- chapter-nav:start -->
 ---
 
-← [05.04 Dockerfile 的五个优化点](04-Dockerfile的五个优化点.md) · [本章目录](README.md) · [05.06 PM2 的作用与适用场景](06-PM2的作用与适用场景.md) →
+← [05.04 Dockerfile 的五个优化点](04-Dockerfile的五个优化点.md) · [返回教程目录](../../README.md) · [05.06 PM2 的作用与适用场景](06-PM2的作用与适用场景.md) →
 <!-- chapter-nav:end -->

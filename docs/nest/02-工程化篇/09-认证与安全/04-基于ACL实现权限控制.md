@@ -406,5 +406,5 @@ ACL 能解决“某人对某个动作有许可”，但它有三条边界。
 <!-- chapter-nav:start -->
 ---
 
-← [09.03 PostgreSQL、Prisma 8 与 JWT 实现登录注册](03-PostgreSQL+Prisma8+JWT实现登录注册.md) · [本章目录](README.md) · [09.05 基于 RBAC 实现权限控制](05-基于RBAC实现权限控制.md) →
+← [09.03 PostgreSQL、Prisma 8 与 JWT 实现登录注册](03-PostgreSQL+Prisma8+JWT实现登录注册.md) · [返回教程目录](../../README.md) · [09.05 基于 RBAC 实现权限控制](05-基于RBAC实现权限控制.md) →
 <!-- chapter-nav:end -->

@@ -79,5 +79,5 @@ interface CreateBookingInput2 {
 <!-- chapter-nav:start -->
 ---
 
-← [03.05 统一成功响应](05-统一成功响应.md) · [本章目录](README.md) · [03.07 用 Standard Schema 校验请求](07-StandardSchema校验.md) →
+← [03.05 统一成功响应](05-统一成功响应.md) · [返回教程目录](../../README.md) · [03.07 用 Standard Schema 校验请求](07-StandardSchema校验.md) →
 <!-- chapter-nav:end -->

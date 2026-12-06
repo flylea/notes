@@ -246,5 +246,5 @@ REPL 最值钱的地方，是让“调一下 service 看看”变成一条命令
 <!-- chapter-nav:start -->
 ---
 
-← [11.12 实现扫二维码登录](12-实现扫二维码登录.md) · [本章目录](README.md) · [11.14 使用 Prometheus 实现 Node 性能监控](14-使用Prometheus实现Node性能监控.md) →
+← [11.12 实现扫二维码登录](12-实现扫二维码登录.md) · [返回教程目录](../../README.md) · [11.14 使用 Prometheus 实现 Node 性能监控](14-使用Prometheus实现Node性能监控.md) →
 <!-- chapter-nav:end -->

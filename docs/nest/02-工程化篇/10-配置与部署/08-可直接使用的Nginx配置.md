@@ -621,5 +621,5 @@ nginx: worker process
 <!-- chapter-nav:start -->
 ---
 
-← [10.07 基于 Nginx 实现灰度系统](07-基于Nginx实现灰度系统.md) · [本章目录](README.md) · [11.01 用 Swagger 自动生成 API 文档](../11-工程化/01-用Swagger自动生成api文档.md) →
+← [10.07 基于 Nginx 实现灰度系统](07-基于Nginx实现灰度系统.md) · [返回教程目录](../../README.md) · [11.01 用 Swagger 自动生成 API 文档](../11-工程化/01-用Swagger自动生成api文档.md) →
 <!-- chapter-nav:end -->

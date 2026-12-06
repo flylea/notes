@@ -504,5 +504,5 @@ DTO 负责请求形状和格式校验，Repository 负责 SQL，Service 负责�
 <!-- chapter-nav:start -->
 ---
 
-← [06.05 子查询和 EXISTS](05-子查询和EXISTS.md) · [本章目录](README.md) · [06.07 PostgreSQL 的事务和隔离级别](07-PostgreSQL的事务和隔离级别.md) →
+← [06.05 子查询和 EXISTS](05-子查询和EXISTS.md) · [返回教程目录](../../README.md) · [06.07 PostgreSQL 的事务和隔离级别](07-PostgreSQL的事务和隔离级别.md) →
 <!-- chapter-nav:end -->

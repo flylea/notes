@@ -277,5 +277,5 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:3000/api/boom
 <!-- chapter-nav:start -->
 ---
 
-← [21.04 结构化日志与日志聚合](04-结构化日志与日志聚合.md) · [本章目录](README.md) · [21.06 生产规则：SLO 与 Dashboard](06-生产规则SLO与Dashboard.md) →
+← [21.04 结构化日志与日志聚合](04-结构化日志与日志聚合.md) · [返回教程目录](../../README.md) · [21.06 生产规则：SLO 与 Dashboard](06-生产规则SLO与Dashboard.md) →
 <!-- chapter-nav:end -->

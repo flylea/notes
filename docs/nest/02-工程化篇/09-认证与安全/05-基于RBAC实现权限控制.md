@@ -490,5 +490,5 @@ RBAC 仍然回答不了对象归属和条件授权。`booking:read:any` 通过�
 <!-- chapter-nav:start -->
 ---
 
-← [09.04 基于 ACL 实现权限控制](04-基于ACL实现权限控制.md) · [本章目录](README.md) · [09.06 基于 access token 与 refresh token 的登录续期](06-基于access_token和refresh_token的登录续期.md) →
+← [09.04 基于 ACL 实现权限控制](04-基于ACL实现权限控制.md) · [返回教程目录](../../README.md) · [09.06 基于 access token 与 refresh token 的登录续期](06-基于access_token和refresh_token的登录续期.md) →
 <!-- chapter-nav:end -->

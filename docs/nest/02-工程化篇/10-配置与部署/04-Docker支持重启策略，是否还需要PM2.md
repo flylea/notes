@@ -240,5 +240,5 @@ PM2 仍然有用，只是要用在合适的层。裸机 VPS 上它仍然好用�
 <!-- chapter-nav:start -->
 ---
 
-← [10.03 Docker 容器通信：桥接网络](03-Docker容器通信-桥接网络.md) · [本章目录](README.md) · [10.05 搭建私有 Docker 镜像仓库](05-搭建私有Docker镜像仓库.md) →
+← [10.03 Docker 容器通信：桥接网络](03-Docker容器通信-桥接网络.md) · [返回教程目录](../../README.md) · [10.05 搭建私有 Docker 镜像仓库](05-搭建私有Docker镜像仓库.md) →
 <!-- chapter-nav:end -->

@@ -242,5 +242,5 @@ async createPending(
 <!-- chapter-nav:start -->
 ---
 
-← [07.02 Prisma 8 一对一映射与关联 CRUD](02-Prisma8一对一映射与关联CRUD.md) · [本章目录](README.md) · [07.04 Prisma 8 多对多映射与关联 CRUD](04-Prisma8多对多映射与关联CRUD.md) →
+← [07.02 Prisma 8 一对一映射与关联 CRUD](02-Prisma8一对一映射与关联CRUD.md) · [返回教程目录](../../README.md) · [07.04 Prisma 8 多对多映射与关联 CRUD](04-Prisma8多对多映射与关联CRUD.md) →
 <!-- chapter-nav:end -->

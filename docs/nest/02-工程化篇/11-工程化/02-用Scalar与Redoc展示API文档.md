@@ -223,5 +223,5 @@ No errors.
 <!-- chapter-nav:start -->
 ---
 
-← [11.01 用 Swagger 自动生成 API 文档](01-用Swagger自动生成api文档.md) · [本章目录](README.md) · [11.03 使用 Compodoc 生成文档](03-使用compodoc生成文档.md) →
+← [11.01 用 Swagger 自动生成 API 文档](01-用Swagger自动生成api文档.md) · [返回教程目录](../../README.md) · [11.03 使用 Compodoc 生成文档](03-使用compodoc生成文档.md) →
 <!-- chapter-nav:end -->

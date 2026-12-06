@@ -274,5 +274,5 @@ du -sh /srv/registry/data
 <!-- chapter-nav:start -->
 ---
 
-← [10.04 Docker 支持重启策略，是否还需要 PM2](04-Docker支持重启策略，是否还需要PM2.md) · [本章目录](README.md) · [10.06 Nginx 的两个核心用法](06-Nginx的两个核心用法.md) →
+← [10.04 Docker 支持重启策略，是否还需要 PM2](04-Docker支持重启策略，是否还需要PM2.md) · [返回教程目录](../../README.md) · [10.06 Nginx 的两个核心用法](06-Nginx的两个核心用法.md) →
 <!-- chapter-nav:end -->

@@ -214,5 +214,5 @@ Node 生态里另一个主流选择是 pino。两者定位不同：
 <!-- chapter-nav:start -->
 ---
 
-← [04.04 Nest 里如何打印日志](04-Nest里如何打印日志.md) · [本章目录](README.md) · [04.06 Nest 集成日志框架 Winston](06-Nest集成日志框架Winston.md) →
+← [04.04 Nest 里如何打印日志](04-Nest里如何打印日志.md) · [返回教程目录](../../README.md) · [04.06 Nest 集成日志框架 Winston](06-Nest集成日志框架Winston.md) →
 <!-- chapter-nav:end -->

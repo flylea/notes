@@ -124,5 +124,5 @@ $ curl -i -X POST http://localhost:3000/uploads \
 <!-- chapter-nav:start -->
 ---
 
-← [03.13 业务错误码](../../01-入门篇/03-请求链路/13-业务错误码.md) · [本章目录](README.md) · [04.02 Nest 如何使用 multer 实现文件上传](02-Nest如何使用multer实现文件上传.md) →
+← [03.13 业务错误码](../../01-入门篇/03-请求链路/13-业务错误码.md) · [返回教程目录](../../README.md) · [04.02 Nest 如何使用 multer 实现文件上传](02-Nest如何使用multer实现文件上传.md) →
 <!-- chapter-nav:end -->

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="600" y="55" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">容器创建一次，请求复用同一个实例</text>
+  <text x="600" y="88" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" fill="#475569" text-anchor="middle">构造器声明依赖，容器按 token 查找；默认每个 token 一个单例</text>
+  <rect x="50" y="130" width="1100" height="300" rx="18" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="80" y="160" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#64748b">Nest IoC 容器（启动时创建）</text>
+  <rect x="100" y="210" width="260" height="110" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="230" y="248" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#312e81" text-anchor="middle">RoomsController</text>
+  <text x="230" y="278" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">constructor(roomsService)</text>
+  <text x="230" y="300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">处理 /rooms 请求</text>
+  <rect x="470" y="210" width="260" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="600" y="248" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#14532d" text-anchor="middle">RoomsService</text>
+  <text x="600" y="278" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">constructor(loggerService)</text>
+  <text x="600" y="300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">单例：持有会议室数据和 count</text>
+  <rect x="840" y="210" width="220" height="110" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="950" y="248" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#78350f" text-anchor="middle">LoggerService</text>
+  <text x="950" y="278" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">log(message)</text>
+  <text x="950" y="300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">被两个服务共用</text>
+  <line x1="364" y1="265" x2="464" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <text x="414" y="253" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#334155" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">注入</text>
+  <line x1="734" y1="265" x2="834" y2="265" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <text x="784" y="253" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#334155" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">注入</text>
+  <line x1="180" y1="520" x2="180" y2="326" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowhead)"/>
+  <line x1="280" y1="520" x2="280" y2="326" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowhead)"/>
+  <text x="180" y="548" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">请求 1</text>
+  <text x="280" y="548" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#1e3a8a" text-anchor="middle">请求 2</text>
+  <text x="100" y="596" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">两次请求都进同一个 RoomsController，再进同一个 RoomsService，count 依次是 1、2。</text>
+  <text x="100" y="628" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">new RoomsService(...) 每次创建新实例，count 从 1 重新开始。</text>
+  <text x="1140" y="654" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">NestJS 12 学习记录</text>
+</svg>

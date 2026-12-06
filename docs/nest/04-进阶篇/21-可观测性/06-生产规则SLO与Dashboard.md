@@ -254,5 +254,5 @@ curl -s http://localhost:9090/api/v1/rules | jq '.data.groups[].rules[] | {name,
 <!-- chapter-nav:start -->
 ---
 
-← [21.05 错误监控与 APM 接入](05-错误监控与APM接入.md) · [本章目录](README.md)
+← [21.05 错误监控与 APM 接入](05-错误监控与APM接入.md) · [返回教程目录](../../README.md)
 <!-- chapter-nav:end -->

@@ -301,5 +301,5 @@ redis-cli HGETALL "views:$(date +%Y%m%d)"
 <!-- chapter-nav:start -->
 ---
 
-← [11.06 使用阿里云的邮件和短信服务](06-使用阿里云的邮件和短信服务.md) · [本章目录](README.md) · [11.08 Nest 的三种定时任务](08-Nest的三种定时任务.md) →
+← [11.06 使用阿里云的邮件和短信服务](06-使用阿里云的邮件和短信服务.md) · [返回教程目录](../../README.md) · [11.08 Nest 的三种定时任务](08-Nest的三种定时任务.md) →
 <!-- chapter-nav:end -->

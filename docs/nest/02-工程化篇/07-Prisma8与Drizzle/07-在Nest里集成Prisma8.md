@@ -392,5 +392,5 @@ private insertBooking(tx: Transaction, dto: CreateBookingDto, user: AuthUser) {
 <!-- chapter-nav:start -->
 ---
 
-← [07.06 Prisma 8 查询的补充用法](06-Prisma8查询的补充用法.md) · [本章目录](README.md) · [07.08 Drizzle 的最小工作流](08-Drizzle快速入门SQL优先.md) →
+← [07.06 Prisma 8 查询的补充用法](06-Prisma8查询的补充用法.md) · [返回教程目录](../../README.md) · [07.08 Drizzle 的最小工作流](08-Drizzle快速入门SQL优先.md) →
 <!-- chapter-nav:end -->

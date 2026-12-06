@@ -283,5 +283,5 @@ docker run --rm --network nest_example_default alpine:3 \
 <!-- chapter-nav:start -->
 ---
 
-← [10.02 为什么要使用 Docker Compose](02-为什么要使用DockerCompose.md) · [本章目录](README.md) · [10.04 Docker 支持重启策略，是否还需要 PM2](04-Docker支持重启策略，是否还需要PM2.md) →
+← [10.02 为什么要使用 Docker Compose](02-为什么要使用DockerCompose.md) · [返回教程目录](../../README.md) · [10.04 Docker 支持重启策略，是否还需要 PM2](04-Docker支持重启策略，是否还需要PM2.md) →
 <!-- chapter-nav:end -->

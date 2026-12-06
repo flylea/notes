@@ -306,5 +306,5 @@ redis-cli SET rank:applied:match-001 1 EX 604800 NX
 <!-- chapter-nav:start -->
 ---
 
-← [08.17 Redis + 高德地图，实现附近的充电宝](17-Redis+高德地图，实现附近的充电宝.md) · [本章目录](README.md) · [09.01 两种登录状态保存方式：JWT、Session](../09-认证与安全/01-两种登录状态保存方式：JWT、Session.md) →
+← [08.17 Redis + 高德地图，实现附近的充电宝](17-Redis+高德地图，实现附近的充电宝.md) · [返回教程目录](../../README.md) · [09.01 两种登录状态保存方式：JWT、Session](../09-认证与安全/01-两种登录状态保存方式：JWT、Session.md) →
 <!-- chapter-nav:end -->

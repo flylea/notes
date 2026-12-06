@@ -181,5 +181,5 @@ compodoc 负责“内部结构”，下一节换一个方向：让后端主动�
 <!-- chapter-nav:start -->
 ---
 
-← [11.02 用 Scalar 与 Redoc 展示 API 文档](02-用Scalar与Redoc展示API文档.md) · [本章目录](README.md) · [11.04 Node 如何发邮件](04-Node如何发邮件.md) →
+← [11.02 用 Scalar 与 Redoc 展示 API 文档](02-用Scalar与Redoc展示API文档.md) · [返回教程目录](../../README.md) · [11.04 Node 如何发邮件](04-Node如何发邮件.md) →
 <!-- chapter-nav:end -->

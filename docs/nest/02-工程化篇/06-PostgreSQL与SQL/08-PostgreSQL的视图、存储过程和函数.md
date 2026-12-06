@@ -503,5 +503,5 @@ Mermaid 图里报表角色只能碰视图和受控函数，基表仍然由应用
 <!-- chapter-nav:start -->
 ---
 
-← [06.07 PostgreSQL 的事务和隔离级别](07-PostgreSQL的事务和隔离级别.md) · [本章目录](README.md) · [06.09 使用 Node 操作 PostgreSQL 的两种方式](09-使用Node操作PostgreSQL的两种方式.md) →
+← [06.07 PostgreSQL 的事务和隔离级别](07-PostgreSQL的事务和隔离级别.md) · [返回教程目录](../../README.md) · [06.09 使用 Node 操作 PostgreSQL 的两种方式](09-使用Node操作PostgreSQL的两种方式.md) →
 <!-- chapter-nav:end -->

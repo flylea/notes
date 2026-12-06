@@ -172,5 +172,5 @@ CREATE INDEX idx_bookings_user ON bookings (user_id);
 <!-- chapter-nav:start -->
 ---
 
-← [05.06 PM2 的作用与适用场景](../05-容器化/06-PM2的作用与适用场景.md) · [本章目录](README.md) · [06.02 用会议室数据练习查询](02-用会议室数据练习查询.md) →
+← [05.06 PM2 的作用与适用场景](../05-容器化/06-PM2的作用与适用场景.md) · [返回教程目录](../../README.md) · [06.02 用会议室数据练习查询](02-用会议室数据练习查询.md) →
 <!-- chapter-nav:end -->

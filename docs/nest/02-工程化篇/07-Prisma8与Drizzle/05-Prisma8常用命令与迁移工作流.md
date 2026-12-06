@@ -221,5 +221,5 @@ Prisma 8 的查询客户端在 `@prisma/orm-postgres/runtime`，`@prisma/client`
 <!-- chapter-nav:start -->
 ---
 
-← [07.04 Prisma 8 多对多映射与关联 CRUD](04-Prisma8多对多映射与关联CRUD.md) · [本章目录](README.md) · [07.06 Prisma 8 查询的补充用法](06-Prisma8查询的补充用法.md) →
+← [07.04 Prisma 8 多对多映射与关联 CRUD](04-Prisma8多对多映射与关联CRUD.md) · [返回教程目录](../../README.md) · [07.06 Prisma 8 查询的补充用法](06-Prisma8查询的补充用法.md) →
 <!-- chapter-nav:end -->

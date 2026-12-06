@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="600" y="62" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">模块决定谁看得见谁</text>
+  <text x="600" y="96" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" fill="#475569" text-anchor="middle">提供者默认只在模块内可见，exports 之后才能被导入方注入</text>
+  <rect x="50" y="200" width="290" height="170" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="195" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#312e81" text-anchor="middle">AppModule</text>
+  <text x="195" y="278" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">imports: [RoomsModule]</text>
+  <text x="195" y="308" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#374151" text-anchor="middle">启动应用的根模块</text>
+  <rect x="430" y="140" width="370" height="330" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="615" y="180" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="19" font-weight="700" fill="#14532d" text-anchor="middle">RoomsModule</text>
+  <rect x="460" y="205" width="310" height="70" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="615" y="235" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#334155" text-anchor="middle">controllers: [RoomsController]</text>
+  <text x="615" y="260" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">接住 /rooms 的请求</text>
+  <rect x="460" y="295" width="310" height="70" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="615" y="325" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#334155" text-anchor="middle">providers: [RoomsService]</text>
+  <text x="615" y="350" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#64748b" text-anchor="middle">只在本模块内可见</text>
+  <rect x="460" y="385" width="310" height="60" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="615" y="422" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#14532d" text-anchor="middle">exports: [RoomsService]</text>
+  <rect x="880" y="200" width="270" height="170" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1015" y="240" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">BookingsModule</text>
+  <text x="1015" y="278" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#475569" text-anchor="middle">想用 RoomsService</text>
+  <text x="1015" y="308" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#475569" text-anchor="middle">必须 imports RoomsModule</text>
+  <line x1="344" y1="285" x2="424" y2="285" stroke="#475569" stroke-width="2.6" marker-end="url(#arrowhead)"/>
+  <text x="384" y="270" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#334155" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">imports</text>
+  <line x1="874" y1="285" x2="806" y2="285" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrowhead)"/>
+  <text x="840" y="270" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6">imports</text>
+  <text x="60" y="540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">漏写 imports 时，控制器不会注册，请求变成 404。</text>
+  <text x="60" y="572" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">漏写 providers 时，应用启动失败，报 UnknownDependenciesException。</text>
+  <text x="60" y="604" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">共享的连接池、缓存这类对象，放进独立模块并 exports 一次。</text>
+  <text x="1140" y="645" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">NestJS 12 学习记录</text>
+</svg>

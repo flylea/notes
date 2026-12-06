@@ -276,5 +276,5 @@ curl -s http://localhost:3000/api/docs-json | jq '.components.securitySchemes'
 <!-- chapter-nav:start -->
 ---
 
-← [10.08 可直接使用的 Nginx 配置](../10-配置与部署/08-可直接使用的Nginx配置.md) · [本章目录](README.md) · [11.02 用 Scalar 与 Redoc 展示 API 文档](02-用Scalar与Redoc展示API文档.md) →
+← [10.08 可直接使用的 Nginx 配置](../10-配置与部署/08-可直接使用的Nginx配置.md) · [返回教程目录](../../README.md) · [11.02 用 Scalar 与 Redoc 展示 API 文档](02-用Scalar与Redoc展示API文档.md) →
 <!-- chapter-nav:end -->

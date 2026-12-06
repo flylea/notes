@@ -243,5 +243,5 @@ Drizzle 的类型来自 TypeScript 表定义，迁移来自 `drizzle-kit generat
 <!-- chapter-nav:start -->
 ---
 
-← [07.07 在 Nest 里集成 Prisma 8](07-在Nest里集成Prisma8.md) · [本章目录](README.md) · [07.09 Prisma 8 与 Drizzle 的选型](09-Prisma8与Drizzle的选型.md) →
+← [07.07 在 Nest 里集成 Prisma 8](07-在Nest里集成Prisma8.md) · [返回教程目录](../../README.md) · [07.09 Prisma 8 与 Drizzle 的选型](09-Prisma8与Drizzle的选型.md) →
 <!-- chapter-nav:end -->

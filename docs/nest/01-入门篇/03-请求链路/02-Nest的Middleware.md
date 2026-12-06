@@ -97,5 +97,5 @@ export class RequestIdMiddleware implements NestMiddleware {
 <!-- chapter-nav:start -->
 ---
 
-← [03.01 Nest 和 HTTP 适配器：只用 NodeAdapter](01-Nest和HTTP适配器-只用NodeAdapter.md) · [本章目录](README.md) · [03.03 Guard 基础：判断请求是否继续](03-Guard基础.md) →
+← [03.01 Nest 和 HTTP 适配器：只用 NodeAdapter](01-Nest和HTTP适配器-只用NodeAdapter.md) · [返回教程目录](../../README.md) · [03.03 Guard 基础：判断请求是否继续](03-Guard基础.md) →
 <!-- chapter-nav:end -->

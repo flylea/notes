@@ -392,5 +392,5 @@ TypeError: Cannot read properties of undefined (reading 'finalize')
 <!-- chapter-nav:start -->
 ---
 
-← [04.01 multipart 报文与 multer 的作用](01-multipart报文与multer的作用.md) · [本章目录](README.md) · [04.03 大文件分片上传](03-大文件分片上传.md) →
+← [04.01 multipart 报文与 multer 的作用](01-multipart报文与multer的作用.md) · [返回教程目录](../../README.md) · [04.03 大文件分片上传](03-大文件分片上传.md) →
 <!-- chapter-nav:end -->

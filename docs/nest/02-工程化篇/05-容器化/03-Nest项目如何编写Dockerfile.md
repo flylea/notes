@@ -220,5 +220,5 @@ CI 里开启 registry 缓存后，deps 层能跨构建复用；改业务代码�
 <!-- chapter-nav:start -->
 ---
 
-← [05.02 编写第一个 Dockerfile](02-编写第一个Dockerfile.md) · [本章目录](README.md) · [05.04 Dockerfile 的五个优化点](04-Dockerfile的五个优化点.md) →
+← [05.02 编写第一个 Dockerfile](02-编写第一个Dockerfile.md) · [返回教程目录](../../README.md) · [05.04 Dockerfile 的五个优化点](04-Dockerfile的五个优化点.md) →
 <!-- chapter-nav:end -->

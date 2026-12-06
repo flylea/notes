@@ -204,5 +204,5 @@ await db.transaction(async (tx) => {
 <!-- chapter-nav:start -->
 ---
 
-← [07.05 Prisma 8 常用命令与迁移工作流](05-Prisma8常用命令与迁移工作流.md) · [本章目录](README.md) · [07.07 在 Nest 里集成 Prisma 8](07-在Nest里集成Prisma8.md) →
+← [07.05 Prisma 8 常用命令与迁移工作流](05-Prisma8常用命令与迁移工作流.md) · [返回教程目录](../../README.md) · [07.07 在 Nest 里集成 Prisma 8](07-在Nest里集成Prisma8.md) →
 <!-- chapter-nav:end -->

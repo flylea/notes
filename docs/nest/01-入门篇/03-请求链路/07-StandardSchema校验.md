@@ -109,5 +109,5 @@ findAll(
 <!-- chapter-nav:start -->
 ---
 
-← [03.06 为什么 URL 和 JSON 里的值不可信](06-为什么URL和JSON里的值不可信.md) · [本章目录](README.md) · [03.08 内置 Parse 与自定义 Pipe](08-内置Parse与自定义Pipe.md) →
+← [03.06 为什么 URL 和 JSON 里的值不可信](06-为什么URL和JSON里的值不可信.md) · [返回教程目录](../../README.md) · [03.08 内置 Parse 与自定义 Pipe](08-内置Parse与自定义Pipe.md) →
 <!-- chapter-nav:end -->

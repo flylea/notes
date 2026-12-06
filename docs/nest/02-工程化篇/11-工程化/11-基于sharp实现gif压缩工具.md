@@ -317,5 +317,5 @@ curl -s -F "file=@package.json" localhost:3000/api/media/gif/compress
 <!-- chapter-nav:start -->
 ---
 
-← [11.10 用 Nest 实现 SSE 数据推送](10-用Nest实现SSE数据推送.md) · [本章目录](README.md) · [11.12 实现扫二维码登录](12-实现扫二维码登录.md) →
+← [11.10 用 Nest 实现 SSE 数据推送](10-用Nest实现SSE数据推送.md) · [返回教程目录](../../README.md) · [11.12 实现扫二维码登录](12-实现扫二维码登录.md) →
 <!-- chapter-nav:end -->

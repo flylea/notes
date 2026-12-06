@@ -286,5 +286,5 @@ SMTP 连接验证通过
 <!-- chapter-nav:start -->
 ---
 
-← [11.03 使用 Compodoc 生成文档](03-使用compodoc生成文档.md) · [本章目录](README.md) · [11.05 实现基于邮箱验证码的登录](05-实现基于邮箱验证码的登录.md) →
+← [11.03 使用 Compodoc 生成文档](03-使用compodoc生成文档.md) · [返回教程目录](../../README.md) · [11.05 实现基于邮箱验证码的登录](05-实现基于邮箱验证码的登录.md) →
 <!-- chapter-nav:end -->

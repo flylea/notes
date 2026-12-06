@@ -264,5 +264,5 @@ curl -s -o /dev/null -w '%{http_code}\n' \
 <!-- chapter-nav:start -->
 ---
 
-← [08.01 Redis 入门](01-Redis入门.md) · [本章目录](README.md) · [08.03 ioredis 与 cache-manager 的选择](03-ioredis与cache-manager的选择.md) →
+← [08.01 Redis 入门](01-Redis入门.md) · [返回教程目录](../../README.md) · [08.03 ioredis 与 cache-manager 的选择](03-ioredis与cache-manager的选择.md) →
 <!-- chapter-nav:end -->

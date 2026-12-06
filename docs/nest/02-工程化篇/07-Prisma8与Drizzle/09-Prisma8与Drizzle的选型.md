@@ -59,5 +59,5 @@ Drizzle 的版本迭代也快，但表定义就是 TypeScript，出问题时可�
 <!-- chapter-nav:start -->
 ---
 
-← [07.08 Drizzle 的最小工作流](08-Drizzle快速入门SQL优先.md) · [本章目录](README.md) · [08.01 Redis 入门](../08-Redis与缓存/01-Redis入门.md) →
+← [07.08 Drizzle 的最小工作流](08-Drizzle快速入门SQL优先.md) · [返回教程目录](../../README.md) · [08.01 Redis 入门](../08-Redis与缓存/01-Redis入门.md) →
 <!-- chapter-nav:end -->

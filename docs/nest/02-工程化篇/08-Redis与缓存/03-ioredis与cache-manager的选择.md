@@ -143,5 +143,5 @@ await redis.set('stats:overview', JSON.stringify(overview), 'EX', 60);
 <!-- chapter-nav:start -->
 ---
 
-← [08.02 在 Nest 里操作 Redis](02-在Nest里操作Redis.md) · [本章目录](README.md)
+← [08.02 在 Nest 里操作 Redis](02-在Nest里操作Redis.md) · [返回教程目录](../../README.md)
 <!-- chapter-nav:end -->

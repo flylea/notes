@@ -277,5 +277,5 @@ psql "$DIRECT_URL" -c "select count(*) from profiles where user_id = '9f1c...';"
 <!-- chapter-nav:start -->
 ---
 
-← [07.01 Prisma 8 的最小工作流](01-快速掌握Prisma8.md) · [本章目录](README.md) · [07.03 Prisma 8 一对多映射与关联 CRUD](03-Prisma8一对多映射与关联CRUD.md) →
+← [07.01 Prisma 8 的最小工作流](01-快速掌握Prisma8.md) · [返回教程目录](../../README.md) · [07.03 Prisma 8 一对多映射与关联 CRUD](03-Prisma8一对多映射与关联CRUD.md) →
 <!-- chapter-nav:end -->

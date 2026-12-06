@@ -150,5 +150,5 @@ curl -s -D - -o /dev/null http://localhost:3000/api/health \
 <!-- chapter-nav:start -->
 ---
 
-← [02.13 DTO、Entity、PO 与 VO 的区别](../02-核心概念/13-DTO-Entity-PO与VO的区别.md) · [本章目录](README.md) · [03.02 Nest 的 Middleware](02-Nest的Middleware.md) →
+← [02.13 DTO、Entity、PO 与 VO 的区别](../02-核心概念/13-DTO-Entity-PO与VO的区别.md) · [返回教程目录](../../README.md) · [03.02 Nest 的 Middleware](02-Nest的Middleware.md) →
 <!-- chapter-nav:end -->

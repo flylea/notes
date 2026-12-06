@@ -289,5 +289,5 @@ JWT 签发后，在过期前一直有效。提前撤销要额外引入状态：�
 <!-- chapter-nav:start -->
 ---
 
-← [09.01 两种登录状态保存方式：JWT、Session](01-两种登录状态保存方式：JWT、Session.md) · [本章目录](README.md) · [09.03 PostgreSQL、Prisma 8 与 JWT 实现登录注册](03-PostgreSQL+Prisma8+JWT实现登录注册.md) →
+← [09.01 两种登录状态保存方式：JWT、Session](01-两种登录状态保存方式：JWT、Session.md) · [返回教程目录](../../README.md) · [09.03 PostgreSQL、Prisma 8 与 JWT 实现登录注册](03-PostgreSQL+Prisma8+JWT实现登录注册.md) →
 <!-- chapter-nav:end -->

@@ -152,5 +152,5 @@ Redis 挂了，接口必须能回源。做不到这一点，缓存只是把数�
 <!-- chapter-nav:start -->
 ---
 
-← [07.09 Prisma 8 与 Drizzle 的选型](../07-Prisma8与Drizzle/09-Prisma8与Drizzle的选型.md) · [本章目录](README.md) · [08.02 在 Nest 里操作 Redis](02-在Nest里操作Redis.md) →
+← [07.09 Prisma 8 与 Drizzle 的选型](../07-Prisma8与Drizzle/09-Prisma8与Drizzle的选型.md) · [返回教程目录](../../README.md) · [08.02 在 Nest 里操作 Redis](02-在Nest里操作Redis.md) →
 <!-- chapter-nav:end -->

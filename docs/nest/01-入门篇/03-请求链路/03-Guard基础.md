@@ -124,5 +124,5 @@ providers: [
 <!-- chapter-nav:start -->
 ---
 
-← [03.02 Nest 的 Middleware](02-Nest的Middleware.md) · [本章目录](README.md) · [03.04 RxJS 与拦截器基础](04-RxJS与拦截器基础.md) →
+← [03.02 Nest 的 Middleware](02-Nest的Middleware.md) · [返回教程目录](../../README.md) · [03.04 RxJS 与拦截器基础](04-RxJS与拦截器基础.md) →
 <!-- chapter-nav:end -->

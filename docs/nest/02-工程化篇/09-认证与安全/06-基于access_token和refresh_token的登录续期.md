@@ -489,5 +489,5 @@ refresh 放在 `HttpOnly` cookie 时，还要处理 CSRF。写操作校验 `Orig
 <!-- chapter-nav:start -->
 ---
 
-← [09.05 基于 RBAC 实现权限控制](05-基于RBAC实现权限控制.md) · [本章目录](README.md)
+← [09.05 基于 RBAC 实现权限控制](05-基于RBAC实现权限控制.md) · [返回教程目录](../../README.md)
 <!-- chapter-nav:end -->

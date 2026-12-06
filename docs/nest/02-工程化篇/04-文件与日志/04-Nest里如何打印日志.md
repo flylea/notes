@@ -255,5 +255,5 @@ try {
 <!-- chapter-nav:start -->
 ---
 
-← [04.03 大文件分片上传](03-大文件分片上传.md) · [本章目录](README.md) · [04.05 为什么 Node 里要用 Winston 打印日志](05-为什么Node里要用Winston打印日志.md) →
+← [04.03 大文件分片上传](03-大文件分片上传.md) · [返回教程目录](../../README.md) · [04.05 为什么 Node 里要用 Winston 打印日志](05-为什么Node里要用Winston打印日志.md) →
 <!-- chapter-nav:end -->

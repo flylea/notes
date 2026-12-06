@@ -405,5 +405,5 @@ Prisma 8 的学习成本不在 API 数量，在流程：契约改完要 emit、�
 <!-- chapter-nav:start -->
 ---
 
-[本章目录](README.md) · [07.02 Prisma 8 一对一映射与关联 CRUD](02-Prisma8一对一映射与关联CRUD.md) →
+[返回教程目录](../../README.md) · [07.02 Prisma 8 一对一映射与关联 CRUD](02-Prisma8一对一映射与关联CRUD.md) →
 <!-- chapter-nav:end -->

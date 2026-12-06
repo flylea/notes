@@ -132,5 +132,5 @@ flowchart LR
 <!-- chapter-nav:start -->
 ---
 
-← [08.18 基于 Redis 实现王者荣耀段位排行榜](../08-Redis与缓存/18-基于Redis实现王者荣耀段位排行榜.md) · [本章目录](README.md) · [09.02 在 Nest 里实现 JWT](02-Nest里实现JWT.md) →
+← [08.18 基于 Redis 实现王者荣耀段位排行榜](../08-Redis与缓存/18-基于Redis实现王者荣耀段位排行榜.md) · [返回教程目录](../../README.md) · [09.02 在 Nest 里实现 JWT](02-Nest里实现JWT.md) →
 <!-- chapter-nav:end -->

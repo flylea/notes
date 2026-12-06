@@ -232,5 +232,5 @@ Nginx 原生灰度适合单机、两三个版本、按比例或按 cookie。需�
 <!-- chapter-nav:start -->
 ---
 
-← [10.06 Nginx 的两个核心用法](06-Nginx的两个核心用法.md) · [本章目录](README.md) · [10.08 可直接使用的 Nginx 配置](08-可直接使用的Nginx配置.md) →
+← [10.06 Nginx 的两个核心用法](06-Nginx的两个核心用法.md) · [返回教程目录](../../README.md) · [10.08 可直接使用的 Nginx 配置](08-可直接使用的Nginx配置.md) →
 <!-- chapter-nav:end -->

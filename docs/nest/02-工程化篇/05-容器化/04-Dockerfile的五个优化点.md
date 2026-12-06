@@ -282,5 +282,5 @@ trivy image --severity HIGH,CRITICAL --exit-code 1 meeting-booking:1.0.0
 <!-- chapter-nav:start -->
 ---
 
-← [05.03 Nest 项目如何编写 Dockerfile](03-Nest项目如何编写Dockerfile.md) · [本章目录](README.md) · [05.05 Docker 是怎么实现的](05-Docker是怎么实现的.md) →
+← [05.03 Nest 项目如何编写 Dockerfile](03-Nest项目如何编写Dockerfile.md) · [返回教程目录](../../README.md) · [05.05 Docker 是怎么实现的](05-Docker是怎么实现的.md) →
 <!-- chapter-nav:end -->

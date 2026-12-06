@@ -119,5 +119,5 @@ Nest 的执行顺序是全局、控制器、方法、参数。同一个参数有
 <!-- chapter-nav:start -->
 ---
 
-← [03.07 用 Standard Schema 校验请求](07-StandardSchema校验.md) · [本章目录](README.md) · [03.09 请求头校验与错误消息](09-请求头校验与错误消息.md) →
+← [03.07 用 Standard Schema 校验请求](07-StandardSchema校验.md) · [返回教程目录](../../README.md) · [03.09 请求头校验与错误消息](09-请求头校验与错误消息.md) →
 <!-- chapter-nav:end -->

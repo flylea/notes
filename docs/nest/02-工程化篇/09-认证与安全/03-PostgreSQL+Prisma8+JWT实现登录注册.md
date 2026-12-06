@@ -424,5 +424,5 @@ curl -s -o /dev/null -w 'HTTP %{http_code}\n' \
 <!-- chapter-nav:start -->
 ---
 
-← [09.02 在 Nest 里实现 JWT](02-Nest里实现JWT.md) · [本章目录](README.md) · [09.04 基于 ACL 实现权限控制](04-基于ACL实现权限控制.md) →
+← [09.02 在 Nest 里实现 JWT](02-Nest里实现JWT.md) · [返回教程目录](../../README.md) · [09.04 基于 ACL 实现权限控制](04-基于ACL实现权限控制.md) →
 <!-- chapter-nav:end -->

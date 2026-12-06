@@ -250,5 +250,5 @@ redis-cli GEOPOS geo:stations st-001
 <!-- chapter-nav:start -->
 ---
 
-[本章目录](README.md) · [08.18 基于 Redis 实现王者荣耀段位排行榜](18-基于Redis实现王者荣耀段位排行榜.md) →
+[返回教程目录](../../README.md) · [08.18 基于 Redis 实现王者荣耀段位排行榜](18-基于Redis实现王者荣耀段位排行榜.md) →
 <!-- chapter-nav:end -->
