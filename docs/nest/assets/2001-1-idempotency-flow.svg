@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="600" y="50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">同一个键，只执行一次</text>
+  <text x="600" y="82" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" fill="#475569" text-anchor="middle">服务端先查 (user_id, key)，再决定执行还是返回旧结果</text>
+
+  <rect x="40" y="130" width="230" height="96" rx="12" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="155" y="163" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#312e81" text-anchor="middle">客户端提交</text>
+  <text x="155" y="188" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">POST /bookings</text>
+  <text x="155" y="210" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">带 Idempotency-Key</text>
+
+  <rect x="330" y="130" width="230" height="96" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="445" y="163" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#312e81" text-anchor="middle">查幂等表</text>
+  <text x="445" y="188" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">按 user_id + key</text>
+  <text x="445" y="210" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#374151" text-anchor="middle">读 request_hash</text>
+
+  <polygon points="690,110 800,178 690,246 580,178" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="690" y="172" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#7c2d12" text-anchor="middle">键已存在？</text>
+  <text x="690" y="196" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#7c2d12" text-anchor="middle">先看有没有记录</text>
+
+  <rect x="860" y="90" width="300" height="86" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1010" y="120" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#14532d" text-anchor="middle">没有：开事务</text>
+  <text x="1010" y="144" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#14532d" text-anchor="middle">写 key + 写 booking</text>
+  <text x="1010" y="164" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#14532d" text-anchor="middle">一起提交</text>
+
+  <rect x="860" y="230" width="300" height="86" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1010" y="260" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#7f1d1d" text-anchor="middle">有：比对 request_hash</text>
+  <text x="1010" y="284" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">不同就返回 409</text>
+  <text x="1010" y="304" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#7f1d1d" text-anchor="middle">相同才允许重放</text>
+
+  <rect x="860" y="380" width="300" height="86" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="1010" y="410" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#1e3a8a" text-anchor="middle">response 有值？</text>
+  <text x="1010" y="434" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">有：返回 200 + 旧结果</text>
+  <text x="1010" y="454" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#1e3a8a" text-anchor="middle">没有：返回 409 处理中</text>
+
+  <line x1="270" y1="178" x2="326" y2="178" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <line x1="560" y1="178" x2="576" y2="178" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <line x1="800" y1="155" x2="856" y2="133" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <text x="824" y="130" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#334155" text-anchor="middle">否</text>
+  <line x1="800" y1="200" x2="856" y2="260" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <text x="824" y="244" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#334155" text-anchor="middle">是</text>
+  <line x1="1010" y1="316" x2="1010" y2="376" stroke="#475569" stroke-width="2.4" marker-end="url(#arrowhead)"/>
+  <text x="1032" y="352" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#334155" text-anchor="start">hash 相同</text>
+
+  <text x="40" y="540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#64748b" text-anchor="start">唯一约束负责挡住并发，事务负责让“占键”和“写业务”一起成功或一起回滚。</text>
+  <text x="40" y="572" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#64748b" text-anchor="start">前端只在“用户点提交”时生成一次键；重试复用，新操作换新键。</text>
+  <text x="1160" y="650" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">NestJS 12 学习记录</text>
+</svg>

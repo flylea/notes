@@ -4,9 +4,9 @@
 
 > 叙事顺序、开头规则、术语数量、输出标记以根目录 `WRITING-RULES.md` 为唯一真源。本文件负责结构、代码与技术栈规范；两者冲突时，以 `WRITING-RULES.md` 为准。
 
-结构由 `scripts/docs/nest/BOOK-OUTLINE.tsv`（11 列：部/标题/章/章名/节数/已写/来源/目标/验收/学时/导读）与 `scripts/docs/nest/chapters.tsv`（10 列：section / chapter / chapter_title / part / file / title / slug / domains / project / status）描述。根 `README.md`、每章 `README.md` 导读和每节页脚由 `scripts/docs/nest/build-structure.mjs` 生成，**不要手改这些生成物**。改结构时先改 tsv，再跑 `build-structure.mjs`，最后跑 `check-structure.mjs`。
+结构由 `scripts/docs/nest/BOOK-OUTLINE.tsv`（11 列：部/标题/章/章名/节数/已写/来源/目标/验收/学时/导读）与 `scripts/docs/nest/chapters.tsv`（10 列：section / chapter / chapter_title / part / file / title / slug / domains / project / status）描述。根 `README.md` 和每节页脚由 `scripts/docs/nest/build-structure.mjs` 生成，**不要手改这些生成物**。改结构时先改 tsv，再跑 `build-structure.mjs`，最后跑 `check-structure.mjs`。
 
-目录形态：`01-入门篇/01-导学与CLI/01-什么是NestJS.md`，每章一个文件夹，文件夹里有 `README.md` 和按顺序编号的节。节号（如 `05.03`）定下后不再变化；旧参考目录节号与新节号的对应关系在 `scripts/docs/nest/MAPPING.tsv`。
+目录形态：所有节文件平铺在根目录，文件名按全局顺序编号，如 `001-先跑起来.md`。节号（如 `05.03`）只用于标题和交叉引用，不再决定文件名；旧参考目录节号与新节号的对应关系在 `scripts/docs/nest/MAPPING.tsv`。
 
 ## 1. 版本与技术栈（2026-12 基线）
 
@@ -16,7 +16,7 @@
 | Node.js | 22.18+ / 24.11+ / 26+ | 整套教程按 Prisma 8 与 Vite+ 的下限起步；Nest 核心本身可更低，`nest new` 需 v22.22.3+/v24.15+/v26+ |
 | TypeScript | 6.0.x | 脚手架默认 `strict: true`；**暂不升 7.0**（`@nestjs/graphql` peer 仅 `^5.5 \|\| ^6`） |
 | HTTP 适配器 | **NodeAdapter（`@nestjs/platform-node` 12.6.x）** | `NestFactory.create(AppModule, new NodeAdapter())`；支持 `(req, res, next)` 中间件，但不能用 `app.use()` 挂载整个第三方应用 |
-| 包管理 | pnpm 11（示例项目） | 命令同时给 npm 等价写法 |
+| 包管理 | pnpm 12.26.0（示例项目） | 命令同时给 npm 等价写法 |
 | Lint/Format | oxlint + Prettier | Nest 12 脚手架默认 |
 | **数据库** | **PostgreSQL 17** | 主库统一 PostgreSQL，不再使用 MySQL |
 | **ORM** | **Prisma 8（RC）+ Drizzle** | `prisma@8.0.0-rc.40` + `@prisma/orm-postgres@8.0.0-rc.28`（版本必须配套；8.0 仍未 GA）；Drizzle 用稳定版；不再引入 TypeORM、Sequelize、MikroORM、Mongoose |
@@ -103,8 +103,8 @@
 
 **结尾（红线）**
 
-- 不写「想更深入的话，官方文档里有这几页可以接着看」，也不要在文末罗列官方文档清单。
-- 换成「原文核对」「参考资料」这类名字同样不行。
+- 结尾可以放 1–3 条「参考链接」，只列正文已经讲到的概念对应的原文。
+- 不写「想更深入的话，官方文档里有这几页可以接着看」这类把解释推给链接的话。
 - 本章该讲的必须在正文讲完，讲完就收尾，直接过渡到下一章。
 - 确需引用官方原文时，把链接内联在讲那个概念的那句话里，说明它对应哪一句。
 - 不写「详见」「想深入可看」这类把读者往外推的话。
@@ -120,16 +120,14 @@
 
 **配图**
 
-- 架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题，必须有实际图片文件，不能只放 Mermaid 代码块。
+- 架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题，必须有实际图片（本地或在线），不能只放 Mermaid 代码块。
 - 找图按“官方文档 > 公开技术文章 > 真实截图 > 自绘 SVG > Mermaid 草图”的顺序，能直接拿来用就不要自己画。
-- 外部图下载到 `assets/`，正文只引用本地文件，并在题注后保留来源链接。
+- 外部图可以直接引用在线 URL，也可以下载到 `assets/`；图片直接嵌入，不写图源。
 - 图片平铺在 `assets/`，文件名是 `NNMM-K-slug.svg`，截图或外部图可用 `.png` / `.webp`。
-- 节文件在章目录下，正文引用写 `![图 NN.MM-K 一句说明](../../assets/NNMM-K-slug.svg)`。
+- 节文件平铺在根目录，正文引用写 `![图 NN.MM-K 一句说明](assets/NNMM-K-slug.svg)`。
 - Mermaid 只作草图或源文件，不能代替图片。
 - 其他章节有图更好，不强制。
 - **不要写「这张图在说什么」这类解读段**，图后直接进入正文。图不能替代文字解释。
-- 题注格式统一为 `> **图 NN.MM-K** 一句说明`（NN.MM 是本节编号，K 从 1 连续，如 `图 03.01-1`）。
-- 正文引用同一节插图时写「图 03.01-1」，跨节引用写「图 05.02-3」。
 - `scripts/docs/nest/check-figures.mjs` 校验图片文件是否存在。
 
 ## 2.1 内容取舍与配图（必读）
@@ -143,18 +141,18 @@
 
 **配图（按需）**
 
-- 架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题必须有实际图片文件；其他章节有图更好，不强制。
+- 架构、流程、原理、协议、时序、关系、部署、生命周期、数据流、可靠性、可观测这类主题必须有实际图片（本地或在线）；其他章节有图更好，不强制。
 - 找图优先用官方文档、官方仓库和公开技术文章里的现成图，实在没有再自绘。
 - Mermaid 只作草图/源文件，最终必须渲染成实际图片并嵌入正文。正文不能只放一个 Mermaid 代码块。
-- 外部图下载到 `assets/`，正文只引用本地文件；题注后保留来源链接。
+- 外部图可以直接引用在线 URL，也可以下载到 `assets/`；图片直接嵌入，不写图源。
 - 实际图片优先用 `.png` / `.webp` / `.svg`。每章至少有一张不是流程图的视觉材料。
 - 文件名统一为 `assets/NNMM-K-slug.svg`，真实截图或外部图可用 `.png` / `.webp`；Mermaid 源文件放 `scripts/docs/nest/figures/source/NNMM-K-slug.mmd`，生成脚本放同目录。
-- 正文嵌入格式：`![图 NN.MM-K 一句说明](../../assets/NNMM-K-slug.svg)`，图片下方保留 `> **图 NN.MM-K** 一句说明` 题注。
-- 空间/形象类概念可用生成插图：存放 `assets/NNMM-K-slug.png`，命名如 `assets/0302-1-aop-order.png`；正文用 `![题注](../../assets/0302-1-aop-order.png)` 引用相对路径。
+- 正文嵌入格式：`![](assets/NNMM-K-slug.svg)`。图片直接贴，不写题注。
+- 空间/形象类概念可用生成插图：存放 `assets/NNMM-K-slug.png`，命名如 `assets/0302-1-aop-order.png`；正文用 `![](assets/0302-1-aop-order.png)` 引用相对路径。
 - 生成插图前先读 `agnes-image` skill（DSH 图像生成）；一次只生成必要的一张，控制成本。
-- 每张图给一句题注即可（只是说明图是什么）；**不要写「这张图在说什么」这类解读段**，图后直接进入正文；图不能替代文字解释。
+- 图片后直接进入正文；**不写题注，也不写「这张图在说什么」这类解读段**；图不能替代文字解释。
 - 一张合格的图必须回答一个具体问题：结构、流向、层级、对比或排错路径；不能只是把几个名词装进方框。
-- 连线不能穿过文字或元件；文字与边框至少留出空白；截图必须真实并打码；外部图保留来源链接。
+- 连线不能穿过文字或元件；文字与边框至少留出空白；截图必须真实并打码。
 - 如果为了教学必须把 Mermaid 留在正文，必须同时嵌入实际图片，且 Mermaid 代码块不算完成配图。
 
 ## 3. 代码规范
@@ -250,14 +248,14 @@
 
 ## 8. 交付与状态
 
-- 只改自己负责的节文件；不要手改 `scripts/docs/nest/BOOK-OUTLINE.tsv`、`chapters.tsv`、`MAPPING.tsv`、根 `README.md`、章 `README.md` 等生成物。结构变化统一改 tsv，再跑脚本。
-- 写完一批后在 `scripts/docs/nest/status.tsv` 追加一行：`part<TAB>章节范围<TAB>状态<TAB>作者<TAB>日期`。
+- 只改自己负责的节文件；不要手改 `scripts/docs/nest/BOOK-OUTLINE.tsv`、`chapters.tsv`、`MAPPING.tsv`、根 `README.md` 等生成物。结构变化统一改 tsv，再跑脚本。
+- 进度直接看 `scripts/docs/nest/chapters.tsv` 的 `status` 列，不再维护单独的 `status.tsv`。
 - 若发现规范冲突或缺失依赖版本，先在章节"说明"里记录，不要臆造。
 
 ## 9. 结构变更流程（v7）
 
-- 增删/重排章节：改 `_meta/BOOK-OUTLINE.tsv` 与 `_meta/chapters.tsv`（必要时写 `_meta/restructure.mjs` 的 SPEC 并 `--dry-run`），然后：
-  1. `node _meta/build-structure.mjs`（重生成 README / 章导读 / 节页脚）
-  2. `node _meta/check-structure.mjs`（0 错误才算过）
+- 增删/重排章节：改 `scripts/docs/nest/BOOK-OUTLINE.tsv` 与 `scripts/docs/nest/chapters.tsv`（必要时写 `scripts/docs/nest/restructure.mjs` 的 SPEC 并 `--dry-run`），然后：
+  1. `node scripts/docs/nest/build-structure.mjs`（重生成 README / 节页脚）
+  2. `node scripts/docs/nest/check-structure.mjs`（0 错误才算过）
 - 字数不是验收指标：validate 只兜底"信息量下限 800 汉字"与"按需必须有图"，不设上限、不设目标。
-- 新增节命名：`NN.MM-节标题（无空格/斜杠）.md`，放在对应 `book/ch-NN-<章名>/` 下；节号两位数、发布后不变。
+- 新增节命名：`NNN-节标题（无空格/斜杠）.md`，平铺在 `docs/nest/` 下；序号三位数、发布后不变。

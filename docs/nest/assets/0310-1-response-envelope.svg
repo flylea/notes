@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">统一成功响应的包装路径</title>
+  <desc id="desc">handler 返回业务对象，拦截器在返回路径上加上 data 和 requestId。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:600 23px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#0f172a}
+      .body{font:17px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#334155}
+      .small{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#475569}
+      .code{font:16px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#334155}
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2}
+      .blue{fill:#e0e7ff;stroke:#6366f1}
+      .violet{fill:#ede9fe;stroke:#7c3aed}
+      .green{fill:#dcfce7;stroke:#16a34a}
+      .amber{fill:#fef3c7;stroke:#d97706}
+      .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="60" y="70" class="title">成功响应只在返回路径上包一层</text>
+  <text x="60" y="104" class="small">控制器返回业务对象，拦截器负责补外层字段，异常仍然交给过滤器</text>
+
+  <rect x="50" y="180" width="250" height="140" rx="16" class="box blue"/>
+  <text x="82" y="222" class="title">Handler</text>
+  <text x="82" y="258" class="code">{ id: 'bk_1001' }</text>
+  <text x="82" y="292" class="small">业务对象</text>
+
+  <rect x="375" y="180" width="280" height="140" rx="16" class="box violet"/>
+  <text x="407" y="222" class="title">ResponseInterceptor</text>
+  <text x="407" y="250" class="code">map(data => ({</text>
+  <text x="407" y="274" class="code">  data, requestId }))</text>
+  <text x="407" y="302" class="small">只改正常返回值</text>
+
+  <rect x="730" y="180" width="370" height="140" rx="16" class="box green"/>
+  <text x="762" y="222" class="title">HTTP 响应</text>
+  <text x="762" y="250" class="code">{ "data": { ... },</text>
+  <text x="762" y="274" class="code">  "requestId": "req_123" }</text>
+  <text x="762" y="302" class="small">前端拿到稳定外层</text>
+
+  <path d="M300 250 L371 250" class="line"/>
+  <path d="M655 250 L726 250" class="line"/>
+
+  <rect x="145" y="410" width="400" height="150" rx="16" class="box amber"/>
+  <text x="177" y="452" class="title">不要包装的响应</text>
+  <text x="177" y="488" class="body">204 No Content、文件流、重定向</text>
+  <text x="177" y="520" class="small">这些响应没有可替换的 JSON 对象</text>
+
+  <rect x="650" y="410" width="450" height="150" rx="16" class="box"/>
+  <text x="682" y="452" class="title">错误响应走另一条路</text>
+  <text x="682" y="488" class="body">ExceptionFilter 输出 statusCode、code、message</text>
+  <text x="682" y="520" class="small">成功拦截器不要顺手处理异常</text>
+
+  <text x="60" y="620" class="small">如果所有接口都返回同一种外层，分页、错误码和请求 ID 才有固定位置。</text>
+</svg>

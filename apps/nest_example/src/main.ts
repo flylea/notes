@@ -12,10 +12,11 @@ const bootstrap = async (): Promise<void> => {
   const app = await NestFactory.create(AppModule, new NodeAdapter());
   const config = app.get(ConfigService);
   const logger = new Logger('Bootstrap');
+  const isProduction = config.get<string>('environment') === 'production';
 
   app.setGlobalPrefix('api');
-  // Swagger UI 使用内联脚本/样式，关掉 CSP 才能正常渲染；其余 helmet 头保留。
-  app.use(helmet({ contentSecurityPolicy: false }));
+  // 生产用默认 CSP；开发为了 Swagger UI 放宽，文档只在非生产环境注册。
+  app.use(isProduction ? helmet() : helmet({ contentSecurityPolicy: false }));
   app.use(requestIdMiddleware);
 
   const corsOrigins = config.get<string[]>('corsOrigins') ?? [];
@@ -43,14 +44,18 @@ const bootstrap = async (): Promise<void> => {
       'access-token',
     )
     .build();
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  if (!isProduction) {
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
   const port = config.get<number>('port') ?? 3000;
   await app.listen(port);
 
   logger.log(`API 已启动：http://localhost:${port}/api`);
-  logger.log(`Swagger 文档：http://localhost:${port}/api/docs`);
+  if (!isProduction) {
+    logger.log(`Swagger 文档：http://localhost:${port}/api/docs`);
+  }
   logger.log(`健康检查：http://localhost:${port}/api/health`);
 };
 

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="db" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="600" y="50" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">一条主线，六个能力，两个 ORM</text>
+  <text x="600" y="82" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" fill="#475569" text-anchor="middle">SQL、事务、JSONB、数组、窗口函数、扩展都围绕同一个 PostgreSQL 17</text>
+
+  <ellipse cx="600" cy="330" rx="150" ry="60" fill="url(#db)" stroke="#2563eb" stroke-width="2.5"/>
+  <ellipse cx="600" cy="296" rx="150" ry="36" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="600" y="302" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">PostgreSQL 17</text>
+  <text x="600" y="344" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">关系数据 + 事务 + 类型约束</text>
+  <text x="600" y="368" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">本地 Docker 与生产环境同一套</text>
+
+  <rect x="120" y="150" width="210" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="225" y="181" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">SQL</text>
+  <text x="225" y="205" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">JOIN、子查询、EXISTS</text>
+
+  <rect x="120" y="262" width="210" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="225" y="293" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">事务</text>
+  <text x="225" y="317" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">隔离级别、行锁、回滚</text>
+
+  <rect x="120" y="374" width="210" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="225" y="405" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">JSONB</text>
+  <text x="225" y="429" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">设备列表、可变配置</text>
+
+  <rect x="870" y="150" width="210" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="975" y="181" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">数组</text>
+  <text x="975" y="205" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">标签、角色、小列表</text>
+
+  <rect x="870" y="262" width="210" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="975" y="293" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">窗口函数</text>
+  <text x="975" y="317" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">排名、累计、同比</text>
+
+  <rect x="870" y="374" width="210" height="74" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="975" y="405" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#0f172a" text-anchor="middle">扩展</text>
+  <text x="975" y="429" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="14" fill="#475569" text-anchor="middle">地理位置、模糊匹配、向量</text>
+
+  <line x1="335" y1="187" x2="452" y2="286" stroke="#64748b" stroke-width="2"/>
+  <line x1="335" y1="299" x2="452" y2="310" stroke="#64748b" stroke-width="2"/>
+  <line x1="335" y1="411" x2="452" y2="348" stroke="#64748b" stroke-width="2"/>
+  <line x1="865" y1="187" x2="748" y2="286" stroke="#64748b" stroke-width="2"/>
+  <line x1="865" y1="299" x2="748" y2="310" stroke="#64748b" stroke-width="2"/>
+  <line x1="865" y1="411" x2="748" y2="348" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="410" y="486" width="180" height="66" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="500" y="513" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#14532d" text-anchor="middle">Prisma 8</text>
+  <text x="500" y="536" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#166534" text-anchor="middle">类型安全、迁移、关联 CRUD</text>
+
+  <rect x="610" y="486" width="180" height="66" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="700" y="513" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="17" font-weight="600" fill="#7c2d12" text-anchor="middle">Drizzle</text>
+  <text x="700" y="536" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#9a3412" text-anchor="middle">SQL 优先、轻量查询</text>
+
+  <line x1="500" y1="390" x2="500" y2="480" stroke="#64748b" stroke-width="2"/>
+  <line x1="700" y1="390" x2="700" y2="480" stroke="#64748b" stroke-width="2"/>
+  <text x="600" y="596" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="15" fill="#475569" text-anchor="middle">换 ORM 不换数据库；换项目不换 SQL、事务和运维方式。</text>
+  <text x="1174" y="657" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif" font-size="13" fill="#94a3b8" text-anchor="end">NestJS 12 学习记录</text>
+</svg>

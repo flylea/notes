@@ -28,8 +28,37 @@ nest.res_passthrough	@Res() 默认接管响应；passthrough: true 时保留框�
 compodoc.version	@compodoc/compodoc 2.0.0 要求 Node ^20.19.0 || ^22.12.0 || >=24.0.0	npm view @compodoc/compodoc version engines	2026-12-06	用于 11.03
 prometheus.client	@prometheus-io/client 0.16.1 要求 Node ^22 || ^24 || >=26；prom-client 15.1.3 已被标记 deprecated	npm view @prometheus-io/client version engines；npm view prom-client version deprecated	2026-12-06	用于 11.14
 prometheus.nest	@willsoto/nestjs-prometheus 7.0.0 的 peerDependencies 为 @nestjs/common ^7-^12 与 @prometheus-io/client ^0.16.0	npm view @willsoto/nestjs-prometheus version peerDependencies	2026-12-06	用于 11.14
-pnpm.version	pnpm 12.23.0	npm view pnpm@12.23.0 version；本机 pnpm -v	2026-12-06	Dockerfile 固定同一版本
+pnpm.version	pnpm 12.26.0	npm view pnpm@12.26.0 version；本机 pnpm -v	2026-12-06	Dockerfile 固定同一版本
 docs.tooling	@nestjs/swagger 12.1.3、@scalar/nestjs-api-reference 1.2.47、@redocly/cli 2.87.0、openapi-typescript 7.13.0、orval 8.52.0	npm view 各包 version	2026-12-06	用于 11.01、11.02
 auth.jwt_packages	@nestjs/jwt 12.0.5、@nestjs/passport 12.0.0、passport 0.7.0、passport-jwt 4.0.1、@types/passport-jwt 4.0.1、bcryptjs 3.0.3	npm view 各包 version	2026-12-06	用于 09.02、09.03
 upload.multer	multer 2.5.0、@types/multer 2.3.0	npm view multer@2.5.0、@types/multer version	2026-12-06	platform-node 依赖 multer 2.5.0，示例需显式安装
 drizzle.version	drizzle-orm 0.45.4、drizzle-kit 0.31.11、pg 8.23.1	npm view drizzle-orm version；npm view drizzle-kit version；npm view pg version	2026-12-06	用于 07.08，安装时写精确版本
+nest.provider_missing_token	缺少 LOG_OPTIONS 时启动报 UnknownDependenciesException，提示 argument "LOG_OPTIONS" at index [0]	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	02.01
+nest.lifecycle_hook_order	启动顺序 logger onModuleInit → rooms onModuleInit → logger onApplicationBootstrap → rooms onApplicationBootstrap；SIGINT 且未开 enableShutdownHooks 时无销毁日志，退出码 130	/tmp/meeting-api 实测	2026-12-07	02.02
+nest.enable_shutdown_hooks	打开后 SIGINT 依次触发 onModuleDestroy → beforeApplicationShutdown → onApplicationShutdown(SIGINT)	/tmp/meeting-api 实测	2026-12-07	02.02
+nest.dynamic_module_missing_module_field	forRoot 返回值漏写 module 字段报 TS2741: Property module is missing ... required in type DynamicModule	/tmp/meeting-api，TypeScript 6.0.2 实测	2026-12-07	02.03
+nest.module_reexport	BookingsModule exports RoomsModule 后 AppModule 可注入 RoomsService；未导出报 AppController 的 RoomsService at index [1]	/tmp/meeting-api 实测	2026-12-07	02.04
+nest.esm_circular_error	ESM + emitDecoratorMetadata 下互相注入报 ReferenceError: Cannot access RoomsService before initialization；forwardRef 还需把参数类型改成结构类型	/tmp/meeting-api 实测	2026-12-07	02.05
+nest.provider_shorthand	providers: [CatsService] 是 { provide: CatsService, useClass: CatsService } 的简写	https://docs.nestjs.com/fundamentals/custom-providers；apps/nest_example/node_modules/@nestjs/core/injector/module.js（addProvider）	2026-12-07	02.01
+nest.provider_semantics	useClass 每个 token 新建实例；useExisting 复用同一实例；useValue 共享引用；useFactory 按 inject 数组顺序传参，顺序错时得到 undefined	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	02.01
+nest.cross_cutting_manual	手动复制登录检查时，漏写判断的 POST /manual/bookings 返回 201；写了判断的 POST /manual/rooms 不带 token 返回 401，且计时 done 日志不打印	/tmp/meeting-api，@nestjs/platform-node 12.6.3 实测	2026-12-07	03.03
+nest.middleware_request_id	类中间件给 /ping 写入 x-request-id；无请求头时生成 UUID，有 x-request-id: req-123 时沿用；忘记 next() 时 curl --max-time 2 报 (28) 超时	/tmp/meeting-api，@nestjs/platform-node 12.6.3 实测	2026-12-07	03.04
+nest.execution_context	HTTP 守卫里 getType() 返回 http，getArgs().length 为 3（req/res/next），getClass()/getHandler() 分别返回 ContextController 和 rooms；参数写成 ArgumentsHost 后调用 getHandler 报 TS2339	/tmp/meeting-api，@nestjs/core 12.6.3、TypeScript 6.0.2 实测	2026-12-07	03.05
+nest.reflector_roles	getAllAndOverride 让方法级 @Roles('admin') 覆盖类级 @Roles('user')：user 请求 /admin/rooms 返回 403，admin 返回 200，user 请求 /admin/public 返回 200；getAllAndMerge 返回 ["admin","user"]	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	03.06
+nest.interceptor_wrap	WrapResponseInterceptor 把 {id,remark} 包成 {"data":{...}}；TimingInterceptor 用 finalize 打印 [timing] findOne 0ms	/tmp/meeting-api，@nestjs/core 12.6.3、rxjs 7.8 实测	2026-12-07	03.09
+nest.api_response	RequestIdMiddleware 把 x-request-id 挂到请求；ApiResponseInterceptor 输出 {"data":...,"requestId":"req-123"}；@RawResponse 跳过包装，输出 {"raw":true}	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	03.10
+nest.input_runtime_types	@Param('id') id: number 运行时仍是 string 'bk_1001'，id + 1 得到 'bk_10011'；@Body() 未声明字段 isAdmin 仍原样保留	/tmp/meeting-api，NodeAdapter 12.6.3 实测	2026-12-07	03.11
+nest.standard_schema_validation	StandardSchemaValidationPipe + zod 4.6.7 接受 @Body({ schema }) / @Query({ schema })；成功请求剥掉 isAdmin 并 trim remark，失败返回带字段路径的 400 消息数组	/tmp/meeting-api，@nestjs/common 12.6.3、zod 4.6.7 实测	2026-12-07	03.12
+nest.parse_pagination	ParseUUIDPipe 对 not-a-uuid 返回 400 Validation failed (uuid is expected)；自定义 PaginationPipe 将 ?page=2&size=2 转为 {page:2,size:2,offset:2}，size=500 返回 400	/tmp/meeting-api，NodeAdapter 12.6.3 实测	2026-12-07	03.13
+nest.headers_no_pipe	Nest 12 的 @Headers() 签名只接收可选属性名，传第二个管道参数报 TS2554；@Headers 参数不在参数管道列表，@UsePipes 也不会执行；改用 createParamDecorator 包装后才可接 ApiVersionPipe	/tmp/meeting-api，@nestjs/common 12.6.3、TypeScript 6.0.2 实测	2026-12-07	03.14
+nest.exception_filter	@Catch() 过滤器将 NotFoundException 写成 404 + requestId，将普通 Error 写成 500 固定文案；真实堆栈只写服务端日志	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	03.15
+nest.filter_scope	方法、控制器、全局三个 @Catch() 过滤器同时存在时，/scope/method 返回 METHOD_FILTER，/scope/controller 返回 CONTROLLER_FILTER，/scope/global 返回 GLOBAL_FILTER；方法级优先	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	03.16
+nest.timeout_not_cancel	timeout(1_000) 在第 1 秒返回 408，handler 的 2.5 秒任务仍打印 [slow] still running	/tmp/meeting-api，rxjs 7.8.2 实测	2026-12-07	03.17
+nest.business_error_code	ConflictException({ code: BOOKING_TIME_CONFLICT, message }) 经 AllExceptionsFilter 输出 409 + statusCode + code + message + requestId	/tmp/meeting-api，@nestjs/core 12.6.3 实测	2026-12-07	03.18
+s3.multipart_limits	除最后一片外每片 5 MiB–5 GiB；一次上传最多 10,000 片；单对象最大 48.8 TiB	https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html	2026-12-07	用于 04.03；AWS S3 官方 Multipart upload limits
+s3.multipart_threshold	AWS 建议 100 MB 以上的对象使用分片上传	https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html	2026-12-07	用于 04.03；AWS 官方 Multipart upload overview
+rustfs.multipart	支持 create/upload/complete/abort；ListParts 在目录不可用时返回 503 SlowDownRead	https://github.com/rustfs/rustfs/blob/main/docs/architecture/s3-compatibility-matrix.md	2026-12-07	用于 04.03；兼容矩阵第 29、103 行
+node.fs_readstream_default	fs.createReadStream 默认 highWaterMark 为 65536 字节（64 KiB）	node -e "const fs=require('node:fs'); const s=fs.createReadStream('README.md'); console.log(s.readableHighWaterMark)" 实测；https://nodejs.org/api/fs.html#fscreatereadstreampath-options	2026-12-07	24.10
+nest.streamable_default_type	StreamableFile 未设置 type 时默认 application/octet-stream	apps/nest_example/node_modules/@nestjs/common/file-stream/streamable-file.js；https://docs.nestjs.com/techniques/streaming-files	2026-12-07	24.10
+http.range_status	Range 命中返回 206 Partial Content，超出范围返回 416 Range Not Satisfiable；Content-Range 写成 bytes start-end/size 或 bytes */size	https://www.rfc-editor.org/rfc/rfc9110#name-range-requests	2026-12-07	24.10
+http.chunked	Transfer-Encoding: chunked 用数据块传输，最后一个长度为 0 的块表示结束	https://www.rfc-editor.org/rfc/rfc9112#name-chunked-transfer-coding	2026-12-07	24.10
