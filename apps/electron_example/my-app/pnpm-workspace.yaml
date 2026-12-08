@@ -1,0 +1,15 @@
+nodeLinker: hoisted
+packageImportMethod: copy
+storeDir: /Users/dailei/Library/pnpm/store/v11
+allowBuilds:
+  electron-winstaller: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
+  vite-plus: 1.6.0
+overrides:
+  vite@*: 'catalog:'
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: '*'
