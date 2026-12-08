@@ -5,9 +5,15 @@ export function createMainWindow() {
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
+    show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
     },
+  });
+  
+  // 设置加载完成后展示，避免出现窗口闪动现象
+  win.once('ready-to-show', () => {
+    win.show();
   });
 
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
