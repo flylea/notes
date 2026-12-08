@@ -1,6 +1,6 @@
 nodeLinker: hoisted
 packageImportMethod: copy
-storeDir: /Users/dailei/Library/pnpm/store/v11
+storeDir: ${HOME}/Library/pnpm/store/v11
 allowBuilds:
   electron-winstaller: false
 catalog:

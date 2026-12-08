@@ -1,0 +1,7 @@
+header {
+  -webkit-app-region: drag;
+}
+
+.icon {
+  -webkit-app-region: no-drag;
+}

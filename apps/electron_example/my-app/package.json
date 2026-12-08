@@ -11,6 +11,9 @@
     "email": "dailei.mail@qq.com"
   },
   "main": ".vite/build/main.cjs",
+  "config": {
+    "electron_mirror": "https://npmmirror.com/mirrors/electron/"
+  },
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
