@@ -21,7 +21,7 @@
     "release": "electron-forge release",
     "lint": "vp lint && vp fmt --check",
     "lint:fix": "vp lint --fix && vp fmt --write",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "postinstall": "install-electron"
   },
   "devDependencies": {

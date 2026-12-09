@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": ["node"]
+  },
+  "include": [
+    "src/main",
+    "src/preload",
+    "src/shared",
+    "src/declarations.d.ts",
+    "forge.config.mts",
+    "vite.*.config.mts"
+  ]
+}

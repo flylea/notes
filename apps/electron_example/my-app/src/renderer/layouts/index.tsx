@@ -2,7 +2,8 @@ import { Outlet } from 'react-router-dom';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 
-export default function RootLayout() {
+// 布局只搭骨架，页面通过 Outlet 注入，切换路由时不重建侧边栏和头部 详见：https://reactrouter.com/api/components/Outlet
+const RootLayout = () => {
   return (
     <div className="flex min-h-screen bg-background text-foreground">
       <Sidebar />
@@ -14,4 +15,6 @@ export default function RootLayout() {
       </div>
     </div>
   );
-}
+};
+
+export default RootLayout;

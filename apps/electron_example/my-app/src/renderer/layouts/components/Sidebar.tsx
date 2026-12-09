@@ -1,10 +1,12 @@
 import { Home, Package } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import { cn } from '@/renderer/lib/utils';
+import { cn } from '@/lib/utils';
 
+// 导航配置抽成数组，新增页面只加一项，不用改 JSX 结构
 const navItems = [{ to: '/', label: 'Home', icon: Home, end: true }];
 
-export default function Sidebar() {
+// 侧边栏只负责导航展示，当前路由高亮交给 NavLink 的 isActive 详见：https://reactrouter.com/api/components/NavLink
+const Sidebar = () => {
   return (
     <aside className="hidden w-60 shrink-0 border-r bg-muted/30 p-4 md:block">
       <div className="mb-6 flex items-center gap-2 px-2">
@@ -34,4 +36,6 @@ export default function Sidebar() {
       </nav>
     </aside>
   );
-}
+};
+
+export default Sidebar;

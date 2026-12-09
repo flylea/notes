@@ -5,3 +5,7 @@ header {
 .icon {
   -webkit-app-region: no-drag;
 }
+
+.window-controls button {
+  -webkit-app-region: no-drag;
+}

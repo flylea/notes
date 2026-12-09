@@ -1,31 +1,14 @@
-import Icon from "@/renderer/components/ui/Icon";
-import { Maximize2, Minus, X } from "lucide-react";
+import WindowControls from './WindowControls';
 
-export default function Header() {
+// 无边框窗口靠 header 当拖拽区，窗口按钮在 index.css 里单独设为 no-drag 详见：https://www.electronjs.org/docs/latest/tutorial/custom-window-interactions#draggable-region
+const Header = () => {
   return (
     <header className="flex h-14 border-b px-2 items-center">
       <div className="flex items-center justify-end gap-1 w-full">
-        <div className="w-4 h-4 rounded-full flex items-center justify-center bg-green-500 cursor-pointer group">
-          <Icon
-            icon={Minus}
-            className="icon size-3 text-green-700 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-          />
-        </div>
-
-        <div className="w-4 h-4 rounded-full flex items-center justify-center bg-yellow-500 cursor-pointer group">
-          <Icon
-            icon={Maximize2}
-            className="icon size-3 text-yellow-700 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-          />
-        </div>
-
-        <div className="w-4 h-4 rounded-full flex items-center justify-center bg-red-500 cursor-pointer group">
-          <Icon
-            icon={X}
-            className="icon size-3 text-red-700 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-          />
-        </div>
+        <WindowControls />
       </div>
     </header>
   );
-}
+};
+
+export default Header;
