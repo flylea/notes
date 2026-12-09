@@ -1,4 +1,4 @@
-# my-app
+# syncClip
 
 Electron 桌面应用，使用 Electron Forge、Vite+、React、TypeScript、Tailwind CSS 和 shadcn/ui。
 

@@ -1,5 +1,6 @@
 import { Home, Package } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { APP_NAME } from '@/lib/app';
 import { cn } from '@/lib/utils';
 
 // 导航配置抽成数组，新增页面只加一项，不用改 JSX 结构
@@ -11,7 +12,7 @@ const Sidebar = () => {
     <aside className="hidden w-60 shrink-0 border-r bg-muted/30 p-4 md:block">
       <div className="mb-6 flex items-center gap-2 px-2">
         <Package className="size-5" />
-        <span className="font-semibold">my-app</span>
+        <span className="font-semibold">{APP_NAME}</span>
       </div>
 
       <nav className="space-y-1">

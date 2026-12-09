@@ -1,4 +1,4 @@
-import { BrowserWindow } from 'electron';
+import { app, BrowserWindow } from 'electron';
 import path from 'node:path';
 import { IPC_CHANNELS } from '@shared/ipc';
 
@@ -42,6 +42,8 @@ export const initWindow = async () => {
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
+    // 页面加载前窗口就有正确标题，取值同样是 package.json 的 productName/name 详见：https://www.electronjs.org/docs/latest/api/app#appgetname
+    title: app.getName(),
     show: false,
     frame: false,
     webPreferences: {
