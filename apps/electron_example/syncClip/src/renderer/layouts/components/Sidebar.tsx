@@ -10,7 +10,7 @@ const navItems = [{ to: '/', label: 'Home', icon: Home, end: true }];
 const Sidebar = () => {
   return (
     <aside className="hidden w-60 shrink-0 border-r bg-muted/30 p-4 md:block">
-      <div className="mb-6 flex items-center gap-2 px-2">
+      <div className="mb-6 flex items-center gap-2 px-2" >
         <Package className="size-5" />
         <span className="font-semibold">{APP_NAME}</span>
       </div>
