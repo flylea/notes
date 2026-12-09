@@ -1,9 +1,9 @@
 {
-  "name": "my-app",
-  "productName": "my-app",
+  "name": "syncClip",
+  "productName": "syncClip",
   "version": "1.0.0",
   "private": true,
-  "description": "My Electron application description",
+  "description": "A cross-platform clipboard synchronization tool built with Electron, React, and Tailwind CSS.",
   "keywords": [],
   "license": "MIT",
   "author": {
