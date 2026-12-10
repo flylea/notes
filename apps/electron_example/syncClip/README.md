@@ -59,9 +59,16 @@ src/
 ## 主进程启动顺序
 
 1. `main.ts` 先判断 `electron-squirrel-startup`，命中则直接 `quitApp()`。
-2. `initAppEvents()` 注册 `window-all-closed` 和 `activate`。
+2. `initAppEvents()` 注册 `before-quit`、`will-quit`、`window-all-closed` 和 `activate`。
 3. `initApp()` 等待 `app.whenReady()`，然后 `initIpcHandlers()`。
-4. `initModules()` 只执行一次，内部调用 `initWindow()` 创建主窗口。
+4. `initModules()` 只执行一次，内部依次调用 `initWindow()`、`initTray()`、`initMenu()`。
+
+## 托盘与菜单
+
+- `modules/Tray/`：创建状态栏图标，菜单含“显示主窗口 / 隐藏主窗口 / 退出”。macOS 用 `resources/tray/trayTemplate.png` 模板图，其它平台用 `tray.png`。
+- `modules/Menu/`：`initMenu()` 在 `app.whenReady()` 之后设置应用菜单；标准项直接用 `role`，自定义项写进同一个 `template`。
+- 关闭窗口默认收进托盘：`win.on('close')` 拦截并 `hide()`；真正退出统一走 `app.quit()`，由 `before-quit` 打标记放行。
+- 窗口是 `frame: false`，Windows / Linux 不显示原生菜单栏，菜单入口以托盘和页面按钮为主。
 
 ## Hooks 示例
 

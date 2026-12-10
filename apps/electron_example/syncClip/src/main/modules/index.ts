@@ -1,4 +1,6 @@
 import { initWindow } from './winMain';
+import { initTray } from './Tray';
+import { initMenu } from './Menu';
 
 let isInitialized = false;
 
@@ -7,5 +9,7 @@ export const initModules = async () => {
   if (isInitialized) return;
 
   await initWindow();
+  initTray();
+  initMenu();
   isInitialized = true;
 };
