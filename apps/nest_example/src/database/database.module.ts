@@ -1,6 +1,13 @@
-import { Global, Module } from '@nestjs/common';
+import { Global, Injectable, Module, type OnApplicationShutdown } from '@nestjs/common';
 import { PRISMA } from './database.constants.js';
-import { db } from './prisma.js';
+import { closeDb, db } from './prisma.js';
+
+@Injectable()
+class DatabaseLifecycle implements OnApplicationShutdown {
+  async onApplicationShutdown(): Promise<void> {
+    await closeDb();
+  }
+}
 
 /**
  * 数据库模块：把 Prisma 8 客户端注册为全局 provider。
@@ -8,7 +15,7 @@ import { db } from './prisma.js';
  */
 @Global()
 @Module({
-  providers: [{ provide: PRISMA, useValue: db }],
+  providers: [{ provide: PRISMA, useValue: db }, DatabaseLifecycle],
   exports: [PRISMA],
 })
 export class DatabaseModule {}

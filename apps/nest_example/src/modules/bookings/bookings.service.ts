@@ -1,11 +1,11 @@
 import {
   BadRequestException,
   ConflictException,
-  ForbiddenException,
   Inject,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { AuthorizationService } from '@nestjs/authorization';
 import { all } from '@prisma/orm-postgres/orm-client';
 import { paginate, type PaginatedResult } from '../../common/dto/pagination.schema.js';
 import { BookingStatus, Role, RoomStatus } from '../../common/enums.js';
@@ -14,6 +14,7 @@ import { PRISMA } from '../../database/database.constants.js';
 import type { Database } from '../../database/prisma.js';
 import type { RoomRow } from '../rooms/rooms.service.js';
 import type { UserRow } from '../users/users.service.js';
+import { BookingPolicy } from './booking.policy.js';
 import type { CreateBookingInput } from './dto/create-booking.schema.js';
 import type { QueryBookingsInput } from './dto/query-bookings.schema.js';
 import type { RejectBookingInput } from './dto/reject-booking.schema.js';
@@ -43,32 +44,47 @@ export interface BookingDetailRow extends BookingRow {
 
 @Injectable()
 export class BookingsService {
-  constructor(@Inject(PRISMA) private readonly db: Database) {}
+  constructor(
+    @Inject(PRISMA) private readonly db: Database,
+    private readonly authorization: AuthorizationService,
+  ) {}
 
   async create(dto: CreateBookingInput, user: AuthUser): Promise<BookingRow> {
     const startTime = new Date(dto.startTime);
     const endTime = new Date(dto.endTime);
     this.assertValidWindow(startTime, endTime);
 
-    const room = await this.db.orm.public.Room.where({ id: dto.roomId }).first();
-    if (!room) {
-      throw new NotFoundException('会议室不存在');
-    }
-    if (room.status !== RoomStatus.AVAILABLE) {
-      throw new ConflictException('会议室正在维护，暂不可预订');
-    }
+    return this.db.transaction(async (tx) => {
+      const room = await tx.orm.public.Room.where({ id: dto.roomId })
+        .forNoKeyUpdate()
+        .first();
+      if (!room) {
+        throw new NotFoundException('会议室不存在');
+      }
+      if (room.status !== RoomStatus.AVAILABLE) {
+        throw new ConflictException('会议室正在维护，暂不可预订');
+      }
 
-    if (await this.hasConflict(dto.roomId, startTime, endTime)) {
-      throw new ConflictException('该时间段与已有预订冲突，请选择其他时间');
-    }
+      const conflict = await tx.orm.public.Booking.where((row, { fns }) =>
+        fns.and(
+          row.roomId.eq(dto.roomId),
+          row.status.in(OCCUPYING_STATUSES),
+          row.startTime.lt(endTime.toISOString()),
+          row.endTime.gt(startTime.toISOString()),
+        ),
+      ).first();
+      if (conflict) {
+        throw new ConflictException('该时间段与已有预订冲突，请选择其他时间');
+      }
 
-    return this.db.orm.public.Booking.create({
-      userId: user.id,
-      roomId: dto.roomId,
-      startTime: startTime.toISOString(),
-      endTime: endTime.toISOString(),
-      status: BookingStatus.PENDING,
-      remark: dto.remark ?? null,
+      return tx.orm.public.Booking.create({
+        userId: user.id,
+        roomId: dto.roomId,
+        startTime: startTime.toISOString(),
+        endTime: endTime.toISOString(),
+        status: BookingStatus.PENDING,
+        remark: dto.remark ?? null,
+      });
     });
   }
 
@@ -142,36 +158,53 @@ export class BookingsService {
     if (!booking) {
       throw new NotFoundException('预订不存在');
     }
-    if (user.role !== Role.ADMIN && booking.userId !== user.id) {
-      throw new ForbiddenException('无权查看他人的预订');
-    }
+    await this.authorization.authorize(BookingPolicy, 'view', user, booking);
     return booking;
   }
 
   async approve(id: string): Promise<BookingRow> {
-    const booking = await this.getBookingOrFail(id);
-    if (booking.status !== BookingStatus.PENDING) {
-      throw new ConflictException('只有待审批的预订可以通过');
-    }
+    const existing = await this.getBookingOrFail(id);
 
-    // 审批时再查一次：等待审批期间可能有其他预订被通过。
-    const conflict = await this.hasConflict(
-      booking.roomId,
-      new Date(booking.startTime),
-      new Date(booking.endTime),
-      booking.id,
-    );
-    if (conflict) {
-      throw new ConflictException('该时间段已有其他已通过的预订，无法审批');
-    }
+    // 与创建预锁定同一行会议室：先锁会议室，再重读预订并检查冲突。
+    return this.db.transaction(async (tx) => {
+      const room = await tx.orm.public.Room.where({ id: existing.roomId })
+        .forNoKeyUpdate()
+        .first();
+      if (!room) {
+        throw new NotFoundException('会议室不存在');
+      }
 
-    const updated = await this.db.orm.public.Booking.where({ id }).update({
-      status: BookingStatus.APPROVED,
+      const booking = await tx.orm.public.Booking.where({ id })
+        .forNoKeyUpdate()
+        .first();
+      if (!booking) {
+        throw new NotFoundException('预订不存在');
+      }
+      if (booking.status !== BookingStatus.PENDING) {
+        throw new ConflictException('只有待审批的预订可以通过');
+      }
+
+      const conflict = await tx.orm.public.Booking.where((row, { fns }) =>
+        fns.and(
+          row.roomId.eq(booking.roomId),
+          row.status.in(OCCUPYING_STATUSES),
+          row.startTime.lt(booking.endTime),
+          row.endTime.gt(booking.startTime),
+          row.id.neq(booking.id),
+        ),
+      ).first();
+      if (conflict) {
+        throw new ConflictException('该时间段已有其他已通过的预订，无法审批');
+      }
+
+      const updated = await tx.orm.public.Booking.where({ id }).updateFirst({
+        status: BookingStatus.APPROVED,
+      });
+      if (!updated) {
+        throw new NotFoundException('预订不存在');
+      }
+      return updated;
     });
-    if (!updated) {
-      throw new NotFoundException('预订不存在');
-    }
-    return updated;
   }
 
   async reject(id: string, dto: RejectBookingInput): Promise<BookingRow> {
@@ -180,7 +213,7 @@ export class BookingsService {
       throw new ConflictException('只有待审批的预订可以驳回');
     }
 
-    const updated = await this.db.orm.public.Booking.where({ id }).update({
+    const updated = await this.db.orm.public.Booking.where({ id }).updateFirst({
       status: BookingStatus.REJECTED,
       ...(dto.remark !== undefined ? { remark: dto.remark } : {}),
     });
@@ -192,14 +225,12 @@ export class BookingsService {
 
   async cancel(id: string, user: AuthUser): Promise<BookingRow> {
     const booking = await this.getBookingOrFail(id);
-    if (user.role !== Role.ADMIN && booking.userId !== user.id) {
-      throw new ForbiddenException('无权取消他人的预订');
-    }
+    await this.authorization.authorize(BookingPolicy, 'cancel', user, booking);
     if (booking.status !== BookingStatus.PENDING && booking.status !== BookingStatus.APPROVED) {
       throw new ConflictException('当前状态的预订不能取消');
     }
 
-    const updated = await this.db.orm.public.Booking.where({ id }).update({
+    const updated = await this.db.orm.public.Booking.where({ id }).updateFirst({
       status: BookingStatus.CANCELLED,
     });
     if (!updated) {

@@ -19,9 +19,6 @@ const config: ReturnType<typeof definePrismaConfig> = definePrismaConfig({
     db: {
       connection: process.env.DATABASE_URL ?? '',
     },
-    migrations: {
-      dir: 'prisma/migrations',
-    },
   }),
 });
 

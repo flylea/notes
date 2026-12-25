@@ -11,11 +11,16 @@ export const authUserSchema = z.object({
 
 export type AuthUserPayload = z.infer<typeof authUserSchema>;
 
-export const authResponseSchema = z.object({
+export const tokenPairResponseSchema = z.object({
   accessToken: z.string(),
   refreshToken: z.string(),
   tokenType: z.literal('Bearer'),
-  expiresIn: z.string(),
+  expiresIn: z.number().int().positive(),
+});
+
+export type TokenPairResponse = z.infer<typeof tokenPairResponseSchema>;
+
+export const authResponseSchema = tokenPairResponseSchema.extend({
   user: authUserSchema,
 });
 

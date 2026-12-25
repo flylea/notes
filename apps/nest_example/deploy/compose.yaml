@@ -1,0 +1,94 @@
+name: meeting-booking
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: meeting-booking-api:${APP_VERSION:-local}
+    restart: unless-stopped
+    env_file:
+      - ../.env.production
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://meeting:${POSTGRES_PASSWORD}@postgres:5432/meeting_booking
+      REDIS_URL: redis://redis:6379
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:3000:3000'
+    volumes:
+      - uploads:/app/uploads
+    networks:
+      - internal
+    stop_grace_period: 30s
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/api/health/ready').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  db-init:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: db-init
+    profiles: ['init']
+    env_file:
+      - ../.env.production
+    environment:
+      DATABASE_URL: postgresql://meeting:${POSTGRES_PASSWORD}@postgres:5432/meeting_booking
+      DIRECT_URL: postgresql://meeting:${POSTGRES_PASSWORD}@postgres:5432/meeting_booking
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ['pnpm', 'db:update']
+    networks:
+      - internal
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: meeting_booking
+      POSTGRES_USER: meeting
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U meeting -d meeting_booking']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redis-data:/data
+    networks:
+      - internal
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:
+  uploads:
+
+networks:
+  internal:
+    driver: bridge

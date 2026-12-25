@@ -1,7 +1,7 @@
 // use prisma-8
 
 // Prisma 8 契约（contract）是数据库结构的唯一事实来源。
-// 改完这里依次执行：pnpm db:emit → pnpm db:plan --name <改动> → pnpm db:migrate。
+// 改完这里执行 pnpm db:emit；本地练习库用 pnpm db:update 同步。
 
 /// 用户：注册、登录与角色。
 model User {
@@ -13,6 +13,11 @@ model User {
   avatarUrl    String? @map("avatar_url")
   createdAt    TimestamptzString       @default(now()) @map("created_at")
   updatedAt    DateTime(as: string) @onCreate(now()) @onUpdate(now()) @map("updated_at")
+
+  bookings            Booking[]
+  refreshTokenFamilies RefreshTokenFamily[]
+  refreshTokens       RefreshToken[]
+  attachments          Attachment[]
 
   @@map("users")
 }
@@ -27,6 +32,8 @@ model Room {
   status    RoomStatus @default(AVAILABLE)
   createdAt TimestamptzString       @default(now()) @map("created_at")
   updatedAt DateTime(as: string) @onCreate(now()) @onUpdate(now()) @map("updated_at")
+
+  bookings Booking[]
 
   @@index([status])
   @@map("rooms")
@@ -50,6 +57,56 @@ model Booking {
   @@index([roomId, startTime, endTime], map: "idx_bookings_room_time")
   @@index([userId], map: "idx_bookings_user")
   @@map("bookings")
+}
+
+/// 刷新令牌族。撤销状态挂在族上，保证同族后续新签发的令牌也一并失效。
+model RefreshTokenFamily {
+  id        String    @id
+  userId    Uuid?     @map("user_id")
+  expiresAt DateTime? @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  tokens RefreshToken[]
+  user   User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_token_families")
+}
+
+/// 一次性刷新令牌。id 保存令牌原文的 SHA-256，不保存可直接使用的明文。
+model RefreshToken {
+  id              String    @id
+  familyId        String    @map("family_id")
+  userId          Uuid      @map("user_id")
+  createdAt       DateTime  @map("created_at")
+  expiresAt       DateTime  @map("expires_at")
+  familyExpiresAt DateTime  @map("family_expires_at")
+  usedAt          DateTime? @map("used_at")
+  claims          Json(storage: jsonb)? @map("claims")
+
+  family RefreshTokenFamily @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  user   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+/// 上传文件的元数据。文件本体保存在配置的上传目录，数据库只记录归属和类型。
+model Attachment {
+  id           Uuid              @id @onCreate(uuid())
+  ownerId      Uuid              @map("owner_id")
+  originalName String            @map("original_name")
+  storedName   String            @unique @map("stored_name")
+  mimeType     String            @map("mime_type")
+  size         Int
+  createdAt    TimestamptzString @default(now()) @map("created_at")
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@map("attachments")
 }
 
 enum Role {

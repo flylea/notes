@@ -64,6 +64,10 @@ export class UsersService {
       .first();
   }
 
+  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+    await this.db.orm.public.User.where({ id }).updateFirst({ passwordHash });
+  }
+
   async create(data: CreateUserData): Promise<UserRow> {
     return this.db.orm.public.User.select(...USER_PUBLIC_FIELDS).create({
       name: data.name,
@@ -118,7 +122,9 @@ export class UsersService {
       return this.findByIdOrFail(id);
     }
 
-    const updated = await this.db.orm.public.User.where({ id }).select(...USER_PUBLIC_FIELDS).update(payload);
+    const updated = await this.db.orm.public.User.where({ id })
+      .select(...USER_PUBLIC_FIELDS)
+      .updateFirst(payload);
     if (!updated) {
       throw new NotFoundException('用户不存在');
     }

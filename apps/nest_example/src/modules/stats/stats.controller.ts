@@ -1,8 +1,8 @@
+import { Can } from '@nestjs/authorization';
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { Roles } from '../../common/decorators/roles.decorator.js';
 import { wrappedSchema } from '../../common/dto/pagination.schema.js';
-import { Role } from '../../common/enums.js';
+import { AccountPolicy } from '../users/account.policy.js';
 import { StatsService } from './stats.service.js';
 import {
   bookingTrendSchema,
@@ -21,7 +21,7 @@ const bookingTrendDoc = wrappedSchema(bookingTrendSchema);
 
 @ApiTags('stats')
 @ApiBearerAuth('access-token')
-@Roles(Role.ADMIN)
+@Can(AccountPolicy, 'manageUsers')
 @Controller('stats')
 export class StatsController {
   constructor(private readonly statsService: StatsService) {}

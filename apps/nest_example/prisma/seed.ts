@@ -1,9 +1,9 @@
-import bcrypt from 'bcryptjs';
+import { PasswordHasher } from '@nestjs/authentication';
 import { BookingStatus, Role, RoomStatus } from '../src/common/enums.js';
 import { loadEnvFiles } from '../src/config/load-env.js';
 import { createDatabase } from '../src/database/prisma.js';
 
-const BCRYPT_ROUNDS = 10;
+const passwordHasher = new PasswordHasher();
 
 // Prisma CLI 只自动读 .env；seed 由 tsx 直接运行，这里显式加载 .env.local / .env。
 loadEnvFiles();
@@ -35,13 +35,13 @@ const main = async (): Promise<void> => {
     {
       name: '管理员',
       email: 'admin@example.com',
-      passwordHash: await bcrypt.hash('Admin123456', BCRYPT_ROUNDS),
+      passwordHash: await passwordHasher.hash('Admin123456'),
       role: Role.ADMIN,
     },
     {
       name: '张三',
       email: 'user@example.com',
-      passwordHash: await bcrypt.hash('User123456', BCRYPT_ROUNDS),
+      passwordHash: await passwordHasher.hash('User123456'),
       role: Role.USER,
     },
   ]);

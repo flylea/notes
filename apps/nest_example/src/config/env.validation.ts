@@ -40,15 +40,21 @@ export const envSchema = z.object({
   // Redis 可选：不配置时统计模块自动降级为直接查库。
   REDIS_URL: optionalUrl,
 
-  // JWT 双 token。
-  JWT_ACCESS_SECRET: z.string().min(16).default('dev-access-secret-change-me'),
-  JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
-  JWT_REFRESH_SECRET: z.string().min(16).default('dev-refresh-secret-change-me'),
-  JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
+  // 官方认证包：短时 JWT access token + 一次性不透明 refresh token。
+  JWT_SECRET: z.string().min(32).default('dev-jwt-secret-change-me-at-least-32-bytes'),
+  JWT_ISSUER: z.string().min(1).default('meeting-booking-api'),
+  JWT_AUDIENCE: z.string().min(1).default('meeting-booking-web'),
+  JWT_ACCESS_TTL: z.string().default('15m'),
+  JWT_REFRESH_TTL: z.string().default('7d'),
+  JWT_REFRESH_ABSOLUTE_TTL: z.string().default('90d'),
 
   // 限流。
   THROTTLE_TTL: z.coerce.number().int().min(1000).default(60_000),
   THROTTLE_LIMIT: z.coerce.number().int().min(1).default(100),
+
+  // 上传目录与单文件上限（字节）。生产环境请改为对象存储或挂载共享卷。
+  UPLOAD_DIR: z.string().min(1).default('./uploads'),
+  UPLOAD_MAX_BYTES: z.coerce.number().int().min(1024).max(100 * 1024 * 1024).default(5 * 1024 * 1024),
 });
 
 export type Env = z.infer<typeof envSchema>;

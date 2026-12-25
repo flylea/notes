@@ -1,14 +1,14 @@
+import { Public } from '@nestjs/authentication';
+import { Can } from '@nestjs/authorization';
 import { Body, Controller, Delete, Get, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
-import { Public } from '../../common/decorators/public.decorator.js';
-import { Roles } from '../../common/decorators/roles.decorator.js';
 import { paginatedSchema, wrappedSchema } from '../../common/dto/pagination.schema.js';
-import { Role } from '../../common/enums.js';
 import { type CreateRoomInput, createRoomSchema } from './dto/create-room.schema.js';
 import { type QueryRoomsInput, queryRoomsSchema } from './dto/query-rooms.schema.js';
 import { roomResponseSchema } from './dto/room-response.schema.js';
 import { type UpdateRoomInput, updateRoomSchema } from './dto/update-room.schema.js';
+import { RoomPolicy } from './room.policy.js';
 import { RoomsService } from './rooms.service.js';
 
 const roomDoc = wrappedSchema(roomResponseSchema);
@@ -38,7 +38,7 @@ export class RoomsController {
     return this.roomsService.findById(id);
   }
 
-  @Roles(Role.ADMIN)
+  @Can(RoomPolicy, 'manage')
   @ApiBearerAuth('access-token')
   @Post()
   @ApiOperation({ summary: '新建会议室（ADMIN）' })
@@ -47,7 +47,7 @@ export class RoomsController {
     return this.roomsService.create(dto);
   }
 
-  @Roles(Role.ADMIN)
+  @Can(RoomPolicy, 'manage')
   @ApiBearerAuth('access-token')
   @Patch(':id')
   @ApiOperation({ summary: '更新会议室（ADMIN）' })
@@ -59,7 +59,7 @@ export class RoomsController {
     return this.roomsService.update(id, dto);
   }
 
-  @Roles(Role.ADMIN)
+  @Can(RoomPolicy, 'manage')
   @ApiBearerAuth('access-token')
   @Delete(':id')
   @ApiOperation({ summary: '删除会议室（ADMIN，且不能有预订记录）' })

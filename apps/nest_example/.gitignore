@@ -17,3 +17,6 @@ npm-debug.log*
 .DS_Store
 .idea/
 .vscode/
+
+# local uploads (metadata lives in PostgreSQL)
+uploads/

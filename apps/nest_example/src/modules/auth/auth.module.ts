@@ -1,16 +1,14 @@
 import { Module } from '@nestjs/common';
-import { JwtModule } from '@nestjs/jwt';
-import { PassportModule } from '@nestjs/passport';
-import { RedisModule } from '../../redis/redis.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
-import { JwtStrategy } from './jwt.strategy.js';
+import { JwtAuth } from './jwt-auth.provider.js';
+import { PrismaRefreshTokenStore } from './prisma-refresh-token.store.js';
 
 @Module({
-  imports: [PassportModule.register({ defaultStrategy: 'jwt' }), JwtModule.register({}), UsersModule, RedisModule],
+  imports: [UsersModule],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthService, JwtAuth, PrismaRefreshTokenStore],
   exports: [AuthService],
 })
 export class AuthModule {}

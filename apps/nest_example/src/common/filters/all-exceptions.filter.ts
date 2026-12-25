@@ -65,6 +65,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
       error = statusText;
     }
 
+    if (response.headersSent) {
+      return;
+    }
+
     const body: ErrorBody = {
       statusCode: status,
       message,

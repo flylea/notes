@@ -21,14 +21,20 @@ export const configuration = () => {
       url: env.REDIS_URL,
     },
     jwt: {
-      accessSecret: env.JWT_ACCESS_SECRET,
-      accessExpiresIn: env.JWT_ACCESS_EXPIRES_IN,
-      refreshSecret: env.JWT_REFRESH_SECRET,
-      refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
+      secret: env.JWT_SECRET,
+      issuer: env.JWT_ISSUER,
+      audience: env.JWT_AUDIENCE,
+      accessTtl: env.JWT_ACCESS_TTL,
+      refreshTtl: env.JWT_REFRESH_TTL,
+      refreshAbsoluteTtl: env.JWT_REFRESH_ABSOLUTE_TTL,
     },
     throttle: {
       ttl: env.THROTTLE_TTL,
       limit: env.THROTTLE_LIMIT,
+    },
+    uploads: {
+      dir: env.UPLOAD_DIR,
+      maxBytes: env.UPLOAD_MAX_BYTES,
     },
   };
 };

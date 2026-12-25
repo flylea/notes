@@ -3,6 +3,7 @@ import {
   type ExecutionContext,
   Injectable,
   type NestInterceptor,
+  StreamableFile,
 } from '@nestjs/common';
 import { map, type Observable } from 'rxjs';
 import type { PageMeta } from '../dto/pagination.schema.js';
@@ -33,9 +34,16 @@ const isPaginatedPayload = (value: unknown): value is PaginatedPayload => {
  */
 @Injectable()
 export class ResponseInterceptor implements NestInterceptor {
-  intercept(_context: ExecutionContext, next: CallHandler): Observable<ApiResponse<unknown>> {
+  intercept(
+    _context: ExecutionContext,
+    next: CallHandler,
+  ): Observable<ApiResponse<unknown> | StreamableFile> {
     return next.handle().pipe(
-      map((payload: unknown) => {
+      map((payload: unknown): ApiResponse<unknown> | StreamableFile => {
+        if (payload instanceof StreamableFile) {
+          return payload;
+        }
+
         if (isPaginatedPayload(payload)) {
           return { data: payload.items, meta: payload.meta };
         }

@@ -99,7 +99,9 @@ export class RoomsService {
       return this.findById(id);
     }
 
-    const updated = await this.db.orm.public.Room.where({ id }).select(...ROOM_FIELDS).update(payload);
+    const updated = await this.db.orm.public.Room.where({ id })
+      .select(...ROOM_FIELDS)
+      .updateFirst(payload);
     if (!updated) {
       throw new NotFoundException('会议室不存在');
     }
@@ -116,7 +118,7 @@ export class RoomsService {
       throw new ConflictException('该会议室已有预订记录，不能删除，可将状态改为 MAINTENANCE');
     }
 
-    await this.db.orm.public.Room.where({ id }).delete();
+    await this.db.orm.public.Room.where({ id }).deleteFirst();
     return { id, deleted: true };
   }
 }

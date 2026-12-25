@@ -49,3 +49,16 @@ export const db: Database = new Proxy({} as Database, {
     return typeof value === 'function' ? value.bind(client) : value;
   },
 });
+
+/**
+ * 关闭已经创建的连接池。进程正常退出或收到 SIGTERM 时调用；
+ * 从未访问数据库时直接返回，不触发惰性初始化。
+ */
+export const closeDb = async (): Promise<void> => {
+  if (!singleton) {
+    return;
+  }
+  const client = singleton;
+  singleton = null;
+  await client.close();
+};
