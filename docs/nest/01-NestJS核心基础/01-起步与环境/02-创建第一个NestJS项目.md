@@ -1,333 +1,273 @@
 # 第 2 章 创建第一个 NestJS 项目
 
-## 创建并启动第一个项目
+学习 NestJS 之前，先要让一个真实项目在自己的电脑上启动。
 
-![从启动脚本到 HTTP 监听](../../assets/0102-1-startup-flow.svg)
+这一章不讨论抽象用途，只完成四件事：确认 Node.js 和 pnpm，生成项目，启动监听端口，修改一条接口后再次请求。
 
-*图 2-2：启动脚本先编译源码，再执行入口文件；监听成功后进程才会等待请求。*
+跑通之后，终端里的每个文件才有明确作用。
 
-准备 Node.js 26 LTS，并确认 `pnpm` 可用。下面的命令使用 Nest CLI 12.1.0 创建 ESM 项目，同时跳过测试和可观测性附加包，保持学习主线简单：
+## 准备可用的运行环境
 
-```bash
-pnpm dlx @nestjs/cli@12.1.0 new first-nest-app \
-  --package-manager pnpm \
-  --type esm \
-  --skip-tests \
-  --no-observe \
-  --skip-skills \
-  --no-interactive
-```
-
-进入目录，把生成器默认使用的 Express 适配器换成教程主线使用的 `NodeAdapter`：
-
-```bash
-cd first-nest-app
-pnpm remove @nestjs/platform-express
-pnpm add @nestjs/platform-node@12.7.6
-```
-
-把 `src/main.ts` 改成下面的样子：
-
-```ts
-import { NestFactory } from '@nestjs/core';
-import { NodeAdapter } from '@nestjs/platform-node';
-import { AppModule } from './app.module.js';
-
-const app = await NestFactory.create(AppModule, new NodeAdapter());
-await app.listen(Number(process.env.PORT ?? 3000));
-```
-
-`NestFactory.create` 读取 `AppModule` 里的登记信息，组装对象。第二个参数 `new NodeAdapter()` 决定底部使用 `@nestjs/platform-node` 处理 HTTP。ESM 项目的相对导入要保留 `.js` 后缀，即使源文件是 `.ts`。
-
-启动开发模式：
-
-```bash
-pnpm start:dev
-```
-
-
-```text
-Nest application successfully started
-```
-
-另一个终端执行：
-
-```bash
-curl -i http://localhost:3000
-```
-
-
-```text
-HTTP/1.1 200 OK
-Content-Type: text/plain; charset=utf-8
-
-Hello World!
-```
-
-`Hello World!` 不是浏览器写死的文本，它来自服务端。
-
-`NodeAdapter` 把控制器返回的字符串按 `text/plain` 发送，不会像 Express 适配器那样自动改成 `text/html`。
-
-如果浏览器要显示 HTML，应显式设置 `Content-Type` 或使用模板，不要依赖字符串返回值的默认类型。
-
-接下来找到它经过的几个类。
-
-## 脚手架创建了哪些文件
-
-执行 `nest new` 后，终端会打印创建出来的文件和依赖安装过程。
-
-不要只看“项目创建成功”，先把目录里的文件分成入口、模块和编译配置三组。
-
-```text
-first-nest-app/
-  src/
-    main.ts
-    app.module.ts
-    app.controller.ts
-    app.service.ts
-  test/
-  package.json
-  tsconfig.json
-  tsconfig.build.json
-  nest-cli.json
-  eslint.config.mjs
-```
-
-本章使用了 `--skip-tests`，所以新项目里不会有 `test/` 和 `*.spec.ts`。
-
-已有项目或截图里如果仍看到这些文件，说明脚手架参数不同，不影响后面的应用代码。
-
-| 文件 | 谁读取它 | 作用 |
-| --- | --- | --- |
-| `src/main.ts` | Node.js 启动 | 创建 Nest 应用、选择 HTTP 适配器、监听端口 |
-| `src/app.module.ts` | `NestFactory.create()` | 声明根模块，把控制器、Provider 和其他模块装进应用 |
-| `src/app.controller.ts` | Nest 路由注册器 | 把 HTTP 方法和 URL 映射到类方法 |
-| `src/app.service.ts` | Nest 依赖注入容器 | 承载可复用的业务方法 |
-| `package.json` | pnpm 与 Node.js | 锁定框架版本、脚本和模块类型 |
-| `tsconfig.json` | TypeScript | 控制 ESM、严格类型和装饰器元数据 |
-| `nest-cli.json` | Nest CLI | 决定源码目录、输出目录和生成模板 |
-
-入口文件先创建应用，再由根模块决定应用包含什么。
-
-控制器不负责创建 Service，Service 也不负责创建控制器。
-
-这些对象的创建和连接都由 NestJS 容器完成，下一篇会沿着启动顺序看它怎样工作。
-
-## CLI 参数逐项说明
-
-回顾最开始的创建命令：
-
-```bash
-pnpm dlx @nestjs/cli@12.1.0 new first-nest-app \
-  --package-manager pnpm \
-  --type esm \
-  --skip-tests \
-  --no-observe \
-  --skip-skills \
-  --no-interactive
-```
-
-`pnpm dlx` 临时下载并执行指定版本的 CLI，不会把这个生成器永久安装到全局环境。
-
-`@nestjs/cli@12.1.0` 与教程的脚手架版本一致，避免不同机器生成完全不同的模板。
-
-`new first-nest-app` 表示创建名为 `first-nest-app` 的新目录。
-
-`--package-manager pnpm` 让脚手架使用 pnpm 安装依赖并写入 pnpm 的锁文件。
-
-`--type esm` 让生成的 `package.json` 使用 `"type": "module"`，相对导入因此要写 `.js` 后缀。
-
-`--skip-tests` 跳过测试文件和测试配置，教程的主线不引入自动化测试。
-
-`--no-observe` 不安装可观测性附加包，后面讲到日志和 OpenTelemetry 时再按需接入。
-
-`--skip-skills` 跳过额外技能目录，避免生成与教程无关的编辑器辅助文件。
-
-`--no-interactive` 禁止命令等待交互问题，适合脚本化和重复执行。
-
-如果某台机器上的 CLI 版本更新，先检查生成后的 `package.json`。
-
-本教程统一以当前锁定版本为准，不假设更新后的脚手架仍生成相同文件。
-
-## 从进程启动到端口监听
-
-`pnpm start:dev` 实际启动的是 Nest CLI 的监听编译流程。
-
-它在源码变化后重新编译 TypeScript，再启动或重启 Node.js 进程。
-
-真正的应用入口是 `dist/main.js`，不是 `src/main.ts` 本身。
-
-入口文件里只做启动工作：
-
-```ts
-import { NestFactory } from '@nestjs/core';
-import { NodeAdapter } from '@nestjs/platform-node';
-import { AppModule } from './app.module.js';
-
-const app = await NestFactory.create(AppModule, new NodeAdapter());
-await app.listen(Number(process.env.PORT ?? 3000));
-```
-
-启动过程按下面的顺序发生。
-
-1. Node.js 加载入口模块，并读取 `reflect-metadata` 所需的基础环境。
-2. `NestFactory.create()` 接收根模块 `AppModule` 作为装配起点。
-3. 容器扫描模块里的 `imports`、`controllers` 和 `providers`。
-4. 容器先创建被依赖的 Provider，再把实例传给需要它的构造函数。
-5. 路由注册器读取控制器和方法上的路径装饰器。
-6. 传入的 `new NodeAdapter()` 创建 HTTP 服务器。
-7. `app.listen(3000)` 让进程监听端口，等待请求。
-
-这段顺序解释了为什么依赖缺失会在启动时失败。
-
-容器在开始监听端口之前就要完成对象装配，不能让一个无法创建的控制器等到第一个请求才暴露错误。
-
-![NestJS 启动时从根模块建立应用层、HTTP 适配器和运行时边界](../../assets/0101-1-nest-layers.svg)
-
-*图 01.01-3：启动时先建立模块与依赖图，再由 HTTP 适配器接收网络请求；业务对象不需要直接操作底层 socket。*
-
-## `NestFactory.create()` 的参数
-
-`create` 的第一个参数是根模块类：
-
-```ts
-const app = await NestFactory.create(AppModule, new NodeAdapter());
-```
-
-这里传的是 `AppModule`，不是 `new AppModule()`。
-
-根模块类告诉 NestJS“从这张装配图开始”，实例由容器创建。
-
-第二个参数是 HTTP 适配器实例。
-
-本教程使用 `NodeAdapter`，它负责把 NestJS 的路由模型接到 Node.js HTTP 服务器。
-
-适配器不是业务模块，控制器也不需要判断自己运行在哪种底层 HTTP 实现上。
-
-如果省略第二个参数，Nest 会使用当前安装的默认平台适配器。
-
-教程项目明确删除 `@nestjs/platform-express` 并安装 `@nestjs/platform-node`，就是为了让适配器可见且无歧义。
-
-`create` 返回的应用对象可以继续做全局配置：
-
-```ts
-app.setGlobalPrefix('api');
-app.enableShutdownHooks();
-```
-
-`setGlobalPrefix('api')` 把所有路由统一放到 `/api` 下。
-
-`enableShutdownHooks()` 让容器收到终止信号后执行已注册的关闭钩子。
-
-这两项不会创建新路由，它们改变的是整个应用的运行方式。
-
-## 看启动日志判断应用到了哪一步
-
-执行：
-
-```bash
-pnpm start:dev
-```
-
-终端会显示 Nest 的启动日志，包括加载的模块、路由映射和监听结果。
-
-如果只有编译信息而没有应用监听日志，说明进程还在编译或启动过程中。
-
-如果出现 `Nest can't resolve dependencies`，说明模块装配失败，端口通常还没有监听。
-
-如果应用已经监听但没有出现某条路由，先检查控制器是否在 `controllers` 中登记，再检查路径拼写。
-
-不要把“终端已经滚动了很多行”当作启动成功。
-
-以明确的应用监听日志和一次 HTTP 请求结果为准。
-
-终止开发进程使用 `Ctrl+C`，进程会让出端口后再重新启动。
-
-现在你已经能创建 NestJS 应用，并说明一次请求怎样从控制器进入服务。下一章会在这个骨架上处理路由参数、请求方法和状态码。
-
-## 第一次运行时要观察什么
-
-第一次创建项目后，按下面顺序检查，比看到终端有输出就直接打开浏览器更可靠。
-
-先读取版本：
+NestJS 本身是一个 Node.js 库，所以先确认终端能运行 Node。
+打开终端，在任意目录输入：
 
 ```bash
 node --version
 pnpm --version
+```
+
+两条命令分别询问 Node.js 和 pnpm 的版本。
+本教程的示例环境使用 Node.js 26 LTS 和 pnpm 12。
+
+版本号出现在终端第一行，说明命令可用。
+如果提示 `node: command not found`，先安装 Node.js 26。
+如果只缺少 `pnpm`，可以安装对应版本：
+
+```bash
+corepack enable
+corepack prepare pnpm@12.28.0 --activate
+```
+
+`corepack enable` 让 Node 管理包管理器命令。
+`corepack prepare` 指定 pnpm 版本。
+
+这不是 NestJS 的步骤，而是项目运行前的环境准备。
+版本不对时直接生成项目，CLI 可能在安装依赖或执行脚本时失败。
+
+## 选择项目放在哪里
+
+先查看当前绝对路径：
+
+```bash
+pwd
+```
+
+`pwd` 显示当前目录。
+Windows 的 PowerShell 显示格式不同，但作用一样。
+
+本教程把项目统一放在一个学习目录里，例如 `~/code/notes-apps`：
+
+```bash
+mkdir -p ~/code/notes-apps
+cd ~/code/notes-apps
+```
+
+`mkdir -p` 创建目录；目录已经存在时不会报错。
+`cd` 把当前终端位置切到该目录。
+之后生成的源码、`node_modules` 和构建结果都会在它的子目录里。
+
+不要把项目放进教程仓库的 Markdown 目录。
+代码是正在运行的程序，文档是阅读材料，两类文件需要不同的构建和检查方式。
+
+## 用 Nest CLI 生成项目
+
+CLI 是命令工具，用来创建项目、生成模块，再调用编译器启动应用。
+本教程固定 Nest CLI 12.1.0：
+
+```bash
+pnpm dlx @nestjs/cli@12.1.0 new meeting-api \
+  --package-manager pnpm \
+  --skip-tests \
+  --no-observe \
+  --skills none
+```
+
+这条命令分成四部分：
+
+- `pnpm dlx` 临时下载并执行 CLI，不先装到全局环境；
+- `new meeting-api` 创建名为 `meeting-api` 的项目；
+- `--package-manager pnpm` 使用 pnpm 安装依赖；
+- `--skip-tests` 跳过测试文件，本教程不把测试框架混进主线。
+
+生成过程会读取模板、写入 `package.json`、安装依赖。
+看到 `Successfully created project meeting-api` 后，进入项目：
+
+```bash
+cd meeting-api
 pnpm exec nest --version
 ```
 
-`node --version` 要与项目 `engines` 和 `STYLE-GUIDE.md` 基线兼容。
+第二条命令运行项目锁定的 Nest CLI。
+它会打印 `12.1.0`。
 
-`pnpm --version` 用来确认实际使用的包管理器版本。
+这里使用 `pnpm exec`，因为它执行项目依赖中的 CLI。
+如果在项目外直接运行全局 `nest`，可能拿到另一个版本。
 
-`pnpm exec nest --version` 读取当前项目里的本地 CLI，不依赖全局安装。
+## 项目里每个入口做什么
 
-再安装依赖：
+项目生成后，最重要的文件只有几处：
 
-```bash
-pnpm install
+```text
+meeting-api/
+├── package.json
+├── pnpm-lock.yaml
+├── tsconfig.json
+├── nest-cli.json
+└── src/
+    ├── main.ts
+    ├── app.module.ts
+    ├── app.controller.ts
+    └── app.service.ts
 ```
 
-依赖安装结束后检查锁文件是否存在：
+`package.json` 写脚本和依赖版本。
+`pnpm-lock.yaml` 锁定实际安装版本，应当随源码提交。
+`tsconfig.json` 决定 TypeScript 编译方式。
+`nest-cli.json` 告诉 CLI 怎样查找源码、构建和启动。
 
-```bash
-ls pnpm-lock.yaml
-```
+`src/main.ts` 是程序入口。
+它创建 Nest 应用并监听端口。
 
-锁定文件保证其他机器安装到相同依赖版本。
+`src/app.module.ts` 是根模块。
+NestJS 从它开始读取应用中的控制器和 Provider。
 
-不要把删掉锁文件当成解决编译错误的常规手段。
+`src/app.controller.ts` 接收根路径请求。
+`src/app.service.ts` 提供一个可以被控制器调用的方法。
 
-然后执行类型检查：
+这些文件名不是装饰。
+修改 `main.ts` 改变进程怎样启动；修改模块改变容器有哪些对象；修改控制器改变 HTTP 入口。
 
-```bash
-pnpm typecheck
-```
+## 启动开发进程
 
-类型检查不启动服务器，也不会连接数据库。
-
-它只检查 TypeScript 源码中的导入、类型和构造器声明。
-
-最后再启动开发进程：
+在 `meeting-api` 目录运行：
 
 ```bash
 pnpm start:dev
 ```
 
-另一个终端执行：
+`start:dev` 会启动 Nest CLI 的监听模式。
+CLI 先编译 TypeScript，再执行编译后的入口文件。
 
-```bash
-curl -i http://localhost:3000
+终端应出现这些关键信息：
+
+```text
+[Nest] ... Starting Nest application...
+[Nest] ... AppModule dependencies initialized
+[Nest] ... Nest application successfully started
 ```
 
-终端日志显示 Nest 正在监听端口，HTTP 响应返回 `200 OK`，这两个事实同时成立才算最小应用跑通。
+日志中的模块名说明应用已经从根模块完成装配。
+最后一行的 `successfully started` 说明 `app.listen()` 已经完成。
 
-如果 `pnpm typecheck` 失败，先修复类型错误，不要继续猜端口。
+此时终端会保持运行，后续请求继续写在这里的日志中。
+不要关闭窗口，也不要把提示符还在等待误认为启动失败。
 
-如果类型检查通过但启动失败，重点看模块装配、入口导入和运行环境。
+打开另一个终端请求根接口：
 
-如果应用监听但 curl 连接失败，检查监听地址、端口和是否还有其他进程占用。
+```bash
+curl http://localhost:3000/
+```
 
-如果 curl 返回 404，检查控制器前缀和路由方法。
+`curl` 发起一个 HTTP GET 请求。
+`localhost` 指当前电脑，`3000` 是默认端口。
 
-这一组命令只验证本地第一个示例，不代表数据库、Redis、反向代理或生产部署已经可用。
+返回值是：
+
+```text
+Hello World!
+```
+
+这个字符串来自 `AppController` 调用的 `AppService`。
+请求路径、控制器方法和可选的服务方法已经连接起来。
+
+![项目启动后的执行顺序](../../assets/0102-1-startup-flow.svg)
+
+*图 2-1：`pnpm start:dev` 先编译源码，再执行入口；应用完成装配后开始监听端口。*
+
+## 修改接口并观察热重载
+
+打开 `src/app.service.ts`，把返回值改成会议室列表：
+
+```ts
+import { Injectable } from '@nestjs/common';
+
+@Injectable()
+export class AppService {
+  getHello(): { message: string; rooms: string[] } {
+    return {
+      message: 'meeting api is ready',
+      rooms: ['青松厅', '海风厅'],
+    };
+  }
+}
+```
+
+方法名暂时仍叫 `getHello()`，但返回值从字符串变成了对象。
+控制器不需要知道对象怎样序列化，它仍然只调用这个方法。
+
+保存后，开发终端会重新编译并重启应用。
+再次请求：
+
+```bash
+curl http://localhost:3000/
+```
+
+响应变成：
+
+```json
+{"message":"meeting api is ready","rooms":["青松厅","海风厅"]}
+```
+
+这次变化证明了三个关系：
+
+1. TypeScript 源码先进入编译流程；
+2. 修改后开发进程重新创建 Nest 应用；
+3. 控制器返回的对象由 HTTP 适配器写成 JSON。
+
+也说明当前项目每次请求都返回固定数组。
+它还没有保存用户输入，也没有访问数据库。
+
+## 端口、进程和构建结果
+
+`main.ts` 中的 `app.listen(3000)` 让当前进程占用 3000 端口。
+端口是操作系统分配给网络连接的编号。
+
+启动第二个相同项目时，终端可能出现：
+
+```text
+Error: listen EADDRINUSE: address already in use :::3000
+```
+
+这表示另一个进程已经监听 3000。
+先找到并停止原来的开发进程，或者临时改用另一个端口。
+
+在 macOS 或 Linux 上查看占用进程：
+
+```bash
+lsof -i :3000
+```
+
+`-i :3000` 只筛选使用该端口的进程。
+不要直接结束不认识的进程，先核对命令和项目目录。
+
+编译产物默认放在 `dist/`。
+它不是源码目录，下一次构建会覆盖。
+阅读和修改代码时回到 `src/`，不要把修复写进 `dist/`。
+
+![入口文件、根模块与功能模块](../../assets/0103-1-entry-module.svg)
+
+*图 2-2：入口只负责启动；根模块登记应用，功能模块再把控制器和 Provider 组织在一起。*
+
+## 出错时按哪一步检查
+
+`pnpm start:dev` 没有启动时，先看第一条错误，不要只看最后的退出码。
+TypeScript 编译错误会指出文件和行列，端口占用会指出地址。
+
+浏览器或 `curl` 返回 `Connection refused`，表示没有进程监听这个地址。
+先确认开发终端仍然运行，再确认请求端口与启动日志一致。
+
+修改文件后没有变化，检查文件是否在 `src/` 下，以及开发进程是否已经退出。
+如果是 Node 版本不满足要求，先升级到本教程基线，再重新安装依赖。
 
 ## 本章小结
 
-读完并跑过本章示例后，你应该能创建并启动项目，读懂启动输出，并修改第一个接口。
+现在你已经能创建 `meeting-api`，分清包配置、入口文件、根模块和控制器，并启动一个会响应请求的进程。
 
-需要记住的边界是：生成项目后仍要逐项确认端口、脚本和依赖版本。
+下一步要读懂生成文件之间的关系，以及 CLI 为什么能创建模块和启动构建。
 
 ## 参考链接
 
-- [NestJS Documentation](https://docs.nestjs.com/)
 - [NestJS First Steps](https://docs.nestjs.com/first-steps)
-- [NestJS Controllers](https://docs.nestjs.com/controllers)
-- [NestJS Providers](https://docs.nestjs.com/providers)
-- [NestJS Modules](https://docs.nestjs.com/modules)
-- [NestJS CLI Usages](https://docs.nestjs.com/cli/usages)
-- [NestJS Standalone Applications](https://docs.nestjs.com/standalone-applications)
-- [@nestjs/platform-node](https://github.com/nestjs/nest/tree/master/packages/platform-node)
-- [Nest 起步](https://docs.nestjs.com/first-steps)：创建项目、启动应用和第一个接口。
-- [Nest CLI](https://docs.nestjs.com/cli/overview)：CLI 子命令和参数。
+- [NestJS CLI Usage](https://docs.nestjs.com/cli/usages)
+- [Node.js Download](https://nodejs.org/)
+- [pnpm Installation](https://pnpm.io/installation)
