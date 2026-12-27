@@ -26,9 +26,11 @@ Docker 是一套构建、分发和运行容器的工具平台。
 
 需要先把三个常见说法分开：
 
-1. **Docker 不是虚拟机。** 虚拟机模拟整套硬件并运行另一个操作系统内核；容器复用宿主机内核，隔离的是进程看到的资源。
+1. **Docker 不是虚拟机。**
+   虚拟机模拟整套硬件并运行另一个操作系统内核；容器复用宿主机内核，隔离的是进程看到的资源。
 2. **Docker 不是镜像仓库：** Docker Hub 是仓库服务，Docker Engine 是本地运行时，`docker` 命令是客户端，三者一起工作但不是同一个东西。
-3. **Docker 不是“轻量一点的虚拟机”。** 容器很适合打包无状态服务，但没有独立内核，Windows 容器和 Linux 容器的内核边界也不同。
+3. **Docker 不是“轻量一点的虚拟机”。**
+   容器很适合打包无状态服务，但没有独立内核，Windows 容器和 Linux 容器的内核边界也不同。
 
 ![虚拟机与容器共享内核的边界对比](../assets/32-container-vm-compare.png)
 
@@ -59,13 +61,15 @@ Docker 的典型应用场景有四类：
 
 ### 为什么需要容器
 
-传统部署有三类麻烦。第一是环境差异：开发机 Node 24、服务器 Node 22，或者本地装了图像处理库而服务器没装。
+传统部署有三类麻烦。
+第一是环境差异：开发机 Node 24、服务器 Node 22，或者本地装了图像处理库而服务器没装。
 
 第二是依赖冲突：两个项目需要同一个包的不同版本，装在宿主机全局环境会互相影响。
 
 第三是发布不可复现：手工执行的一串命令漏了一步，下次就不知道当时怎么装成功的。
 
-镜像把文件系统和启动命令固定下来，容器每次从同一个镜像创建，环境差异就缩小了。镜像分层让多个镜像共享基础层，拉取和存储更省空间。
+镜像把文件系统和启动命令固定下来，容器每次从同一个镜像创建，环境差异就缩小了。
+镜像分层让多个镜像共享基础层，拉取和存储更省空间。
 
 容器启动接近普通进程启动速度，适合 API 这种需要快速扩缩和重启的服务。
 
@@ -97,11 +101,15 @@ Docker 的典型应用场景有四类：
 
 ## 容器是怎么在 Linux 上隔离出来的
 
-容器并不是一个神秘的新进程类型。它仍然是 Linux 上的进程，只是启动时被套上了几层内核能力：
+容器并不是一个神秘的新进程类型。
+它仍然是 Linux 上的进程，只是启动时被套上了几层内核能力：
 
-- **namespace** 隔离进程能看到什么。PID namespace 让容器里的进程以为自己是 1 号进程；mount namespace 提供独立文件系统视图；network namespace 提供独立网卡、IP、端口；UTS、IPC、USER 等命名空间继续隔离主机名、进程间通信和用户。
-- **cgroup** 限制进程能用多少资源。内存上限、CPU 配额、进程数上限由 cgroup 控制，容器里跑满内存不会无限拖垮宿主机。
-- **联合文件系统** 叠加只读镜像层和可写容器层。镜像决定初始内容，容器运行时的写入落在自己的可写层，删除容器后这层通常也没了。
+- **namespace** 隔离进程能看到什么。
+  PID namespace 让容器里的进程以为自己是 1 号进程；mount namespace 提供独立文件系统视图；network namespace 提供独立网卡、IP、端口；UTS、IPC、USER 等命名空间继续隔离主机名、进程间通信和用户。
+- **cgroup** 限制进程能用多少资源。
+  内存上限、CPU 配额、进程数上限由 cgroup 控制，容器里跑满内存不会无限拖垮宿主机。
+- **联合文件系统** 叠加只读镜像层和可写容器层。
+  镜像决定初始内容，容器运行时的写入落在自己的可写层，删除容器后这层通常也没了。
 - **capabilities、seccomp、AppArmor** 等安全机制缩小进程能调用的内核权限。
 
 这些能力都来自 Linux 内核。
@@ -128,7 +136,8 @@ Docker Swarm 是 Docker 自带的多主机集群编排模式，由 manager 和 w
 
 ## Docker Engine、CLI、daemon 和仓库
 
-很多人第一次看架构图会被一堆名词卡住。可以先记成“客户端发请求，daemon 干活，镜像仓库供下载”：
+很多人第一次看架构图会被一堆名词卡住。
+可以先记成“客户端发请求，daemon 干活，镜像仓库供下载”：
 
 | 对象 | 用白话解释 | 本章怎么遇到 |
 | --- | --- | --- |
@@ -243,7 +252,8 @@ docker run hello-world
 
 执行时终端会先显示 `Unable to find image 'hello-world:latest' locally`，接着从仓库拉取几层，然后运行容器并打印 `Hello from Docker!` 等内容。
 
-再次执行时镜像已经在本地，就不会重复下载。最后容器退出，但容器记录还在，可以用 `docker ps -a` 看到。
+再次执行时镜像已经在本地，就不会重复下载。
+最后容器退出，但容器记录还在，可以用 `docker ps -a` 看到。
 
 这里的 `docker run` 等价于三步：`docker pull` 拉镜像，`docker create` 创建容器，`docker start` 启动容器。
 
@@ -284,7 +294,8 @@ docker ps -a --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}'
 
 ![菜鸟教程公开的容器文件视图示意](../assets/17-docker-file-image-container-runoob.png)
 
-*图 3：镜像、容器和文件系统层的关系。菜鸟教程公开图片，用于认识对象关系，不代表当前版本界面。*
+*图 3：镜像、容器和文件系统层的关系。*
+*菜鸟教程公开图片，用于认识对象关系，不代表当前版本界面。*
 
 ### 用 `docker logs` 看输出
 
@@ -304,7 +315,8 @@ docker logs --since 10m <container-id>
 | `--since` | 看某个时间之后 |
 | `--timestamps` | 给每行加时间戳 |
 
-`hello-world` 的日志就是那段欢迎信息。日志大量时不要不带 `--tail` 一次倾倒几千行。
+`hello-world` 的日志就是那段欢迎信息。
+日志大量时不要不带 `--tail` 一次倾倒几千行。
 
 会议室项目的 NestJS 日志应该写到 stdout，才能被 `docker logs` 收集；如果应用只写文件且不挂载出来，容器删掉后日志也一起没了。
 
@@ -327,7 +339,8 @@ docker run --rm -it ubuntu:24.04 bash
 
 ![菜鸟教程公开的 docker run -it 演示截图](../assets/17-docker-run-it-runoob.png)
 
-*图 4：使用 `-it` 进入交互式容器。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系，不代表 Docker 29 当前输出。*
+*图 4：使用 `-it` 进入交互式容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系，不代表 Docker 29 当前输出。*
 
 进入容器后，提示符通常变成 `root@一串容器ID:/#`。
 
@@ -339,7 +352,8 @@ docker run --rm -it ubuntu:24.04 bash
 
 ![菜鸟教程公开的容器退出演示](../assets/17-docker-exit-runoob.png)
 
-*图 5：在容器内执行 `exit` 退出主进程。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 5：在容器内执行 `exit` 退出主进程。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ## 在后台运行一个 Nginx 容器
 
@@ -381,7 +395,8 @@ docker inspect --format '{{json .NetworkSettings.Ports}}' web-demo
 
 `docker logs web-demo` 看 Nginx 启动和访问日志；`docker inspect` 输出完整 JSON，包括镜像 ID、启动命令、环境变量、挂载、网络、状态和退出码。
 
-JSON 很长时用 `--format` 取一个字段。`docker inspect` 不修改容器，排错时很安全。
+JSON 很长时用 `--format` 取一个字段。
+`docker inspect` 不修改容器，排错时很安全。
 
 字段路径以 Docker Engine 29 输出为准，不同版本可能新增字段，但常见字段稳定。
 
@@ -402,7 +417,8 @@ docker ps --filter name=web-demo
 
 ![菜鸟教程公开的 docker stop 演示截图](../assets/17-docker-stop-runoob.png)
 
-*图 6：停止一个运行中的容器。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 6：停止一个运行中的容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 如果 `docker stop` 卡很久，说明主进程没有及时响应 `SIGTERM`，先看日志再考虑更长的等待时间，不要一上来就 `docker kill`。
 
@@ -453,7 +469,8 @@ Dockerfile 用于构建自己的 NestJS 镜像，Compose 用于把 API、Postgre
 
 ![Docker 官方文档中的 Compose 应用示意](../assets/17-compose-application-docker-docs.png)
 
-*图 7：Docker 官方文档的 Compose 应用结构示意，说明一个应用可以由多个容器服务、网络和卷组成。来源：Docker Docs。*
+*图 7：Docker 官方文档的 Compose 应用结构示意，说明一个应用可以由多个容器服务、网络和卷组成。*
+*来源：Docker Docs。*
 
 ## 常见失败先查哪里
 

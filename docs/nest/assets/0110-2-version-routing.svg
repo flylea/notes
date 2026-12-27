@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+  <rect width="1100" height="420" rx="18" fill="#f6f8fb"/>
+  <style>.b{fill:#fff;stroke:#31527a;stroke-width:3}.ok{fill:#eef7f1;stroke:#27734a;stroke-width:3}.t{font:600 21px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}.a{fill:none;stroke:#31527a;stroke-width:4}</style>
+  <defs><marker id="a" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#31527a"/></marker></defs>
+  <text x="550" y="45" class="t">同一资源可以有两套契约，但每个请求只进入一个版本</text>
+  <rect x="70" y="100" width="300" height="80" rx="14" class="b"/><text x="220" y="133" class="t">GET /api/v1/rooms</text><text x="220" y="159" class="s">返回 name、capacity</text>
+  <rect x="730" y="100" width="300" height="80" rx="14" class="b"/><text x="880" y="133" class="t">GET /api/v2/rooms</text><text x="880" y="159" class="s">返回 title、seats</text>
+  <rect x="315" y="270" width="470" height="90" rx="14" class="ok"/><text x="550" y="307" class="t">控制器版本声明</text><text x="550" y="336" class="s">v1 客户端不需要跟着服务端一起升级</text>
+  <path d="M220 180 V230 H400 V264" class="a" marker-end="url(#a)"/><path d="M880 180 V230 H700 V264" class="a" marker-end="url(#a)"/>
+</svg>

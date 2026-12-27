@@ -1,6 +1,8 @@
 # 图片与素材来源
 
-本文件记录 `docs/nest/assets/` 中图片的本地文件、所属章节、来源、原始地址和用途。核对日期：2026-12-25。当前主线为 **9 个部分 / 122 章**，正文共引用 **508 张不同的本地图片、590 处引用**；`assets/` 中另有 **20 个**未被当前正文引用的历史素材，列在文末。
+本文件记录 `docs/nest/assets/` 中图片的本地文件、所属章节、来源、原始地址和用途。
+核对日期：2026-12-25。
+当前主线为 **9 个部分 / 122 章**，正文共引用 **508 张不同的本地图片、590 处引用**；`assets/` 中另有 **20 个**未被当前正文引用的历史素材，列在文末。
 
 ## 记录规则
 
@@ -12,14 +14,15 @@
 
 ## 一、菜鸟教程公开图片
 
-以下 59 张图片与菜鸟教程公开页面有关：前 3 张是早期 SQL 教程截图或集合示意图，另有 55 张是 2026-12-25 第 3 部分 Linux 与 Docker 改写时读取页面 `img` 的 `src` 与懒加载 `data-src` 后下载、检查并本地化的公开图片；表中的 `23-sql-join-tables.jpg` 是早期本地副本，内容与菜鸟教程 SQL JOIN 页的公开图一致。旧版终端截图只用于观察命令和结果关系，不代表 Docker 29 或 Ubuntu 24.04 当前输出；实际命令以官方文档为准。
+以下 59 张图片与菜鸟教程公开页面有关：前 3 张是早期 SQL 教程截图或集合示意图，另有 55 张是 2026-12-25 第 3 部分 Linux 与 Docker 改写时读取页面 `img` 的 `src` 与懒加载 `data-src` 后下载、检查并本地化的公开图片；表中的 `23-sql-join-tables.jpg` 是早期本地副本，内容与菜鸟教程 SQL JOIN 页的公开图一致。
+旧版终端截图只用于观察命令和结果关系，不代表 Docker 29 或 Ubuntu 24.04 当前输出；实际命令以官方文档为准。
 
 | 本地文件 | 章节 | 来源页面 | 原始图片地址 | 用途与说明 |
 | --- | --- | --- | --- | --- |
 | `22-sql-groupby.jpg` | 75 | [SQL GROUP BY 语句](https://www.runoob.com/sql/sql-groupby.html) | `https://www.runoob.com/wp-content/uploads/2013/09/groupby1.jpg` | 展示按 `site_id` 分组后每组一行的结果形状；截图中的 MySQL 提示符和旧数据不是本教程的运行环境。 |
-| `23-sql-joins.png` | 76 | [SQL 连接(JOIN)](https://www.runoob.com/sql/sql-join.html) | `https://www.runoob.com/wp-content/uploads/2019/01/sql-join.png` | 用维恩图说明 INNER、LEFT、RIGHT、FULL 和反连接的集合范围。图中原有的版权署名“© C.L. Moffatt, 2008”原样保留，未裁切或删除。 |
+| `23-sql-joins.png` | 76 | [SQL 连接 (JOIN)](https://www.runoob.com/sql/sql-join.html) | `https://www.runoob.com/wp-content/uploads/2019/01/sql-join.png` | 用维恩图说明 INNER、LEFT、RIGHT、FULL 和反连接的集合范围。图中原有的版权署名“© C.L. Moffatt, 2008”原样保留，未裁切或删除。 |
 | `24-sql-union.jpg` | 77 | [SQL UNION 操作符](https://www.runoob.com/sql/sql-union.html) | `https://www.runoob.com/wp-content/uploads/2013/09/union1.jpg` | 展示 UNION 去重后只保留一个列集合的结果形状；截图中的 MySQL 提示符不是本教程的运行环境。 |
-| `23-sql-join-tables.jpg` | 69、72、76 | [SQL 连接(JOIN)](https://www.runoob.com/sql/sql-join.html) | `https://www.runoob.com/wp-content/uploads/2013/09/join1.jpg` | 与菜鸟教程 SQL JOIN 示例表关系图内容一致的早期本地副本，现用于会议室 SQL 章节的 JOIN 示意。 |
+| `23-sql-join-tables.jpg` | 69、72、76 | [SQL 连接 (JOIN)](https://www.runoob.com/sql/sql-join.html) | `https://www.runoob.com/wp-content/uploads/2013/09/join1.jpg` | 与菜鸟教程 SQL JOIN 示例表关系图内容一致的早期本地副本，现用于会议室 SQL 章节的 JOIN 示意。 |
 | `11-linux-distro-logos-runoob.jpg` | 55 | [Linux 简介](https://www.runoob.com/linux/linux-intro.html) | `https://www.runoob.com/wp-content/uploads/2014/06/wKioL1bvVPWAu7hqAAEyirVUn3c446.jpg-wh_651x-s_3197843091.jpg` | 常见 Linux 发行版标识。 |
 | `11-linux-distro-tree-runoob.jpg` | 55 | [Linux 简介](https://www.runoob.com/linux/linux-intro.html) | `https://www.runoob.com/wp-content/uploads/2014/06/1511849829609658.jpg` | Linux 发行版与发行家族关系图。 |
 | `12-linux-dir-purpose-runoob.png` | 56 | [Linux 系统目录结构](https://www.runoob.com/linux/linux-system-contents.html) | `https://www.runoob.com/wp-content/uploads/2014/06/3c0080b6-df63-44b3-b188-e224455a32.png` | Linux 根目录用途示意。 |
@@ -78,7 +81,8 @@
 
 ## 二、Docker 官方公开资料图片
 
-以下 5 张图片于 2026-12-25 从 Docker 官方文档公开页面获取。原文件为 WebP 或 PNG，统一转为本地 PNG 保存，未裁剪、未删除水印或署名；图片仅用于解释概念或结构，不作为当前版本运行截图。
+以下 5 张图片于 2026-12-25 从 Docker 官方文档公开页面获取。
+原文件为 WebP 或 PNG，统一转为本地 PNG 保存，未裁剪、未删除水印或署名；图片仅用于解释概念或结构，不作为当前版本运行截图。
 
 | 本地文件 | 章节 | 来源页面 | 原始图片地址 | 用途与说明 |
 | --- | --- | --- | --- | --- |
@@ -90,7 +94,8 @@
 
 ## 三、原教程仓库既有图片
 
-以下图片在当前改写前就已存在于原教程仓库的 `docs/nest/assets/`，包括第 1、2 部分沿用并重新引用的早期本地矢量示意图。仓库没有记录可核实的外部原始 URL，因此按本地既有素材保留，不虚构外部来源。
+以下图片在当前改写前就已存在于原教程仓库的 `docs/nest/assets/`，包括第 1、2 部分沿用并重新引用的早期本地矢量示意图。
+仓库没有记录可核实的外部原始 URL，因此按本地既有素材保留，不虚构外部来源。
 
 | 本地文件 | 章节 | 来源 | 原始地址 | 用途与说明 |
 | --- | --- | --- | --- | --- |
@@ -132,7 +137,9 @@
 
 ## 四、本教程自绘示意图
 
-以下 68 张图片为本教程自绘的概念示意图，全部没有外部图片地址。它们用统一配色和结构图方式解释概念、流程、边界或状态变化；其中 Linux、Docker 相关新图明确不是服务器执行截图。`25-upload-pipeline.png` 是早期自绘素材，当前正文未引用，保留在表中备查。
+以下 68 张图片为本教程自绘的概念示意图，全部没有外部图片地址。
+它们用统一配色和结构图方式解释概念、流程、边界或状态变化；其中 Linux、Docker 相关新图明确不是服务器执行截图。
+`25-upload-pipeline.png` 是早期自绘素材，当前正文未引用，保留在表中备查。
 
 | 本地文件 | 章节 | 用途与说明 |
 | --- | --- | --- |
@@ -207,7 +214,11 @@
 
 ## 五、第 1、2 部分补充的公开网络图片
 
-第 1、2 部分改写时，从早期第 1 部分拆章稿的 Markdown 图片地址下载了 255 张公开 CDN 图片（主要是掘金图片 CDN 上的截图和示意图）。下载后逐批检查格式与内容：可正常显示的 PNG/GIF 保存在 `assets/`，无法下载的 14 个失效 OSS 地址（`p1-104-*`）已排除。原始文章页未在仓库中完整记录，下表登记每张图的原始图片地址；能对应到早期稿件文件名的在“来源”列注明。图片原有的水印和署名未作删除。`p1-098-01.gif` 当前未引用。
+第 1、2 部分改写时，从早期第 1 部分拆章稿的 Markdown 图片地址下载了 255 张公开 CDN 图片（主要是掘金图片 CDN 上的截图和示意图）。
+下载后逐批检查格式与内容：可正常显示的 PNG/GIF 保存在 `assets/`，无法下载的 14 个失效 OSS 地址（`p1-104-*`）已排除。
+原始文章页未在仓库中完整记录，下表登记每张图的原始图片地址；能对应到早期稿件文件名的在“来源”列注明。
+图片原有的水印和署名未作删除。
+`p1-098-01.gif` 当前未引用。
 
 | 本地文件 | 章节 | 来源 | 原始图片地址 | 用途与说明 |
 | --- | --- | --- | --- | --- |
@@ -469,7 +480,9 @@
 
 ## 六、文件上传与下载章节补充的公开网络图片
 
-第 106–110 章（multipart、multer、大文件分片上传、分片下载和流式下载）在补写时从早期上传教程稿件引用的掘金图片 CDN 下载了 88 张公开图片。它们用于展示请求体分段、multer 运行结果、分片上传交互和流式下载的实验截图。原始文章页未在仓库中完整记录，下表登记原始图片地址；原图水印与署名未删除。
+第 106–110 章（multipart、multer、大文件分片上传、分片下载和流式下载）在补写时从早期上传教程稿件引用的掘金图片 CDN 下载了 88 张公开图片。
+它们用于展示请求体分段、multer 运行结果、分片上传交互和流式下载的实验截图。
+原始文章页未在仓库中完整记录，下表登记原始图片地址；原图水印与署名未删除。
 
 | 本地文件 | 章节 | 来源 | 原始图片地址 | 用途与说明 |
 | --- | --- | --- | --- | --- |
@@ -561,9 +574,24 @@
 | `70-stream-20.png` | 110 | 早期上传教程稿件 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/99743aae8c434d318b3fe3b5f9c8e05d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=346&h=214&s=12664&e=png&b=ffffff` | 文件上传/下载章节的公开示例截图或示意图 |
 | `70-stream-21.png` | 110 | 早期上传教程稿件 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a17f70d2588a4e59aff0f6212760e459~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1942&h=1040&s=277544&e=png&b=f9f9f9` | 文件上传/下载章节的公开示例截图或示意图 |
 | `70-stream-22.png` | 110 | 早期上传教程稿件 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/951a6246405c4b58b5b54ceaab2dd928~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1006&h=456&s=95703&e=png&b=fefefe` | 文件上传/下载章节的公开示例截图或示意图 |
+| `0102-1-startup-flow.svg` | 2 | 本教程自绘 | — | 从启动脚本到 HTTP 监听的启动顺序 |
+| `0103-1-entry-module.svg` | 3 | 本教程自绘 | — | 入口文件、根模块与功能模块的职责 |
+| `0107-1-response-modes.svg` | 6 | 本教程自绘 | — | 返回值模式与手动响应模式的差别 |
+| `0108-1-status-decision.svg` | 8 | 本教程自绘 | — | 按处理结果选择状态码 |
+| `0109-1-conditional-request.svg` | 9 | 本教程自绘 | — | ETag 与 `If-None-Match` 的 304/200 分支 |
+| `0110-1-version-negotiation.svg` | 10 | 本教程自绘 | — | 路由前缀、版本与内容协商的分工 |
+| `0110-2-version-routing.svg` | 10 | 本教程自绘 | — | 不同接口版本的请求进入不同契约 |
+| `0210-1-provider-scope.svg` | 16 | 本教程自绘 | — | 单例、请求和临时作用域的创建与释放范围 |
+| `0212-1-config-load.svg` | 18 | 本教程自绘 | — | 配置从环境变量到业务模块的校验流程 |
+| `0212-2-config-failure.svg` | 18 | 本教程自绘 | — | 启动校验与请求到达后才报错的差别 |
+| `0214-1-container-discovery.svg` | 21 | 本教程自绘 | — | `ModuleRef`、`DiscoveryService` 与懒加载的边界 |
+| `0141-1-request-timeline.svg` | 44 | 本教程自绘 | — | 创建预订请求经过的处理层与失败出口 |
 
 ## 七、当前主线未引用的历史素材
 
-以下 18 个文件是早期扩展稿留下、当前 122 章正文未引用的本地素材。它们保留在 `assets/` 中，不删除、不并入主线，也不作为当前正文的图片依据。`25-upload-pipeline.png`（自绘）与 `p1-098-01.gif`（补充网络图片）分别在上方对应表中标记为“未引用”。这些历史素材的外部来源未在仓库中完整记录，不虚构出处。
+以下 18 个文件是早期扩展稿留下、当前 122 章正文未引用的本地素材。
+它们保留在 `assets/` 中，不删除、不并入主线，也不作为当前正文的图片依据。
+`25-upload-pipeline.png`（自绘）与 `p1-098-01.gif`（补充网络图片）分别在上方对应表中标记为“未引用”。
+这些历史素材的外部来源未在仓库中完整记录，不虚构出处。
 
 `0611-1-one-database.svg`、`09-zod-validation.png`、`1106-1-aliyun-message.png`、`1106-1-aliyun-sms-flow.svg`、`1106-2-aliyun-sms-api.svg`、`12-docker-what.png`、`13-docker-container-run.png`、`14-docker-network.png`、`2001-1-idempotency-flow.svg`、`2101-1-otel-pipeline.svg`、`2102-1-span-tree.svg`、`2103-1-metrics-pipeline.svg`、`2105-1-error-flow.svg`、`2106-1-burn-rate.svg`、`2107-1-cicd-pipeline.svg`、`50-redis-data-types.jpg`、`52-redis-stream.png`、`65-otel-pipeline.png`。

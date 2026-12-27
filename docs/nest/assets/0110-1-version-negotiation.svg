@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+  <rect width="1100" height="420" rx="18" fill="#f6f8fb"/>
+  <style>.b{fill:#fff;stroke:#31527a;stroke-width:3}.t{font:600 22px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}.a{fill:none;stroke:#31527a;stroke-width:4}</style>
+  <defs><marker id="a" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#31527a"/></marker></defs>
+  <text x="550" y="48" class="t">前缀、版本和媒体类型分别回答不同问题</text>
+  <rect x="55" y="92" width="990" height="92" rx="14" class="b"/>
+  <text x="550" y="130" class="t">/api / v1 / rooms</text>
+  <text x="218" y="162" class="s">全局前缀：区分应用入口</text><text x="555" y="162" class="s">版本：区分接口契约</text><text x="860" y="162" class="s">资源路径</text>
+  <rect x="75" y="250" width="410" height="110" rx="14" class="b"/><text x="280" y="289" class="t">Accept: application/json</text><text x="280" y="322" class="s">选择响应媒体类型</text>
+  <rect x="615" y="250" width="410" height="110" rx="14" class="b"/><text x="820" y="289" class="t">v1 与 v2 并存</text><text x="820" y="322" class="s">旧客户端继续调用旧契约</text>
+  <path d="M280 190 V240" class="a" marker-end="url(#a)"/><path d="M820 190 V240" class="a" marker-end="url(#a)"/>
+</svg>

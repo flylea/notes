@@ -133,7 +133,8 @@ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\
 
 ![菜鸟教程公开的 docker stats --help 截图](../assets/23-docker-stats-help-runoob.png)
 
-*图 2：查看 `docker stats` 的帮助选项。菜鸟教程公开截图，旧版环境，仅用于看参数入口，不代表 Docker 29 当前输出。*
+*图 2：查看 `docker stats` 的帮助选项。*
+*菜鸟教程公开截图，旧版环境，仅用于看参数入口，不代表 Docker 29 当前输出。*
 
 | 选项或字段 | 作用 | 看什么 |
 | --- | --- | --- |
@@ -479,7 +480,8 @@ sudo du -sh /var/lib/docker/*
 sudo find /var/lib/docker/containers -name '*-json.log' -size +100M -ls
 ```
 
-先确认是日志、镜像层还是数据库卷占满。日志大就给相关容器加轮转并重建；不要直接删除正在写的文件。
+先确认是日志、镜像层还是数据库卷占满。
+日志大就给相关容器加轮转并重建；不要直接删除正在写的文件。
 
 镜像多就用 `docker images` 和 `docker system df -v` 对照，保留回滚版本再清理。
 
@@ -491,7 +493,8 @@ docker logs --tail 100 容器名
 docker inspect --format '{{.RestartCount}} {{.State.ExitCode}} {{.State.OOMKilled}}' 容器名
 ```
 
-看退出码和日志，先把根因修掉，再决定重启策略。如果是配置错误，`unless-stopped` 只会让它无限重启。
+看退出码和日志，先把根因修掉，再决定重启策略。
+如果是配置错误，`unless-stopped` 只会让它无限重启。
 
 ### 退出码 137
 
@@ -540,7 +543,8 @@ docker rm demo-local-log
 
 `local` 驱动不需要手工写 `max-size` 也有轮转，适合不想维护多个日志文件的项目；缺点是日志格式不是纯文本 JSON 文件，第三方工具直接读文件时要注意。
 
-执行 inspect 能看到驱动名 `local`。切换日志驱动需要重建容器，已有容器不会自动换。
+执行 inspect 能看到驱动名 `local`。
+切换日志驱动需要重建容器，已有容器不会自动换。
 
 ### `docker stats` 数值怎么理解
 

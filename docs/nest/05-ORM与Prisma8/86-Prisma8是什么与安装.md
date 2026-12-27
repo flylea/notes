@@ -1,14 +1,19 @@
 # 第 86 章 Prisma 8 是什么、安装与配置
 
-数据库里已经有三张表，应用还需要用 TypeScript 查询它们。Prisma 8 把结构写在 `contract.prisma`，运行 `prisma contract emit` 生成契约 JSON 和类型声明，再用 `postgres()` 创建客户端。
+数据库里已经有三张表，应用还需要用 TypeScript 查询它们。
+Prisma 8 把结构写在 `contract.prisma`，运行 `prisma contract emit` 生成契约 JSON 和类型声明，再用 `postgres()` 创建客户端。
 
 ## Prisma 8 是什么、和手写 SQL 的分工
 
-Prisma 8 是面向 TypeScript 的数据访问工具，使用契约优先的工作流：你声明数据模型和数据库能力，CLI 生成运行时契约与类型，应用通过 `@prisma/orm-postgres` 的客户端执行带类型的查询。它负责把常见的 CRUD、过滤、关联和事务写成类型安全的方法，并在底层生成 SQL；PostgreSQL 仍负责真正执行 SQL、约束、索引、隔离级别和并发控制。
+Prisma 8 是面向 TypeScript 的数据访问工具，使用契约优先的工作流：你声明数据模型和数据库能力，CLI 生成运行时契约与类型，应用通过 `@prisma/orm-postgres` 的客户端执行带类型的查询。
+它负责把常见的 CRUD、过滤、关联和事务写成类型安全的方法，并在底层生成 SQL；PostgreSQL 仍负责真正执行 SQL、约束、索引、隔离级别和并发控制。
 
-它和直接使用 `pg` 驱动的区别在于抽象层级：`pg` 把 SQL 字符串和结果直接交给你，自由但容易在字段名、类型和字符串拼装上出错；Prisma 8 把模型字段、选择形状和值绑定放进契约，让错误更早出现在类型检查阶段。它和“数据库只是对象缓存”的计划相反：ORM 不会自动解决慢查询、N+1、重复预订或索引选择，复杂统计仍可以回到 SQL builder/raw SQL。
+它和直接使用 `pg` 驱动的区别在于抽象层级：`pg` 把 SQL 字符串和结果直接交给你，自由但容易在字段名、类型和字符串拼装上出错；Prisma 8 把模型字段、选择形状和值绑定放进契约，让错误更早出现在类型检查阶段。
+它和“数据库只是对象缓存”的计划相反：ORM 不会自动解决慢查询、N+1、重复预订或索引选择，复杂统计仍可以回到 SQL builder/raw SQL。
 
-Prisma 8 的版本基线是 `prisma@8.0.1` 与 `@prisma/orm-postgres@8.0.1`。安装前先确认 Node.js 满足契约要求，并锁定 pnpm lockfile；两个包版本必须匹配，CLI 生成的契约 JSON 才能被运行时客户端正确读取。教程不展开 Prisma 7 的旧 API，也不引入 Drizzle 或 TypeORM。
+Prisma 8 的版本基线是 `prisma@8.0.1` 与 `@prisma/orm-postgres@8.0.1`。
+安装前先确认 Node.js 满足契约要求，并锁定 pnpm lockfile；两个包版本必须匹配，CLI 生成的契约 JSON 才能被运行时客户端正确读取。
+教程不展开 Prisma 7 的旧 API，也不引入 Drizzle 或 TypeORM。
 
 ## 安装与目录
 
@@ -19,7 +24,8 @@ pnpm add @prisma/orm-postgres@8.0.1
 pnpm add -D prisma@8.0.1
 ```
 
-契约文件放在 `prisma/contract.prisma`，配置放在项目根目录的 `prisma.config.ts`，生成物放在 `src/generated/prisma8/`。契约文件第一行必须是：
+契约文件放在 `prisma/contract.prisma`，配置放在项目根目录的 `prisma.config.ts`，生成物放在 `src/generated/prisma8/`。
+契约文件第一行必须是：
 
 ```prisma
 // use prisma-8
@@ -76,7 +82,9 @@ enum RoomStatus { AVAILABLE MAINTENANCE @@type("pg/text@1") }
 enum BookingStatus { PENDING APPROVED REJECTED CANCELLED @@type("pg/text@1") }
 ```
 
-`@map` 把模型字段映射到数据库列名，`@@map` 把模型映射到表名。时间字段使用 `TimestamptzString` 或 `DateTime(as: string)`，让 API 层拿到 ISO 字符串，避免时区展示随运行环境变化。`@@index` 描述查询索引，`@relation` 声明外键和删除行为。
+`@map` 把模型字段映射到数据库列名，`@@map` 把模型映射到表名。
+时间字段使用 `TimestamptzString` 或 `DateTime(as: string)`，让 API 层拿到 ISO 字符串，避免时区展示随运行环境变化。
+`@@index` 描述查询索引，`@relation` 声明外键和删除行为。
 
 ## 配置契约和生成器
 
@@ -105,7 +113,8 @@ export default definePrismaConfig({
 });
 ```
 
-`postgres17` 告诉契约目标数据库版本，`postgresDriver` 提供交互事务等驱动能力。`loadEnvFiles` 是工程里的辅助函数，用来让 CLI 和 NestJS 一样读取 `.env.local` 与 `.env`；不加载真实配置时，`DATABASE_URL` 会是空字符串。
+`postgres17` 告诉契约目标数据库版本，`postgresDriver` 提供交互事务等驱动能力。
+`loadEnvFiles` 是工程里的辅助函数，用来让 CLI 和 NestJS 一样读取 `.env.local` 与 `.env`；不加载真实配置时，`DATABASE_URL` 会是空字符串。
 
 生成契约产物：
 
@@ -123,7 +132,8 @@ Prisma contract emitted to src/generated/prisma8
 
 *图 1：契约是唯一手写源文件；`contract.json` 和 `contract.d.ts` 由工具生成，运行时读取它们构建类型安全的客户端。*
 
-生成物 `contract.json` 记录模型和字段，`contract.d.ts` 提供 TypeScript 类型。不要手改这两个文件，契约修改后重新执行 `db:emit`。
+生成物 `contract.json` 记录模型和字段，`contract.d.ts` 提供 TypeScript 类型。
+不要手改这两个文件，契约修改后重新执行 `db:emit`。
 
 ## 创建客户端并执行查询
 
@@ -143,7 +153,8 @@ export const createDatabase = (url: string) =>
 export type Database = ReturnType<typeof createDatabase>;
 ```
 
-这里使用 `contractFromJson` 读取生成物，`postgres()` 创建客户端。客户端初始化时不会立刻打开连接，第一次查询才使用连接池，因此构建和类型检查不要求数据库在线。
+这里使用 `contractFromJson` 读取生成物，`postgres()` 创建客户端。
+客户端初始化时不会立刻打开连接，第一次查询才使用连接池，因此构建和类型检查不要求数据库在线。
 
 在项目根目录写一个查询脚本：
 
@@ -167,11 +178,14 @@ await db.close();
 { id: '...', name: '管理员', email: 'admin@example.com', role: 'ADMIN' }
 ```
 
-`db.orm.public.User` 对应 `public` 命名空间里的 `User` 模型。`.where()` 过滤，`.select()` 决定返回字段，`.first()` 取一行，没有匹配时返回 `null`。`.all()` 返回数组，`.firstOrThrow()` 在没有匹配时抛出错误。
+`db.orm.public.User` 对应 `public` 命名空间里的 `User` 模型。
+`.where()` 过滤，`.select()` 决定返回字段，`.first()` 取一行，没有匹配时返回 `null`。
+`.all()` 返回数组，`.firstOrThrow()` 在没有匹配时抛出错误。
 
 ## Prisma 8 的写操作和聚合
 
-Prisma 8 的写方法名称和 Prisma 7 不同。记住这几个：
+Prisma 8 的写方法名称和 Prisma 7 不同。
+记住这几个：
 
 ```ts
 // 新建一条或批量新建
@@ -199,7 +213,9 @@ await db.orm.public.Room.where({ status: 'MAINTENANCE' }).updateAll({
 await db.orm.public.Room.where(all()).deleteAll();
 ```
 
-写操作必须有过滤条件。误用 `.update()` 或 `.delete()` 时，TypeScript 会提示方法不存在；这不是编辑器问题，Prisma 8 用 `updateFirst`、`updateAll`、`deleteFirst`、`deleteAll` 区分操作范围。需要统计行数时使用 `.aggregate()`：
+写操作必须有过滤条件。
+误用 `.update()` 或 `.delete()` 时，TypeScript 会提示方法不存在；这不是编辑器问题，Prisma 8 用 `updateFirst`、`updateAll`、`deleteFirst`、`deleteAll` 区分操作范围。
+需要统计行数时使用 `.aggregate()`：
 
 ```ts
 import { all } from '@prisma/orm-postgres/orm-client';
@@ -230,7 +246,9 @@ const rooms = await db.orm.public.Room
   .all();
 ```
 
-`optionalFilters` 会跳过值为 `undefined` 的字段，保留 `null`、`0`、`false` 和空字符串。必填的租户或用户过滤条件要留在 `.where()` 里，只把可选字段交给 `optionalFilters`；不要把整个 `req.query` 直接传进去。分页和查询形状会在第 92 章展开。
+`optionalFilters` 会跳过值为 `undefined` 的字段，保留 `null`、`0`、`false` 和空字符串。
+必填的租户或用户过滤条件要留在 `.where()` 里，只把可选字段交给 `optionalFilters`；不要把整个 `req.query` 直接传进去。
+分页和查询形状会在第 92 章展开。
 
 ## 本地练习库如何同步
 
@@ -241,15 +259,22 @@ pnpm db:init
 pnpm db:update
 ```
 
-`db:init` 用于首次引导空练习库，`db:update` 把当前契约同步到练习库。正式项目应使用团队批准的数据库变更流程，不在应用启动时自动修改生产表结构。同步后若查询提示字段不存在，先确认是否重新执行过 `db:emit`，再确认数据库是否真的应用了契约。
+`db:init` 用于首次引导空练习库，`db:update` 把当前契约同步到练习库。
+正式项目应使用团队批准的数据库变更流程，不在应用启动时自动修改生产表结构。
+同步后若查询提示字段不存在，先确认是否重新执行过 `db:emit`，再确认数据库是否真的应用了契约。
 
-配置文件中的 `postgres17` 和 `postgresDriver` 声明目标能力和驱动能力，而不是可选的装饰。CLI 读取 `loadEnvFiles()` 后才拿到 `DATABASE_URL`；如果脚本不在项目根目录运行，环境变量加载失败会让配置变成空连接串。把配置读取集中到 `prisma.config.ts` 和 Nest `ConfigModule`，不要把连接串分散写进多个脚本。
+配置文件中的 `postgres17` 和 `postgresDriver` 声明目标能力和驱动能力，而不是可选的装饰。
+CLI 读取 `loadEnvFiles()` 后才拿到 `DATABASE_URL`；如果脚本不在项目根目录运行，环境变量加载失败会让配置变成空连接串。
+把配置读取集中到 `prisma.config.ts` 和 Nest `ConfigModule`，不要把连接串分散写进多个脚本。
 
-现在客户端已经能创建并执行一次最小查询，但本章的查询示例只是验证客户端装配；完整的契约字段、过滤、排序、关联、写入和分页会在第 87–92 章逐步展开，错误转换放在第 93 章。生产同步、迁移历史和团队发布流程不在主线内，练习环境同步也只对空的本地数据库使用。
+现在客户端已经能创建并执行一次最小查询，但本章的查询示例只是验证客户端装配；完整的契约字段、过滤、排序、关联、写入和分页会在第 87–92 章逐步展开，错误转换放在第 93 章。
+生产同步、迁移历史和团队发布流程不在主线内，练习环境同步也只对空的本地数据库使用。
 
 ## 本章小结
 
-Prisma 8 以 `contract.prisma` 为手写源文件，`contract emit` 生成契约 JSON 和类型声明，`contractFromJson` 与 `postgres()` 在运行时创建客户端。它把模型访问变成类型安全的方法，但数据库仍负责约束、索引、执行计划和事务。安装时锁定 `prisma` 与 `@prisma/orm-postgres` 的 8.0.1 版本，配置 `prisma.config.ts`、生成物和显示连接环境；练习库同步只用于本地空库，生成物不要手改。
+Prisma 8 以 `contract.prisma` 为手写源文件，`contract emit` 生成契约 JSON 和类型声明，`contractFromJson` 与 `postgres()` 在运行时创建客户端。
+它把模型访问变成类型安全的方法，但数据库仍负责约束、索引、执行计划和事务。
+安装时锁定 `prisma` 与 `@prisma/orm-postgres` 的 8.0.1 版本，配置 `prisma.config.ts`、生成物和显示连接环境；练习库同步只用于本地空库，生成物不要手改。
 
 ## 参考链接
 

@@ -30,7 +30,8 @@
 | `docker run 镜像` | 等价于 create 加 start | 是 |
 | `docker rm 容器` | 删除容器记录和可写层 | 必须是停止状态，或用 `-f` |
 
-`docker run` 每次都会创建一个新容器，除非容器名冲突报错。它不是“进入已有容器”。
+`docker run` 每次都会创建一个新容器，除非容器名冲突报错。
+它不是“进入已有容器”。
 
 要进入已有容器，用 `docker exec` 或 `docker attach`，后面会区分。
 
@@ -76,7 +77,8 @@ docker run --rm ubuntu:24.04 echo "meeting container ready"
 
 ![菜鸟教程公开的 docker run echo 演示截图](../assets/17-docker-run-echo-runoob.png)
 
-*图 3：运行一次性命令并退出。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 3：运行一次性命令并退出。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 `ubuntu:24.04` 是镜像，`echo "meeting container ready"` 覆盖镜像默认命令。
 
@@ -141,7 +143,8 @@ docker run -d --name demo-background nginx:stable
 docker ps
 ```
 
-前台容器会占用当前终端，关闭终端或按 Ctrl+C 可能让主进程退出。后台容器启动后立刻返回容器 ID，适合服务型进程。
+前台容器会占用当前终端，关闭终端或按 Ctrl+C 可能让主进程退出。
+后台容器启动后立刻返回容器 ID，适合服务型进程。
 
 `docker ps` 默认只列运行中的容器，`Created`、`Exited` 的容器看不到，要加 `-a`。
 
@@ -188,7 +191,8 @@ docker ps -q
 
 ![菜鸟教程公开的 docker ps -a 输出](../assets/17-docker-ps-a-runoob.png)
 
-*图 4：列出全部容器。菜鸟教程公开截图，旧版环境，仅用于看列和状态，不代表 Docker 29 当前结果。*
+*图 4：列出全部容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看列和状态，不代表 Docker 29 当前结果。*
 
 执行后重点看 `STATUS`：`Up 5 minutes` 是运行中，`Exited (0)` 是正常退出，`Exited (1)` 是错误退出，`Created` 是只创建未启动，`Restarting` 是重启策略正在拉起。
 
@@ -200,7 +204,8 @@ docker ps -q
 
 ![菜鸟教程公开的 docker ps 运行中容器截图](../assets/20-docker-ps-up-runoob.png)
 
-*图 4 补充：运行中的容器状态为 Up。菜鸟教程公开截图，旧版环境，仅用于看状态列，不代表 Docker 29 当前结果。*
+*图 4 补充：运行中的容器状态为 Up。*
+*菜鸟教程公开截图，旧版环境，仅用于看状态列，不代表 Docker 29 当前结果。*
 
 ### 过滤和格式化
 
@@ -235,11 +240,13 @@ docker logs --timestamps demo-nginx
 
 ![菜鸟教程公开的按容器 ID 查看日志](../assets/20-docker-logs-id-runoob.png)
 
-*图 5：用容器 ID 查看日志。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 5：用容器 ID 查看日志。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ![菜鸟教程公开的按容器名查看日志](../assets/20-docker-logs-name-runoob.png)
 
-*图 6：用容器名查看日志。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 6：用容器名查看日志。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 | 选项 | 作用 | 使用场景 |
 | --- | --- | --- |
@@ -278,7 +285,8 @@ docker exec demo-nginx env
 
 ![菜鸟教程公开的 docker exec 演示截图](../assets/20-docker-exec-runoob.png)
 
-*图 7：进入运行中的容器执行命令。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 7：进入运行中的容器执行命令。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 | 选项 | 作用 | 说明 |
 | --- | --- | --- |
@@ -294,7 +302,8 @@ docker exec demo-nginx env
 
 ![菜鸟教程公开的 docker exec 运行 redis-cli 示例](../assets/20-docker-exec-redis-cli-runoob.png)
 
-*图 8：在运行中的 Redis 容器里执行 `redis-cli`。菜鸟教程公开截图，旧版环境，仅用于看命令关系。*
+*图 8：在运行中的 Redis 容器里执行 `redis-cli`。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令关系。*
 
 ### `docker attach`：附着到主进程标准输入输出
 
@@ -319,11 +328,13 @@ docker attach demo-attach
 
 ![菜鸟教程公开的 docker attach 演示截图](../assets/20-docker-attach-runoob.png)
 
-*图 9：使用 attach 连接容器主进程。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 9：使用 attach 连接容器主进程。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ![菜鸟教程公开的 docker run -itd 输出](../assets/20-docker-run-itd-runoob.png)
 
-*图 10：`-itd` 组合可让交互式容器在后台运行。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 10：`-itd` 组合可让交互式容器在后台运行。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 连接后想退出而不停止容器，按顺序输入 `Ctrl+P` 再按 `Ctrl+Q`，看到 `read escape sequence` 并回到宿主机。
 
@@ -343,7 +354,8 @@ docker cp demo-nginx:/etc/nginx/nginx.conf ./nginx.conf
 docker cp demo-nginx:/usr/share/nginx/html ./html-backup
 ```
 
-宿主机路径正常写，容器路径前缀是 `容器名:`。命令不要求容器正在运行，已停止容器也能复制。
+宿主机路径正常写，容器路径前缀是 `容器名:`。
+命令不要求容器正在运行，已停止容器也能复制。
 
 复制目录时源和目标语义和 `cp` 类似，目录内容位置会随末尾斜杠和目标目录变化，复制前先用 `docker exec ls` 看目标。
 
@@ -377,7 +389,8 @@ docker ps -a --filter name=demo-nginx
 
 ![菜鸟教程公开的停止容器截图](../assets/20-docker-stop-container-runoob.png)
 
-*图 11：停止运行中的容器。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 11：停止运行中的容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 | 选项 | 作用 | 说明 |
 | --- | --- | --- |
@@ -398,7 +411,8 @@ docker ps --filter name=demo-nginx
 
 ![菜鸟教程公开的 docker start 演示截图](../assets/20-docker-start-runoob.png)
 
-*图 12：启动已停止的容器。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 12：启动已停止的容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 `docker start` 复用原容器的端口、环境变量、卷和可写层。
 
@@ -418,11 +432,13 @@ docker ps --filter name=demo-nginx
 
 ![菜鸟教程公开的 docker restart 演示截图](../assets/20-docker-restart-runoob.png)
 
-*图 13：重启容器。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 13：重启容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 `restart` 等价于 stop 再 start，常用于改了挂载配置或想重载进程。
 
-它不是重新构建镜像，代码更新若没有挂载或重建镜像不会自动生效。`-t` 指定停止阶段等待秒数。
+它不是重新构建镜像，代码更新若没有挂载或重建镜像不会自动生效。
+`-t` 指定停止阶段等待秒数。
 
 失败边界：频繁重启不能代替查日志，Nginx 配置写错时重启仍会失败。
 
@@ -437,7 +453,8 @@ docker ps -a --filter name=demo-nginx
 
 ![菜鸟教程公开的 docker rm -f 演示截图](../assets/20-docker-rm-f-runoob.png)
 
-*图 14：强制删除运行中的容器。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 14：强制删除运行中的容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 | 选项 | 作用 | 风险 |
 | --- | --- | --- |
@@ -522,11 +539,13 @@ docker rmi demo-nginx:imported
 
 ![菜鸟教程公开的 docker export 演示截图](../assets/20-docker-export-runoob.png)
 
-*图 15：导出容器文件系统。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 15：导出容器文件系统。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ![菜鸟教程公开的 docker import 演示截图](../assets/20-docker-import-runoob.png)
 
-*图 16：从 tar 导入为镜像。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 16：从 tar 导入为镜像。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 第一步只创建停止的容器，`export` 后 `ls -lh` 应看到非空 tar，`tar -tf` 能看到根文件系统条目。
 

@@ -1,12 +1,14 @@
 # 第 49 章 定时任务与 @nestjs/schedule
 
-## 细讲：定时任务与 @nestjs/schedule
+## 到点自动执行的任务放在哪里
 
-定时任务，顾名思义就是你可以设定个时间，任务会在设定的时间自动执行。
+会议室预订结束后，系统需要把状态改为“已完成”，并清理过期的临时占用。
+用户不会专门打开页面点一次按钮，接口也不一定恰好在这时收到请求。
 
-比如上节我们在 Redis 里存取数据，然后通过定时任务在凌晨 4 点刷入数据库。
+这类工作由服务端按时间触发，称为定时任务。
+它可以每隔一段时间运行，也可以在每天固定时刻运行。
 
-这节我们就更全面地学下定时任务。
+演示项目先把执行结果打印出来，再把它放进会议室服务。
 
 新建个 Nest 项目：
 
@@ -20,6 +22,8 @@ pnpm dlx @nestjs/cli@12 new schedule-task \
 
 这段命令创建 `schedule-task` 项目并安装依赖。
 
+*图 49-1：先在独立项目中观察任务触发，再把同一写法移到业务模块。*
+
 ![](../../assets/p1-119-01.png)
 
 然后安装定时任务的包：
@@ -28,7 +32,10 @@ pnpm dlx @nestjs/cli@12 new schedule-task \
 pnpm add @nestjs/schedule
 ```
 
-这里安装的是调度模块，`@Cron`、`@Interval` 和 `@Timeout` 都由它提供。下一步在 `AppModule` 里引入：
+这里安装的是调度模块，`@Cron`、`@Interval` 和 `@Timeout` 都由它提供。
+下一步在 `AppModule` 里引入：
+
+*图 49-2：调度模块由根模块注册，其他模块只声明带任务装饰器的方法。*
 
 ![](../../assets/p1-119-02.png)
 
@@ -50,7 +57,8 @@ export class AppModule {}
 
 这里把 `ScheduleModule.forRoot()` 放进根模块的 `imports`，应用启动时才会扫描 `@Cron`、`@Interval` 和 `@Timeout`。
 
-`ScheduleModule.forRoot()` 只需要在根模块导入一次。重复导入会让同一个任务注册多次，日志里会看到同一个任务连续执行好几遍。
+`ScheduleModule.forRoot()` 只需要在根模块导入一次。
+重复导入会让同一个任务注册多次，日志里会看到同一个任务连续执行好几遍。
 
 然后就可以创建定时任务了。
 
@@ -81,7 +89,8 @@ export class TaskService {
 }
 ```
 
-`CronExpression.EVERY_5_SECONDS` 展开后是 `*/5 * * * * *`。启动后不用请求任何接口，控制台每 5 秒打印一行 `task execute`。
+`CronExpression.EVERY_5_SECONDS` 展开后是 `*/5 * * * * *`。
+启动后不用请求任何接口，控制台每 5 秒打印一行 `task execute`。
 
 把服务跑起来试下：
 
@@ -129,7 +138,8 @@ export class TaskService {
 }
 ```
 
-这里用构造器注入 `AaaService`，Nest 会先创建 `AaaModule` 的 provider，再把实例交给 `TaskService`。`AaaModule` 没有导出这个 provider 时，启动会报依赖解析失败。
+这里用构造器注入 `AaaService`，Nest 会先创建 `AaaModule` 的 provider，再把实例交给 `TaskService`。
+`AaaModule` 没有导出这个 provider 时，启动会报依赖解析失败。
 
 这样就可以定时执行 `AaaService` 的方法：
 
@@ -312,7 +322,8 @@ task2(): void {
 }
 ```
 
-第二个参数 `500` 是毫秒。它按应用启动时间起算，每 500 毫秒打印一次 `task2`，不会等到整秒才触发。
+第二个参数 `500` 是毫秒。
+它按应用启动时间起算，每 500 毫秒打印一次 `task2`，不会等到整秒才触发。
 
 ![](../../assets/p1-119-15.gif)
 
@@ -325,7 +336,8 @@ task3(): void {
 }
 ```
 
-`Timeout` 只执行一次。应用启动 3 秒后打印 `task3`，之后不会再打印；如果想重试，要在方法里自己写循环。
+`Timeout` 只执行一次。
+应用启动 3 秒后打印 `task3`，之后不会再打印；如果想重试，要在方法里自己写循环。
 
 ![](../../assets/p1-119-16.png)
 
@@ -386,7 +398,8 @@ export class AppModule implements OnApplicationBootstrap {
 }
 ```
 
-`runtimeExecutable` 用 `pnpm`，`args` 指向项目的 `start:dev`。启动调试后，`skipFiles` 会跳过 Node 内部源码，断点只停在项目代码里。
+`runtimeExecutable` 用 `pnpm`，`args` 指向项目的 `start:dev`。
+启动调试后，`skipFiles` 会跳过 Node 内部源码，断点只停在项目代码里。
 
 打个断点：
 
@@ -437,7 +450,8 @@ this.schedulerRegistry.getCronJobs();
 this.schedulerRegistry.getCronJob('task1');
 ```
 
-这里要注意：`getCronJob('task1')` 找不到这个名字会直接抛异常。管理接口收到任务名后，要先查 `getCronJobs().has(name)`，不要拿用户输入直接去取。
+这里要注意：`getCronJob('task1')` 找不到这个名字会直接抛异常。
+管理接口收到任务名后，要先查 `getCronJobs().has(name)`，不要拿用户输入直接去取。
 
 当然，它还有增加和删除定时任务的 API：
 
@@ -593,7 +607,9 @@ export class TaskExamples {
 }
 ```
 
-`@Interval()` 底层是 `setInterval()`，从任务注册时刻开始按间隔触发。`@Cron()` 按表达式对齐到具体秒、分、日，适合“每天凌晨 3 点”的任务。`@Timeout()` 底层是 `setTimeout()`，适合延迟初始化或启动后的短时清理。
+`@Interval()` 底层是 `setInterval()`，从任务注册时刻开始按间隔触发。
+`@Cron()` 按表达式对齐到具体秒、分、日，适合“每天凌晨 3 点”的任务。
+`@Timeout()` 底层是 `setTimeout()`，适合延迟初始化或启动后的短时清理。
 
 | 装饰器 | 触发方式 | 适合 | 注意 |
 | --- | --- | --- | --- |
@@ -601,7 +617,8 @@ export class TaskExamples {
 | `@Interval()` | 固定毫秒间隔 | 高频轮询、心跳 | 慢任务可能重叠 |
 | `@Timeout()` | 启动后延迟一次 | 延迟检查、预热 | 应用重启会重新计时 |
 
-`CronExpression` 提供常用常量，例如 `EVERY_5_SECONDS`、`EVERY_MINUTE`、`EVERY_HOUR`、`EVERY_DAY_AT_MIDNIGHT`。生产代码最好写明确表达式或带名称的常量，避免某天升级依赖后枚举值改变。
+`CronExpression` 提供常用常量，例如 `EVERY_5_SECONDS`、`EVERY_MINUTE`、`EVERY_HOUR`、`EVERY_DAY_AT_MIDNIGHT`。
+生产代码最好写明确表达式或带名称的常量，避免某天升级依赖后枚举值改变。
 
 ## Cron 表达式的六段格式
 
@@ -628,11 +645,14 @@ export class TaskExamples {
 | `0 0 0 1 * *` | 每月 1 日 00:00 |
 | `45 * * * * *` | 每分钟第 45 秒 |
 
-写表达式时先确认服务器时区。`@Cron('0 0 3 * * *', { timeZone: 'Asia/Shanghai' })` 明确指定业务时区，比依赖容器默认时区可靠。不要同时传 `timeZone` 和 `utcOffset`，它们互相冲突。
+写表达式时先确认服务器时区。
+`@Cron('0 0 3 * * *', { timeZone: 'Asia/Shanghai' })` 明确指定业务时区，比依赖容器默认时区可靠。
+不要同时传 `timeZone` 和 `utcOffset`，它们互相冲突。
 
 ## 防止任务重叠与命名管理
 
-默认情况下，上一轮 cron 还没结束，下一轮到点仍会启动。财务汇总、清理文件这种重任务要在配置里设置 `waitForCompletion: true`：
+默认情况下，上一轮 cron 还没结束，下一轮到点仍会启动。
+财务汇总、清理文件这种重任务要在配置里设置 `waitForCompletion: true`：
 
 ```ts
 @Cron('0 0 3 * * *', {
@@ -645,9 +665,11 @@ async createDailySummary(): Promise<void> {
 }
 ```
 
-`waitForCompletion` 只针对 `@Cron()`。`@Interval()` 没有这个装饰器选项，若任务可能慢于间隔，要在方法内部加互斥标记或改用 cron 表达式。
+`waitForCompletion` 只针对 `@Cron()`。
+`@Interval()` 没有这个装饰器选项，若任务可能慢于间隔，要在方法内部加互斥标记或改用 cron 表达式。
 
-`name` 让任务可以在运行时被查询和控制。通过 `SchedulerRegistry` 获取任务：
+`name` 让任务可以在运行时被查询和控制。
+通过 `SchedulerRegistry` 获取任务：
 
 ```ts
 import { SchedulerRegistry } from '@nestjs/schedule';
@@ -663,7 +685,8 @@ resumeBackup(): void {
 }
 ```
 
-`stop()` 停止后续触发，不终止正在执行的回调。恢复前可以查看 `nextDate()` 和 `lastDate()`，但这两个方法是 cron 库返回的时间对象，时区显示可能与业务时区不同。
+`stop()` 停止后续触发，不终止正在执行的回调。
+恢复前可以查看 `nextDate()` 和 `lastDate()`，但这两个方法是 cron 库返回的时间对象，时区显示可能与业务时区不同。
 
 动态创建和删除任务：
 
@@ -683,11 +706,13 @@ removeJob(): void {
 }
 ```
 
-先检查同名任务是否存在，否则重复添加会抛出错误。动态任务适合用户配置的提醒，普通固定任务用装饰器更易读。
+先检查同名任务是否存在，否则重复添加会抛出错误。
+动态任务适合用户配置的提醒，普通固定任务用装饰器更易读。
 
 ## 定时任务失败与幂等
 
-`@Cron()`、`@Interval()`、`@Timeout()` 会自动用 `try-catch` 包裹回调，并把异常记录到内置日志。但这只代表“异常被记录”，不代表任务重试或业务成功。
+`@Cron()`、`@Interval()`、`@Timeout()` 会自动用 `try-catch` 包裹回调，并把异常记录到内置日志。
+但这只代表“异常被记录”，不代表任务重试或业务成功。
 
 任务必须可重复执行：
 
@@ -714,25 +739,34 @@ async expireHoldBookings(): Promise<void> {
 }
 ```
 
-`expireIfStillPending` 必须在数据库里检查状态，不能假设“查出来之后它还是 pending”。任务重试或人工重跑时，已经过期的记录不应再次被处理。
+`expireIfStillPending` 必须在数据库里检查状态，不能假设“查出来之后它还是 pending”。
+任务重试或人工重跑时，已经过期的记录不应再次被处理。
 
 ## 多实例部署的重复执行
 
-调度器运行在每个 NestJS 进程里。API 部署两个实例时，两个进程都会各自触发同一个 `@Cron()`，除非把调度器只放在一个 Worker 中。
+调度器运行在每个 NestJS 进程里。
+API 部署两个实例时，两个进程都会各自触发同一个 `@Cron()`，除非把调度器只放在一个 Worker 中。
 
-优先方案是让独立的 `worker` 应用承担定时任务，API 不启动 `ScheduleModule`。Worker 部署一个副本时，任务天然只执行一次；需要多副本高可用时，使用数据库锁或 Redis 锁，确保同一任务在同一时间窗口只由一个实例执行。
+优先方案是让独立的 `worker` 应用承担定时任务，API 不启动 `ScheduleModule`。
+Worker 部署一个副本时，任务天然只执行一次；需要多副本高可用时，使用数据库锁或 Redis 锁，确保同一任务在同一时间窗口只由一个实例执行。
 
-“加锁”不能只锁内存。两个容器各有自己的内存，内存互斥无效。锁的过期时间要大于任务最长执行时间，并且成功续租；锁丢失后任务要继续检查幂等。
+“加锁”不能只锁内存。
+两个容器各有自己的内存，内存互斥无效。
+锁的过期时间要大于任务最长执行时间，并且成功续租；锁丢失后任务要继续检查幂等。
 
 如果任务只是清缓存，重复执行影响小；如果是扣款、发通知或生成账单，重复执行的代价很高，必须在数据层设计幂等键。
 
 ## 启动、时区和关闭边界
 
-定时任务在 `onApplicationBootstrap` 阶段注册，应用还没完成初始化时不会触发。不要在构造器里依赖任务已经启动。
+定时任务在 `onApplicationBootstrap` 阶段注册，应用还没完成初始化时不会触发。
+不要在构造器里依赖任务已经启动。
 
-容器默认时区经常是 UTC。业务要求北京时间凌晨 3 点，就必须写 `timeZone: 'Asia/Shanghai'`，不要依赖宿主机设置。表达式里的 `0 0 3 * * *` 在 UTC 执行是北京时间上午 11 点。
+容器默认时区经常是 UTC。
+业务要求北京时间凌晨 3 点，就必须写 `timeZone: 'Asia/Shanghai'`，不要依赖宿主机设置。
+表达式里的 `0 0 3 * * *` 在 UTC 执行是北京时间上午 11 点。
 
-在优雅退出时，调度模块会停止调度器，但正在执行的 async 回调未必能被强制取消。任务要检查应用关闭状态，耗时循环要支持 `AbortSignal` 或关闭信号，避免容器退出时数据库连接已关闭但任务还在写。
+在优雅退出时，调度模块会停止调度器，但正在执行的 async 回调未必能被强制取消。
+任务要检查应用关闭状态，耗时循环要支持 `AbortSignal` 或关闭信号，避免容器退出时数据库连接已关闭但任务还在写。
 
 ## 常用装饰器与注册表速查
 
@@ -749,20 +783,21 @@ async expireHoldBookings(): Promise<void> {
 
 ## 在会议室项目中的位置
 
-定时任务集中在 `apps/worker`，例如每分钟清理临时上传文件、每小时扫描过期未确认预订、每天生成会议室利用率快照。它们不放在 HTTP Controller 的请求路径里，也不使用 `setInterval` 直接写在 Service 中。
+定时任务集中在 `apps/worker`，例如每分钟清理临时上传文件、每小时扫描过期未确认预订、每天生成会议室利用率快照。
+它们不放在 HTTP Controller 的请求路径里，也不使用 `setInterval` 直接写在 Service 中。
 
-API 只负责接收请求和写事实，Worker 通过数据库或队列读取任务。任务脚本与 HTTP 日志分开配置，方便单独查看执行记录和重启 Worker。
+API 只负责接收请求和写事实，Worker 通过数据库或队列读取任务。
+任务脚本与 HTTP 日志分开配置，方便单独查看执行记录和重启 Worker。
 
 ## 本章小结
 
-本章围绕“定时任务与 @nestjs/schedule”讲清概念、最小可运行示例、参数解释、失败边界和会议室项目中的位置。
+读完并跑过本章示例后，你应该能声明定时任务，并避免任务重叠、重复执行和失败后永久停摆。
+
+需要记住的边界是：多实例部署会同时触发同一任务。
+
 
 ## 参考链接
 
 - [NestJS Task Scheduling](https://docs.nestjs.com/application/task-scheduling)
 - [cron 包文档](https://www.npmjs.com/package/cron)
 - [crontab.guru](https://crontab.guru/)
-
----
-
-← [第 48 章 事件驱动与 @nestjs/event-emitter](48-事件驱动与EventEmitter.md) · [返回教程目录](../../README.md) · [第 50 章 响应压缩、静态资源与 SPA 托管](../03-Web工程与安全/50-响应压缩静态资源与SPA托管.md) →

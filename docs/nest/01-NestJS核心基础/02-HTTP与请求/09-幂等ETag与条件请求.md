@@ -2,6 +2,10 @@
 
 ## 幂等键的基本流程
 
+![ETag 与条件请求](../../assets/0109-1-conditional-request.svg)
+
+*图 9-1：客户端把上次响应的 ETag 放进 `If-None-Match`；内容未变时返回 304，变化时才重新传正文。*
+
 HTTP 方法只说明语义。
 
 创建预订仍需要一个业务幂等键，防止客户端因超时重发而生成两条记录。
@@ -41,7 +45,7 @@ createBooking(
 
 后面第 102 章会把幂等记录、唯一约束、过期清理和重试一起实现。
 
-这里先记住：幂等不是给 Controller 加一行缓存，而是一项持久化契约。
+这里先记住：幂等不能只靠 Controller 加一行缓存，它需要持久化保存请求结果。
 
 ![客户端用同一幂等键重试时，服务端返回第一次请求已经保存的业务结果](../../assets/24-idempotency.png)
 
@@ -263,7 +267,10 @@ Service 仍然需要把幂等键、请求摘要和业务写入放进同一个事
 
 ## 本章小结
 
-本章围绕“幂等、ETag 与条件请求”展开，依次讲清：幂等键的基本流程、用 ETag 避免覆盖别人的修改、把幂等键做成 NestJS 参数装饰器。
+读完并跑过本章示例后，你应该能用 ETag 和条件请求减少重复传输，并处理并发更新冲突。
+
+需要记住的边界是：ETag 只能检测变化，不能代替权限检查。
+
 
 ## 参考链接
 
@@ -272,7 +279,3 @@ Service 仍然需要把幂等键、请求摘要和业务写入放进同一个事
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 9110: Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110#name-idempotent-methods)
 - [NestJS Controllers](https://docs.nestjs.com/controllers)
-
----
-
-← [第 8 章 状态码与响应控制](08-状态码与响应控制.md) · [返回教程目录](../../README.md) · [第 10 章 路由前缀、API 版本与内容协商](10-路由前缀API版本与内容协商.md) →

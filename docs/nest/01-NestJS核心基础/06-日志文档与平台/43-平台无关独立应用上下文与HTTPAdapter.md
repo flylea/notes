@@ -2,6 +2,10 @@
 
 ## 独立应用上下文与平台无关性
 
+![应用层与 HTTP 适配器](../../assets/0303-1-aop-pipeline.svg)
+
+*图 43-2：控制器、守卫、管道和拦截器属于 Nest 的应用层；HTTP 适配器负责把具体请求和响应接到这层处理流程。*
+
 Nest 的 Controller、Provider、Guard、Pipe、Interceptor、Filter 可以被复用到不同传输层。
 
 同一套业务 Service 可以用在 HTTP 控制器、WebSocket 网关和微服务消息处理器上。
@@ -540,201 +544,11 @@ export class WebhooksService {
 
 这两项会在部署章节结合 Nginx 与 Docker 一起配置。
 
-## 细讲：03.01 先让一个请求跑通
-
-前端代码里写一行：
-
-浏览器控制台（Console）
-
-```js
-const response = await fetch('http://localhost:3101/health');
-console.log(await response.json());
-```
-
-这段前端代码只做两件事：发出 `GET` 请求，读取 JSON。
-后端收到请求，最后返回一段 JSON。
-
-这一节先跑通这次请求。
-然后看清它在 Nest 里经过哪些层。
-
-Nest 内部按 MVC 分工，请求先到控制器，再由控制器调用服务：
-
-![](../../assets/p1-018-01.png)
-
-控制器只负责接请求。
-服务负责业务逻辑。
-更底层的数据访问再交给仓储或数据库客户端。
-
-一次真实调用会把这三层串起来：
-
-![](../../assets/p1-018-02.png)
-
-这一节只跑到控制器和服务。
-后面的章节再把守卫、管道、拦截器和过滤器插进这条链路。
-
-### 先启动 meeting-api
-
-`meeting-api/src/main.ts`
-
-```ts
-import { NestFactory } from '@nestjs/core';
-import {
-  NestNodeApplication,
-  NodeAdapter,
-} from '@nestjs/platform-node';
-import { AppModule } from './app.module.js';
-
-async function bootstrap() {
-  const app = await NestFactory.create<NestNodeApplication>(
-    AppModule,
-    new NodeAdapter(),
-  );
-  app.enableCors();
-  await app.listen(process.env.PORT ?? 3000);
-}
-await bootstrap();
-```
-
-这段启动代码把 `NodeAdapter` 交给 Nest。
-`NestFactory.create()` 的第二个参数是 `new NodeAdapter()`。
-它告诉 Nest：底层 HTTP 请求交给 NodeAdapter 处理。
-
-执行：
-
-```bash
-PORT=3101 pnpm start
-```
-
-这里用 3101，避免和常见的 3000 端口冲突。
-如果你本机的 3000 空闲，也可以不写 `PORT=3101`。
-
-
-```text
-Mapped {/health, GET} route
-Nest application successfully started
-```
-
-第一行说明路由已经登记。
-第二行说明服务开始监听端口。
-
-### 发一次真实请求
-
-另开一个终端，执行：
-
-```bash
-curl -i http://localhost:3101/health
-```
-
-这里会看到三部分：状态行、响应头、JSON 响应体。
-
-
-```text
-HTTP/1.1 200 OK
-Access-Control-Allow-Origin: *
-Content-Type: application/json; charset=utf-8
-Content-Length: 25
-
-{"ok":true,"roomCount":2}
-```
-
-`200` 表示请求成功。
-`Content-Type: application/json` 表示响应是 JSON。
-最后一行就是 `AppController.health()` 返回的对象。
-
-`meeting-api/src/app.controller.ts`
-
-```ts
-import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service.js';
-import { RoomsService } from './rooms/rooms.service.js';
-
-@Controller()
-export class AppController {
-  constructor(
-    private readonly appService: AppService,
-    private readonly rooms: RoomsService,
-  ) {}
-
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
-  }
-
-  @Get('health')
-  health() {
-    return { ok: true, roomCount: this.rooms.findAll().length };
-  }
-}
-```
-
-这段控制器代码把 `/health` 交给 `health()` 方法。
-`@Get('health')` 把 `/health` 和 `health()` 绑定起来。
-方法返回普通对象。
-Nest 把对象序列化成 JSON，再交给 NodeAdapter 写出响应。
-
-代码里没有 `JSON.stringify()`，也没有 `res.end()`。
-这两步由 Nest 和适配器完成。
-
-### 这次请求经过哪些层
-
-![](../../assets/0301-1-adapter-layers.svg)
-
-按执行顺序看：
-
-| 顺序 | 位置 | 这一层解决什么 |
-| --- | --- | --- |
-| 1 | NodeAdapter | 收发 HTTP 字节，补 `req`、`res` 助手 |
-| 2 | 中间件 | 处理请求 ID、访问日志、CORS |
-| 3 | 守卫 | 判断请求能不能进入 handler |
-| 4 | 拦截器前半段 | 记录开始时间，准备包装返回值 |
-| 5 | 管道 | 转换和校验参数 |
-| 6 | Controller / Service | 执行真正的业务 |
-| 7 | 拦截器后半段 | 修改返回值，记录结束时间 |
-| 8 | 异常过滤器 | 某一步抛错时，统一写错误响应 |
-
-前七层是正常路径。
-第八层只在出错时接管。
-
-这次 `/health` 请求还没有加中间件、守卫、拦截器和管道。
-它只走了 NodeAdapter、路由、Controller、Service 和默认响应处理。
-
-### 前端里的同一条思路
-
-如果你写过后台管理页面，这些位置并不陌生。
-
-- React Router 的 `loader` 能在渲染页面前重定向，作用像守卫
-- axios 的请求、响应拦截器像拦截器
-- 表单校验像管道
-- React 的 Error Boundary 像异常过滤器
-
-边界是：这些前端代码跑在浏览器里。
-Nest 的这些层跑在服务端，每次 HTTP 请求都会经过一次。
-
-### NodeAdapter 的边界
-
-NodeAdapter 跑在 Node 自带的 `node:http` 上。
-它给原生请求和响应补了一组常用方法。
-
-它不会实现 Express 的全部助手。
-用到 `res.download()`、`res.format()`、`req.accepts()` 这类能力时，先查 `@nestjs/platform-node` 的类型定义。
-
-业务代码优先使用 Nest 的装饰器和返回值。
-只有确实要读请求头、写响应头时，才直接碰 `req` 和 `res`。
-
-
-`PORT=3101 pnpm start` 启动后，`curl` 能拿到 `/health` 的 JSON。
-请求从 `NodeAdapter` 进来，依次经过中间件、守卫、拦截器、管道和 handler。
-最后从响应或过滤器返回。
-
-下一节先看装饰器。
-`@Get('health')` 只是把路由信息记在控制器上，真正的请求处理还没开始。
-
 ## 本章小结
 
-本章围绕“平台无关、独立应用上下文与 HTTP Adapter”展开，依次讲清：独立应用上下文与平台无关性、HTTP Adapter 是什么、`NodeAdapter` 与 Express 的相同点和差异、`NodeAdapter` 的配置选项、从应用内外访问适配器、原始请求体 `rawBody`、常见错误与检查顺序。
+读完并跑过本章示例后，你应该能把应用启动和 HTTP 适配器拆开理解，在脚本或无 HTTP 场景复用容器。
 
-
-Nest 把应用生命周期分成初始化、运行、终止三个阶段。`onModuleInit()` 与 `onApplicationBootstrap()` 在启动时按模块依赖深度由深到浅执行，三个销毁钩子按相反顺序执行，需要 `app.enableShutdownHooks()` 才能响应系统信号。HTTP 关闭时先执行模块销毁钩子，再停止接收新连接并等待在途请求，最后执行 `onApplicationShutdown()`，数据库等共享资源应在最后一个阶段释放。Nest 通过 HTTP Adapter 与底层库解耦，本项目统一使用 `NodeAdapter`：它兼容多数 Express 风格 API，但路由匹配、大小写、字符串响应、ETag、查询解析和请求体限制都与 Express 不同，需要通过适配器选项和官方文档明确配置。
+需要记住的边界是：独立上下文必须主动关闭，否则任务和连接不会退出。
 
 ## 参考链接
 
@@ -747,7 +561,3 @@ Nest 把应用生命周期分成初始化、运行、终止三个阶段。`onMod
 - [NestJS Standalone applications](https://docs.nestjs.com/standalone-applications)
 - [HTTP 适配器](https://docs.nestjs.com/http/performance)：Nest 平台适配器的职责和替换方式。
 - [Node HTTP](https://nodejs.org/api/http.html)：底层 `IncomingMessage` 和 `ServerResponse` 对象。
-
----
-
-← [第 42 章 OpenAPI 与 Swagger 接口文档](42-OpenAPI与Swagger接口文档.md) · [返回教程目录](../../README.md) · [第 44 章 综合走查：会议室 API 一条请求的完整路径](../07-综合走查/44-综合走查会议室API一条请求的完整路径.md) →

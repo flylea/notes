@@ -20,15 +20,19 @@
 
 镜像是一个只读模板，包含文件系统层、启动命令、环境变量、工作目录、暴露端口和元数据。
 
-容器是镜像的一次运行实例，启动时会在镜像顶部加一层可写层。多个镜像如果基于相同的底层，只保存一份共享层。
+容器是镜像的一次运行实例，启动时会在镜像顶部加一层可写层。
+多个镜像如果基于相同的底层，只保存一份共享层。
 
 ![Docker 官方文档中的镜像层示意](../assets/19-docker-image-layers-docker-docs.png)
 
-*图 2：Docker 官方文档用层叠加说明镜像和容器的文件系统视图。图内是历史版本示意，仅用于理解层结构。来源：Docker Docs。*
+*图 2：Docker 官方文档用层叠加说明镜像和容器的文件系统视图。*
+*图内是历史版本示意，仅用于理解层结构。*
+*来源：Docker Docs。*
 
 ![Docker 官方文档中的共享层示意](../assets/19-docker-sharing-layers-docker-docs.png)
 
-*图 3：多个镜像共享基础层，拉取和存储时不需要重复保存相同内容。来源：Docker Docs。*
+*图 3：多个镜像共享基础层，拉取和存储时不需要重复保存相同内容。*
+*来源：Docker Docs。*
 
 镜像名字通常写成：
 
@@ -52,7 +56,8 @@
 
 ![Docker 官方镜像标识示意](../assets/19-official-image-badge-docker-docs.png)
 
-*图 4：Docker Hub 上官方镜像的标识。来源：Docker Docs。*
+*图 4：Docker Hub 上官方镜像的标识。*
+*来源：Docker Docs。*
 
 ## 列出本地镜像：`docker images`
 
@@ -75,7 +80,8 @@ docker images nginx
 
 ![菜鸟教程公开的 docker images 输出](../assets/19-docker-images-runoob.png)
 
-*图 5：列出本地镜像。菜鸟教程公开截图，旧版环境，仅用于看输出列和命令关系，不代表 Docker 29 当前结果。*
+*图 5：列出本地镜像。*
+*菜鸟教程公开截图，旧版环境，仅用于看输出列和命令关系，不代表 Docker 29 当前结果。*
 
 | 选项 | 作用 | 使用场景 |
 | --- | --- | --- |
@@ -118,7 +124,8 @@ docker search --filter is-official=true nginx
 
 ![菜鸟教程公开的 docker search 输出](../assets/19-docker-search-runoob.jpg)
 
-*图 6：搜索镜像。菜鸟教程公开截图，旧版界面，仅用于认识输出列，不代表当前 Docker Hub 内容。*
+*图 6：搜索镜像。*
+*菜鸟教程公开截图，旧版界面，仅用于认识输出列，不代表当前 Docker Hub 内容。*
 
 | 选项 | 作用 | 说明 |
 | --- | --- | --- |
@@ -153,7 +160,8 @@ docker pull ubuntu:24.04
 
 ![菜鸟教程公开的拉取 Redis 镜像截图](../assets/19-docker-pull-redis-runoob.png)
 
-*图 7：拉取 Redis 镜像。菜鸟教程公开截图，旧版环境，仅用于看拉取过程和层状态，不代表 Redis 8 当前输出。*
+*图 7：拉取 Redis 镜像。*
+*菜鸟教程公开截图，旧版环境，仅用于看拉取过程和层状态，不代表 Redis 8 当前输出。*
 
 执行时会逐层下载，常见状态有 `Pulling fs layer`、`Downloading`、`Verifying Checksum`、`Download complete`、`Extract complete`。
 
@@ -163,7 +171,8 @@ docker pull ubuntu:24.04
 
 ![菜鸟教程公开的拉取 Nginx 镜像截图](../assets/19-docker-pull-nginx-runoob.png)
 
-*图 8：拉取 Nginx 镜像。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 8：拉取 Nginx 镜像。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 | 选项 | 作用 | 什么时候用 |
 | --- | --- | --- |
@@ -372,7 +381,8 @@ docker push registry.example.com/meeting/redis:8
 
 执行时会逐层显示 `Preparing`、`Waiting`、`Pushing`、`Mounted` 等状态，已存在的层可能跳过上传。
 
-完成后到 Registry 页面确认标签和 digest。失败常见原因：未登录、没有写权限、仓库未创建、网络或证书问题。
+完成后到 Registry 页面确认标签和 digest。
+失败常见原因：未登录、没有写权限、仓库未创建、网络或证书问题。
 
 | 选项 | 作用 | 什么时候用 |
 | --- | --- | --- |
@@ -401,9 +411,11 @@ docker search --filter is-official=true nginx
 
 ![菜鸟教程公开的 Docker Hub 标签页面截图](../assets/19-docker-hub-tags-runoob.png)
 
-*图 9：在 Docker Hub 页面查看镜像的 Tags 列表。菜鸟教程公开截图，旧版界面，仅用于认识标签位置，不代表当前页面内容。*
+*图 9：在 Docker Hub 页面查看镜像的 Tags 列表。*
+*菜鸟教程公开截图，旧版界面，仅用于认识标签位置，不代表当前页面内容。*
 
-标签是人对版本的简称，同一标签会在维护者发布新版本后移动。需要完全可复现时，记录 digest：
+标签是人对版本的简称，同一标签会在维护者发布新版本后移动。
+需要完全可复现时，记录 digest：
 
 ```bash
 docker image inspect --format '{{index .RepoDigests 0}}' nginx:stable
@@ -431,7 +443,8 @@ docker rmi -f nginx:stable
 
 ![菜鸟教程公开的 docker rmi 演示截图](../assets/19-docker-rmi-runoob.png)
 
-*图 10：删除本地镜像。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 10：删除本地镜像。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 | 选项 | 作用 | 风险 |
 | --- | --- | --- |
@@ -461,7 +474,8 @@ gzip redis-8.tar
 ls -lh redis-8.tar.gz
 ```
 
-`-o` 指定输出文件，执行后文件出现在当前目录。压缩用系统 `gzip`，不是 Docker 子命令。
+`-o` 指定输出文件，执行后文件出现在当前目录。
+压缩用系统 `gzip`，不是 Docker 子命令。
 
 | 选项 | 作用 | 说明 |
 | --- | --- | --- |
@@ -570,7 +584,8 @@ docker images meeting-demo/nginx
 
 ### `manifest unknown` / `pull access denied`
 
-先核对镜像名、标签和命名空间，确认镜像是否公开。私有镜像要 `docker login` 且有拉取权限。
+先核对镜像名、标签和命名空间，确认镜像是否公开。
+私有镜像要 `docker login` 且有拉取权限。
 
 不要为了绕过认证去关闭 TLS 校验或使用匿名镜像站。
 
@@ -619,7 +634,8 @@ docker images --digests | grep -E 'postgres|redis|nginx'
 
 `postgres:17` 固定主版本，`redis:8` 固定 Redis 主版本，`nginx:stable` 表示稳定通道。
 
-它们仍然会接收安全更新，只是不会跨主版本漂移。生产发布记录应写清完整镜像名、digest 和拉取时间，而不是只写“用了最新版”。
+它们仍然会接收安全更新，只是不会跨主版本漂移。
+生产发布记录应写清完整镜像名、digest 和拉取时间，而不是只写“用了最新版”。
 
 拉取后 `docker images --digests` 能看到每行的 digest；如果本地镜像没有 digest，说明可能是本地 build 出来的镜像，需要由构建流程记录镜像 ID。
 

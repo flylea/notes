@@ -8,6 +8,10 @@ NestJS 的默认模式是让控制器返回值，框架再根据返回值生成�
 
 确实需要设置响应头或 Cookie 时，可以使用 passthrough 模式：
 
+![返回值模式与手动响应模式](../../assets/0107-1-response-modes.svg)
+
+*图 6-1：注入 `@Res()` 会让 Nest 交出发送响应的责任；只是补响应头时，用 `{ passthrough: true }` 保留框架托管。*
+
 ```ts
 import { Res } from '@nestjs/common';
 import type { NodeResponse } from '@nestjs/platform-node';
@@ -144,6 +148,10 @@ NestJS 会等待 Promise 完成，再把结果序列化成 JSON。
 控制器返回的是“业务结果”，响应包装属于 HTTP 边界。
 
 ## 一个完整的会议室路由
+
+![NestJS 请求处理管线](../../assets/0303-1-aop-pipeline.svg)
+
+*图 6-2：返回值仍要经过拦截器、管道和异常过滤器；主动调用响应对象后，这条自动处理路径会被绕过一部分。*
 
 把生成的前缀改成 `rooms`，路由文件最终可以写成：
 
@@ -285,14 +293,15 @@ curl -i -X DELETE http://localhost:3000/rooms/r1
 
 修改路由后没有变化，确认开发进程已经重新编译并重启。
 
-现在接口已经能表达资源、参数和常见结果。下一章会把内存数组和业务方法移出控制器，说明 Service、Module 和依赖注入怎样协作。
+现在接口已经能表达资源、参数和常见结果。
+下一章会把内存数组和业务方法移出控制器，说明 Service、Module 和依赖注入怎样协作。
 
 ## 本章小结
 
-本章围绕“@Req、@Res、响应模式与完整路由”展开，依次讲清：`@Req()` 和 `@Res()` 何时使用、请求头、Cookie 与客户端地址、返回值和响应模式、一个完整的会议室路由。
+读完并跑过本章示例后，你应该能分辨框架托管返回值与手动操作响应对象的区别。
 
+需要记住的边界是：跳过响应对象时，Nest 不再替你发送响应。
 
-路由由 HTTP 方法和路径组成。`@Param` 读路径参数，`@Query` 读查询字符串，`@Body` 读 JSON 请求体。状态码是接口契约的一部分：成功、资源不存在、输入错误和状态冲突要用不同的状态表达。固定路径要排在动态参数路径之前，幂等性则决定客户端能否安全重试。
 
 ## 参考链接
 
@@ -302,7 +311,3 @@ curl -i -X DELETE http://localhost:3000/rooms/r1
 - [NestJS Cookies](https://docs.nestjs.com/techniques/cookies)
 - [MDN HTTP response status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
-
----
-
-← [第 5 章 请求参数：路径、查询与请求体](05-请求参数路径查询与请求体.md) · [返回教程目录](../../README.md) · [第 7 章 HTTP 方法：动作与幂等语义](07-HTTP方法动作与幂等语义.md) →

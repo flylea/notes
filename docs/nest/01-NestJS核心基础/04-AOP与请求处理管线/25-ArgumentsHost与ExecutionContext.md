@@ -1,164 +1,6 @@
 # 第 25 章 ArgumentsHost 与 ExecutionContext
 
-## `ExecutionContext` 与 `ArgumentsHost` 的区别
-
-守卫和拦截器拿到的是 `ExecutionContext`。
-
-异常过滤器拿到的是 `ArgumentsHost`。
-
-`ExecutionContext` 继承自 `ArgumentsHost`，并且多出当前处理器的信息：
-
-| 方法 | 返回什么 | 典型用途 |
-| --- | --- | --- |
-| `getType()` | `'http'`、`'rpc'`、`'ws'` 等 | 同一组件跨多个执行上下文时分支 |
-| `getArgs()` | 当前上下文的原始参数数组 | 底层适配器或第三方集成 |
-| `getHandler()` | 当前路由方法函数 | 读取方法级装饰器元数据 |
-| `getClass()` | 当前控制器类 | 读取类级装饰器元数据 |
-| `switchToHttp()` | HTTP 专属上下文 | 取得请求、响应和 next |
-
-过滤器只处理错误出口，通常只需要请求和响应。
-
-它不读取 `getHandler()` 或 `getClass()` 来做路由判断。
-
-错误发生在哪个控制器，由异常对象和请求上下文表达。
-
-`switchToHttp()` 返回的是适配器无关的 HTTP 上下文。
-
-本教程固定使用 `NodeAdapter`，所以可以写成：
-
-```ts
-import type { ExecutionContext } from '@nestjs/common';
-import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
-
-export function readRequestId(context: ExecutionContext): string | undefined {
-  const http = context.switchToHttp();
-  const request = http.getRequest<NodeRequest & { id?: string }>();
-  return request.id;
-}
-```
-
-如果以后换成另一种适配器，请求和响应的具体类型要跟着替换。
-
-`getRequest<T>()` 和 `getResponse<T>()` 的泛型只影响 TypeScript 提示。
-
-它们不会在运行时自动给对象增加字段。
-
-中间件和 `@Res()` 参数拿到的是底层对象，不经过 `ExecutionContext` 包装。
-
-中间件适合处理原始请求，所以通常直接使用 `NodeRequest` 和 `NodeResponse`。
-
-守卫和拦截器适合处理应用语义，并且经常需要 `getHandler()` 和 `getClass()` 查找装饰器。
-
-理解这两个入口，才能判断一个横切逻辑应该放中间件还是放守卫、拦截器。
-
-## `ArgumentsHost`：把不同传输层归一化
-
-守卫、拦截器和异常过滤器拿到的上下文参数统一叫 `host`。
-
-它的类型是 `ArgumentsHost`，提供以下方法：
-
-| 方法 | 作用 |
-| --- | --- |
-| `getType()` | 返回 `'http'`、`'rpc'` 或 `'ws'`，GraphQL 会返回 `'graphql'` |
-| `getArgs()` | 返回处理器的参数数组 |
-| `getArgByIndex(i)` | 按索引取一个参数 |
-| `switchToHttp()` | 切到 HTTP 视图 |
-| `switchToRpc()` | 切到微服务视图 |
-| `switchToWs()` | 切到 WebSocket 视图 |
-
-HTTP 的 `getArgs()` 通常是 `[req, res, next]`。
-
-GraphQL 的 `getArgs()` 是 `[root, args, context, info]`。
-
-不建议直接按下标取参数，这样代码会绑定在某个具体传输层上。
-
-应该使用对应的 `switchToXxx()` 方法。
-
-```ts
-import type { ArgumentsHost } from '@nestjs/common';
-import type {
-  NodeRequest,
-  NodeResponse,
-} from '@nestjs/platform-node';
-
-export function readHttp(host: ArgumentsHost) {
-  const ctx = host.switchToHttp();
-  const request = ctx.getRequest<NodeRequest>();
-  const response = ctx.getResponse<NodeResponse>();
-  return { request, response };
-}
-```
-
-`switchToHttp()` 返回 `HttpArgumentsHost`。
-
-它提供 `getRequest<T>()`、`getResponse<T>()` 和 `getNext<T>()`。
-
-微服务视图 `RpcArgumentsHost` 提供 `getData<T>()` 和 `getContext<T>()`。
-
-WebSocket 视图 `WsArgumentsHost` 提供 `getClient<T>()` 和 `getData<T>()`。
-
-三种视图的长相不同，但守卫、拦截器和过滤器可以只写一份通用逻辑。
-
-![HTTP、WebSocket 与微服务请求通过 switchTo 视图收敛成同一个 ExecutionContext](../../assets/0305-1-context-normalize.svg)
-
-*图 01.08-2：不同传输层的参数被 `ArgumentsHost` 的视图方法收窄；`switchToHttp()` 只做类型断言，调用前要先确认 `getType()`。*
-
-`switchToHttp()` 不会在运行时检查当前真的是 HTTP。
-
-如果在 WebSocket 处理链里调用它，拿到的 request 字段会是 `undefined`。
-
-所以在写通用组件时，先用 `host.getType()` 分支：
-
-```ts
-import type { ArgumentsHost } from '@nestjs/common';
-
-export function isHttp(host: ArgumentsHost): boolean {
-  return host.getType() === 'http';
-}
-```
-
-## `ExecutionContext`：多拿到类和方法
-
-`ExecutionContext` 继承自 `ArgumentsHost`，多出两个方法：
-
-```ts
-interface ExecutionContext {
-  getClass<T>(): Type<T>;
-  getHandler(): Function;
-}
-```
-
-`getClass()` 返回当前处理器所属的 Controller 类，不是实例。
-
-`getHandler()` 返回即将执行的方法函数引用。
-
-在守卫里可以这样记录：
-
-```ts
-import {
-  type CanActivate,
-  type ExecutionContext,
-  Injectable,
-} from '@nestjs/common';
-
-@Injectable()
-export class AuditGuard implements CanActivate {
-  canActivate(context: ExecutionContext): boolean {
-    const controller = context.getClass().name;
-    const handler = context.getHandler().name;
-    console.log(`${controller}.${handler}`);
-    return true;
-  }
-}
-```
-
-对一个 `POST /bookings` 请求，输出分别是 `BookingsController` 和 `create`。
-
-这两个引用是 `Reflector` 能按方法或类查元数据的前提。
-
-没有它们，就只能写死“当前是哪个控制器”。
-
-## 细讲：03.05 守卫拿到的不是 Request
+## 守卫拿到的不是 Request
 
 请求 `/context/rooms` 时，守卫打印了五行日志：
 
@@ -351,7 +193,8 @@ Nest 的执行上下文类似，但它还要覆盖 WebSocket 和微服务入口�
 
 ### 换成 HTTP 之外的入口
 
-主线只走 HTTP。要复用到 WebSocket 或微服务时，先判断入口类型：
+主线只走 HTTP。
+要复用到 WebSocket 或微服务时，先判断入口类型：
 
 
 ```ts
@@ -382,7 +225,10 @@ switch (context.getType()) {
 
 ## 本章小结
 
-本章围绕“ArgumentsHost 与 ExecutionContext”展开，依次讲清：`ExecutionContext` 与 `ArgumentsHost` 的区别、`ArgumentsHost`：把不同传输层归一化、`ExecutionContext`：多拿到类和方法。
+读完并跑过本章示例后，你应该能从 `ArgumentsHost` 和 `ExecutionContext` 取出当前传输层需要的对象。
+
+需要记住的边界是：不能把 HTTP 专属对象写死在通用拦截器里。
+
 
 ## 参考链接
 
@@ -397,7 +243,3 @@ switch (context.getType()) {
 - [NestJS Execution context](https://docs.nestjs.com/fundamentals/execution-context)
 - [NestJS Discovery service](https://docs.nestjs.com/fundamentals/discovery-service)
 - [执行上下文](https://docs.nestjs.com/fundamentals/execution-context)：`ArgumentsHost` 和 `ExecutionContext` 的区别。
-
----
-
-← [第 24 章 Middleware](24-Middleware.md) · [返回教程目录](../../README.md) · [第 26 章 Metadata 与 Reflector](26-Metadata与Reflector.md) →

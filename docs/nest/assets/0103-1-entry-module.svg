@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+  <rect width="1100" height="440" rx="18" fill="#f6f8fb"/>
+  <style>
+    .box{fill:#fff;stroke:#31527a;stroke-width:3}.t{font:600 22px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}.a{fill:none;stroke:#31527a;stroke-width:4}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#31527a"/></marker></defs>
+  <text x="550" y="48" class="t">入口文件只负责启动，根模块负责登记</text>
+  <rect x="60" y="95" width="250" height="90" rx="14" class="box"/><text x="185" y="132" class="t">src/main.ts</text><text x="185" y="161" class="s">创建、配置、监听</text>
+  <rect x="425" y="95" width="250" height="90" rx="14" class="box"/><text x="550" y="132" class="t">src/app.module.ts</text><text x="550" y="161" class="s">从根模块读取应用图</text>
+  <rect x="790" y="95" width="250" height="90" rx="14" class="box"/><text x="915" y="132" class="t">功能模块</text><text x="915" y="161" class="s">controller + provider</text>
+  <path d="M315 140 H415" class="a" marker-end="url(#a)"/><path d="M680 140 H780" class="a" marker-end="url(#a)"/>
+  <rect x="365" y="285" width="370" height="86" rx="14" class="box"/><text x="550" y="322" class="t">HTTP 请求</text><text x="550" y="350" class="s">方法 + 路径 → 控制器方法</text>
+  <path d="M735 328 H915 V194" class="a" marker-end="url(#a)"/>
+</svg>

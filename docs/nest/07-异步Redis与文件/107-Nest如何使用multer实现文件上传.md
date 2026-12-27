@@ -4,7 +4,8 @@
 
 这一章把文件上传接口逐个用熟。
 
-单文件、多文件、多字段、未知字段，都要能接住。最后再看文件应该放在哪。
+单文件、多文件、多字段、未知字段，都要能接住。
+最后再看文件应该放在哪。
 
 ![](../assets/0402-1-upload-routes.svg)
 
@@ -37,7 +38,8 @@ pnpm add -D @types/multer
 
 ## 在模块里设置默认选项
 
-如果多个上传路由使用相同的目录和限制，不要在每条路由重复写 `FileInterceptor` 的 options。可以在根模块里注册 `MulterModule`：
+如果多个上传路由使用相同的目录和限制，不要在每条路由重复写 `FileInterceptor` 的 options。
+可以在根模块里注册 `MulterModule`：
 
 `nest-multer-upload/src/app.module.ts`
 
@@ -61,9 +63,11 @@ import { AppController } from './app.controller.js';
 export class AppModule {}
 ```
 
-路由上的拦截器选项优先级更高。NestJS 12.0.4 起，路由和模块的 `limits` 会按字段合并：路由只写 `limits.fileSize` 时，模块里的 `limits.files` 仍然保留。
+路由上的拦截器选项优先级更高。
+NestJS 12.0.4 起，路由和模块的 `limits` 会按字段合并：路由只写 `limits.fileSize` 时，模块里的 `limits.files` 仍然保留。
 
-NestJS 12.5 起，路由选项里值为 `undefined` 或 `null` 的字段会被忽略，模块默认值继续生效。某条路由想解除模块限制时，要显式写 `Infinity`。
+NestJS 12.5 起，路由选项里值为 `undefined` 或 `null` 的字段会被忽略，模块默认值继续生效。
+某条路由想解除模块限制时，要显式写 `Infinity`。
 
 配置来自环境变量时，使用 `registerAsync`：
 
@@ -90,7 +94,8 @@ import { MulterModule } from '@nestjs/platform-node';
 export class AppModule {}
 ```
 
-`useFactory` 可以注入配置服务。也可以写一个实现 `MulterOptionsFactory` 接口的类，再通过 `useClass` 交给 `MulterModule`，适合选项来自多个服务、需要复用的情况。
+`useFactory` 可以注入配置服务。
+也可以写一个实现 `MulterOptionsFactory` 接口的类，再通过 `useClass` 交给 `MulterModule`，适合选项来自多个服务、需要复用的情况。
 
 ## 单文件上传：FileInterceptor
 
@@ -144,7 +149,8 @@ export class AppController {
 }
 ```
 
-`FileInterceptor('aaa')` 只处理名为 `aaa` 的文件字段。请求里的其他普通字段不会进入文件对象。
+`FileInterceptor('aaa')` 只处理名为 `aaa` 的文件字段。
+请求里的其他普通字段不会进入文件对象。
 
 `dest: 'uploads'` 让 multer 把文件写进 `uploads` 目录。
 
@@ -182,7 +188,8 @@ app.enableCors({ origin: 'http://localhost:8080' });
 await app.listen(process.env.PORT ?? 3000);
 ```
 
-`app.enableCors()` 允许 8080 端口的前端请求 3000 端口。浏览器跨域请求时，先看服务端有没有放行这个来源。
+`app.enableCors()` 允许 8080 端口的前端请求 3000 端口。
+浏览器跨域请求时，先看服务端有没有放行这个来源。
 
 ![](../assets/67-multer-04.png)
 
@@ -289,7 +296,8 @@ export class AppController {
 
 `FilesInterceptor` 比 `FileInterceptor` 多一个 `s`。
 
-第二个参数是最大文件数。超过 3 个，multer 会拒绝这次请求。
+第二个参数是最大文件数。
+超过 3 个，multer 会拒绝这次请求。
 
 前端把多个文件放进同一个字段：
 
@@ -317,9 +325,11 @@ export async function uploadMany(files) {
 }
 ```
 
-`FileList` 可以直接 `for...of`，不用先转成数组。每个元素都是 `File`，可以直接 append。
+`FileList` 可以直接 `for...of`，不用先转成数组。
+每个元素都是 `File`，可以直接 append。
 
-每个文件都用同一个字段名 `bbb`。服务端收到的是数组。
+每个文件都用同一个字段名 `bbb`。
+服务端收到的是数组。
 
 上传两个文件后，终端能看到两条文件记录：
 
@@ -372,7 +382,8 @@ export class AppController {
 }
 ```
 
-数组声明每个字段的名字和最大数量。`maxCount` 是上限，超过时 multer 会拒绝请求。
+数组声明每个字段的名字和最大数量。
+`maxCount` 是上限，超过时 multer 会拒绝请求。
 
 `@UploadedFiles()` 返回一个对象，键就是字段名。
 
@@ -403,7 +414,8 @@ export async function uploadFields(avatar, photos) {
 }
 ```
 
-`avatar` 进 `aaa`，`photos` 进 `bbb`。字段名必须和拦截器里的 `name` 完全一致。
+`avatar` 进 `aaa`，`photos` 进 `bbb`。
+字段名必须和拦截器里的 `name` 完全一致。
 
 浏览器一次选四个文件，分别分配给两组字段：
 
@@ -455,7 +467,8 @@ export class AppController {
 }
 ```
 
-`AnyFilesInterceptor` 不看字段名。请求里出现多少个文件字段，它就收多少个。
+`AnyFilesInterceptor` 不看字段名。
+请求里出现多少个文件字段，它就收多少个。
 
 每个文件对象里的 `fieldname` 仍会告诉你它来自哪个字段。
 
@@ -493,7 +506,8 @@ export async function uploadAny(files) {
 
 ## 只接收文本字段时
 
-有些表单只发送文本字段，不允许带文件。用 `NoFilesInterceptor` 代替 `AnyFilesInterceptor`：
+有些表单只发送文本字段，不允许带文件。
+用 `NoFilesInterceptor` 代替 `AnyFilesInterceptor`：
 
 `nest-multer-upload/src/app.controller.ts`
 
@@ -516,11 +530,13 @@ export class AppController {
 }
 ```
 
-它仍按 `multipart/form-data` 解析普通字段，但请求里只要出现文件 part，就抛出 `BadRequestException`。适合“文本字段要用 multipart 编码，但业务不允许上传附件”的场景。
+它仍按 `multipart/form-data` 解析普通字段，但请求里只要出现文件 part，就抛出 `BadRequestException`。
+适合“文本字段要用 multipart 编码，但业务不允许上传附件”的场景。
 
 ## 自己决定目录和文件名
 
-`dest` 只能指定目录。文件名由 multer 随机生成。
+`dest` 只能指定目录。
+文件名由 multer 随机生成。
 
 要自己控制，改用 `diskStorage`：
 
@@ -552,13 +568,16 @@ export const storage = diskStorage({
 });
 ```
 
-`destination` 决定目录。回调第一个参数是错误，第二个参数才是最终目录。
+`destination` 决定目录。
+回调第一个参数是错误，第二个参数才是最终目录。
 
 目录建不出来时，把错误交给第一个参数，multer 会终止这次上传。
 
-`filename` 决定文件名。这里用时间戳、随机数和原文件名拼接。
+`filename` 决定文件名。
+这里用时间戳、随机数和原文件名拼接。
 
-`basename()` 去掉客户端传来的目录。后面的正则只保留字母、数字、点、下划线和短横线。
+`basename()` 去掉客户端传来的目录。
+后面的正则只保留字母、数字、点、下划线和短横线。
 
 ![](../assets/67-multer-11.png)
 
@@ -600,7 +619,8 @@ export class AppController {
 
 `dest` 只能决定目录，文件名由 multer 随机生成；`diskStorage` 可同时控制目录和文件名，文件对象里出现 `destination`、`filename` 和 `path`，没有 `buffer`。
 
-NestJS 12.2 起，如果 Pipe 拒绝文件（例如 `ParseFilePipe` 校验失败），处理方法不会执行，已经写入磁盘的文件会在错误响应发送后自动删除。业务处理方法执行后抛错不在这个自动清理范围里，要在自己的 `try/finally` 或后续清理任务里删除文件。
+NestJS 12.2 起，如果 Pipe 拒绝文件（例如 `ParseFilePipe` 校验失败），处理方法不会执行，已经写入磁盘的文件会在错误响应发送后自动删除。
+业务处理方法执行后抛错不在这个自动清理范围里，要在自己的 `try/finally` 或后续清理任务里删除文件。
 
 ## 为什么和 multer 这么像
 
@@ -674,7 +694,8 @@ export class FileSizeValidationPipe implements PipeTransform {
 }
 ```
 
-`transform()` 收到文件对象。它和普通参数的 Pipe 一样，返回原值或抛异常。
+`transform()` 收到文件对象。
+它和普通参数的 Pipe 一样，返回原值或抛异常。
 
 没有文件时也返回 400，不让空值掉进后面的判断。
 
@@ -714,7 +735,8 @@ export class AppController {
 }
 ```
 
-`@UploadedFile()` 可以接收 Pipe。传入类名时，Nest 会从容器里取实例。
+`@UploadedFile()` 可以接收 Pipe。
+传入类名时，Nest 会从容器里取实例。
 
 文件进入 handler 之前，先执行 `FileSizeValidationPipe`。
 
@@ -776,11 +798,14 @@ export class AppController {
 }
 ```
 
-`ParseFilePipe` 依次调用 validator。任何一个返回 `false`，整个请求就停在 400。
+`ParseFilePipe` 依次调用 validator。
+任何一个返回 `false`，整个请求就停在 400。
 
-`MaxFileSizeValidator` 检查字节数。`FileTypeValidator` 读取文件头，判断真实类型，不只看客户端声明的 MIME。
+`MaxFileSizeValidator` 检查字节数。
+`FileTypeValidator` 读取文件头，判断真实类型，不只看客户端声明的 MIME。
 
-这里用默认的内存存储，`buffer` 还在，类型校验才能读到文件内容。改用磁盘存储时，要自己确认 `buffer` 是否可用。
+这里用默认的内存存储，`buffer` 还在，类型校验才能读到文件内容。
+改用磁盘存储时，要自己确认 `buffer` 是否可用。
 
 上传失败时返回 400：
 
@@ -792,7 +817,8 @@ export class AppController {
 
 ![](../assets/67-multer-25.png)
 
-旧代码里可能会看到 `message`。Nest 12 已将它标记为废弃，新代码统一使用 `errorMessage`：
+旧代码里可能会看到 `message`。
+Nest 12 已将它标记为废弃，新代码统一使用 `errorMessage`：
 
 `nest-multer-upload/src/app.controller.ts`
 
@@ -837,9 +863,11 @@ export class AppController {
 }
 ```
 
-`errorMessage` 可以是字符串，也可以是函数。函数能拿到文件信息，适合拼出更具体的提示。
+`errorMessage` 可以是字符串，也可以是函数。
+函数能拿到文件信息，适合拼出更具体的提示。
 
-字符串适合固定提示。函数适合把文件名、实际大小带进消息。
+字符串适合固定提示。
+函数适合把文件名、实际大小带进消息。
 
 也可以自己写 validator：
 
@@ -932,7 +960,8 @@ export class AppController {
 }
 ```
 
-`ParseFilePipe` 接收自定义 validator。自定义类实现 `isValid()` 和 `buildErrorMessage()` 就能接进去。
+`ParseFilePipe` 接收自定义 validator。
+自定义类实现 `isValid()` 和 `buildErrorMessage()` 就能接进去。
 
 validator 只关心规则，控制器不用写大小判断。
 
@@ -944,7 +973,8 @@ validator 只关心规则，控制器不用写大小判断。
 
 ## 用 ParseFilePipeBuilder 组合常见校验
 
-常见的大小与类型校验可以直接用 `ParseFilePipeBuilder` 拼起来。它负责创建 validator，只需要传选项：
+常见的大小与类型校验可以直接用 `ParseFilePipeBuilder` 拼起来。
+它负责创建 validator，只需要传选项：
 
 `nest-multer-upload/src/app.controller.ts`
 
@@ -992,21 +1022,29 @@ export class AppController {
 }
 ```
 
-`errorHttpStatusCode` 指定校验失败时的状态码，默认是 400。`fileIsRequired` 默认是 `true`；设为 `false` 后，请求没有文件也能进入处理方法。
+`errorHttpStatusCode` 指定校验失败时的状态码，默认是 400。
+`fileIsRequired` 默认是 `true`；设为 `false` 后，请求没有文件也能进入处理方法。
 
 如果一组 validator 在多个路由复用，把它们放进单独文件并导出数组，再传给 `new ParseFilePipe({ validators })`，不要在每条路由重复构造。
 
 ## 解析阶段的数量和嵌套限制
 
-`limits.fileSize` 控制单个文件大小，`limits.files` 控制文件数量，`limits.fields` 控制普通字段数量，`limits.parts` 控制文本字段与文件 part 的总数。超限发生在解析阶段，路由方法不会收到请求。
+`limits.fileSize` 控制单个文件大小，`limits.files` 控制文件数量，`limits.fields` 控制普通字段数量，`limits.parts` 控制文本字段与文件 part 的总数。
+超限发生在解析阶段，路由方法不会收到请求。
 
-NestJS 12.5 起，`limits.parts` 默认是 1000，与 Fastify 保持一致。把 `limits.files` 或 `maxCount` 设置到 1000 以上时，如果 `parts` 没同步提高，请求仍会因为 part 总数超限而返回 400。需要更高值就同时设置，或者设成 `Infinity` 解除限制。
+NestJS 12.5 起，`limits.parts` 默认是 1000，与 Fastify 保持一致。
+把 `limits.files` 或 `maxCount` 设置到 1000 以上时，如果 `parts` 没同步提高，请求仍会因为 part 总数超限而返回 400。
+需要更高值就同时设置，或者设成 `Infinity` 解除限制。
 
-NestJS 12.7 起，字段名可以形成嵌套对象或数组，例如 `user[address][city]`、`tags[2]`。`fieldNestingDepth` 默认限制 5 层，`fieldArrayIndexLimit` 默认限制数组下标到 1000。两个值都可以设为 `Infinity`。这些默认值是应用层保护，避免一个请求构造超深对象或巨大数组。
+NestJS 12.7 起，字段名可以形成嵌套对象或数组，例如 `user[address][city]`、`tags[2]`。
+`fieldNestingDepth` 默认限制 5 层，`fieldArrayIndexLimit` 默认限制数组下标到 1000。
+两个值都可以设为 `Infinity`。
+这些默认值是应用层保护，避免一个请求构造超深对象或巨大数组。
 
 ## 生产里不把用户文件放在应用服务器
 
-单机 demo 写到 `uploads` 就够了。生产环境不行。
+单机 demo 写到 `uploads` 就够了。
+生产环境不行。
 
 应用容器随时会重建，也可能同时跑多个副本。
 
@@ -1034,7 +1072,8 @@ NestJS 12.7 起，字段名可以形成嵌套对象或数组，例如 `user[addr
 
 ## 用 RustFS 做本地对象存储
 
-本地开发用 RustFS。它提供 S3 兼容接口。
+本地开发用 RustFS。
+它提供 S3 兼容接口。
 
 终端
 
@@ -1054,11 +1093,13 @@ docker run -d --name rustfs \
   /data
 ```
 
-`9000` 是 S3 API 端口，`9001` 是控制台端口。浏览器上传和 SDK 都走 9000，控制台只用来查看 bucket。
+`9000` 是 S3 API 端口，`9001` 是控制台端口。
+浏览器上传和 SDK 都走 9000，控制台只用来查看 bucket。
 
 `<access-key>` 和 `<secret-key>` 换成自己的值。
 
-`RUSTFS_CORS_ALLOWED_ORIGINS` 填前端页面的来源。这里的前端跑在 8080；换成 Vite 时，改成 Vite 输出的地址。
+`RUSTFS_CORS_ALLOWED_ORIGINS` 填前端页面的来源。
+这里的前端跑在 8080；换成 Vite 时，改成 Vite 输出的地址。
 
 创建 bucket：
 
@@ -1124,7 +1165,8 @@ export class StorageService {
 }
 ```
 
-`presignPut()` 只签名，不传文件。它返回的 URL 让浏览器自己发 PUT，Nest 不接触文件字节。
+`presignPut()` 只签名，不传文件。
+它返回的 URL 让浏览器自己发 PUT，Nest 不接触文件字节。
 
 `head()` 在上传完成后核对对象是否真的存在。
 
@@ -1176,7 +1218,8 @@ export class StorageModule {}
 
 RustFS 走 path-style 地址，所以 `forcePathStyle: true`。
 
-`S3_CLIENT` 和 `S3_BUCKET` 也要导出。下一节的分片服务会直接注入这两个 token。
+`S3_CLIENT` 和 `S3_BUCKET` 也要导出。
+下一节的分片服务会直接注入这两个 token。
 
 `nest-multer-upload/.env`
 
@@ -1188,7 +1231,8 @@ S3_SECRET_KEY=<secret-key>
 S3_BUCKET=nest-upload
 ```
 
-`S3_ENDPOINT` 会写进预签名 URL，浏览器必须能访问这个地址。在 Docker 里跑 RustFS 时，`localhost` 指的是运行浏览器的这台电脑。
+`S3_ENDPOINT` 会写进预签名 URL，浏览器必须能访问这个地址。
+在 Docker 里跑 RustFS 时，`localhost` 指的是运行浏览器的这台电脑。
 
 控制器只做三件事：校验参数、生成 key、签名。
 
@@ -1272,7 +1316,8 @@ export class PresignController {
 }
 ```
 
-`key` 由服务端生成。客户端只拿得到签名后的地址，不能自己指定 bucket 里的路径。
+`key` 由服务端生成。
+客户端只拿得到签名后的地址，不能自己指定 bucket 里的路径。
 
 客户端文件名不参与路径，避免 `../` 跳出 bucket。
 
@@ -1299,7 +1344,8 @@ import { StorageModule } from './storage/storage.module.js';
 export class AppModule {}
 ```
 
-`ConfigModule.forRoot()` 读取 `.env`。`isGlobal: true` 让其他模块不用重复导入配置模块。
+`ConfigModule.forRoot()` 读取 `.env`。
+`isGlobal: true` 让其他模块不用重复导入配置模块。
 
 `StorageModule` 导出 `StorageService`，`PresignController` 才能注入它。
 
@@ -1349,23 +1395,30 @@ export async function uploadPresigned(file: File) {
 }
 ```
 
-这三步对应三个时机：选完文件要地址，拿到地址传字节，传完让服务端确认。任何一步失败，都要把错误交给调用方处理。
+这三步对应三个时机：选完文件要地址，拿到地址传字节，传完让服务端确认。
+任何一步失败，都要把错误交给调用方处理。
 
 `PUT` 直接发往 `presign.url`，不要再拼后端地址。
 
 小文件、需要立即裁剪或解析的文件，仍可以走 Nest 中转。
 
-普通图片和附件走预签名直传。大文件还要分片，下一节展开。
+普通图片和附件走预签名直传。
+大文件还要分片，下一节展开。
 
 ## 内容检查不要只停在魔数
 
-魔数证明“文件开头像某种格式”，不能证明整个文件安全。一个文件可以拥有合法 PNG 头，后面夹带脚本、超大解码尺寸或损坏的数据块；PDF 可以内嵌 JavaScript 和外部链接；Office 压缩包可能包含宏。
+魔数证明“文件开头像某种格式”，不能证明整个文件安全。
+一个文件可以拥有合法 PNG 头，后面夹带脚本、超大解码尺寸或损坏的数据块；PDF 可以内嵌 JavaScript 和外部链接；Office 压缩包可能包含宏。
 
-如果服务器只把文件当二进制保存和转发，大小与魔数检查能降低一部分风险。如果文件会被浏览器解析、交给图片库解码或第三方工具处理，还要做结构校验。
+如果服务器只把文件当二进制保存和转发，大小与魔数检查能降低一部分风险。
+如果文件会被浏览器解析、交给图片库解码或第三方工具处理，还要做结构校验。
 
-图片可以用图像库解码，检查宽高与像素总量，超过上限就拒绝，再重新编码为 PNG、JPEG 或 WebP。重新编码会丢弃元数据和夹带内容，也能挡住动画炸弹和畸形解码器输入。PDF 应隔离预览或转成图片；压缩包要限制解压后的总大小和文件数，防止 Zip Slip 与压缩炸弹。
+图片可以用图像库解码，检查宽高与像素总量，超过上限就拒绝，再重新编码为 PNG、JPEG 或 WebP。
+重新编码会丢弃元数据和夹带内容，也能挡住动画炸弹和畸形解码器输入。
+PDF 应隔离预览或转成图片；压缩包要限制解压后的总大小和文件数，防止 Zip Slip 与压缩炸弹。
 
-文件类型至少要看文件头。PNG 以 `89 50 4E 47 0D 0A 1A 0A` 开头，JPEG 以 `FF D8 FF` 开头，PDF 以 `%PDF-` 开头，WebP 的前 4 个字节是 `RIFF`，第 8 到第 12 个字节是 `WEBP`：
+文件类型至少要看文件头。
+PNG 以 `89 50 4E 47 0D 0A 1A 0A` 开头，JPEG 以 `FF D8 FF` 开头，PDF 以 `%PDF-` 开头，WebP 的前 4 个字节是 `RIFF`，第 8 到第 12 个字节是 `WEBP`：
 
 ```ts
 function startsWithBytes(buffer: Buffer, bytes: number[]) {
@@ -1397,19 +1450,27 @@ export function detectFileType(buffer: Buffer) {
 }
 ```
 
-这个函数只返回白名单里的类型。要接收 Excel 或压缩包，需要按格式继续补魔数和结构检查，不能只用扩展名替代白名单。
+这个函数只返回白名单里的类型。
+要接收 Excel 或压缩包，需要按格式继续补魔数和结构检查，不能只用扩展名替代白名单。
 
-MIME 类型以服务端检测结果为准并写入数据库。下载时 `Content-Type` 用白名单值，`Content-Disposition` 默认 `attachment`，同时设置 `X-Content-Type-Options: nosniff`，禁止浏览器把上传内容猜成 HTML。
+MIME 类型以服务端检测结果为准并写入数据库。
+下载时 `Content-Type` 用白名单值，`Content-Disposition` 默认 `attachment`，同时设置 `X-Content-Type-Options: nosniff`，禁止浏览器把上传内容猜成 HTML。
 
 ## 写入失败、清理与归属授权
 
-文件字段写错时，`@UploadedFile()` 会得到 `undefined`，接口返回 400。先核对前端 `form.append('file', file)` 和后端 `FileInterceptor('file')` 的字段名是否一致。
+文件字段写错时，`@UploadedFile()` 会得到 `undefined`，接口返回 400。
+先核对前端 `form.append('file', file)` 和后端 `FileInterceptor('file')` 的字段名是否一致。
 
-文件过大返回 413 时，依次检查 `limits.fileSize`、模块默认值和 Nginx 的 `client_max_body_size`。文件头不在白名单里返回 415，不要通过前端改扩展名绕过。校验失败后仍会留下磁盘临时文件时，要检查 Nest 版本和错误发生在解析阶段还是业务处理阶段。
+文件过大返回 413 时，依次检查 `limits.fileSize`、模块默认值和 Nginx 的 `client_max_body_size`。
+文件头不在白名单里返回 415，不要通过前端改扩展名绕过。
+校验失败后仍会留下磁盘临时文件时，要检查 Nest 版本和错误发生在解析阶段还是业务处理阶段。
 
-上传中断或数据库写入失败会留下临时文件或孤儿文件。临时文件使用唯一后缀，失败时立刻删除；进程崩溃留下的旧文件由后台清理任务按时间删除。数据库记录和文件本体不在同一个事务里，删除接口要记录状态并允许重试。
+上传中断或数据库写入失败会留下临时文件或孤儿文件。
+临时文件使用唯一后缀，失败时立刻删除；进程崩溃留下的旧文件由后台清理任务按时间删除。
+数据库记录和文件本体不在同一个事务里，删除接口要记录状态并允许重试。
 
-保存文件时使用服务端生成的随机名字，原始文件名只放数据库展示字段。先写临时文件，再用 `rename` 改成最终名字，最后写数据库元数据：
+保存文件时使用服务端生成的随机名字，原始文件名只放数据库展示字段。
+先写临时文件，再用 `rename` 改成最终名字，最后写数据库元数据：
 
 ```ts
 import { randomUUID } from 'node:crypto';
@@ -1430,21 +1491,32 @@ await writeFile(tempPath, file.buffer, { mode: 0o600 });
 await rename(tempPath, finalPath);
 ```
 
-拼接后还要确认最终路径仍在 `uploadDir` 内。数据库写入失败时删除已经落盘的文件，避免留下没有记录的孤儿文件。
+拼接后还要确认最终路径仍在 `uploadDir` 内。
+数据库写入失败时删除已经落盘的文件，避免留下没有记录的孤儿文件。
 
-附件要记录所有者和所属业务对象，例如会议室附件同时记录 `ownerId` 和 `roomId`。下载、替换、删除前检查当前用户是否有对应权限；`ownerId` 从登录身份取得，不能信请求体里的值。不存在返回 404，存在但无权访问返回 403。
+附件要记录所有者和所属业务对象，例如会议室附件同时记录 `ownerId` 和 `roomId`。
+下载、替换、删除前检查当前用户是否有对应权限；`ownerId` 从登录身份取得，不能信请求体里的值。
+不存在返回 404，存在但无权访问返回 403。
 
-删除时先在数据库标记 `deleting` 或 `deletedAt`，事务提交后再删物理文件。先删文件而数据库失败会出现指向空文件的记录；先删数据库而物理文件失败会留下孤儿文件。两种失败都要能被后台核对任务发现并补偿。
+删除时先在数据库标记 `deleting` 或 `deletedAt`，事务提交后再删物理文件。
+先删文件而数据库失败会出现指向空文件的记录；先删数据库而物理文件失败会留下孤儿文件。
+两种失败都要能被后台核对任务发现并补偿。
 
-单机本地磁盘只适合练习。多副本部署时，实例 A 保存的文件在实例 B 上不存在，应改用共享存储或对象存储。私有对象存储仍然需要服务端生成短期签名、检查用户归属，不能把 bucket 设成公共读。
+单机本地磁盘只适合练习。
+多副本部署时，实例 A 保存的文件在实例 B 上不存在，应改用共享存储或对象存储。
+私有对象存储仍然需要服务端生成短期签名、检查用户归属，不能把 bucket 设成公共读。
 
 ## 本章小结
 
-Nest 用 `FileInterceptor`、`FilesInterceptor`、`FileFieldsInterceptor`、`AnyFilesInterceptor` 和 `NoFilesInterceptor` 把不同形态的 multipart 请求接住。文件大小限制在解析阶段设置，不能用进入 Controller 后的判断代替。
+Nest 用 `FileInterceptor`、`FilesInterceptor`、`FileFieldsInterceptor`、`AnyFilesInterceptor` 和 `NoFilesInterceptor` 把不同形态的 multipart 请求接住。
+文件大小限制在解析阶段设置，不能用进入 Controller 后的判断代替。
 
-原文件名、扩展名和 MIME 都来自客户端。服务端要生成存储名、限制文件大小与数量，并用魔数和结构校验确认内容。校验失败的磁盘文件由 Nest 12.2 及以后版本在响应后清理，业务处理失败时仍需主动删除临时文件。
+原文件名、扩展名和 MIME 都来自客户端。
+服务端要生成存储名、限制文件大小与数量，并用魔数和结构校验确认内容。
+校验失败的磁盘文件由 Nest 12.2 及以后版本在响应后清理，业务处理失败时仍需主动删除临时文件。
 
-单机练习可以写本地磁盘。生产多副本、多容器部署要使用对象存储或共享存储，并让 Nest 只负责鉴权、签名和元数据。
+单机练习可以写本地磁盘。
+生产多副本、多容器部署要使用对象存储或共享存储，并让 Nest 只负责鉴权、签名和元数据。
 
 下一章把文件切成固定大小的分片，分别上传后由服务端合并成完整文件。
 

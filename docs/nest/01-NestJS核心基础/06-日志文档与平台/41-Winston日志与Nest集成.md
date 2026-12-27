@@ -1,6 +1,6 @@
 # 第 41 章 Winston 日志与 Nest 集成
 
-## 细讲：04.07 为什么 Node 里要用 Winston 打印日志
+## 为什么 Node 里要用 Winston 打印日志
 
 Node 里怎么打印日志？
 
@@ -8,17 +8,21 @@ Node 里怎么打印日志？
 
 服务端一般不用 `console.log` 处理正式日志。
 
-`console.log` 默认写到标准输出。日志能不能保留、能保留多久，要看终端、容器或日志采集程序。
+`console.log` 默认写到标准输出。
+日志能不能保留、能保留多久，要看终端、容器或日志采集程序。
 
-排查问题时，我们还要搜索日志、按级别过滤、按时间归档。`console.log` 没有这些能力。
+排查问题时，我们还要搜索日志、按级别过滤、按时间归档。
+`console.log` 没有这些能力。
 
 所以服务端通常会用专门的日志框架，比如 Winston。
 
-Winston 是 Node 里常用的日志框架。它的 npm 页面可以看到每周千万级下载量：
+Winston 是 Node 里常用的日志框架。
+它的 npm 页面可以看到每周千万级下载量：
 
 ![](../../assets/p1-040-01.png)
 
-Winston 能做什么？怎么用？
+Winston 能做什么？
+怎么用？
 
 先建一个项目试试。
 
@@ -66,15 +70,19 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-`createLogger` 创建一个 logger 实例。这里主要配置三个字段。
+`createLogger` 创建一个 logger 实例。
+这里主要配置三个字段。
 
-- `level`：日志级别。低于这个级别的日志不会输出。
+- `level`：日志级别。
+  低于这个级别的日志不会输出。
 - `format`：日志长什么样。
 - `transports`：日志送到哪里。
 
-这段代码配置了 `Console` 和 `File` 两个 transport。日志会同时进入终端和 `log/test.log`。
+这段代码配置了 `Console` 和 `File` 两个 transport。
+日志会同时进入终端和 `log/test.log`。
 
-项目要用 ESM，才能直接写 `import`。用 npm 命令给 `package.json` 加上 `"type": "module"`：
+项目要用 ESM，才能直接写 `import`。
+用 npm 命令给 `package.json` 加上 `"type": "module"`：
 
 终端
 
@@ -138,7 +146,8 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-`maxsize` 的单位是字节。这里的 `1024` 等于 1 KB。
+`maxsize` 的单位是字节。
+这里的 `1024` 等于 1 KB。
 
 ![](../../assets/p1-040-06.png)
 
@@ -214,9 +223,11 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-`DailyRotateFile` 用文件名里的 `%DATE%` 接收日期。`datePattern` 决定日期的粒度。
+`DailyRotateFile` 用文件名里的 `%DATE%` 接收日期。
+`datePattern` 决定日期的粒度。
 
-这里精确到分钟。不同分钟运行的日志，会进入不同文件。
+这里精确到分钟。
+不同分钟运行的日志，会进入不同文件。
 
 ![](../../assets/p1-040-11.png)
 
@@ -283,7 +294,8 @@ const app = await NestFactory.create(AppModule, new NodeAdapter());
 await app.listen(process.env.PORT ?? 3000);
 ```
 
-入口使用 Nest 12 的 `NodeAdapter`。服务监听 3000 端口。
+入口使用 Nest 12 的 `NodeAdapter`。
+服务监听 3000 端口。
 
 启动：
 
@@ -337,7 +349,8 @@ node index.js
 
 ![](../../assets/p1-040-16.png)
 
-内置和社区 transport 基本够用。日志要发到别的服务，或者写进数据库，都可以换对应 transport。
+内置和社区 transport 基本够用。
+日志要发到别的服务，或者写进数据库，都可以换对应 transport。
 
 ### 动态增删 transport
 
@@ -368,7 +381,8 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-这段代码先清空 transport。再添加 Console，又移除 Console，最后只留下 File。
+这段代码先清空 transport。
+再添加 Console，又移除 Console，最后只留下 File。
 
 所以这次只有 `test.log` 会有日志，终端不会出现这三条。
 
@@ -391,7 +405,8 @@ Winston 有 6 种常用级别：
 
 从上往下，重要程度依次降低。
 
-指定 `level: 'info'` 时，`error`、`warn`、`info` 会输出。`http`、`debug`、`silly` 不会输出。
+指定 `level: 'info'` 时，`error`、`warn`、`info` 会输出。
+`http`、`debug`、`silly` 不会输出。
 
 `winston-test/index.js`
 
@@ -412,7 +427,8 @@ logger.debug('debug');
 logger.silly('silly');
 ```
 
-这段代码把阈值设成 `info`。前三条会通过，后三条被过滤。
+这段代码把阈值设成 `info`。
+前三条会通过，后三条被过滤。
 
 ![](../../assets/p1-040-19.png)
 
@@ -443,7 +459,8 @@ node index.js
 
 ![](../../assets/p1-040-23.png)
 
-用 `combine` 可以组合多个格式。下面给日志加上时间戳，再输出 JSON：
+用 `combine` 可以组合多个格式。
+下面给日志加上时间戳，再输出 JSON：
 
 ![](../../assets/p1-040-24.png)
 
@@ -476,7 +493,8 @@ const logger = winston.createLogger({
 logger.info('订单已创建', { orderId: 'o_1001' });
 ```
 
-`combine` 按顺序执行。时间戳和标签先写进日志对象，`json()` 再把它序列化。
+`combine` 按顺序执行。
+时间戳和标签先写进日志对象，`json()` 再把它序列化。
 
 运行：
 
@@ -516,7 +534,8 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-Console 用彩色文本，File 用 JSON。两种格式互不影响。
+Console 用彩色文本，File 用 JSON。
+两种格式互不影响。
 
 ![](../../assets/p1-040-27.png)
 
@@ -573,9 +592,11 @@ fileLogger.info('xxxx');
 fileLogger.info('yyyy');
 ```
 
-`winston.loggers.add()` 注册一个有名字的 logger。`get()` 按名字取出同一个实例。
+`winston.loggers.add()` 注册一个有名字的 logger。
+`get()` 按名字取出同一个实例。
 
-两个 logger 各有自己的 format 和 transport。`consoleLogger` 只写终端，`fileLogger` 只写文件。
+两个 logger 各有自己的 format 和 transport。
+`consoleLogger` 只写终端，`fileLogger` 只写文件。
 
 ![](../../assets/p1-040-29.png)
 
@@ -617,7 +638,8 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-`exceptionHandlers` 处理同步异常。`throw` 之后的代码不会执行。
+`exceptionHandlers` 处理同步异常。
+`throw` 之后的代码不会执行。
 
 运行：
 
@@ -655,7 +677,8 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-`Promise.reject()` 产生一个未处理的失败 Promise。`rejectionHandlers` 把它写进 `rejection.log`。
+`Promise.reject()` 产生一个未处理的失败 Promise。
+`rejectionHandlers` 把它写进 `rejection.log`。
 
 运行：
 
@@ -668,7 +691,7 @@ node index.js
 
 ![](../../assets/p1-040-32.png)
 
-## 细讲：04.08 Nest 集成日志框架 Winston
+## Nest 集成日志框架 Winston
 
 前面学了 Nest 如何自定义 Logger，也学了 Winston 怎么用。
 
@@ -717,7 +740,8 @@ export class MyLogger implements LoggerService {
 }
 ```
 
-`LoggerService` 是 Nest 对日志实现的约定。这里先实现三个必需方法：`log`、`error`、`warn`。
+`LoggerService` 是 Nest 对日志实现的约定。
+这里先实现三个必需方法：`log`、`error`、`warn`。
 
 每个方法都在日志前加上级别和 context，方便看出这条日志从哪里来。
 
@@ -738,7 +762,8 @@ app.useLogger(new MyLogger());
 await app.listen(process.env.PORT ?? 3000);
 ```
 
-`app.useLogger()` 换掉 Nest 门面背后的日志实现。启动日志和业务日志都会走 `MyLogger`。
+`app.useLogger()` 换掉 Nest 门面背后的日志实现。
+启动日志和业务日志都会走 `MyLogger`。
 
 启动服务：
 
@@ -778,7 +803,8 @@ export class AppController {
 }
 ```
 
-`new Logger(AppController.name)` 设置 context。调用 `log()` 时，Nest 会把消息交给 `MyLogger`。
+`new Logger(AppController.name)` 设置 context。
+调用 `log()` 时，Nest 会把消息交给 `MyLogger`。
 
 浏览器访问 `http://localhost:3000`：
 
@@ -851,11 +877,14 @@ export class MyLogger implements LoggerService {
 }
 ```
 
-构造函数创建一个 Winston logger。`log`、`error`、`warn` 分别调用 Winston 的 `info`、`error`、`warn`。
+构造函数创建一个 Winston logger。
+`log`、`error`、`warn` 分别调用 Winston 的 `info`、`error`、`warn`。
 
-`error` 的第二个参数是堆栈。Nest 抛异常时会把它传进来。
+`error` 的第二个参数是堆栈。
+Nest 抛异常时会把它传进来。
 
-`toText()` 把字符串、Error 和普通对象统一转成文本。Error 保留堆栈，不会变成空对象。
+`toText()` 把字符串、Error 和普通对象统一转成文本。
+Error 保留堆栈，不会变成空对象。
 
 再跑一次：
 
@@ -964,7 +993,8 @@ export class MyLogger implements LoggerService {
 
 `format.printf()` 接收一条日志对象，返回最终文本。
 
-chalk 给 `[NEST]` 和 context 上色。dayjs 生成时间，再放进 Winston 的 `meta`。
+chalk 给 `[NEST]` 和 context 上色。
+dayjs 生成时间，再放进 Winston 的 `meta`。
 
 效果和 Nest 默认日志已经很接近：
 
@@ -1061,7 +1091,8 @@ export class MyLogger implements LoggerService {
 }
 ```
 
-Console transport 和 File transport 各有自己的 format。终端保留颜色，文件写成 JSON。
+Console transport 和 File transport 各有自己的 format。
+终端保留颜色，文件写成 JSON。
 
 Console 的日志还是人看的格式：
 
@@ -1117,7 +1148,8 @@ export class WinstonModule {
 }
 ```
 
-`forRoot()` 接收 Winston 的配置。模块用 `useValue` 创建 `MyLogger`，再把 token 导出。
+`forRoot()` 接收 Winston 的配置。
+模块用 `useValue` 创建 `MyLogger`，再把 token 导出。
 
 `@Global()` 让其他模块不用重复导入，就能注入同一个 Logger。
 
@@ -1205,7 +1237,8 @@ export function createWinstonOptions(): LoggerOptions {
 }
 ```
 
-`MyLogger` 不再自己写死配置。`createWinstonOptions()` 负责生成同一份 Winston 配置，`AppModule` 调用它。
+`MyLogger` 不再自己写死配置。
+`createWinstonOptions()` 负责生成同一份 Winston 配置，`AppModule` 调用它。
 
 在 `AppModule` 里导入：
 
@@ -1230,7 +1263,8 @@ import { WinstonModule } from './winston/winston.module.js';
 export class AppModule {}
 ```
 
-`imports` 接收 `forRoot()` 返回的动态模块。`MyLogger` 由动态模块按 token 创建，不要把它再放进 `providers`。
+`imports` 接收 `forRoot()` 返回的动态模块。
+`MyLogger` 由动态模块按 token 创建，不要把它再放进 `providers`。
 
 `main.ts` 改成从容器里取 Logger：
 
@@ -1253,11 +1287,13 @@ app.useLogger(logger);
 await app.listen(process.env.PORT ?? 3000);
 ```
 
-`bufferLogs` 先缓存启动日志。等 `useLogger()` 换好实现，再统一输出。
+`bufferLogs` 先缓存启动日志。
+等 `useLogger()` 换好实现，再统一输出。
 
 `app.get()` 按 token 取出模块里的 Logger。
 
-启动失败并提示找不到 `WINSTON_LOGGER` 时，先检查 `AppModule` 有没有导入 `WinstonModule.forRoot()`。`app.get()` 只能取到容器里已经注册的 provider。
+启动失败并提示找不到 `WINSTON_LOGGER` 时，先检查 `AppModule` 有没有导入 `WinstonModule.forRoot()`。
+`app.get()` 只能取到容器里已经注册的 provider。
 
 启动后功能正常：
 
@@ -1304,7 +1340,8 @@ export class AppController {
 }
 ```
 
-`@Inject(WINSTON_LOGGER_TOKEN)` 按 token 取依赖。这样每个模块拿到的都是同一个实例。
+`@Inject(WINSTON_LOGGER_TOKEN)` 按 token 取依赖。
+这样每个模块拿到的都是同一个实例。
 
 运行：
 
@@ -1315,17 +1352,22 @@ pnpm start:dev
 ```
 
 
-每次访问只走同一个 Winston logger。不会因为控制器重新加载，多创建一套 transport。
+每次访问只走同一个 Winston logger。
+不会因为控制器重新加载，多创建一套 transport。
 
 社区已经有封装好的 `nest-winston`：
 
 ![](../../assets/p1-041-18.png)
 
-它的接法和这里差不多。自己实现能看清 Nest 和 Winston 之间怎么传配置、怎么注入。
+它的接法和这里差不多。
+自己实现能看清 Nest 和 Winston 之间怎么传配置、怎么注入。
 
 ## 本章小结
 
-本章围绕“Winston 日志与 Nest 集成”逐步操作并解释关键边界。
+读完并跑过本章示例后，你应该能用结构化日志记录字段，并把日志适配器接到 Nest 的日志接口。
+
+需要记住的边界是：日志框架不会自动清理敏感信息。
+
 
 ## 参考链接
 
@@ -1335,7 +1377,3 @@ pnpm start:dev
 - [Nest Logger](https://docs.nestjs.com/application/logger)
 - [Nest 动态模块](https://docs.nestjs.com/fundamentals/dynamic-modules)
 - [nest-winston](https://www.npmjs.com/package/nest-winston)
-
----
-
-← [第 40 章 日志与请求追踪](40-日志与请求追踪.md) · [返回教程目录](../../README.md) · [第 42 章 OpenAPI 与 Swagger 接口文档](42-OpenAPI与Swagger接口文档.md) →

@@ -1,28 +1,35 @@
 # 第 46 章 SSE 服务端推送
 
-## 细讲：SSE 服务端推送
+## 只更新页面状态时不必建立双向连接
 
-提到推送数据，大家可能会首先想到 WebSocket。
+用户停留在会议室列表页时，另一名同事可能刚刚完成了预订。
 
-确实，WebSocket 能双向通信，自然也能做服务器到浏览器的消息推送。
+页面需要收到“这间会议室状态变了”，却不需要通过同一条连接继续上传数据。
+这类只有服务端发消息、客户端持续接收的场景，可以用 Server-Sent Events（SSE）。
 
-但如果只是单向推送消息的话，HTTP 就有这种功能，它就是 Server Sent Event。
+SSE 复用普通 HTTP 连接，响应正文保持打开，服务端每发生一次变化就写出一条事件。
+与双向通信的 WebSocket 相比，它不需要协议升级，浏览器也能在断线后自动重连。
 
-WebSocket 的通信过程是这样的：
+先看双向连接怎样建立：
 
 ![](../../assets/p1-121-01.png)
 
 首先通过 HTTP 切换协议，服务端返回 101 的状态码后，就代表协议切换成功。
 
+*图 46-1：WebSocket 先通过 HTTP 完成协议升级，之后双方可以随时发送消息。*
+
 之后就是 WebSocket 格式数据的通信了，一方可以随时向另一方推送消息。
 
-而 HTTP 的 Server Sent Event 是这样的：
+HTTP 的 SSE 不升级协议，它只保持一个响应流：
 
 ![](../../assets/p1-121-02.png)
 
-服务端返回的 `Content-Type` 是 `text/event-stream`。这是一个流，可以多次返回内容。
+服务端返回的 `Content-Type` 是 `text/event-stream`。
+这是一个流，可以多次返回内容。
 
 Server Sent Event 就是通过这种消息来随时推送数据。
+
+*图 46-2：普通 HTTP 请求在响应结束后关闭；SSE 响应由服务端持续写入，直到任一方断开。*
 
 可能你是第一次听说 SSE，但你肯定用过基于它的应用。
 
@@ -121,7 +128,8 @@ export class AppController {
 
 我们先返回了一个 `aaa`，过了 2 秒返回了 `bbb`，过了 5 秒返回了 `ccc`。
 
-`return () => ...` 是清理函数。浏览器断开连接时，Nest 会取消订阅，这里把两个定时器清掉，避免连接关了还在后台跑。
+`return () => ...` 是清理函数。
+浏览器断开连接时，Nest 会取消订阅，这里把两个定时器清掉，避免连接关了还在后台跑。
 
 然后写个前端页面。
 
@@ -161,7 +169,8 @@ function App() {
 export default App;
 ```
 
-这个 `EventSource` 是浏览器原生 API，就是用来获取 SSE 接口的响应的。它会把每次消息传入 `onmessage` 的回调函数。
+这个 `EventSource` 是浏览器原生 API，就是用来获取 SSE 接口的响应的。
+它会把每次消息传入 `onmessage` 的回调函数。
 
 我们在 Nest 服务开启跨域支持：
 
@@ -179,7 +188,8 @@ app.enableCors();
 await app.listen(process.env.PORT ?? 3000);
 ```
 
-`app.enableCors()` 让 `http://localhost:5173` 的页面能请求 `http://localhost:3000/stream`。如果没有这行，浏览器会报 CORS 错误，`EventSource` 收不到任何消息。
+`app.enableCors()` 让 `http://localhost:5173` 的页面能请求 `http://localhost:3000/stream`。
+如果没有这行，浏览器会报 CORS 错误，`EventSource` 收不到任何消息。
 
 然后把 React 项目 `src/main.tsx` 里的 `<StrictMode>` 删掉，它会导致额外的渲染和重复连接：
 
@@ -350,7 +360,8 @@ stream3(): Observable<MessageEvent> {
 
 它传输的是 JSON 格式的内容，可以用来传输文本或者二进制内容。
 
-我们通过 Nest 实现了 SSE 的接口，用 `@Sse` 装饰器标识方法，然后返回 `Observable` 对象就可以了。内部可以通过 `observer.next` 随时返回数据。
+我们通过 Nest 实现了 SSE 的接口，用 `@Sse` 装饰器标识方法，然后返回 `Observable` 对象就可以了。
+内部可以通过 `observer.next` 随时返回数据。
 
 前端使用 `EventSource` 的 `onmessage` 来接收消息。
 
@@ -362,7 +373,8 @@ stream3(): Observable<MessageEvent> {
 
 ## SSE 报文到底长什么样
 
-SSE 是纯文本协议。一个事件由若干字段行组成，最后用空行结束：
+SSE 是纯文本协议。
+一个事件由若干字段行组成，最后用空行结束：
 
 ```text
 id: 42
@@ -373,7 +385,8 @@ data: {"state":"approved"}
 
 ```
 
-`data` 可以出现多行，客户端会把它们用换行拼起来；对象类型的 `data` 在 NestJS 里会被序列化成 JSON。`event` 决定客户端触发哪个事件监听器，`id` 会保存为 `Last-Event-ID`，`retry` 提示浏览器重连前的等待毫秒数，`comment` 以冒号开头，常用于心跳。
+`data` 可以出现多行，客户端会把它们用换行拼起来；对象类型的 `data` 在 NestJS 里会被序列化成 JSON。
+`event` 决定客户端触发哪个事件监听器，`id` 会保存为 `Last-Event-ID`，`retry` 提示浏览器重连前的等待毫秒数，`comment` 以冒号开头，常用于心跳。
 
 NestJS 的 `MessageEvent` 结构正好对应这些字段：
 
@@ -387,7 +400,9 @@ export interface MessageEvent {
 }
 ```
 
-不指定 `id` 时，Nest 会生成递增的 ID。这个 ID 只用于客户端重连时带回，不代表业务事件一定被持久化了。要支持断线续传，服务端必须额外保存事件历史，看到 `Last-Event-ID` 后补发遗漏事件。
+不指定 `id` 时，Nest 会生成递增的 ID。
+这个 ID 只用于客户端重连时带回，不代表业务事件一定被持久化了。
+要支持断线续传，服务端必须额外保存事件历史，看到 `Last-Event-ID` 后补发遗漏事件。
 
 SSE 响应头应该包含：
 
@@ -397,11 +412,13 @@ Cache-Control: no-cache
 Connection: keep-alive
 ```
 
-Nest 的 `@Sse()` 会自动设置 `text/event-stream`。不要再加 `Content-Length`，因为响应长度在流结束前未知，写入固定长度会截断后续事件。
+Nest 的 `@Sse()` 会自动设置 `text/event-stream`。
+不要再加 `Content-Length`，因为响应长度在流结束前未知，写入固定长度会截断后续事件。
 
 ## 用 Subject 驱动会议室事件流
 
-真实服务不会在 `@Sse` 方法里直接 `setTimeout`。常见做法是创建一个进程内 `Subject`，业务事件发生时调用 `next()`：
+真实服务不会在 `@Sse` 方法里直接 `setTimeout`。
+常见做法是创建一个进程内 `Subject`，业务事件发生时调用 `next()`：
 
 ```ts
 // src/realtime/booking-stream.service.ts
@@ -455,11 +472,13 @@ export class RoomStreamController {
 }
 ```
 
-`Observable` 要尽早取消。浏览器关闭连接时 Nest 会退订，`filter` 和 `map` 不需要手写清理；如果流内部启动了定时器或数据库游标，就必须在 teardown 或 `finalize()` 中释放。
+`Observable` 要尽早取消。
+浏览器关闭连接时 Nest 会退订，`filter` 和 `map` 不需要手写清理；如果流内部启动了定时器或数据库游标，就必须在 teardown 或 `finalize()` 中释放。
 
 ## 心跳、清理和慢客户端
 
-代理服务器可能因为空闲而断开连接。可以定期发送注释作为心跳：
+代理服务器可能因为空闲而断开连接。
+可以定期发送注释作为心跳：
 
 ```ts
 import { interval, merge, map, finalize } from 'rxjs';
@@ -478,9 +497,12 @@ return merge(
 );
 ```
 
-`comment` 字段不会触发客户端的 `onmessage`，但能维持连接并让代理看到流量。心跳间隔要小于代理的空闲超时，例如 Nginx 的 `proxy_read_timeout` 默认是 60 秒，15 秒或 25 秒心跳更安全。
+`comment` 字段不会触发客户端的 `onmessage`，但能维持连接并让代理看到流量。
+心跳间隔要小于代理的空闲超时，例如 Nginx 的 `proxy_read_timeout` 默认是 60 秒，15 秒或 25 秒心跳更安全。
 
-如果客户端消费速度跟不上，事件会堆在 Node.js 内存里。NestJS 对 `@Sse()` 有待发送数据上限，超过约 4 百万字符会记录警告并断开慢连接。高吞吐的日志流可以调整 `maxPendingDataLength`，但更根本的做法是降低推送频率、按需订阅或在客户端侧做采样。
+如果客户端消费速度跟不上，事件会堆在 Node.js 内存里。
+NestJS 对 `@Sse()` 有待发送数据上限，超过约 4 百万字符会记录警告并断开慢连接。
+高吞吐的日志流可以调整 `maxPendingDataLength`，但更根本的做法是降低推送频率、按需订阅或在客户端侧做采样。
 
 ```ts
 @Sse('bookings/stream', {
@@ -493,7 +515,8 @@ bookingEvents() {
 
 ## 自定义头、状态码与 `@SseSignal`
 
-SSE 也支持设置响应头。用 `@Header()` 声明静态头：
+SSE 也支持设置响应头。
+用 `@Header()` 声明静态头：
 
 ```ts
 import { Header } from '@nestjs/common';
@@ -506,9 +529,11 @@ bookingLog() {
 }
 ```
 
-`X-Accel-Buffering: no` 告诉 Nginx 不要缓冲这个响应。没有该头时，Nginx 可能把多条 SSE 消息积攒后才转发，用户会看到“等很久突然一次性出现”。
+`X-Accel-Buffering: no` 告诉 Nginx 不要缓冲这个响应。
+没有该头时，Nginx 可能把多条 SSE 消息积攒后才转发，用户会看到“等很久突然一次性出现”。
 
-NestJS 12.1.3 之后，`@Sse()` 会发送处理器或拦截器在流开始前设置的状态码和响应头。需要动态设置时使用 passthrough 的 `@Res()`：
+NestJS 12.1.3 之后，`@Sse()` 会发送处理器或拦截器在流开始前设置的状态码和响应头。
+需要动态设置时使用 passthrough 的 `@Res()`：
 
 ```ts
 import { Res, Sse } from '@nestjs/common';
@@ -522,7 +547,8 @@ bookingStream(@Res({ passthrough: true }) res: Response) {
 }
 ```
 
-NestJS 12 还提供 `@SseSignal()`，它表示响应生命周期。异步创建会话或打开数据库游标时，如果客户端在 Promise 完成前断开，Observable 尚未被订阅，teardown 不会执行；使用 signal 可以补上这个缺口：
+NestJS 12 还提供 `@SseSignal()`，它表示响应生命周期。
+异步创建会话或打开数据库游标时，如果客户端在 Promise 完成前断开，Observable 尚未被订阅，teardown 不会执行；使用 signal 可以补上这个缺口：
 
 ```ts
 import { EMPTY, Observable } from 'rxjs';
@@ -551,7 +577,8 @@ async bookingStream(
 }
 ```
 
-`signal` 会在客户端断开、流完成或流报错时中止。清理逻辑可能被多次触发，因此关闭资源的函数要幂等。
+`signal` 会在客户端断开、流完成或流报错时中止。
+清理逻辑可能被多次触发，因此关闭资源的函数要幂等。
 
 ## 登录用户如何订阅自己的通知
 
@@ -562,7 +589,8 @@ async bookingStream(
 - 同源 Cookie 认证：EventSource 自动携带同源 Cookie，服务端用现有会话/访问令牌 Guard 识别用户。
 - 非同源场景使用短时一次性的流令牌：通过 HTTP 接口换取只用于 SSE 的短时 token，再放在查询字符串里，并限制过期时间和用途。
 
-不要把长期 JWT 放在 URL 查询参数里，它会进入代理日志。也不要把 SSE 连接当成“已经认证”的充分条件；Controller 仍要绑定 Guard，并在订阅前验证用户是否有权查看对应会议室。
+不要把长期 JWT 放在 URL 查询参数里，它会进入代理日志。
+也不要把 SSE 连接当成“已经认证”的充分条件；Controller 仍要绑定 Guard，并在订阅前验证用户是否有权查看对应会议室。
 
 ```ts
 @UseGuards(AuthenticatedGuard)
@@ -575,11 +603,15 @@ bookingStream(
 }
 ```
 
-流开始后用户权限发生变化怎么办？长连接不会自动重新跑一次 Guard。敏感数据可以在每次消息发出前检查版本号或重新确认权限，也可以在权限变更时主动关闭相关连接。高安全场景应缩短订阅生命周期，要求客户端重新建立连接。
+流开始后用户权限发生变化怎么办？
+长连接不会自动重新跑一次 Guard。
+敏感数据可以在每次消息发出前检查版本号或重新确认权限，也可以在权限变更时主动关闭相关连接。
+高安全场景应缩短订阅生命周期，要求客户端重新建立连接。
 
 ## 断线重连与事件恢复
 
-浏览器遇到网络错误会自动重连，并带上最后收到的 `Last-Event-ID`。这能恢复传输，但不能恢复服务端已经丢弃的历史事件。
+浏览器遇到网络错误会自动重连，并带上最后收到的 `Last-Event-ID`。
+这能恢复传输，但不能恢复服务端已经丢弃的历史事件。
 
 如果需要“重连后补齐遗漏订单通知”，服务端要实现事件日志：
 
@@ -588,7 +620,9 @@ bookingStream(
 3. 重连请求带上 `Last-Event-ID`，服务端从游标后读取并补发。
 4. 超过保留窗口时，返回一个全量刷新提示，客户端改为 HTTP 重新加载。
 
-进程内 `Subject` 没有持久化能力。Redis Stream 或数据库事件表才能保存可恢复的事件。不要把 SSE 的自动重连误解成可靠消息队列。
+进程内 `Subject` 没有持久化能力。
+Redis Stream 或数据库事件表才能保存可恢复的事件。
+不要把 SSE 的自动重连误解成可靠消息队列。
 
 客户端可以监听 `error` 并决定关闭或刷新：
 
@@ -609,9 +643,11 @@ source.onerror = () => {
 
 ## SSE 与 WebSocket 的生产边界
 
-SSE 适合服务端到客户端的单向消息。它运行在普通 HTTP 之上，天然经过认证、压缩、代理和日志；但浏览器对同一域名的 HTTP/1.1 并发连接数有限，页面开多个长连接时可能占满额度，HTTP/2 下情况好得多。
+SSE 适合服务端到客户端的单向消息。
+它运行在普通 HTTP 之上，天然经过认证、压缩、代理和日志；但浏览器对同一域名的 HTTP/1.1 并发连接数有限，页面开多个长连接时可能占满额度，HTTP/2 下情况好得多。
 
-SSE 文本协议不能把任意二进制原样“推送成图片”或“流式视频帧”；能发送的是经 JSON、Base64 或文本编码的数据。需要二进制双向传输时用 WebSocket 或 HTTP 分块下载，不要为了复用 SSE 把大二进制强行塞进 JSON。
+SSE 文本协议不能把任意二进制原样“推送成图片”或“流式视频帧”；能发送的是经 JSON、Base64 或文本编码的数据。
+需要二进制双向传输时用 WebSocket 或 HTTP 分块下载，不要为了复用 SSE 把大二进制强行塞进 JSON。
 
 代理部署需要检查：
 
@@ -622,20 +658,21 @@ SSE 文本协议不能把任意二进制原样“推送成图片”或“流式�
 
 ## 在会议室项目中的位置
 
-`BookingStreamService` 在预订事件发生后发布消息；`RoomStreamController` 用 Guard 验证用户身份，再订阅对应房间的流。SSE 只负责把变化推给页面，预订是否成功仍以数据库事务的结果为准。
+`BookingStreamService` 在预订事件发生后发布消息；`RoomStreamController` 用 Guard 验证用户身份，再订阅对应房间的流。
+SSE 只负责把变化推给页面，预订是否成功仍以数据库事务的结果为准。
 
-单实例的进程内 Subject 适合作为起点；多实例部署时，需要 Redis Stream 或 Pub/Sub 作为跨进程事件源，SSE Controller 只订阅当前实例上的客户端。无论哪种方式，客户端重连后都可以通过 HTTP 获取最新完整状态。
+单实例的进程内 Subject 适合作为起点；多实例部署时，需要 Redis Stream 或 Pub/Sub 作为跨进程事件源，SSE Controller 只订阅当前实例上的客户端。
+无论哪种方式，客户端重连后都可以通过 HTTP 获取最新完整状态。
 
 ## 本章小结
 
-本章围绕“SSE 服务端推送”讲清概念、最小可运行示例、参数解释、失败边界和会议室项目中的位置。
+读完并跑过本章示例后，你应该能用 SSE 持续推送会议室变化，并正确处理心跳、断开和清理。
+
+需要记住的边界是：SSE 是单向通道，连接数会占用服务端资源。
+
 
 ## 参考链接
 
 - [NestJS Server-Sent Events](https://docs.nestjs.com/http/server-sent-events)
 - [MDN EventSource](https://developer.mozilla.org/zh-CN/docs/Web/API/EventSource)
 - [MDN 使用服务器发送事件](https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events)
-
----
-
-← [第 45 章 外部 HTTP 调用：HttpClientModule 与第三方接口封装](45-外部HTTP调用.md) · [返回教程目录](../../README.md) · [第 47 章 WebSocket Gateway 与实时通信](47-WebSocketGateway与实时通信.md) →

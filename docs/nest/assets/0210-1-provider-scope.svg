@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430">
+  <rect width="1100" height="430" rx="18" fill="#f6f8fb"/>
+  <style>.b{fill:#fff;stroke:#31527a;stroke-width:3}.c{fill:#eef7f1;stroke:#27734a;stroke-width:3}.t{font:600 22px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}</style>
+  <text x="550" y="48" class="t">生命周期越长，能共享的范围越大</text>
+  <rect x="55" y="92" width="300" height="270" rx="16" class="c"/><text x="205" y="130" class="t">SINGLETON（默认）</text><text x="205" y="178" class="s">整个应用只有一个实例</text><text x="205" y="218" class="s">适合无状态服务、连接池</text><text x="205" y="258" class="s">不能保存某个用户的数据</text><text x="205" y="310" class="s">释放：应用关闭时</text>
+  <rect x="400" y="92" width="300" height="270" rx="16" class="b"/><text x="550" y="130" class="t">REQUEST</text><text x="550" y="178" class="s">每个请求创建一个实例</text><text x="550" y="218" class="s">适合保存本次请求上下文</text><text x="550" y="258" class="s">会把依赖它的对象也扩大作用域</text><text x="550" y="310" class="s">释放：请求结束时</text>
+  <rect x="745" y="92" width="300" height="270" rx="16" class="b"/><text x="895" y="130" class="t">TRANSIENT</text><text x="895" y="178" class="s">每个注入点各创建一个实例</text><text x="895" y="218" class="s">适合有独立状态的轻对象</text><text x="895" y="258" class="s">创建次数可能明显增加</text><text x="895" y="310" class="s">释放：由容器销毁</text>
+</svg>

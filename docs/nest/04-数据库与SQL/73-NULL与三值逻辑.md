@@ -1,8 +1,11 @@
 # 第 73 章 NULL、空字符串、三值逻辑、COALESCE 与 NULLIF
 
-数据库中的空值并不只有“空文本框”一种。`remark` 没填可能是 NULL，也可能是用户明确输入了一个空字符串；`approved_at` 还没有审批时必须是 NULL，不能用一个未来时间假装未知。把“没有值”混成“长度为 0 的值”，会让过滤、统计和约束全部出现偏差。
+数据库中的空值并不只有“空文本框”一种。
+`remark` 没填可能是 NULL，也可能是用户明确输入了一个空字符串；`approved_at` 还没有审批时必须是 NULL，不能用一个未来时间假装未知。
+把“没有值”混成“长度为 0 的值”，会让过滤、统计和约束全部出现偏差。
 
-这一章先把 NULL 的语义讲清楚，再学习 `IS NULL`、`COALESCE` 和 `NULLIF`。这些规则不仅影响 SQL，也直接影响 Prisma 8 的过滤条件和接口返回值的区别。
+这一章先把 NULL 的语义讲清楚，再学习 `IS NULL`、`COALESCE` 和 `NULLIF`。
+这些规则不仅影响 SQL，也直接影响 Prisma 8 的过滤条件和接口返回值的区别。
 
 ![NULL、空字符串与三值逻辑的关键规则](../assets/20-null-logic.png)
 
@@ -10,20 +13,25 @@
 
 ## NULL 表示未知，空字符串是一个已知值
 
-SQL 的 NULL 表示“没有值”或“值未知”。它在关系模型中不是第四种普通文本，而是一个独立标记：
+SQL 的 NULL 表示“没有值”或“值未知”。
+它在关系模型中不是第四种普通文本，而是一个独立标记：
 
 - `''` 是长度为 0 的已知字符串；
 - `0` 是已知数值；
 - `false` 是已知布尔值；
 - `NULL` 表示当前没有提供值，或该值不适用。
 
-例如 `bookings.remark` 可以有三种状态：没有填写（NULL）、用户填写了内容（`'需要投影仪'`）、用户主动清空（有些业务定义为 `''`）。如果业务不区分“没填”和“清空”，可以在写入时把空字符串规范成 NULL，或反过来统一为空字符串；但必须在接口契约和数据库约束里明确，不能在不同层采用不同约定。
+例如 `bookings.remark` 可以有三种状态：没有填写（NULL）、用户填写了内容（`'需要投影仪'`）、用户主动清空（有些业务定义为 `''`）。
+如果业务不区分“没填”和“清空”，可以在写入时把空字符串规范成 NULL，或反过来统一为空字符串；但必须在接口契约和数据库约束里明确，不能在不同层采用不同约定。
 
-`COUNT(column)` 不计 NULL，`COUNT(*)` 计行数；`SUM`、`AVG`、`MIN`、`MAX` 忽略 NULL。空集合的 `SUM` 返回 NULL，不是 0；需要显示 0 时用 `COALESCE(SUM(amount), 0)`。这些行为让“没有数据”和“数据总和恰好为零”可以区分开。
+`COUNT(column)` 不计 NULL，`COUNT(*)` 计行数；`SUM`、`AVG`、`MIN`、`MAX` 忽略 NULL。
+空集合的 `SUM` 返回 NULL，不是 0；需要显示 0 时用 `COALESCE(SUM(amount), 0)`。
+这些行为让“没有数据”和“数据总和恰好为零”可以区分开。
 
 ## 三值逻辑：TRUE、FALSE、UNKNOWN
 
-普通编程语言的布尔值只有 true 和 false；SQL 的比较可以把 NULL 带进来，因此有三种结果：TRUE、FALSE 和 UNKNOWN。`WHERE` 只保留结果为 TRUE 的行，FALSE 和 UNKNOWN 都会被过滤掉。
+普通编程语言的布尔值只有 true 和 false；SQL 的比较可以把 NULL 带进来，因此有三种结果：TRUE、FALSE 和 UNKNOWN。
+`WHERE` 只保留结果为 TRUE 的行，FALSE 和 UNKNOWN 都会被过滤掉。
 
 典型比较：
 
@@ -35,7 +43,9 @@ SELECT
   NULL IS DISTINCT FROM NULL AS distinct_from;
 ```
 
-前两列得到的是 UNKNOWN，而不是 TRUE；`NULL IS NULL` 是 TRUE。PostgreSQL 的 `IS DISTINCT FROM` 把 NULL 当作可比较的值，判断两个值是否不同；对应的 `IS NOT DISTINCT FROM` 判断是否相同。处理可空列时它们比直接写 `<>` 更符合业务直觉。
+前两列得到的是 UNKNOWN，而不是 TRUE；`NULL IS NULL` 是 TRUE。
+PostgreSQL 的 `IS DISTINCT FROM` 把 NULL 当作可比较的值，判断两个值是否不同；对应的 `IS NOT DISTINCT FROM` 判断是否相同。
+处理可空列时它们比直接写 `<>` 更符合业务直觉。
 
 逻辑运算也有边界：
 
@@ -47,7 +57,8 @@ UNKNOWN OR FALSE   → UNKNOWN
 NOT UNKNOWN        → UNKNOWN
 ```
 
-这就是为什么 `WHERE status <> 'CANCELLED'` 不会自动包含 `status IS NULL` 的行：对 NULL 来说比较结果是 UNKNOWN，WHERE 不保留它。要包含“未设置状态”的行，必须显式写 `WHERE status <> 'CANCELLED' OR status IS NULL`，或者先用 `COALESCE(status, 'UNKNOWN')` 统一分类。
+这就是为什么 `WHERE status <> 'CANCELLED'` 不会自动包含 `status IS NULL` 的行：对 NULL 来说比较结果是 UNKNOWN，WHERE 不保留它。
+要包含“未设置状态”的行，必须显式写 `WHERE status <> 'CANCELLED' OR status IS NULL`，或者先用 `COALESCE(status, 'UNKNOWN')` 统一分类。
 
 ### NOT IN 与 NULL 的陷阱
 
@@ -61,7 +72,8 @@ WHERE id NOT IN (
 );
 ```
 
-如果 `bookings.room_id` 在结果里有 NULL，`id NOT IN (..., NULL)` 的语义变成“id 与每个值都不相等且与 NULL 无法判断”，整体永远不会是 TRUE。外键如果设置为 `NOT NULL` 可以避免，但更稳妥的写法是使用 `NOT EXISTS`：
+如果 `bookings.room_id` 在结果里有 NULL，`id NOT IN (..., NULL)` 的语义变成“id 与每个值都不相等且与 NULL 无法判断”，整体永远不会是 TRUE。
+外键如果设置为 `NOT NULL` 可以避免，但更稳妥的写法是使用 `NOT EXISTS`：
 
 ```sql
 SELECT r.id
@@ -73,11 +85,13 @@ WHERE NOT EXISTS (
 );
 ```
 
-`EXISTS` 只关心子查询有没有行，不受 NULL 比较的三值逻辑影响。第 77 章会把 `EXISTS` 和子查询放到完整语境里讲。
+`EXISTS` 只关心子查询有没有行，不受 NULL 比较的三值逻辑影响。
+第 77 章会把 `EXISTS` 和子查询放到完整语境里讲。
 
 ## COALESCE：取第一个非 NULL
 
-`COALESCE(a, b, c)` 从左到右返回第一个非 NULL 值。它常用于展示默认值和聚合结果：
+`COALESCE(a, b, c)` 从左到右返回第一个非 NULL 值。
+它常用于展示默认值和聚合结果：
 
 ```sql
 SELECT
@@ -87,7 +101,8 @@ FROM bookings b
 GROUP BY b.room_id;
 ```
 
-这里先用 `NULLIF(trim(remark), '')` 把纯空白的备注变成 NULL，再交给 `COALESCE` 显示默认文本。这种组合只负责展示或查询整理，不会改变数据库里存的值；如果业务要求禁止空白备注，应在写入口校验或加检查约束。
+这里先用 `NULLIF(trim(remark), '')` 把纯空白的备注变成 NULL，再交给 `COALESCE` 显示默认文本。
+这种组合只负责展示或查询整理，不会改变数据库里存的值；如果业务要求禁止空白备注，应在写入口校验或加检查约束。
 
 不要在 `WHERE` 中把 `COALESCE` 当作万能过滤：
 
@@ -98,11 +113,13 @@ SELECT * FROM rooms WHERE COALESCE(status, '') = 'AVAILABLE';
 SELECT * FROM rooms WHERE status = 'AVAILABLE';
 ```
 
-如果 `status` 是 `NOT NULL`，就应直接比较，让语义简单且更容易利用索引。`COALESCE` 的主要用途是处理确实允许 NULL 的业务字段，而不是掩盖模型设计不清。
+如果 `status` 是 `NOT NULL`，就应直接比较，让语义简单且更容易利用索引。
+`COALESCE` 的主要用途是处理确实允许 NULL 的业务字段，而不是掩盖模型设计不清。
 
 ## NULLIF：相等时变成 NULL
 
-`NULLIF(a, b)` 在 `a = b` 时返回 NULL，否则返回 a。最常见的用途是避免除零：
+`NULLIF(a, b)` 在 `a = b` 时返回 NULL，否则返回 a。
+最常见的用途是避免除零：
 
 ```sql
 SELECT
@@ -112,9 +129,12 @@ SELECT
 FROM room_stats;
 ```
 
-当分母 `total_count` 为 0 时，`NULLIF` 返回 NULL，除法结果也是 NULL，不会触发“division by zero”。接口层如果希望显示 0%，再用 `COALESCE(..., 0)`；如果要表达“尚未有统计样本”，保留 NULL 反而更诚实。
+当分母 `total_count` 为 0 时，`NULLIF` 返回 NULL，除法结果也是 NULL，不会触发“division by zero”。
+接口层如果希望显示 0%，再用 `COALESCE(..., 0)`；如果要表达“尚未有统计样本”，保留 NULL 反而更诚实。
 
-`NULLIF` 也可以规范化空字符串。它不会修改表里原数据，只是表达式结果。若后续写入需要保证非空，请配合 `CHECK` 约束或在应用写入时统一处理。
+`NULLIF` 也可以规范化空字符串。
+它不会修改表里原数据，只是表达式结果。
+若后续写入需要保证非空，请配合 `CHECK` 约束或在应用写入时统一处理。
 
 ## 唯一约束和 CHECK 中的 NULL
 
@@ -124,22 +144,32 @@ NULL 在约束中也有特殊行为：
 - `CHECK (capacity > 0)` 对 NULL 的结果是 UNKNOWN，而 PostgreSQL 的约束检查接受 TRUE 或 UNKNOWN，不把 NULL 自动当作违规；
 - 主键列隐式为 NOT NULL，不能用 NULL 作为主键。
 
-所以“字段可空 + CHECK”不等于“只有合法非空值”。如果字段必须存在，先写 `NOT NULL`，再写值域检查：
+所以“字段可空 + CHECK”不等于“只有合法非空值”。
+如果字段必须存在，先写 `NOT NULL`，再写值域检查：
 
 ```sql
 ALTER TABLE rooms
   ADD CONSTRAINT rooms_capacity_check CHECK (capacity > 0);
 ```
 
-如果 `capacity` 已有 NOT NULL，这条约束才会把空值挡在外面。设计接口时，可空字段要明确表示可选或尚未发生；不要用 `''` 或 `0` 代替所有未知状态。
+如果 `capacity` 已有 NOT NULL，这条约束才会把空值挡在外面。
+设计接口时，可空字段要明确表示可选或尚未发生；不要用 `''` 或 `0` 代替所有未知状态。
 
 ## NULL 在比较、排序和聚合中的表现
 
-`NULL` 的含义是“未知”或“不适用”，不是一个特殊字符串。`NULL = NULL` 的结果是 UNKNOWN，不会进入 `WHERE` 的 TRUE 分支，所以判断必须使用 `IS NULL` 或 `IS NOT NULL`；`NULL <> 'x'` 同样是 UNKNOWN。`IS DISTINCT FROM` 把 NULL 当作一个可比较的值：`NULL IS DISTINCT FROM NULL` 为 FALSE，`NULL IS DISTINCT FROM 'x'` 为 TRUE，适合需要把“未知”和“不同”统一处理的场景。
+`NULL` 的含义是“未知”或“不适用”，不是一个特殊字符串。
+`NULL = NULL` 的结果是 UNKNOWN，不会进入 `WHERE` 的 TRUE 分支，所以判断必须使用 `IS NULL` 或 `IS NOT NULL`；`NULL <> 'x'` 同样是 UNKNOWN。
+`IS DISTINCT FROM` 把 NULL 当作一个可比较的值：`NULL IS DISTINCT FROM NULL` 为 FALSE，`NULL IS DISTINCT FROM 'x'` 为 TRUE，适合需要把“未知”和“不同”统一处理的场景。
 
-`ORDER BY` 默认把 NULL 当作比非 NULL 更大（`NULLS LAST` 升序时在后，降序时在前），可以用 `NULLS FIRST`/`NULLS LAST` 明确。聚合函数通常忽略 NULL：`COUNT(*)` 统计行数，`COUNT(col)` 只统计非 NULL 值，`SUM`/`AVG` 忽略 NULL，`AVG` 的分母不包含 NULL 行。没有匹配行时 `SUM` 可能返回 NULL，报表展示为 0 要用 `COALESCE(SUM(...), 0)`，但要先确认“没有数据”和“数据加起来是 0”的业务含义不同。
+`ORDER BY` 默认把 NULL 当作比非 NULL 更大（`NULLS LAST` 升序时在后，降序时在前），可以用 `NULLS FIRST`/`NULLS LAST` 明确。
+聚合函数通常忽略 NULL：`COUNT(*)` 统计行数，`COUNT(col)` 只统计非 NULL 值，`SUM`/`AVG` 忽略 NULL，`AVG` 的分母不包含 NULL 行。
+没有匹配行时 `SUM` 可能返回 NULL，报表展示为 0 要用 `COALESCE(SUM(...), 0)`，但要先确认“没有数据”和“数据加起来是 0”的业务含义不同。
 
-`GROUP BY` 会把所有 NULL 分到同一个组，`DISTINCT` 也把多个 NULL 视为相同；这与 `=` 的三值逻辑不同。`NOT IN (子查询)` 在子查询包含 NULL 时可能整体不返回任何行，因为 `x = NULL` 是 UNKNOWN，否定仍是 UNKNOWN。需要排除不存在的关联时优先使用 `NOT EXISTS`，它对 NULL 更稳健。唯一约束一般允许多个 NULL，需要“非空且唯一”时显式加 `NOT NULL`，需要完全排除重复 NULL 时可用部分唯一索引或 `NULLS NOT DISTINCT`（PostgreSQL 15+ 支持）。`CHECK (col IN (...))` 也会让 NULL 通过，因为 UNKNOWN 不被 CHECK 拒绝；若业务要求必填，应同时加 `NOT NULL`。
+`GROUP BY` 会把所有 NULL 分到同一个组，`DISTINCT` 也把多个 NULL 视为相同；这与 `=` 的三值逻辑不同。
+`NOT IN (子查询)` 在子查询包含 NULL 时可能整体不返回任何行，因为 `x = NULL` 是 UNKNOWN，否定仍是 UNKNOWN。
+需要排除不存在的关联时优先使用 `NOT EXISTS`，它对 NULL 更稳健。
+唯一约束一般允许多个 NULL，需要“非空且唯一”时显式加 `NOT NULL`，需要完全排除重复 NULL 时可用部分唯一索引或 `NULLS NOT DISTINCT`（PostgreSQL 15+ 支持）。
+`CHECK (col IN (...))` 也会让 NULL 通过，因为 UNKNOWN 不被 CHECK 拒绝；若业务要求必填，应同时加 `NOT NULL`。
 
 ## 用一张小表观察 UNKNOWN
 
@@ -666,7 +696,9 @@ FROM demo_json;
 
 ## 本章小结
 
-NULL 表示缺值或未知，空字符串和 0 都是已知值；SQL 比较会产生 TRUE、FALSE、UNKNOWN 三值结果，WHERE 只保留 TRUE。判断 NULL 使用 `IS NULL`、`IS DISTINCT FROM` 或 `EXISTS`，不要用 `= NULL` 和带 NULL 的 `NOT IN`。`COALESCE` 选第一个非 NULL 值，`NULLIF` 在相等时制造 NULL；它们适合处理和展示，而数据的非空约束仍应交给数据库模式。
+NULL 表示缺值或未知，空字符串和 0 都是已知值；SQL 比较会产生 TRUE、FALSE、UNKNOWN 三值结果，WHERE 只保留 TRUE。
+判断 NULL 使用 `IS NULL`、`IS DISTINCT FROM` 或 `EXISTS`，不要用 `= NULL` 和带 NULL 的 `NOT IN`。
+`COALESCE` 选第一个非 NULL 值，`NULLIF` 在相等时制造 NULL；它们适合处理和展示，而数据的非空约束仍应交给数据库模式。
 
 ## 参考链接
 

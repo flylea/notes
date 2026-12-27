@@ -1,8 +1,10 @@
 # 第 35 章 Serialization 与输出 Schema
 
-登录接口需要返回用户信息，但用户表里还有密码哈希、重置令牌和内部备注。Service 为了完成业务逻辑往往要查询整行记录，Controller 如果把它原样返回，这些字段就会一起出现在 JSON 响应里。
+登录接口需要返回用户信息，但用户表里还有密码哈希、重置令牌和内部备注。
+Service 为了完成业务逻辑往往要查询整行记录，Controller 如果把它原样返回，这些字段就会一起出现在 JSON 响应里。
 
-输入校验解决“客户端能传什么”，输出序列化解决“服务端能返回什么”。两者方向相反，使用的是同一种思路：用一份明确的 Schema 做白名单。
+输入校验解决“客户端能传什么”，输出序列化解决“服务端能返回什么”。
+两者方向相反，使用的是同一种思路：用一份明确的 Schema 做白名单。
 
 本章继续使用 Zod 4 和 NestJS 12 的 `StandardSchemaSerializerInterceptor`，把“哪些字段可以离开 API”变成可检查的契约。
 
@@ -35,7 +37,8 @@ async findOne(@Param('id') id: string) {
 
 浏览器收到的 JSON 会包含 `passwordHash` 和 `resetToken`。
 
-问题不在 Service 查询了整行记录。业务校验、登录比对都需要这些字段。
+问题不在 Service 查询了整行记录。
+业务校验、登录比对都需要这些字段。
 
 问题在响应离开应用前，没有任何一层规定“外部只能看到哪些字段”。
 
@@ -760,10 +763,10 @@ export class BookingsController {
 
 ## 本章小结
 
-本章围绕“Serialization 与输出 Schema”展开，依次讲清：响应为什么会泄露字段、Serialization 在请求链路的哪个位置、用 Zod 定义响应白名单、绑定 `StandardSchemaSerializerInterceptor`、方法级 Schema 覆盖 Controller 级 Schema、数组、分页对象与嵌套对象、用 Schema 转换响应字段、全局绑定与默认 Schema、Serialization 与统一响应包装的顺序、序列化失败是服务端错误、与 `ClassSerializerInterceptor` 的关系、与流式响应和 `StreamableFile` 的边界、在会议室项目中的完整接入、常见错误与检查顺序。
+读完并跑过本章示例后，你应该能用输出 Schema 和序列化把内部对象裁剪成公开响应。
 
+需要记住的边界是：只隐藏前端字段不能阻止接口泄露数据。
 
-Serialization 决定响应离开应用前的形状，核心价值是用白名单防止敏感字段泄露，并统一输出类型。`StandardSchemaSerializerInterceptor` 通过 `@SerializeOptions({ schema })` 选择 Zod 输出 Schema，支持类级默认值和方法级覆盖；普通对象按 Schema 剥离字段，数组逐元素应用单元素 Schema，`null`、基本类型和 `StreamableFile` 不处理。序列化失败属于服务端契约错误，应返回 500。使用统一响应包装时，序列化器必须先于包装器执行。数据库查询仍应只选需要的列，输出 Schema 是最后一道保险。
 
 ## 参考链接
 
@@ -772,7 +775,3 @@ Serialization 决定响应离开应用前的形状，核心价值是用白名单
 - [NestJS Streaming responses](https://docs.nestjs.com/http/streaming-responses)
 - [Zod Documentation](https://zod.dev/)
 - [class-transformer](https://github.com/typestack/class-transformer)
-
----
-
-← [第 34 章 请求头校验与错误消息](34-请求头校验与错误消息.md) · [返回教程目录](../../README.md) · [第 36 章 统一成功响应](36-统一成功响应.md) →

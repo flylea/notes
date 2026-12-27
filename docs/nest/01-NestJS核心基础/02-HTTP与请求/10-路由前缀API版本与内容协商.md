@@ -2,6 +2,10 @@
 
 ## 路由前缀与 API 版本
 
+![前缀、版本与内容协商](../../assets/0110-1-version-negotiation.svg)
+
+*图 10-1：全局前缀安排入口位置，版本隔离不兼容契约，`Accept` 决定响应格式，三者不能互相替代。*
+
 `app.setGlobalPrefix('api')` 适合所有接口共用的入口前缀。
 
 健康检查、第三方回调或静态文件有时不应带这个前缀。
@@ -156,6 +160,10 @@ Header、Media Type 和 Custom 版本化共享路径，中间件仍会先于版�
 
 ## 内容协商与返回格式
 
+![两个版本的请求进入不同契约](../../assets/0110-2-version-routing.svg)
+
+*图 10-2：版本隔离的是一组不兼容的接口约定；服务端可以暂时同时保留 v1 和 v2，却不能让同一版本的响应随意改变字段。*
+
 同一个接口可以只返回 JSON，也可以根据 `Accept` 头返回不同格式。
 
 本教程的 API 主线固定返回 JSON。
@@ -180,7 +188,10 @@ Header、Media Type 和 Custom 版本化共享路径，中间件仍会先于版�
 
 ## 本章小结
 
-本章围绕“路由前缀、API 版本与内容协商”展开，依次讲清：路由前缀与 API 版本、内容协商与返回格式。
+读完并跑过本章示例后，你应该能组合全局前缀、接口版本和内容协商，让客户端稳定找到接口。
+
+需要记住的边界是：版本号不能修复已经发布接口的错误语义。
+
 
 ## 参考链接
 
@@ -192,7 +203,3 @@ Header、Media Type 和 Custom 版本化共享路径，中间件仍会先于版�
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [MDN HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods)
 - [RFC 9110: Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110#name-idempotent-methods)
-
----
-
-← [第 9 章 幂等、ETag 与条件请求](09-幂等ETag与条件请求.md) · [返回教程目录](../../README.md) · [第 11 章 Controller 与 Service](../03-Service模块与依赖注入/11-Controller与Service.md) →

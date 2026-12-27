@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
+  <rect width="1100" height="410" rx="18" fill="#f6f8fb"/>
+  <style>
+    .left{fill:#eef7f1;stroke:#27734a;stroke-width:3}.right{fill:#fff4e9;stroke:#a95b13;stroke-width:3}.t{font:600 22px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:17px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}
+  </style>
+  <text x="550" y="48" class="t">两种响应模式由是否注入 @Res() 决定</text>
+  <rect x="45" y="92" width="490" height="248" rx="18" class="left"/>
+  <text x="290" y="135" class="t">直接 return</text>
+  <text x="290" y="180" class="s">Nest 选择状态码</text><text x="290" y="216" class="s">Nest 序列化返回值</text><text x="290" y="252" class="s">Nest 调用 res.end()</text><text x="290" y="294" class="s">拦截器和过滤器仍能处理响应</text>
+  <rect x="565" y="92" width="490" height="248" rx="18" class="right"/>
+  <text x="810" y="135" class="t">注入 @Res() 后手动发送</text>
+  <text x="810" y="180" class="s">你必须调用 res.status() / res.json()</text><text x="810" y="216" class="s">忘记结束响应，请求会一直等待</text><text x="810" y="252" class="s">响应发出后，异常过滤器不能再改响应</text><text x="810" y="294" class="s">只在需要流、Cookie 等控制时使用</text>
+</svg>

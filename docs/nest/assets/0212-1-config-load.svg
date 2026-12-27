@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360">
+  <rect width="1100" height="360" rx="18" fill="#f6f8fb"/>
+  <style>.b{fill:#fff;stroke:#31527a;stroke-width:3}.t{font:600 21px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}.a{fill:none;stroke:#31527a;stroke-width:4}</style>
+  <defs><marker id="a" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#31527a"/></marker></defs>
+  <text x="550" y="48" class="t">配置在启动时完成一次校验，业务只接收结果</text>
+  <rect x="35" y="105" width="220" height="110" rx="14" class="b"/><text x="145" y="145" class="t">环境变量与 .env</text><text x="145" y="179" class="s">字符串，可能缺失</text>
+  <rect x="320" y="105" width="220" height="110" rx="14" class="b"/><text x="430" y="145" class="t">Zod Schema</text><text x="430" y="179" class="s">转换并校验</text>
+  <rect x="605" y="105" width="220" height="110" rx="14" class="b"/><text x="715" y="145" class="t">强类型配置</text><text x="715" y="179" class="s">PORT: number</text>
+  <rect x="890" y="105" width="175" height="110" rx="14" class="b"/><text x="977" y="145" class="t">业务模块</text><text x="977" y="179" class="s">只读取需要的键</text>
+  <path d="M255 160 H310" class="a" marker-end="url(#a)"/><path d="M540 160 H595" class="a" marker-end="url(#a)"/><path d="M825 160 H880" class="a" marker-end="url(#a)"/>
+  <text x="550" y="290" class="s">校验失败：应用不启动；运行中不再向各处散落 process.env</text>
+</svg>

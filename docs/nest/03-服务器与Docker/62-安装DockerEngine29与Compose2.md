@@ -12,7 +12,8 @@
 
 具体小版本号以 Docker 官方仓库当时提供的 29.x 为准，用 `apt-cache policy docker-ce` 查看即可。
 
-Ubuntu 上安装 Docker Engine 要走 Docker 官方的 apt 仓库。`apt-key`、旧式仓库和安装脚本的写法已经过时，下面使用 Docker 官方 apt 仓库的当前配置步骤。
+Ubuntu 上安装 Docker Engine 要走 Docker 官方的 apt 仓库。
+`apt-key`、旧式仓库和安装脚本的写法已经过时，下面使用 Docker 官方 apt 仓库的当前配置步骤。
 
 ### 本章的安装范围
 
@@ -210,7 +211,8 @@ Docker Engine 由几个软件包组成：
 sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
 
-apt 会下载并解包，安装完成后自动启动 `docker.service`。终端可能刷很多解包行，最后看到设置新包和完成即可。
+apt 会下载并解包，安装完成后自动启动 `docker.service`。
+终端可能刷很多解包行，最后看到设置新包和完成即可。
 
 如果提示依赖冲突，先回到上一节检查旧包是否卸载；如果卡在 `Configuring`，看是否磁盘满或服务启动超时。
 
@@ -474,7 +476,8 @@ sudo docker run --rm hello-world
 
 这四条应依次通过：服务 active、Server 版本为 29.x、Compose 显示 v2.x、hello-world 输出欢迎信息。
 
-只要有一条失败，先修这一条，不要继续写 Compose。会议室项目的服务器上，部署脚本也会先检查这几项，再开始拉镜像。
+只要有一条失败，先修这一条，不要继续写 Compose。
+会议室项目的服务器上，部署脚本也会先检查这几项，再开始拉镜像。
 
 ### `NO_PUBKEY` 或 GPG 签名错误
 

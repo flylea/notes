@@ -1,6 +1,7 @@
 # 第 74 章 INSERT、UPDATE、DELETE、RETURNING 与 ON CONFLICT
 
-表建好后，最常见的操作是写入一条记录、查一组符合条件的行、修改状态、删除不再需要的行。CRUD 语句本身不难，真正容易出错的是漏写 `WHERE`、忘记 `NULL` 的比较规则，以及把“影响零行”误当成“执行成功”。
+表建好后，最常见的操作是写入一条记录、查一组符合条件的行、修改状态、删除不再需要的行。
+CRUD 语句本身不难，真正容易出错的是漏写 `WHERE`、忘记 `NULL` 的比较规则，以及把“影响零行”误当成“执行成功”。
 
 ![INSERT、UPDATE、DELETE 的安全边界与 RETURNING](../assets/21-dml-returning.png)
 
@@ -22,7 +23,8 @@ VALUES
   ('海风厅', 12, '五层南侧', ARRAY['投影']);
 ```
 
-没有列出的字段使用默认值，例如 `id` 由 `gen_random_uuid()` 生成，`status` 使用 `AVAILABLE`，`created_at` 使用 `now()`。如果要拿到数据库生成的值，使用 `RETURNING`：
+没有列出的字段使用默认值，例如 `id` 由 `gen_random_uuid()` 生成，`status` 使用 `AVAILABLE`，`created_at` 使用 `now()`。
+如果要拿到数据库生成的值，使用 `RETURNING`：
 
 ```sql
 INSERT INTO rooms (name, capacity, location)
@@ -49,7 +51,8 @@ WHERE u.email = 'zhangsan@example.com'
 RETURNING id, status, start_time, end_time;
 ```
 
-这条插入同时检查了外键、时间区间和状态默认值。如果用户或房间不存在，`SELECT` 返回零行，`INSERT` 也写入零行；接口层面需要判断是否写入成功并返回 404，不能把零行当成创建成功。
+这条插入同时检查了外键、时间区间和状态默认值。
+如果用户或房间不存在，`SELECT` 返回零行，`INSERT` 也写入零行；接口层面需要判断是否写入成功并返回 404，不能把零行当成创建成功。
 
 ## SELECT：只取需要的列
 
@@ -63,9 +66,12 @@ ORDER BY capacity DESC, name ASC
 LIMIT 10 OFFSET 0;
 ```
 
-`WHERE` 在分组之前筛选行，`ORDER BY` 决定结果顺序，`LIMIT` 和 `OFFSET` 控制分页。分页要有稳定的次级排序，例如 `ORDER BY created_at DESC, id DESC`，否则同一时间创建的两行在不同页可能重复或遗漏。
+`WHERE` 在分组之前筛选行，`ORDER BY` 决定结果顺序，`LIMIT` 和 `OFFSET` 控制分页。
+分页要有稳定的次级排序，例如 `ORDER BY created_at DESC, id DESC`，否则同一时间创建的两行在不同页可能重复或遗漏。
 
-`SELECT *` 方便临时观察，不适合接口查询。它会把未来新增的列、密码哈希或大字段一起带出来，也会让数据库无法利用只覆盖必要列的索引。接口需要哪些字段，就显式列出哪些字段。
+`SELECT *` 方便临时观察，不适合接口查询。
+它会把未来新增的列、密码哈希或大字段一起带出来，也会让数据库无法利用只覆盖必要列的索引。
+接口需要哪些字段，就显式列出哪些字段。
 
 ## UPDATE 和 DELETE：先确认影响范围
 
@@ -86,7 +92,9 @@ WHERE id = '...'
 RETURNING id, name;
 ```
 
-`UPDATE` 和 `DELETE` 的 `WHERE` 决定影响哪些行。漏写 `WHERE` 会修改或删除整张表，这是危险操作。执行前可以先在事务里确认影响范围：
+`UPDATE` 和 `DELETE` 的 `WHERE` 决定影响哪些行。
+漏写 `WHERE` 会修改或删除整张表，这是危险操作。
+执行前可以先在事务里确认影响范围：
 
 ```sql
 BEGIN;
@@ -96,11 +104,15 @@ SELECT name, status FROM rooms WHERE name = '星河厅';
 ROLLBACK;
 ```
 
-`ROLLBACK` 会撤销事务中尚未提交的修改。生产数据没有“撤销键”，批量修改前应备份并确认 `WHERE` 条件。接口收到零行更新或零行删除时，通常应返回 404，而不是返回 200 和空对象。
+`ROLLBACK` 会撤销事务中尚未提交的修改。
+生产数据没有“撤销键”，批量修改前应备份并确认 `WHERE` 条件。
+接口收到零行更新或零行删除时，通常应返回 404，而不是返回 200 和空对象。
 
 ## NULL：未知值不等于空字符串
 
-`avatar_url` 和 `remark` 允许为空。SQL 中的 `NULL` 表示未知或缺失，它和空字符串 `''` 不同。比较 `remark = NULL` 不会得到真，结果仍是未知；必须使用 `IS NULL` 或 `IS NOT NULL`。
+`avatar_url` 和 `remark` 允许为空。
+SQL 中的 `NULL` 表示未知或缺失，它和空字符串 `''` 不同。
+比较 `remark = NULL` 不会得到真，结果仍是未知；必须使用 `IS NULL` 或 `IS NOT NULL`。
 
 ```sql
 SELECT COUNT(*) AS total,
@@ -108,20 +120,26 @@ SELECT COUNT(*) AS total,
 FROM bookings;
 ```
 
-`COUNT(*)` 统计行数，`COUNT(remark)` 只统计非 `NULL` 值。需要给缺失值一个展示默认值时，用 `COALESCE`：
+`COUNT(*)` 统计行数，`COUNT(remark)` 只统计非 `NULL` 值。
+需要给缺失值一个展示默认值时，用 `COALESCE`：
 
 ```sql
 SELECT id, COALESCE(remark, '未填写备注') AS remark
 FROM bookings;
 ```
 
-`NULLIF(value, '')` 可以把空字符串转换成 `NULL`。`NOT IN` 子查询里如果包含 `NULL`，比较结果会变成未知，查询常常得到零行；需要排除缺失值时加 `WHERE ... IS NOT NULL`，或者改用 `NOT EXISTS`。
+`NULLIF(value, '')` 可以把空字符串转换成 `NULL`。
+`NOT IN` 子查询里如果包含 `NULL`，比较结果会变成未知，查询常常得到零行；需要排除缺失值时加 `WHERE ... IS NOT NULL`，或者改用 `NOT EXISTS`。
 
-排序时 PostgreSQL 默认把 `NULL` 放在升序结果末尾、降序结果开头。需要固定位置时写 `ORDER BY remark NULLS LAST`。接口返回可选字段前，明确它是 `null`、空字符串还是不返回，避免前端分别处理三种“没有”。
+排序时 PostgreSQL 默认把 `NULL` 放在升序结果末尾、降序结果开头。
+需要固定位置时写 `ORDER BY remark NULLS LAST`。
+接口返回可选字段前，明确它是 `null`、空字符串还是不返回，避免前端分别处理三种“没有”。
 
-如果更新后查询不到刚写入的行，先检查 `WHERE` 中的时间是否因时区发生偏移，再检查外键关联是否真的匹配。两条插入语句之间要确认目标行存在；`RETURNING` 没有返回行时，不要继续假设写入成功。
+如果更新后查询不到刚写入的行，先检查 `WHERE` 中的时间是否因时区发生偏移，再检查外键关联是否真的匹配。
+两条插入语句之间要确认目标行存在；`RETURNING` 没有返回行时，不要继续假设写入成功。
 
-现在你可以完成基本的增删改查，并正确处理缺失值。下一章会把多张表连接起来，计算每个房间的预订数量和用户的预订明细。
+现在你可以完成基本的增删改查，并正确处理缺失值。
+下一章会把多张表连接起来，计算每个房间的预订数量和用户的预订明细。
 
 ## RETURNING 与 ON CONFLICT
 
@@ -133,7 +151,8 @@ VALUES (gen_random_uuid(), '青松厅', 8, '二层')
 RETURNING id, name, capacity, created_at;
 ```
 
-UPDATE 和 DELETE 也可以使用 `RETURNING`。例如取消一条预订并返回修改后的状态：
+UPDATE 和 DELETE 也可以使用 `RETURNING`。
+例如取消一条预订并返回修改后的状态：
 
 ```sql
 UPDATE bookings
@@ -142,9 +161,11 @@ WHERE id = '<booking-id>' AND status IN ('PENDING', 'APPROVED')
 RETURNING id, status, updated_at;
 ```
 
-如果查询返回零行，Service 应判断是没有匹配还是已经处于目标状态，不要把“数据库没有报错”当作“更新成功”。批量更新前先用相同 `WHERE` 执行 SELECT 预览，并在事务中确认影响行数。
+如果查询返回零行，Service 应判断是没有匹配还是已经处于目标状态，不要把“数据库没有报错”当作“更新成功”。
+批量更新前先用相同 `WHERE` 执行 SELECT 预览，并在事务中确认影响行数。
 
-`ON CONFLICT` 只对已经存在的唯一约束或排他约束生效。按邮箱注册时：
+`ON CONFLICT` 只对已经存在的唯一约束或排他约束生效。
+按邮箱注册时：
 
 ```sql
 INSERT INTO users (id, name, email, password_hash)
@@ -153,17 +174,27 @@ ON CONFLICT (email) DO NOTHING
 RETURNING id, email;
 ```
 
-如果邮箱不存在，返回新行；如果已经存在，`DO NOTHING` 不返回行，Service 可据此转换成 409。`ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name` 可以更新冲突行，但必须先确认业务确实允许覆盖，不能把任意用户提交都当作 upsert。PostgreSQL 还支持按部分索引或约束名指定冲突目标，具体名称要与建表时的约束一致。
+如果邮箱不存在，返回新行；如果已经存在，`DO NOTHING` 不返回行，Service 可据此转换成 409。
+`ON CONFLICT (email) DO UPDATE SET name = EXCLUDED.name` 可以更新冲突行，但必须先确认业务确实允许覆盖，不能把任意用户提交都当作 upsert。
+PostgreSQL 还支持按部分索引或约束名指定冲突目标，具体名称要与建表时的约束一致。
 
 ## 写入操作要和事务、影响行数一起看
 
-`INSERT`、`UPDATE`、`DELETE` 默认在自动提交事务中执行，多条语句需要原子性时显式 `BEGIN` 和 `COMMIT`。PostgreSQL 的 `UPDATE` 返回受影响行数，应用要根据行数判断记录是否存在或状态是否仍可变更：更新一条已被取消的预订 `WHERE id = $1 AND status = 'PENDING'` 如果影响 0 行，就不能当成成功。`RETURNING` 在更新或删除后直接返回列值，适合把新状态、ID 或时间戳交给后续逻辑，但返回的数据仍然要经过权限和 DTO 处理，不能把整行敏感字段直接暴露给客户端。
+`INSERT`、`UPDATE`、`DELETE` 默认在自动提交事务中执行，多条语句需要原子性时显式 `BEGIN` 和 `COMMIT`。
+PostgreSQL 的 `UPDATE` 返回受影响行数，应用要根据行数判断记录是否存在或状态是否仍可变更：更新一条已被取消的预订 `WHERE id = $1 AND status = 'PENDING'` 如果影响 0 行，就不能当成成功。
+`RETURNING` 在更新或删除后直接返回列值，适合把新状态、ID 或时间戳交给后续逻辑，但返回的数据仍然要经过权限和 DTO 处理，不能把整行敏感字段直接暴露给客户端。
 
-批量更新不要忘记 `WHERE`，在生产执行前先用相同条件 `SELECT COUNT(*)` 或 `LIMIT` 预览影响范围。`UPDATE ... FROM` 和 `DELETE ... USING` 可以从其他表取得条件，但要注意多表匹配导致同一行被更新多次的不确定性。需要幂等插入时，`INSERT ... ON CONFLICT (email) DO NOTHING RETURNING id` 能返回冲突时无结果，应用再查询已有记录；`DO UPDATE` 更新 `updated_at` 或计数时要避免覆盖并发写入的字段。冲突目标必须有匹配的唯一索引或约束，不是任意列都能写进 `ON CONFLICT`。
+批量更新不要忘记 `WHERE`，在生产执行前先用相同条件 `SELECT COUNT(*)` 或 `LIMIT` 预览影响范围。
+`UPDATE ... FROM` 和 `DELETE ... USING` 可以从其他表取得条件，但要注意多表匹配导致同一行被更新多次的不确定性。
+需要幂等插入时，`INSERT ... ON CONFLICT (email) DO NOTHING RETURNING id` 能返回冲突时无结果，应用再查询已有记录；`DO UPDATE` 更新 `updated_at` 或计数时要避免覆盖并发写入的字段。
+冲突目标必须有匹配的唯一索引或约束，不是任意列都能写进 `ON CONFLICT`。
 
 ## 迁移式写入也遵循先约束后数据
 
-数据修复脚本往往要求可回滚、可审计、可重复。先把要修改的行和旧值保存到备份表或日志，再在一个事务中执行更新，最后核对影响行数；脚本带固定条件或批次边界，避免一次锁住全表。不要用 `TRUNCATE` 清空仍被外键引用的表，也不要为了重置开发数据直接删除生产卷。ORM 中的 `create`、`update`、`delete` 只是这些 SQL 的封装，事务、约束、影响行数和错误映射仍要由业务代码显式处理。
+数据修复脚本往往要求可回滚、可审计、可重复。
+先把要修改的行和旧值保存到备份表或日志，再在一个事务中执行更新，最后核对影响行数；脚本带固定条件或批次边界，避免一次锁住全表。
+不要用 `TRUNCATE` 清空仍被外键引用的表，也不要为了重置开发数据直接删除生产卷。
+ORM 中的 `create`、`update`、`delete` 只是这些 SQL 的封装，事务、约束、影响行数和错误映射仍要由业务代码显式处理。
 
 ## INSERT 的完整写法
 
@@ -658,7 +689,9 @@ ORDER BY status;
 
 ## 本章小结
 
-`INSERT` 可以配合 `RETURNING` 取回数据库生成的值，`SELECT` 应显式选择需要的列并设置稳定排序。`UPDATE` 和 `DELETE` 必须先确认 `WHERE` 的影响范围，接口要区分影响零行和成功。`NULL` 使用 `IS NULL` 判断，`COUNT(列)` 会跳过空值，`NOT IN` 遇到 `NULL` 时要特别小心。
+`INSERT` 可以配合 `RETURNING` 取回数据库生成的值，`SELECT` 应显式选择需要的列并设置稳定排序。
+`UPDATE` 和 `DELETE` 必须先确认 `WHERE` 的影响范围，接口要区分影响零行和成功。
+`NULL` 使用 `IS NULL` 判断，`COUNT(列)` 会跳过空值，`NOT IN` 遇到 `NULL` 时要特别小心。
 
 ## 参考链接
 

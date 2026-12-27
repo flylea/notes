@@ -54,15 +54,18 @@ curl -I http://127.0.0.1:8080
 
 ![菜鸟教程公开的 Nginx 端口映射演示](../assets/21-docker-run-nginx-port-runoob.png)
 
-*图 2：运行 Nginx 并映射端口。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 2：运行 Nginx 并映射端口。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ![菜鸟教程公开的浏览器访问 Nginx 页面](../assets/21-docker-nginx-browser-runoob.png)
 
-*图 3：浏览器通过宿主机端口访问容器内 Nginx。菜鸟教程公开截图，旧版环境，仅用于看访问关系。*
+*图 3：浏览器通过宿主机端口访问容器内 Nginx。*
+*菜鸟教程公开截图，旧版环境，仅用于看访问关系。*
 
 ![菜鸟教程公开的 Web 应用浏览器访问演示](../assets/21-docker-webapp-browser-runoob.png)
 
-*图 4：容器发布端口后可在浏览器访问 Web 应用。菜鸟教程公开截图，旧版环境，仅用于看端口与访问的关系。*
+*图 4：容器发布端口后可在浏览器访问 Web 应用。*
+*菜鸟教程公开截图，旧版环境，仅用于看端口与访问的关系。*
 
 ### 端口参数的几种写法
 
@@ -78,7 +81,8 @@ curl -I http://127.0.0.1:8080
 
 ![菜鸟教程公开的随机端口发布示例](../assets/21-docker-run-publish-random-runoob.png)
 
-*图 5：使用 `-P` 随机发布端口。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 5：使用 `-P` 随机发布端口。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 执行 `docker ps` 后如果看到 `0.0.0.0:8080->80/tcp`，说明所有网卡都监听；看到 `127.0.0.1:8080->80/tcp`，说明只允许本机访问。
 
@@ -98,11 +102,13 @@ docker ps --format '{{.Names}} {{.Ports}}'
 
 ![菜鸟教程公开的 docker ps 端口列](../assets/21-docker-ps-ports-runoob.png)
 
-*图 6：`docker ps` 的 PORTS 列显示宿主机和容器端口对应关系。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 6：`docker ps` 的 PORTS 列显示宿主机和容器端口对应关系。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 `docker port demo-port` 输出类似 `80/tcp -> 0.0.0.0:8080`。
 
-用随机端口或 `-P` 时必须用它查实际端口。执行后如果输出为空，说明容器没有发布端口，或者容器不存在。
+用随机端口或 `-P` 时必须用它查实际端口。
+执行后如果输出为空，说明容器没有发布端口，或者容器不存在。
 
 失败边界：容器重启后端口映射不变；重新 `docker run` 生成新容器会使用新参数，旧容器不会自动更新。
 
@@ -118,7 +124,8 @@ docker ps --format '{{.Names}} {{.Ports}}'
 docker image inspect --format '{{json .Config.ExposedPorts}}' nginx:stable
 ```
 
-输出可能为 `{"80/tcp":{}}`。它只是元数据，不代表现在有容器在运行，也不代表宿主机 80 被监听。
+输出可能为 `{"80/tcp":{}}`。
+它只是元数据，不代表现在有容器在运行，也不代表宿主机 80 被监听。
 
 检查实际监听始终以 `docker ps`、`docker port` 和 `ss -ltnp` 为准。
 
@@ -142,7 +149,8 @@ docker exec -it demo-redis redis-cli ping
 
 ![菜鸟教程公开的 Redis 端口映射示例](../assets/21-docker-run-redis-port-runoob.png)
 
-*图 7：运行 Redis 并映射 6379 端口。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 7：运行 Redis 并映射 6379 端口。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 `redis-cli ping` 应返回 `PONG`，说明容器内 Redis 正常。
 
@@ -162,7 +170,8 @@ docker exec -it demo-redis redis-cli ping
 
 ![Docker 官方文档中的共享存储示意](../assets/21-shared-storage-docker-docs.png)
 
-*图 8：多个容器可通过共享存储访问持久数据。来源：Docker Docs，用于理解存储卷。*
+*图 8：多个容器可通过共享存储访问持久数据。*
+*来源：Docker Docs，用于理解存储卷。*
 
 Docker 提供三种主要方式把数据放到容器生命周期之外：
 
@@ -294,7 +303,8 @@ docker run --rm -v meeting-demo-data:/data ubuntu:24.04 sh -c 'rm -rf /data/*'
 docker run --rm -v meeting-demo-data:/data -v "$PWD":/backup ubuntu:24.04 tar xzf /backup/meeting-demo-data.tar.gz -C /data
 ```
 
-第一条把卷打包到当前目录，第二条清空卷（只用于演示），第三条恢复。执行前必须确认当前目录正确、备份文件已生成且大小合理。
+第一条把卷打包到当前目录，第二条清空卷（只用于演示），第三条恢复。
+执行前必须确认当前目录正确、备份文件已生成且大小合理。
 
 真实数据库卷不应在运行中直接 tar，PostgreSQL 要用 `pg_dump`/`pg_restore` 或停库后的卷快照，否则可能得到不一致数据。
 
@@ -394,7 +404,8 @@ docker run --rm --tmpfs /tmp:size=16m,mode=1777 ubuntu:24.04 sh -c 'df -h /tmp; 
 
 `--tmpfs /tmp:size=16m,mode=1777` 在容器内挂一块内存文件系统，`size` 限制大小，`mode` 设权限。
 
-容器停止后内容消失，也不写入宿主机磁盘。适合同步临时令牌、构建中间缓存或敏感临时文件。
+容器停止后内容消失，也不写入宿主机磁盘。
+适合同步临时令牌、构建中间缓存或敏感临时文件。
 
 失败边界：写入超出 size 会报 `No space left on device`；内存紧张时 tmpfs 会占主机内存；不适合数据库持久化。
 
@@ -419,7 +430,8 @@ docker volume inspect --format '{{.Mountpoint}}' meeting-demo-data
 
 ## 完整示例：容器重建，数据还在
 
-下面演示一个最小持久化流程，用命名卷保存一段文本，删除容器后换一个新容器读回。所有名字以 `demo-` 开头，只动演示卷。
+下面演示一个最小持久化流程，用命名卷保存一段文本，删除容器后换一个新容器读回。
+所有名字以 `demo-` 开头，只动演示卷。
 
 ```bash
 docker volume create demo-persist
@@ -499,7 +511,8 @@ docker ps -a --filter volume=卷名
 
 `-p`、`-v` 和容器互联是容器连接常见的三条主线。
 
-实际项目里常遇到挂载路径不存在、容器里没权限写、端口被别的进程占用。把这几类问题拆开，可以少走很多弯路。
+实际项目里常遇到挂载路径不存在、容器里没权限写、端口被别的进程占用。
+把这几类问题拆开，可以少走很多弯路。
 
 ### `--mount` 参数逐项说明
 

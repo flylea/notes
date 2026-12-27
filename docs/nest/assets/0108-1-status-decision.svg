@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+  <rect width="1100" height="440" rx="18" fill="#f6f8fb"/>
+  <style>.b{fill:#fff;stroke:#31527a;stroke-width:3}.t{font:600 22px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}.a{fill:none;stroke:#31527a;stroke-width:4}</style>
+  <defs><marker id="a" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 z" fill="#31527a"/></marker></defs>
+  <text x="550" y="48" class="t">先判断发生了什么，再选状态码</text>
+  <rect x="390" y="86" width="320" height="76" rx="14" class="b"/><text x="550" y="118" class="t">接口处理结束</text><text x="550" y="144" class="s">结果是什么</text>
+  <rect x="45" y="245" width="180" height="105" rx="14" class="b"/><text x="135" y="282" class="t">201 / 204</text><text x="135" y="312" class="s">创建成功 / 无内容</text>
+  <rect x="260" y="245" width="180" height="105" rx="14" class="b"/><text x="350" y="282" class="t">400 / 422</text><text x="350" y="312" class="s">格式 / 语义有问题</text>
+  <rect x="475" y="245" width="180" height="105" rx="14" class="b"/><text x="565" y="282" class="t">401 / 403</text><text x="565" y="312" class="s">未登录 / 无权限</text>
+  <rect x="690" y="245" width="170" height="105" rx="14" class="b"/><text x="775" y="282" class="t">404 / 409</text><text x="775" y="312" class="s">不存在 / 状态冲突</text>
+  <rect x="885" y="245" width="170" height="105" rx="14" class="b"/><text x="970" y="282" class="t">500</text><text x="970" y="312" class="s">未预期异常</text>
+  <path d="M470 162 L135 235" class="a" marker-end="url(#a)"/><path d="M510 162 L350 235" class="a" marker-end="url(#a)"/><path d="M550 162 V235" class="a" marker-end="url(#a)"/><path d="M590 162 L775 235" class="a" marker-end="url(#a)"/><path d="M630 162 L970 235" class="a" marker-end="url(#a)"/>
+</svg>

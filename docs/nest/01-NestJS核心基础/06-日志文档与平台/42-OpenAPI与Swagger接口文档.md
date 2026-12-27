@@ -1,10 +1,12 @@
 # 第 42 章 OpenAPI 与 Swagger 接口文档
 
-前端要对接接口时，如果只有一份手写文档，接口改了两周后文档往往还停留在旧版本。字段类型、必填项、错误码和认证方式对不上，联调就要靠猜。
+前端要对接接口时，如果只有一份手写文档，接口改了两周后文档往往还停留在旧版本。
+字段类型、必填项、错误码和认证方式对不上，联调就要靠猜。
 
-NestJS 可以根据 Controller 和参数装饰器自动生成一份机器可读的接口描述。这份描述遵循 OpenAPI 规范，能被 Swagger UI、Scalar、Postman、Apifox 以及客户端代码生成器读取。
+NestJS 可以根据 Controller 和参数装饰器自动生成一份机器可读的接口描述。
+这份描述遵循 OpenAPI 规范，能被 Swagger UI、Scalar、Postman、Apifox 以及客户端代码生成器读取。
 
-本章的重点不是把文档页面做得好看，而是让接口契约、运行时校验和文档使用同一份来源，并把文档页面的访问风险控制在开发环境。
+本章要让接口契约、运行时校验和文档使用同一份来源，并把文档页面的访问风险控制在开发环境。
 
 ## OpenAPI、Swagger 与 `@nestjs/swagger` 的区别
 
@@ -875,10 +877,10 @@ Zod 项目先检查参数是否写成 `@Body({ schema })`。
 
 ## 本章小结
 
-本章围绕“OpenAPI 与 Swagger 接口文档”展开，依次讲清：OpenAPI、Swagger 与 `@nestjs/swagger` 的区别、安装与最小接入、让 Zod Schema 出现在文档里、描述操作、标签与响应、认证文档、文档生成选项、多份文档与 UI 选项、CLI 插件：类 DTO 项目的减负工具、完整接入会议室项目、文档不能代替什么、常见错误与检查顺序。
+读完并跑过本章示例后，你应该能从代码生成可浏览的 OpenAPI 文档，并让文档与实际响应一致。
 
+需要记住的边界是：文档自动生成不等于接口行为已经正确。
 
-OpenAPI 是接口描述规范，Swagger UI 与 Scalar 只是它的渲染界面。`@nestjs/swagger` 通过 `DocumentBuilder` 生成文档级信息，通过 `SwaggerModule.createDocument()` 扫描控制器生成接口描述，再用 `setup()` 挂载 UI 与 JSON、YAML 地址。Zod 4.2 及以上的 Schema 可以直接被转换成 OpenAPI 3.0，参数装饰器上的 `schema` 会自动生成请求体与参数，响应可以用 `standardSchema` 绑定同一份输出 Schema。文档路由不受守卫保护，必须只在非生产环境公开或自行保护全部三个地址。CLI 插件只服务类 DTO 项目，Zod 主线不需要启用。
 
 ## 参考链接
 
@@ -892,7 +894,3 @@ OpenAPI 是接口描述规范，Swagger UI 与 Scalar 只是它的渲染界面�
 - [NestJS OpenAPI Other Features](https://docs.nestjs.com/openapi/other-features)
 - [OpenAPI Specification](https://swagger.io/specification/)
 - [Zod JSON Schema](https://zod.dev/json-schema)
-
----
-
-← [第 41 章 Winston 日志与 Nest 集成](41-Winston日志与Nest集成.md) · [返回教程目录](../../README.md) · [第 43 章 平台无关、独立应用上下文与 HTTP Adapter](43-平台无关独立应用上下文与HTTPAdapter.md) →

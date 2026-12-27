@@ -8,20 +8,30 @@ app.get('/rooms', (req, res) => {
 });
 ```
 
-项目加入登录、权限、参数校验、日志和数据库后，路由函数会越来越长。Express 提供请求、响应和中间件，却没有规定业务代码放在哪里、依赖由谁创建、权限和错误处理怎样统一。NestJS 解决的是这部分应用结构问题。
+项目加入登录、权限、参数校验、日志和数据库后，路由函数会越来越长。
+
+Express 提供请求、响应和中间件，却没有规定业务代码放在哪里、依赖由谁创建、权限和错误处理怎样统一。
+
+NestJS 解决的是这部分应用结构问题。
 
 ## NestJS 是什么
 
-NestJS 是运行在 Node.js 上的服务端应用框架。它用模块、控制器、Provider 和依赖注入组织代码，再把 HTTP 解析交给适配器完成。底层仍然可以运行 Express，也可以使用本章采用的 `NodeAdapter`。
+NestJS 是运行在 Node.js 上的服务端应用框架。
 
-因此，你已有的 JavaScript、TypeScript、异步编程和 HTTP 知识继续有效。NestJS 负责的是这些知识之间的组织方式：
+它用模块、控制器、Provider 和依赖注入组织代码，再把 HTTP 解析交给适配器完成。
+
+底层仍然可以运行 Express，也可以使用本章采用的 `NodeAdapter`。
+
+因此，你已有的 JavaScript、TypeScript、异步编程和 HTTP 知识继续有效。
+NestJS 负责的是这些知识之间的组织方式：
 
 - 哪个类接收哪条路由；
 - 业务规则放在哪个类；
 - 一个类需要的数据库、配置和日志由谁提供；
 - 多个接口怎样共用校验、认证、日志和异常处理。
 
-数据库、SQL、ORM、Docker 和 Nginx 都在 NestJS 之外。NestJS 能调用它们，但不会替你决定表结构、事务边界或部署方式。
+数据库、SQL、ORM、Docker 和 Nginx 都在 NestJS 之外。
+NestJS 能调用它们，但不会替你决定表结构、事务边界或部署方式。
 
 ![NestJS 与 HTTP 适配器、数据库和部署工具的位置关系](../../assets/01-positioning.png)
 
@@ -46,7 +56,8 @@ export class AppController {
 }
 ```
 
-`@Controller()` 把类标记为 HTTP 控制器，`@Get()` 把 `getHello()` 映射到 `GET /`。方法体没有直接写字符串，它调用注入进来的 `AppService`。
+`@Controller()` 把类标记为 HTTP 控制器，`@Get()` 把 `getHello()` 映射到 `GET /`。
+方法体没有直接写字符串，它调用注入进来的 `AppService`。
 
 `src/app.service.ts` 放着可复用的业务方法：
 
@@ -61,7 +72,8 @@ export class AppService {
 }
 ```
 
-把返回值改成 `Hello NestJS!`，保存后刷新请求，会看到新的文本。控制器不需要修改，因为它只负责把请求交给服务。
+把返回值改成 `Hello NestJS!`，保存后刷新请求，会看到新的文本。
+控制器不需要修改，因为它只负责把请求交给服务。
 
 ![一次最小 NestJS 请求从 Controller 到 Service 的主线](../../assets/01-request-mainline.png)
 
@@ -69,15 +81,21 @@ export class AppService {
 
 ## 容器怎样把对象交给控制器
 
-`AppController` 的构造函数只声明了一件事：它需要一个 `AppService`。这里没有 `new AppService()`。创建对象并传入构造函数的角色，是 NestJS 的依赖注入容器。
+`AppController` 的构造函数只声明了一件事：它需要一个 `AppService`。
+这里没有 `new AppService()`。
+创建对象并传入构造函数的角色，是 NestJS 的依赖注入容器。
 
-依赖注入可以理解为“先登记，再按构造函数的声明提供对象”。类把自己的依赖写进构造函数，容器在启动时检查依赖能不能满足，再创建对象。控制器因此可以专注于请求与响应的转换。
+依赖注入可以理解为“先登记，再按构造函数的声明提供对象”。
+类把自己的依赖写进构造函数，容器在启动时检查依赖能不能满足，再创建对象。
+控制器因此可以专注于请求与响应的转换。
 
-这些可被容器创建和注入的对象统称为 Provider。Service 是最常见的一种 Provider，后面还会遇到工厂 Provider、配置 Provider 和策略类。
+这些可被容器创建和注入的对象统称为 Provider。
+Service 是最常见的一种 Provider，后面还会遇到工厂 Provider、配置 Provider 和策略类。
 
 ## Module 怎样登记一组功能
 
-容器怎么知道 `AppController` 和 `AppService` 存在。答案在 `src/app.module.ts`：
+容器怎么知道 `AppController` 和 `AppService` 存在。
+答案在 `src/app.module.ts`：
 
 ```ts
 import { Module } from '@nestjs/common';
@@ -91,15 +109,21 @@ import { AppService } from './app.service.js';
 export class AppModule {}
 ```
 
-`@Module()` 的 `controllers` 登记 HTTP 入口，`providers` 登记可以注入的对象。`AppModule` 是应用根模块，NestJS 从它开始读取整个应用。
+`@Module()` 的 `controllers` 登记 HTTP 入口，`providers` 登记可以注入的对象。
+`AppModule` 是应用根模块，NestJS 从它开始读取整个应用。
 
-一个模块通常对应一块业务能力，例如会议室模块、预订模块和用户模块。模块可以导入其他模块，也可以只导出指定 Provider。这样，一个功能需要的类和它对外提供的能力都有明确边界。
+一个模块通常对应一块业务能力，例如会议室模块、预订模块和用户模块。
+模块可以导入其他模块，也可以只导出指定 Provider。
+这样，一个功能需要的类和它对外提供的能力都有明确边界。
 
 ## 什么时候需要 NestJS
 
-一个只有两三条公开接口的小服务，用 Express 直接写更短。接口开始增加认证、权限、输入校验、统一错误、数据库访问和后台任务时，NestJS 的模块边界、依赖注入和处理流程会减少重复代码。
+一个只有两三条公开接口的小服务，用 Express 直接写更短。
+接口开始增加认证、权限、输入校验、统一错误、数据库访问和后台任务时，NestJS 的模块边界、依赖注入和处理流程会减少重复代码。
 
-它没有消除复杂度。你仍然要理解 HTTP 状态码、SQL、事务、密码存储、缓存一致性和容器网络。NestJS 提供固定的组织方式，让这些能力有稳定的落点。
+它没有消除复杂度。
+你仍然要理解 HTTP 状态码、SQL、事务、密码存储、缓存一致性和容器网络。
+NestJS 提供固定的组织方式，让这些能力有稳定的落点。
 
 ## 为什么函数参数需要装饰器
 
@@ -150,7 +174,10 @@ NestJS 让这些代码有固定入口，并不把 PostgreSQL 和 Prisma 隐藏�
 
 ## 本章小结
 
-本章围绕“什么是 NestJS”展开，依次讲清：NestJS 是什么、一次请求经过哪些类、容器怎样把对象交给控制器、Module 怎样登记一组功能、什么时候需要 NestJS、为什么函数参数需要装饰器、NestJS 与 Express 的关系。
+读完并跑过本章示例后，你应该能说清 NestJS 负责组织什么，以及一个请求为什么会经过控制器和服务。
+
+需要记住的边界是：NestJS 不会替你处理 SQL、事务或部署。
+
 
 ## 参考链接
 
@@ -162,7 +189,3 @@ NestJS 让这些代码有固定入口，并不把 PostgreSQL 和 Prisma 隐藏�
 - [NestJS CLI Usages](https://docs.nestjs.com/cli/usages)
 - [NestJS Standalone Applications](https://docs.nestjs.com/standalone-applications)
 - [@nestjs/platform-node](https://github.com/nestjs/nest/tree/master/packages/platform-node)
-
----
-
-← 上一章：无 · [返回教程目录](../../README.md) · [第 2 章 创建第一个 NestJS 项目](02-创建第一个NestJS项目.md) →

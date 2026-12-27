@@ -129,7 +129,8 @@ docker network inspect meeting-net
 
 ![菜鸟教程公开的 docker network create 输出](../assets/22-docker-network-create-runoob.png)
 
-*图 2：创建自定义网络。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 2：创建自定义网络。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 执行成功后会输出一串网络 ID，`docker network ls` 能看到 `meeting-net` 和 `bridge` 驱动。
 
@@ -253,15 +254,18 @@ docker exec worker-net getent hosts web-net
 
 ![菜鸟教程公开的两个自定义网络容器演示](../assets/22-docker-ps-names-runoob.png)
 
-*图 3：查看两个带名字的容器。菜鸟教程公开截图，旧版环境，仅用于看容器名与网络关系。*
+*图 3：查看两个带名字的容器。*
+*菜鸟教程公开截图，旧版环境，仅用于看容器名与网络关系。*
 
 ![菜鸟教程公开的 test2 ping test1 演示](../assets/22-docker-ping-test2-runoob.png)
 
-*图 4：在同一个自定义网络里 ping 另一个容器名。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 4：在同一个自定义网络里 ping 另一个容器名。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ![菜鸟教程公开的 test1 ping test2 演示](../assets/22-docker-ping-test1-runoob.png)
 
-*图 5：反向 ping 验证双向解析。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 5：反向 ping 验证双向解析。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 ### Docker 内置 DNS 和 `--network-alias`
 
@@ -290,7 +294,8 @@ docker exec worker-net cat /etc/resolv.conf
 
 ![菜鸟教程公开的容器 resolv.conf 截图](../assets/22-docker-resolv-conf-runoob.png)
 
-*图 6：查看容器内 `/etc/resolv.conf`。菜鸟教程公开截图，旧版环境，仅用于看 DNS 配置位置。*
+*图 6：查看容器内 `/etc/resolv.conf`。*
+*菜鸟教程公开截图，旧版环境，仅用于看 DNS 配置位置。*
 
 在自定义网络中，你会看到 nameserver 是 `127.0.0.11`，这是 Docker 嵌入式 DNS 的地址，容器里的解析请求先交给它，再由它转发到上游 DNS 或解析同网络容器名。
 
@@ -310,7 +315,8 @@ docker run --rm --dns 1.1.1.1 busybox nslookup example.com
 
 ![菜鸟教程公开的自定义 DNS 演示](../assets/22-docker-custom-dns-runoob.png)
 
-*图 7：给容器配置 DNS 后的解析演示。菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
+*图 7：给容器配置 DNS 后的解析演示。*
+*菜鸟教程公开截图，旧版环境，仅用于看命令和结果关系。*
 
 失败边界：企业内网 DNS 没配好会导致容器访问内部仓库失败；`--dns` 只解决 DNS 查询，不解决路由和防火墙。
 
@@ -340,7 +346,8 @@ Docker Desktop 在 macOS/Windows 上的 `host` 行为与 Linux 不同，本书�
 docker run --rm --network none busybox ip addr
 ```
 
-`none` 只有回环接口 `lo`，没有外部网络。适合不联网的批处理、验证镜像本身、运行完全本地计算的任务。
+`none` 只有回环接口 `lo`，没有外部网络。
+适合不联网的批处理、验证镜像本身、运行完全本地计算的任务。
 
 执行后看到只有 `lo` 和 `127.0.0.1`，说明外部连接被隔离。
 
@@ -540,7 +547,8 @@ docker rm static-a
 docker network rm demo-static-net
 ```
 
-`--ip` 必须在你指定的子网范围内，并使用未被分配的地址。容器启动后 `inspect` 可以看到实际 IP。
+`--ip` 必须在你指定的子网范围内，并使用未被分配的地址。
+容器启动后 `inspect` 可以看到实际 IP。
 
 静态 IP 适合极少数需要固定地址的组件，不推荐把 IP 硬编码到会议室 API 的数据库配置里；Compose 和服务名更适合日常服务发现，因为容器重建时不用手工维护地址表。
 
@@ -587,7 +595,8 @@ Docker Desktop 上常可以通过 `host.docker.internal` 访问宿主机服务�
 
 需要容器访问宿主机服务时，优先把服务也放进同一网络，或使用宿主机在容器网络中的网关地址，并明确配置防火墙。
 
-不要把桌面环境的主机名写进服务器 Compose。执行以下命令只能确认当前环境是否存在解析：
+不要把桌面环境的主机名写进服务器 Compose。
+执行以下命令只能确认当前环境是否存在解析：
 
 ```bash
 docker run --rm busybox getent hosts host.docker.internal || echo "not-available"

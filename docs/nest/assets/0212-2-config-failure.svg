@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390">
+  <rect width="1100" height="390" rx="18" fill="#f6f8fb"/>
+  <style>.b{fill:#fff;stroke:#31527a;stroke-width:3}.bad{fill:#fff1f0;stroke:#9c2f2f;stroke-width:3}.t{font:600 21px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:16px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}</style>
+  <text x="550" y="45" class="t">同一个缺失配置，暴露时间不同，代价也不同</text>
+  <rect x="70" y="95" width="420" height="220" rx="16" class="bad"/>
+  <text x="280" y="135" class="t">启动时校验</text><text x="280" y="180" class="s">发现 PORT 不是数字或密钥缺失</text><text x="280" y="220" class="s">应用直接停止启动</text><text x="280" y="274" class="s">错误集中，修改后再启动</text>
+  <rect x="610" y="95" width="420" height="220" rx="16" class="b"/>
+  <text x="820" y="135" class="t">请求到达后读取</text><text x="820" y="180" class="s">应用已经启动并能接流量</text><text x="820" y="220" class="s">只有某个用户触发后才报错</text><text x="820" y="274" class="s">更难判断哪些请求受到影响</text>
+</svg>

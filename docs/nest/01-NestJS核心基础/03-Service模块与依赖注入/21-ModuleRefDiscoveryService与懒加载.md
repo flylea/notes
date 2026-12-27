@@ -2,6 +2,10 @@
 
 ## 通过 `ModuleRef` 动态查找
 
+![容器查找、发现与懒加载](../../assets/0214-1-container-discovery.svg)
+
+*图 21-1：三种工具解决的问题不同；只有静态依赖无法满足时，才把查找或加载推迟到运行时。*
+
 有些框架扩展或插件不能提前声明构造器依赖，需要按 token 在运行时查找。
 
 `ModuleRef` 可以在当前模块上下文中查找 Provider：
@@ -150,6 +154,10 @@ export class BookingFactoryProvider implements OnModuleInit {
 `ModuleRef.create()` 不会把这个类登记成可被其他模块注入的 Provider。
 
 ## `ModuleRef` 的使用边界
+
+![模块内的 Provider 地图](../../assets/0201-1-provider-map.svg)
+
+*图 21-2：`ModuleRef` 只能查到当前模块作用域中可见的 Provider；它不会绕过模块边界，也不会自动发现未导入的模块。*
 
 `ModuleRef` 能在运行时查找对象，但不要把它当成服务定位器。
 
@@ -388,7 +396,10 @@ const flag = this.discovery.getMetadataByDecorator(
 
 ## 本章小结
 
-本章围绕“ModuleRef、DiscoveryService 与懒加载”展开，依次讲清：通过 `ModuleRef` 动态查找、`ModuleRef` 的使用边界、`DiscoveryService`：运行时查看整个应用、实际边界。
+读完并跑过本章示例后，你应该能在受控场景中按 token 获取实例、发现 Provider 并懒加载模块。
+
+需要记住的边界是：绕过依赖注入会让依赖关系变得不可见。
+
 
 ## 参考链接
 
@@ -401,7 +412,3 @@ const flag = this.discovery.getMetadataByDecorator(
 - [NestJS Discovery service](https://docs.nestjs.com/fundamentals/discovery-service)
 - [NestJS Guards](https://docs.nestjs.com/guards)
 - [NestJS Pipes](https://docs.nestjs.com/pipes)
-
----
-
-← [第 20 章 生命周期钩子](20-生命周期钩子.md) · [返回教程目录](../../README.md) · [第 22 章 装饰器基础与元数据](../04-AOP与请求处理管线/22-装饰器基础与元数据.md) →

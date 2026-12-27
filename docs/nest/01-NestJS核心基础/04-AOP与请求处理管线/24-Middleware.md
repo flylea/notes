@@ -1,92 +1,6 @@
 # 第 24 章 Middleware
 
-## 注册 MIDDLEWARE 的两种方式
-
-中间件可以写成函数：
-
-```ts
-import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
-
-export const requestIdMiddleware = (
-  req: NodeRequest,
-  res: NodeResponse,
-  next: () => void,
-) => {
-  const requestId =
-    req.get('x-request-id')?.slice(0, 128) ?? crypto.randomUUID();
-
-  res.setHeader('x-request-id', requestId);
-  (req as NodeRequest & { id?: string }).id = requestId;
-  next();
-};
-```
-
-全局挂载：
-
-```ts
-const app = await NestFactory.create(AppModule, new NodeAdapter());
-app.use(requestIdMiddleware);
-```
-
-也可以写成类并实现 `NestMiddleware`：
-
-```ts
-import {
-  Injectable,
-  type NestMiddleware,
-} from '@nestjs/common';
-
-@Injectable()
-export class RequestIdMiddleware implements NestMiddleware {
-  use(
-    req: NodeRequest,
-    res: NodeResponse,
-    next: () => void,
-  ): void {
-    requestIdMiddleware(req, res, next);
-  }
-}
-```
-
-再通过模块的 `configure()` 限定路径：
-
-```ts
-import {
-  type MiddlewareConsumer,
-  Module,
-  type NestModule,
-} from '@nestjs/common';
-
-@Module({})
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(RequestIdMiddleware).forRoutes('*');
-  }
-}
-```
-
-函数中间件没有 DI 依赖时更简单。
-
-类中间件可以通过构造器注入日志或配置。
-
-`forRoutes('*')` 匹配应用路由。
-
-特定业务路由可以只排除健康检查，减少无用执行：
-
-```ts
-consumer
-  .apply(RequestIdMiddleware)
-  .exclude('health')
-  .forRoutes('*');
-```
-
-中间件运行在路由处理上下文之外。
-
-它适合请求 ID、原始请求头、基础计时这类所有路由都需要的处理。
-
-它不应该依赖当前用户，因为认证守卫还没有运行。
-
-## 细讲：03.04 Nest 的 Middleware
+## Nest 的 Middleware
 
 先看一条真实响应：
 
@@ -364,7 +278,10 @@ axios 拦截器可以读 localStorage，也可以被用户改掉。
 
 ## 本章小结
 
-本章围绕“Middleware”展开，依次讲清：注册 MIDDLEWARE 的两种方式。
+读完并跑过本章示例后，你应该能用中间件处理所有传输层共享的请求准备，并正确结束响应。
+
+需要记住的边界是：中间件拿不到控制器元数据，也不应承载业务规则。
+
 
 ## 参考链接
 
@@ -376,7 +293,3 @@ axios 拦截器可以读 localStorage，也可以被用户改掉。
 - [NestJS Execution Context](https://docs.nestjs.com/fundamentals/execution-context)
 - [NestJS Request Lifecycle](https://docs.nestjs.com/faq/request-lifecycle)
 - [Nest 中间件](https://docs.nestjs.com/middlewares)：函数式中间件、类中间件和路由范围。
-
----
-
-← [第 23 章 请求处理全链路总览](23-请求处理全链路总览.md) · [返回教程目录](../../README.md) · [第 25 章 ArgumentsHost 与 ExecutionContext](25-ArgumentsHost与ExecutionContext.md) →

@@ -1,86 +1,6 @@
 # 第 27 章 Guard 守卫
 
-## GUARD 怎样读取路由元数据
-
-角色权限常写成装饰器：
-
-```ts
-import { SetMetadata } from '@nestjs/common';
-
-export const ROLES_KEY = 'roles';
-export const Roles = (...roles: string[]) =>
-  SetMetadata(ROLES_KEY, roles);
-```
-
-控制器方法：
-
-```ts
-@Post()
-@Roles('ADMIN')
-createRoom(@Body() input: CreateRoomInput) {
-  return this.roomsService.create(input);
-}
-```
-
-守卫使用 `Reflector` 读取元数据：
-
-```ts
-import {
-  type CanActivate,
-  type ExecutionContext,
-  ForbiddenException,
-  Injectable,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import { ROLES_KEY } from './roles.decorator.js';
-
-@Injectable()
-export class RolesGuard implements CanActivate {
-  constructor(private readonly reflector: Reflector) {}
-
-  canActivate(context: ExecutionContext): boolean {
-    const roles = this.reflector.getAllAndOverride<string[]>(
-      ROLES_KEY,
-      [context.getHandler(), context.getClass()],
-    );
-
-    if (!roles || roles.length === 0) {
-      return true;
-    }
-
-    const request = context.switchToHttp().getRequest<{
-      user?: { role?: string };
-    }>();
-    const currentRole = request.user?.role;
-
-    if (!currentRole || !roles.includes(currentRole)) {
-      throw new ForbiddenException('没有执行该操作的权限');
-    }
-
-    return true;
-  }
-}
-```
-
-`getAllAndOverride()` 先查方法，再查控制器类。
-
-方法上写了更具体的角色，就覆盖类上的默认声明。
-
-`ExecutionContext` 除了请求对象，还能取得当前类和当前方法引用。
-
-这就是装饰器与守卫共享元数据的连接点。
-
-这个最小守卫假设认证组件已经把 `request.user` 写入请求。
-
-真实项目使用官方认证包时，不为每个接口再手写一套 token 解析。
-
-后面的授权章会使用官方策略抽象，但读取元数据的原理相同。
-
-![守卫先读取方法或类上的元数据，再决定是否允许进入后续管道和控制器](../../assets/0202-1-lifecycle-timeline.svg)
-
-*图 01.07-2：请求生命周期按固定顺序执行；守卫位于中间件之后、拦截器进入逻辑之前，并可用元数据判断当前路由。*
-
-## 细讲：03.07 守卫：一个判断，挂到所有控制器
+## 守卫：一个判断，挂到所有控制器
 
 不带 `Authorization` 请求 `/secure/admin`，接口返回 401：
 
@@ -444,7 +364,10 @@ export class AuthController {
 
 ## 本章小结
 
-本章围绕“Guard 守卫”展开，依次讲清：GUARD 怎样读取路由元数据。
+读完并跑过本章示例后，你应该能把准入判断放进 Guard，并区分认证失败和无权限。
+
+需要记住的边界是：Guard 适合决定是否继续，不适合加载完整业务数据。
+
 
 ## 参考链接
 
@@ -456,7 +379,3 @@ export class AuthController {
 - [NestJS Execution Context](https://docs.nestjs.com/fundamentals/execution-context)
 - [NestJS Request Lifecycle](https://docs.nestjs.com/faq/request-lifecycle)
 - [Nest 守卫](https://docs.nestjs.com/guards)：`CanActivate` 接口和控制器级绑定。
-
----
-
-← [第 26 章 Metadata 与 Reflector](26-Metadata与Reflector.md) · [返回教程目录](../../README.md) · [第 28 章 自定义参数装饰器](28-自定义参数装饰器.md) →

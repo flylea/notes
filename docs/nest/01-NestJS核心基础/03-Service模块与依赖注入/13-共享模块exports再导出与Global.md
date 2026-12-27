@@ -1,70 +1,6 @@
 # 第 13 章 共享模块、exports、再导出与 @Global
 
-## 配置对象与导出边界
-
-配置应通过 `ConfigService` 或专用配置对象注入，不要在业务类里到处读取 `process.env`。
-
-环境变量在应用启动时读取并校验，缺失或格式错误应尽早失败。
-
-不同环境的数据库地址、Redis 地址、JWT 密钥只通过配置模块提供。
-
-配置模块可以 `isGlobal: true`。
-
-业务代码仍只依赖它需要的配置键或强类型配置对象，不把整个环境对象传来传去。
-
-导出 Provider 时要考虑生命周期。
-
-数据库和 Redis 客户端应在所属模块中实现关闭钩子。
-
-业务模块不要直接持有连接或自己创建连接。
-
-应用收到 SIGTERM 时，容器会调用销毁钩子。
-
-连接池和 Redis 才能正确关闭。
-
-理解模块、Provider、依赖注入和生命周期四者的关系。
-
-后面的 Guard、Pipe、Interceptor 也由同一个容器管理。
-
-## 导入模块后能拿到什么
-
-导入另一个模块不会自动拿到它的全部 Provider。
-
-只能拿到对方 `exports` 中的 token。
-
-```ts
-@Module({
-  providers: [RoomsService, PrivateHelper],
-  exports: [RoomsService],
-})
-export class RoomsModule {}
-```
-
-其他模块导入后只能注入 `RoomsService`。
-
-`PrivateHelper` 仍然只在 `RoomsModule` 内部可见。
-
-模块也可以重新导出自己导入的模块：
-
-```ts
-@Module({
-  imports: [DatabaseModule],
-  exports: [DatabaseModule],
-})
-export class PersistenceModule {}
-```
-
-这表示“使用 `PersistenceModule` 的模块也可以继续使用 `DatabaseModule` 导出的 Provider”。
-
-再导出一层会让依赖方向变模糊。
-
-如果多个业务模块都需要同一个底层能力，可以建立明确的共享模块。
-
-![模块重新导出导入模块时，对外公开的是原模块的导出集合](../../assets/0204-1-reexport.svg)
-
-*图 01.05-3：导出的是 token 的可见性；一个模块可以转交其他模块已经导出的能力，但不能扩大原模块未导出的范围。*
-
-## 细讲：01.07 共享模块与 @Global
+## 共享模块与 @Global
 
 上一节把会议室装进了 `RoomsModule`。
 
@@ -292,7 +228,7 @@ React 里可以把一个 Provider 放在根节点：
 
 下一节看容器到底怎么创建对象，以及 provider 的几种写法。
 
-## 细讲：02.04 模块再导出：exports 能不能转发
+## 模块再导出：exports 能不能转发
 
 01.06 讲过：模块用 `exports` 开放 Provider。
 `RoomsModule` 导出 `RoomsService`，`BookingsModule` 才能注入。
@@ -473,7 +409,10 @@ node dist/dev/inspect.js
 
 ## 本章小结
 
-本章围绕“共享模块、exports、再导出与 @Global”展开，依次讲清：配置对象与导出边界、导入模块后能拿到什么。
+读完并跑过本章示例后，你应该能用 `exports` 和明确的共享模块控制能力可见范围。
+
+需要记住的边界是：`@Global()` 会隐藏依赖，只适合真正通用的基础设施。
+
 
 ## 参考链接
 
@@ -484,7 +423,3 @@ node dist/dev/inspect.js
 - [Nest Modules](https://docs.nestjs.com/modules)：模块导入、导出和全局模块。
 - [Nest Lifecycle Events](https://docs.nestjs.com/fundamentals/lifecycle-events)：生命周期回调，下一节会用到。
 - [Nest 模块](https://docs.nestjs.com/modules)：`exports` 和模块再导出。
-
----
-
-← [第 12 章 Module 与项目结构](12-Module与项目结构.md) · [返回教程目录](../../README.md) · [第 14 章 依赖注入：容器、token 与依赖图](14-依赖注入容器token与依赖图.md) →
