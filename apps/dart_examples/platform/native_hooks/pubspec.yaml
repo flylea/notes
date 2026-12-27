@@ -1,0 +1,15 @@
+name: native_hooks_example
+description: 用 build hook 编译并打包一个小型 C 代码资产。
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  code_assets: ^2.2.0
+  hooks: ^2.0.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0
