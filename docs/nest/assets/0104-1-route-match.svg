@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470">
+  <rect width="1100" height="470" rx="18" fill="#f6f8fb"/>
+  <style>
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .decl{fill:#e8f0fa;stroke:#31527a;stroke-width:2.5}
+    .result{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .code{font:600 19px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .small{font:15px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .arrow{fill:none;stroke:#31527a;stroke-width:3.5}
+    .note{font:15px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#31527a"/>
+    </marker>
+  </defs>
+  <text x="550" y="46" class="title">同一条控制器里的路由怎样匹配</text>
+  <text x="550" y="76" class="sub">控制器前缀 /rooms 与方法路径拼接，静态路径比参数路径更具体</text>
+
+  <rect x="45" y="112" width="390" height="68" rx="12" class="decl"/>
+  <text x="240" y="141" class="code">@Get()</text>
+  <text x="240" y="166" class="small">方法没有额外路径</text>
+  <path d="M440 146 H548" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="555" y="112" width="500" height="68" rx="12" class="result"/>
+  <text x="805" y="141" class="code">GET /rooms</text>
+  <text x="805" y="166" class="small">调用 list()</text>
+
+  <rect x="45" y="207" width="390" height="68" rx="12" class="decl"/>
+  <text x="240" y="236" class="code">@Get('available')</text>
+  <text x="240" y="261" class="small">方法路径是一段固定文字</text>
+  <path d="M440 241 H548" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="555" y="207" width="500" height="68" rx="12" class="result"/>
+  <text x="805" y="236" class="code">GET /rooms/available</text>
+  <text x="805" y="261" class="small">调用 available()</text>
+
+  <rect x="45" y="302" width="390" height="68" rx="12" class="decl"/>
+  <text x="240" y="331" class="code">@Get(':id')</text>
+  <text x="240" y="356" class="small">冒号开头表示一段可变路径</text>
+  <path d="M440 336 H548" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="555" y="302" width="500" height="68" rx="12" class="result"/>
+  <text x="805" y="331" class="code">GET /rooms/r1</text>
+  <text x="805" y="356" class="small">调用 findOne('r1')</text>
+
+  <text x="550" y="425" class="note">请求 /rooms/available 时，路由器选择固定路径，不会先把它当成 :id。</text>
+</svg>

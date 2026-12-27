@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">容器内部是两张表：工厂表负责创建，实例表负责复用</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">注册只填工厂表，第一次解析创建对象并放进实例表，之后的解析都命中缓存</text>
+
+  <rect x="70" y="150" width="450" height="200" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="295" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">factories: Map&lt;token, 工厂函数&gt;</text>
+  <text x="95" y="230" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9">Logger          → () =&gt; new Logger()</text>
+  <text x="95" y="262" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9">RoomsRepository → () =&gt; new RoomsRepository()</text>
+  <text x="95" y="294" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9">RoomsService    → () =&gt; 读取元数据后 new ...</text>
+  <text x="95" y="328" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9">register 和 registerClass 都只写这张表</text>
+
+  <rect x="680" y="150" width="450" height="200" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="905" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">instances: Map&lt;token, 实例&gt;</text>
+  <text x="705" y="230" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">Logger          → Logger { ... }</text>
+  <text x="705" y="262" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">RoomsRepository → RoomsRepository { ... }</text>
+  <text x="705" y="294" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">RoomsService    → RoomsService { logger, repository }</text>
+  <text x="705" y="328" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534">命中缓存时不再调用构造函数</text>
+
+  <path d="M525 250 L675 250" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="600" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1d4ed8" text-anchor="middle">首次解析</text>
+
+  <rect x="180" y="420" width="840" height="150" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="460" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">单例的含义在这里体现</text>
+  <text x="600" y="498" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e40af" text-anchor="middle">container.resolve(RoomsService) === container.resolve(RoomsService)</text>
+  <text x="600" y="536" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">结果恒为 true，所有使用方拿到同一个实例；副作用状态因此共享</text>
+</svg>

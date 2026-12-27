@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#fffdf7"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#92400e" text-anchor="middle">CSRF 防护需要浏览器属性和服务端来源检查共同配合</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#b45309" text-anchor="middle">浏览器负责少带 Cookie，服务端负责验证来源和业务权限</text>
+
+  <rect x="65" y="170" width="250" height="170" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="190" y="213" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1d4ed8" text-anchor="middle">第一层：SameSite</text>
+  <text x="190" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">Lax 通常不随跨站 POST</text>
+  <text x="190" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">限制浏览器自动携带</text>
+  <text x="190" y="312" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">不是完整的服务端检查</text>
+
+  <rect x="350" y="170" width="250" height="170" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="475" y="213" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#92400e" text-anchor="middle">第二层：来源检查</text>
+  <text x="475" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">核对 Origin / Sec-Fetch-Site</text>
+  <text x="475" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">trustedOrigins 精确白名单</text>
+  <text x="475" y="312" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">webhook 排除后验签</text>
+
+  <rect x="635" y="170" width="250" height="170" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="760" y="213" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">第三层：认证授权</text>
+  <text x="760" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">确认当前用户身份</text>
+  <text x="760" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">检查角色与资源归属</text>
+  <text x="760" y="312" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">拒绝 GET 修改状态</text>
+
+  <rect x="920" y="170" width="225" height="170" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1032" y="213" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">WebSocket</text>
+  <text x="1032" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">Cookie 认证时检查 Origin</text>
+  <text x="1032" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">每条消息再查资源权限</text>
+  <text x="1032" y="312" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">Bearer 不会自动附带</text>
+
+  <rect x="255" y="440" width="690" height="130" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+  <text x="600" y="482" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">拒绝 403 时先查 Origin、代理 Host 和 trustedOrigins</text>
+  <text x="600" y="520" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">不要把整个 /api 加入 exclude，避免业务写接口失去保护</text>
+</svg>

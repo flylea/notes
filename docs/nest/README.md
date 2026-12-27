@@ -1,226 +1,159 @@
-# NestJS 后端全栈教程
+# NestJS 会议室 API 教程
 
-这套教程面向已经会写 Express 接口、但没有 NestJS 项目经验的前端开发者。
-主线按 **9 个部分 / 122 章**组织：先用 44 章打牢 NestJS 与 HTTP 核心，再用 10 章补齐真实项目常用的外部通信、实时推送、事件、定时任务、Web 加固和工程工具，然后用 Linux 与 Docker 获得可重复的服务器环境，随后依次学习 PostgreSQL 与 SQL、Prisma 8、认证授权、Redis 与文件、容器部署和综合项目。
+这是一套从零开始写 NestJS 后端服务的教程。
 
-版本基线为 **2026-12-25**：
+全书持续演进同一个项目 `meeting-api`，先让内存版会议室接口跑起来，再补模块、认证、数据库、任务、文件和生产运行。
+
+教程按“01-入门篇 → 02-进阶篇 → 03-深入篇 → 04-实战篇”组织。
+
+入门篇先回答“什么是 NestJS”，再逐层写出 HTTP 接口和会议室 CRUD。
+
+进阶篇解释模块、依赖注入、AOP、请求处理管线、认证授权、日志、文档和实时通道。
+
+深入篇回到 TypeScript 装饰器、元数据、反射和依赖注入容器，解释框架内部怎样把这些对象连起来。
+
+实战篇把内存项目升级为可部署服务，涵盖 PostgreSQL、Prisma、队列、邮件、文件、可观测性和上线。
+
+## 版本基线
+
+基线日期为 **2026-12-25**。
 
 | 组件 | 版本或选型 |
 | --- | --- |
 | NestJS | 12.7.6 |
 | Nest CLI | 12.1.0 |
-| Node.js | 26 LTS；Prisma 8 要求 `^22.18.0`、`^24.11.0` 或 `>=26.0.0` |
-| TypeScript | 6.0.x，ESM，`strict` |
+| Node.js | 26 LTS |
 | 包管理器 | pnpm 12.28.0 |
-| HTTP 适配器 | `NodeAdapter`（`@nestjs/platform-node` 12.7.6） |
+| TypeScript | 6.0.x，ESM，`strict` |
+| HTTP 适配器 | `NodeAdapter`，来自 `@nestjs/platform-node` 12.7.6 |
 | 输入校验 | Zod 4 + Schema + `StandardSchemaValidationPipe` |
 | 数据库 | PostgreSQL 17 |
 | ORM | Prisma 8.0.1 + `@prisma/orm-postgres` 8.0.1 |
 | 认证与授权 | `@nestjs/authentication` 1.1.0 + `@nestjs/authorization` 1.0.0 |
-| 缓存与任务 | Redis 8 + ioredis 6 |
+| 缓存与任务 | Redis 8、ioredis 6、BullMQ |
 | 容器与部署 | Docker Engine 29、Compose v2、Nginx、Ubuntu 24.04 LTS |
 
-主线只使用 Prisma 8 和 PostgreSQL，不用 Drizzle、MySQL 或 MongoDB 做第二套示例。
-教程不写自动化测试、Express 迁移手册、独立排错手册和数据库迁移工作流。
-服务器命令只使用 `<server-ip>`、`<domain>` 和环境变量占位符，不连接或索取读者的服务器。
+主线采用模块化单体。
 
-第 1、2 部分内部用二级文件夹分组，章节号仍然连续；第 3–9 部分各占一个主题文件夹。
-所有图片都放在 `assets/`，正文只使用本地相对路径，来源记录在 `assets/SOURCES.md`。
-每章开头直接进入技术问题，末尾固定是 `本章小结` 和 `参考链接`。
+教程不引入第二套数据库、GraphQL、微服务消息中间件或 AI 功能。
 
-## 目录
+## 开始之前
 
-### 第 1 部分：NestJS 核心基础（1–44 章）
+开始前只需要能读懂 TypeScript 的类、接口、模块导入和基本终端命令。
 
-#### 起步与环境
+不熟悉终端时，先查 [Shell 基本语法](../shell/02-基本语法.md) 和 [Shell 变量与 PATH](../shell/05-变量.md)。
 
-1. [什么是 NestJS](./01-NestJS核心基础/01-起步与环境/01-什么是NestJS.md)
-2. [创建第一个 NestJS 项目](./01-NestJS核心基础/01-起步与环境/02-创建第一个NestJS项目.md)
-3. [读懂启动入口、CLI 与项目文件](./01-NestJS核心基础/01-起步与环境/03-读懂启动入口CLI与项目文件.md)
-4. [Controller 与路由](./01-NestJS核心基础/01-起步与环境/04-Controller与路由.md)
+遇到目录和路径时，查 [Linux 文件系统与目录结构](../linux/08-文件系统与目录结构.md)。
 
-#### HTTP 与请求
+不熟悉 TypeScript 时，按需查 [基础类型](../typescript/03-基础类型.md)、[Class 类型](../typescript/08-Class类型.md)、[模块系统](../typescript/22-模块系统.md) 和 [TypeScript 装饰器](../typescript/24-装饰器.md)。
 
-5. [请求参数：路径、查询与请求体](./01-NestJS核心基础/02-HTTP与请求/05-请求参数路径查询与请求体.md)
-6. [@Req、@Res、响应模式与完整路由](./01-NestJS核心基础/02-HTTP与请求/06-ReqRes响应模式与完整路由.md)
-7. [HTTP 方法：动作与幂等语义](./01-NestJS核心基础/02-HTTP与请求/07-HTTP方法动作与幂等语义.md)
-8. [状态码与响应控制](./01-NestJS核心基础/02-HTTP与请求/08-状态码与响应控制.md)
-9. [幂等、ETag 与条件请求](./01-NestJS核心基础/02-HTTP与请求/09-幂等ETag与条件请求.md)
-10. [路由前缀、API 版本与内容协商](./01-NestJS核心基础/02-HTTP与请求/10-路由前缀API版本与内容协商.md)
+不需要先学完 Linux、Shell、Docker、SQL 或 ORM。
 
-#### Service、模块与依赖注入
+教程第一次用到这些知识时，只说明当前操作为什么需要它、命令做什么、成功后看到什么，再链接同级教程。
 
-11. [Controller 与 Service](./01-NestJS核心基础/03-Service模块与依赖注入/11-Controller与Service.md)
-12. [Module 与项目结构](./01-NestJS核心基础/03-Service模块与依赖注入/12-Module与项目结构.md)
-13. [共享模块、exports、再导出与 @Global](./01-NestJS核心基础/03-Service模块与依赖注入/13-共享模块exports再导出与Global.md)
-14. [依赖注入：容器、token 与依赖图](./01-NestJS核心基础/03-Service模块与依赖注入/14-依赖注入容器token与依赖图.md)
-15. [Provider 四种配方与异步 Provider](./01-NestJS核心基础/03-Service模块与依赖注入/15-Provider四种配方与异步Provider.md)
-16. [注入作用域、单例与可选依赖](./01-NestJS核心基础/03-Service模块与依赖注入/16-注入作用域单例与可选依赖.md)
-17. [动态模块](./01-NestJS核心基础/03-Service模块与依赖注入/17-动态模块.md)
-18. [配置管理](./01-NestJS核心基础/03-Service模块与依赖注入/18-配置管理.md)
-19. [循环依赖与模块解耦](./01-NestJS核心基础/03-Service模块与依赖注入/19-循环依赖与模块解耦.md)
-20. [生命周期钩子](./01-NestJS核心基础/03-Service模块与依赖注入/20-生命周期钩子.md)
-21. [ModuleRef、DiscoveryService 与懒加载](./01-NestJS核心基础/03-Service模块与依赖注入/21-ModuleRefDiscoveryService与懒加载.md)
+读完对应小节就回到 Nest，不需要先学完整门前置课程。
 
-#### AOP 与请求处理管线
+## 学习路线
 
-22. [装饰器基础与元数据](./01-NestJS核心基础/04-AOP与请求处理管线/22-装饰器基础与元数据.md)
-23. [请求处理全链路总览](./01-NestJS核心基础/04-AOP与请求处理管线/23-请求处理全链路总览.md)
-24. [Middleware](./01-NestJS核心基础/04-AOP与请求处理管线/24-Middleware.md)
-25. [ArgumentsHost 与 ExecutionContext](./01-NestJS核心基础/04-AOP与请求处理管线/25-ArgumentsHost与ExecutionContext.md)
-26. [Metadata 与 Reflector](./01-NestJS核心基础/04-AOP与请求处理管线/26-Metadata与Reflector.md)
-27. [Guard 守卫](./01-NestJS核心基础/04-AOP与请求处理管线/27-Guard守卫.md)
-28. [自定义参数装饰器](./01-NestJS核心基础/04-AOP与请求处理管线/28-自定义参数装饰器.md)
-29. [RxJS 与拦截器](./01-NestJS核心基础/04-AOP与请求处理管线/29-RxJS与拦截器.md)
-30. [请求超时与取消](./01-NestJS核心基础/04-AOP与请求处理管线/30-请求超时与取消.md)
+### 入门篇
 
-#### 校验、响应与错误
+先建立 NestJS 的整体认识，再用一个内存会议室项目完成第一条可验证的业务闭环。
 
-31. [管道基础、内置 Parse 与自定义 Pipe](./01-NestJS核心基础/05-校验响应与错误/31-管道基础内置Parse与自定义Pipe.md)
-32. [为什么输入不可信](./01-NestJS核心基础/05-校验响应与错误/32-为什么输入不可信.md)
-33. [Zod 与 StandardSchemaValidationPipe](./01-NestJS核心基础/05-校验响应与错误/33-Zod与StandardSchemaValidationPipe.md)
-34. [请求头校验与错误消息](./01-NestJS核心基础/05-校验响应与错误/34-请求头校验与错误消息.md)
-35. [Serialization 与输出 Schema](./01-NestJS核心基础/05-校验响应与错误/35-Serialization与输出Schema.md)
-36. [统一成功响应](./01-NestJS核心基础/05-校验响应与错误/36-统一成功响应.md)
-37. [异常与异常过滤器基础](./01-NestJS核心基础/05-校验响应与错误/37-异常与异常过滤器基础.md)
-38. [异常过滤器作用域与边界](./01-NestJS核心基础/05-校验响应与错误/38-异常过滤器作用域与边界.md)
-39. [业务错误码](./01-NestJS核心基础/05-校验响应与错误/39-业务错误码.md)
+[进入入门篇](./01-入门篇/README.md)
 
-#### 日志、文档与平台
+读者会依次完成：
 
-40. [日志与请求追踪](./01-NestJS核心基础/06-日志文档与平台/40-日志与请求追踪.md)
-41. [Winston 日志与 Nest 集成](./01-NestJS核心基础/06-日志文档与平台/41-Winston日志与Nest集成.md)
-42. [OpenAPI 与 Swagger 接口文档](./01-NestJS核心基础/06-日志文档与平台/42-OpenAPI与Swagger接口文档.md)
-43. [平台无关、独立应用上下文与 HTTP Adapter](./01-NestJS核心基础/06-日志文档与平台/43-平台无关独立应用上下文与HTTPAdapter.md)
+1. 创建项目并看懂启动入口。
+2. 写出 Controller、路由和请求参数。
+3. 完成会议室增删改查。
+4. 用 Service、Module 和依赖注入整理代码。
+5. 用 HTTP 异常返回可理解的失败结果。
 
-#### 综合走查
+这一篇不依赖数据库、Docker 或 ORM。
 
-44. [综合走查：会议室 API 一条请求的完整路径](./01-NestJS核心基础/07-综合走查/44-综合走查会议室API一条请求的完整路径.md)
+### 进阶篇
 
-### 第 2 部分：NestJS 进阶与工程化（45–54 章）
+同一套会议室 API 开始长出多个模块，请求也要经过认证、校验、日志和异常处理。
 
-#### 外部通信
+[进入进阶篇](./02-进阶篇/README.md)
 
-45. [外部 HTTP 调用：HttpClientModule 与第三方接口封装](./02-NestJS进阶与工程化/01-外部通信/45-外部HTTP调用.md)
-46. [SSE 服务端推送](./02-NestJS进阶与工程化/01-外部通信/46-SSE服务端推送.md)
-47. [WebSocket Gateway 与实时通信](./02-NestJS进阶与工程化/01-外部通信/47-WebSocketGateway与实时通信.md)
+这一篇分为四组：
 
-#### 异步与后台任务
+1. 模块、Provider、配置、生命周期与版本控制。
+2. AOP、Middleware、Guard、Interceptor、Pipe、校验和异常过滤器。
+3. Cookie、Session、Token、授权与 Web 安全。
+4. 日志、请求上下文、OpenAPI、流式响应和 WebSocket。
 
-48. [事件驱动与 @nestjs/event-emitter](./02-NestJS进阶与工程化/02-异步与后台任务/48-事件驱动与EventEmitter.md)
-49. [定时任务与 @nestjs/schedule](./02-NestJS进阶与工程化/02-异步与后台任务/49-定时任务与Schedule.md)
+到这里为止，核心业务仍可使用内存实现。
 
-#### Web 工程与安全
+认证篇会先做内存版登录、Token 和受保护接口，再在实战篇升级密码哈希、刷新令牌和持久化。
 
-50. [响应压缩、静态资源与 SPA 托管](./02-NestJS进阶与工程化/03-Web工程与安全/50-响应压缩静态资源与SPA托管.md)
-51. [Helmet、CORS、CSRF 与限流接入](./02-NestJS进阶与工程化/03-Web工程与安全/51-HelmetCORS与CSRF限流接入.md)
+### 深入篇
 
-#### 工程化与工具
+能写出功能以后，再拆开框架看它怎样把装饰器、元数据和依赖关系变成可运行应用。
 
-52. [Nest CLI 工程化：workspace、library 与 scripts](./02-NestJS进阶与工程化/04-工程化与工具/52-NestCLI工程化.md)
-53. [Compodoc 与 API 文档工具](./02-NestJS进阶与工程化/04-工程化与工具/53-Compodoc与文档工具.md)
-54. [REPL 与交互式调试](./02-NestJS进阶与工程化/04-工程化与工具/54-REPL与交互式调试.md)
+[进入深入篇](./03-深入篇/README.md)
 
-### 第 3 部分：服务器与 Docker（55–67 章）
+这一篇从 TypeScript 类、接口和运行时类型擦除开始。
 
-55. [服务器与 Linux 是什么](./03-服务器与Docker/55-服务器与Linux是什么.md)
-56. [Linux 目录、路径与文件系统](./03-服务器与Docker/56-Linux目录路径与文件系统.md)
-57. [Linux 文件和目录操作](./03-服务器与Docker/57-Linux文件和目录操作.md)
-58. [Linux 用户、组和权限](./03-服务器与Docker/58-Linux用户组与权限.md)
-59. [Linux 软件、进程、服务和日志](./03-服务器与Docker/59-Linux软件进程服务与日志.md)
-60. [SSH、域名、DNS、端口和防火墙](./03-服务器与Docker/60-SSH域名DNS端口与防火墙.md)
-61. [Docker 是什么、为什么需要](./03-服务器与Docker/61-Docker是什么与为什么需要.md)
-62. [在 Ubuntu 24.04 安装 Docker Engine 29 和 Compose v2](./03-服务器与Docker/62-安装DockerEngine29与Compose2.md)
-63. [Docker 镜像和仓库](./03-服务器与Docker/63-Docker镜像与仓库.md)
-64. [Docker 容器完整操作](./03-服务器与Docker/64-Docker容器完整操作.md)
-65. [Docker 端口、卷和持久化](./03-服务器与Docker/65-Docker端口卷与持久化.md)
-66. [Docker 网络与容器互联](./03-服务器与Docker/66-Docker网络与容器互联.md)
-67. [Docker 日志、资源限制与清理](./03-服务器与Docker/67-Docker日志资源限制与清理.md)
+随后解释装饰器执行顺序、`reflect-metadata`、`emitDecoratorMetadata` 和手写最小依赖注入容器。
 
-### 第 4 部分：数据库与 SQL（68–84 章）
+最后追踪 Nest 的模块扫描、Provider 解析、请求管线、作用域、循环依赖和完整调用路径。
 
-68. [数据库、DBMS、表、行、列和关系模型](./04-数据库与SQL/68-数据库与关系模型.md)
-69. [主键、外键、关系基数、ER 图与范式](./04-数据库与SQL/69-主键外键与范式.md)
-70. [用 Docker 启动 PostgreSQL 17，连接 psql，创建角色、数据库和模式](./04-数据库与SQL/70-用Docker运行PostgreSQL17.md)
-71. [SQL 分类、标识符、结果表与 SELECT 基础](./04-数据库与SQL/71-SQL是什么与SELECT基础.md)
-72. [数据类型、默认值、建表、约束与外键删除行为](./04-数据库与SQL/72-数据类型建表与约束.md)
-73. [NULL、空字符串、三值逻辑、COALESCE 与 NULLIF](./04-数据库与SQL/73-NULL与三值逻辑.md)
-74. [INSERT、UPDATE、DELETE、RETURNING 与 ON CONFLICT](./04-数据库与SQL/74-增删改与RETURNING.md)
-75. [函数、CASE、GROUP BY、HAVING 与聚合](./04-数据库与SQL/75-函数分组与聚合.md)
-76. [各类 JOIN 与自连接](./04-数据库与SQL/76-JOIN与自连接.md)
-77. [子查询、EXISTS、CTE 与集合运算](./04-数据库与SQL/77-子查询CTE与集合运算.md)
-78. [窗口函数与分组排名](./04-数据库与SQL/78-窗口函数.md)
-79. [视图、物化视图、函数与存储过程](./04-数据库与SQL/79-视图函数与存储过程.md)
-80. [事务、ACID、提交回滚与保存点](./04-数据库与SQL/80-事务ACID与保存点.md)
-81. [并发异常、隔离级别与 PostgreSQL MVCC](./04-数据库与SQL/81-隔离级别与MVCC.md)
-82. [行锁、死锁与预订并发](./04-数据库与SQL/82-行锁死锁与并发.md)
-83. [索引、B-tree、复合索引与写放大](./04-数据库与SQL/83-索引与B树.md)
-84. [EXPLAIN、扫描方式、排序连接与分页优化](./04-数据库与SQL/84-EXPLAIN与查询优化.md)
+### 实战篇
 
-### 第 5 部分：ORM 与 Prisma 8（85–93 章）
+会议室项目需要保存数据、处理并发、发送通知、上传附件并稳定运行。
 
-85. [ORM 是什么、对象与关系模型的错位、连接与连接池](./05-ORM与Prisma8/85-ORM是什么.md)
-86. [Prisma 8 是什么、安装与配置](./05-ORM与Prisma8/86-Prisma8是什么与安装.md)
-87. [Prisma 8 契约模型、字段与关系](./05-ORM与Prisma8/87-Prisma契约模型与关系.md)
-88. [契约生成物、运行时客户端与 db.orm](./05-ORM与Prisma8/88-Prisma生成物与客户端.md)
-89. [Prisma 8 基础 CRUD 与查询](./05-ORM与Prisma8/89-Prisma基础CRUD.md)
-90. [关联查询、include、关系字段选择与 N+1](./05-ORM与Prisma8/90-关联查询与N加1.md)
-91. [嵌套写入、connect、事务与预订冲突](./05-ORM与Prisma8/91-嵌套写入与事务.md)
-92. [分页、聚合、SQL Builder、原生 SQL 与预处理语句](./05-ORM与Prisma8/92-分页聚合与原生SQL.md)
-93. [在 NestJS 中集成 Prisma 8、生命周期、错误转换与 Service 边界](./05-ORM与Prisma8/93-在NestJS中集成Prisma8.md)
+[进入实战篇](./04-实战篇/README.md)
 
-### 第 6 部分：认证、授权与 Web 安全（94–99 章）
+这一篇分为六组：
 
-94. [认证、授权、加密、哈希、盐与慢哈希](./06-认证授权与Web安全/94-认证授权与密码学基础.md)
-95. [会话、Cookie、JWT 与刷新令牌](./06-认证授权与Web安全/95-会话Cookie与JWT.md)
-96. [XSS、CSRF、CORS、SQL 注入、IDOR、限流与 HTTPS](./06-认证授权与Web安全/96-Web攻击与防护.md)
-97. [用官方认证包实现注册、登录与刷新](./06-认证授权与Web安全/97-注册登录与刷新.md)
-98. [刷新令牌族、轮换、重用检测与撤销](./06-认证授权与Web安全/98-刷新令牌轮换与重用检测.md)
-99. [用官方授权包实现 @Policy()、@Can()、RBAC、资源归属与 401/403/404 边界](./06-认证授权与Web安全/99-RBAC与资源级授权.md)
+1. PostgreSQL、Prisma、预订事务、会话持久化和资源级授权。
+2. BullMQ、邮件、事件、定时任务、弹性、幂等、Outbox、工作流、锁和 Redis。
+3. SSE、WebSocket、文件存储、上传下载与背压。
+4. 健康检查、优雅退出、可观测性、Devtools、镜像和部署。
+5. CLI、Workspace、CRUD 生成、SWC、i18n、CQRS 和调试工具。
+6. 把登录、预订、审批、通知、统计和附件串成完整项目。
 
-### 第 7 部分：异步、Redis 与文件（100–110 章）
+## 按需补课
 
-100. [同步、异步、I/O 与事件循环](./07-异步Redis与文件/100-异步与事件循环.md)
-101. [缓存、Cache Aside 与失效策略](./07-异步Redis与文件/101-缓存与失效策略.md)
-102. [消息队列、确认重试与幂等](./07-异步Redis与文件/102-消息队列与幂等.md)
-103. [Redis 是什么、容器启动、数据类型与持久化](./07-异步Redis与文件/103-Redis是什么.md)
-104. [在 NestJS 中封装 Redis 与故障降级](./07-异步Redis与文件/104-在NestJS中封装Redis.md)
-105. [Redis Streams、消费者组与可靠任务队列](./07-异步Redis与文件/105-RedisStreams与可靠任务.md)
-106. [multipart 报文与 multer 的作用](./07-异步Redis与文件/106-multipart报文与multer的作用.md)
-107. [Nest 如何使用 multer 实现文件上传](./07-异步Redis与文件/107-Nest如何使用multer实现文件上传.md)
-108. [大文件分片上传](./07-异步Redis与文件/108-大文件分片上传.md)
-109. [大文件分片下载](./07-异步Redis与文件/109-大文件分片下载.md)
-110. [大文件流式下载](./07-异步Redis与文件/110-大文件流式下载.md)
+实战篇第一次进入某项基础设施前，会先给对应入口。
 
-### 第 8 部分：Dockerfile、Compose、Nginx 与上线（111–117 章）
+| 要做的事 | 先读的同级课程 | 回到 Nest 后处理什么 |
+| --- | --- | --- |
+| 设计表、约束、索引和事务 | [SQL 教程](../sql/01-入门篇/01-走进数据库世界.md) | Prisma 契约、Provider、事务边界和错误转换 |
+| 运行 PostgreSQL、Redis 等容器 | [Docker 教程](../docker/01-入门篇/01-docker简介.md) | Compose 服务连接、健康检查和配置注入 |
+| 使用 Redis 缓存和可靠任务 | [Redis 教程](../redis/01-Redis简介.md) | Redis Provider、键设计、失效、降级和队列 |
+| 部署到服务器 | [Linux 教程](../linux/README.md)、[Nginx 教程](../nginx/01-走进Nginx世界.md) | 镜像、环境变量、代理、上传限制、日志与退出 |
 
-111. [Dockerfile 是什么、构建上下文与常用指令](./08-Dockerfile与上线/111-Dockerfile是什么.md)
-112. [多阶段构建、缓存与生产镜像](./08-Dockerfile与上线/112-多阶段构建与镜像优化.md)
-113. [Docker Compose 是什么与基础用法](./08-Dockerfile与上线/113-DockerCompose是什么.md)
-114. [Compose 编排 API、PostgreSQL、Redis 与备份](./08-Dockerfile与上线/114-Compose编排完整服务.md)
-115. [Nginx 反向代理、location 与流式响应](./08-Dockerfile与上线/115-Nginx与反向代理.md)
-116. [HTTPS、证书链、ACME 与自动续期](./08-Dockerfile与上线/116-HTTPS与自动续期.md)
-117. [服务器上线、发布、回滚与备份](./08-Dockerfile与上线/117-服务器上线与回滚.md)
+`docs/postgresql` 目前仍有待写章节，`docs/prisma` 主要是旧版指南。
 
-### 第 9 部分：综合项目与生产运行（118–122 章）
+在核对到与 PostgreSQL 17、Prisma 8 一致的章节前，这两项作为补充资料，不写成必经入口。
 
-118. [需求分析、模块边界与数据模型](./09-综合项目与生产运行/118-需求分析与数据模型.md)
-119. [综合项目完整流程走查](./09-综合项目与生产运行/119-综合项目完整走查.md)
-120. [存活/就绪探针、SIGTERM 与优雅退出](./09-综合项目与生产运行/120-健康检查与优雅退出.md)
-121. [结构化日志、指标、追踪与 OpenTelemetry](./09-综合项目与生产运行/121-可观测性与OpenTelemetry.md)
-122. [备份恢复、密钥轮换、SLO 与告警](./09-综合项目与生产运行/122-备份恢复安全与SLO.md)
+## 官网覆盖范围
 
-## 目录约定
+章节与 NestJS 官网页面的对应关系记录在 [OFFICIAL-COVERAGE.md](./OFFICIAL-COVERAGE.md)。
 
-- 全书 9 个部分按主题放在 9 个文件夹里；第 1、2 部分为了降低阅读跨度，再用二级文件夹分组。
-- 章节文件名开头的数字就是全书章节号，H1、README 顺序和页尾“上一章 / 下一章”导航保持一致。
-- 第 1、2 部分正文里的图片路径是 `../../assets/...`，第 3–9 部分是 `../assets/...`；“返回教程目录”指向根目录的 `README.md`。
-- 主线的 122 章只保留教学文档与 `assets/`；写作规范和代码约定分别见 `WRITING-RULES.md` 与 `STYLE-GUIDE.md`。
-- 所有图片均为本地文件，来源、原始地址和用途逐项登记在 `assets/SOURCES.md`。
+该文件同时说明 Testing、GraphQL、微服务和迁移指南为什么不进入当前主线。
 
-## 示例工程
+## 项目约定
 
-- 后端：`apps/nest_example/`
-- 技术栈：NestJS 12.7.6、NodeAdapter、PostgreSQL 17、Prisma 8.0.1、官方认证与授权包、Redis 8、Docker Compose
-- 业务：用户、会议室、预订、审批、统计、上传
-- 统一约定：API 前缀 `/api`；成功响应 `{ data, meta? }`；错误响应包含 `statusCode`、`message`、`error`、`requestId`
+参考实现位于 `apps/nest_example/`。
+
+课程示例会保持相同项目名、目录、接口和响应格式，方便把前一章代码继续用下去。
+
+- 项目名：`meeting-api`；示例工程包名：`meeting-booking-api`。
+- API 前缀：`/api`；需要版本时使用 `/api/v1`。
+- 成功响应：`{ "data": ..., "meta": ... }`，没有分页信息时省略 `meta`。
+- 错误响应：`statusCode`、`message`、`error`、`code`、`requestId`。
+- 主要数据模型：`User`、`Room`、`Booking`；PostgreSQL 表名使用 `snake_case`。
+
+## 写作与维护
+
+教程写法以 [WRITING-RULES.md](./WRITING-RULES.md) 为准。
+
+代码、版本、目录和示例约定见 [STYLE-GUIDE.md](./STYLE-GUIDE.md)。
+
+所有课程图片放在 `docs/nest/assets/`。
+
+正文只使用本地相对路径，图片出处记录在 [assets/SOURCES.md](./assets/SOURCES.md)。

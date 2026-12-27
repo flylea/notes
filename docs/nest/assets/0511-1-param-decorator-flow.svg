@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">参数装饰器在每次请求时运行一个工厂函数，把返回值传进方法参数</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">装饰器本身在类定义时只登记参数下标和工厂函数，请求到达才真正取请求里的值</text>
+
+  <rect x="60" y="150" width="230" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="175" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">请求进入</text>
+  <text x="175" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">中间件写入 request.id</text>
+  <text x="175" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">守卫写入 request.user</text>
+
+  <rect x="345" y="150" width="280" height="120" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="485" y="188" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">createParamDecorator 工厂</text>
+  <text x="485" y="220" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6d28d9" text-anchor="middle">(data, context) =&gt; value</text>
+  <text x="485" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">context.switchToHttp().getRequest()</text>
+
+  <rect x="680" y="150" width="230" height="120" rx="14" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="795" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#155e75" text-anchor="middle">返回值放进参数表</text>
+  <text x="795" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0e7490" text-anchor="middle">第 0 个参数 = requestId</text>
+  <text x="795" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0e7490" text-anchor="middle">其他参数各自求值</text>
+
+  <rect x="965" y="150" width="180" height="120" rx="14" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="1055" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#854d0e" text-anchor="middle">控制器方法</text>
+  <text x="1055" y="222" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#854d0e" text-anchor="middle">findAll(requestId,</text>
+  <text x="1055" y="248" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#854d0e" text-anchor="middle">query)</text>
+
+  <path d="M290 210 L345 210" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M625 210 L680 210" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M910 210 L965 210" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="130" y="350" width="430" height="220" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="345" y="390" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">自定义参数装饰器</text>
+  <text x="155" y="426" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">export const RequestId = createParamDecorator(</text>
+  <text x="155" y="454" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">  (_data, context: ExecutionContext) =&gt; {</text>
+  <text x="155" y="482" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">    const request = context.switchToHttp()</text>
+  <text x="155" y="510" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">      .getRequest&lt;RequestWithId&gt;();</text>
+  <text x="155" y="538" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">    return request.id ?? &#39;unknown&#39;;</text>
+  <text x="155" y="562" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">  },</text>
+
+  <rect x="620" y="350" width="520" height="220" rx="14" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="880" y="390" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">在控制器里使用</text>
+  <text x="645" y="426" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">@Get()</text>
+  <text x="645" y="454" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">findAll(</text>
+  <text x="645" y="482" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">  @RequestId() requestId: string,</text>
+  <text x="645" y="510" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">  @Query({ schema: queryRoomsSchema }) query: QueryRoomsInput,</text>
+  <text x="645" y="538" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">) { return this.roomsService.findAll(query); }</text>
+</svg>

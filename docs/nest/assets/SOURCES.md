@@ -99,15 +99,15 @@
 
 | 本地文件 | 章节 | 来源 | 原始地址 | 用途与说明 |
 | --- | --- | --- | --- | --- |
-| `0104-1-status-codes.svg` | 7 | 原教程仓库既有本地矢量示意图 | 无外部地址记录 | HTTP 方法与常见状态码对应关系。 |
-| `0201-1-provider-map.svg` | 14、15 | 原教程仓库既有本地矢量示意图 | 无外部地址记录 | Provider 在模块中的登记与注入关系。 |
+| `0104-1-status-codes.svg` | 12 | 原教程仓库既有本地矢量示意图 | 无外部地址记录 | 返回值序列化、默认状态码与 204 响应。 |
+| `0201-1-provider-map.svg` | 入门篇 10、深入篇 07、09、12 | 原教程仓库既有本地矢量示意图 | 无外部地址记录 | Provider 在模块中的登记与注入关系。 |
 | `0312-1-validation-pipeline.svg` | 32、33 | 原教程仓库既有本地矢量示意图 | 无外部地址记录 | NestJS 校验管道把请求数据交给 Zod Schema。 |
 | `1005-1-registry-push-pull.png` | 63 | 原教程仓库既有本地矢量示意图 | 无外部地址记录 | 展示 Registry、Docker Engine、镜像、容器以及 push/pull/build/run 的关系；随原仓库迁入，本次未改动。 |
 | `0101-1-nest-layers.svg` | 2、11 | 原教程仓库既有本地示意图 | 无外部地址记录 | NestJS 启动时从根模块、依赖容器到 HTTP 适配器与业务对象的层次关系。 |
-| `0106-1-module-scope.svg` | 12 | 原教程仓库既有本地示意图 | 无外部地址记录 | 模块通过 exports 暴露窄接口，内部 Provider 保持不可见。 |
-| `0201-2-provider-recipes.svg` | 15 | 原教程仓库既有本地示意图 | 无外部地址记录 | 四种 Provider 配方分别控制实例化、复用和注入 token。 |
-| `0202-1-lifecycle-timeline.svg` | 20、27 | 原教程仓库既有本地示意图 | 无外部地址记录 | 应用生命周期钩子的先后顺序与模块初始化方向。 |
-| `0204-1-reexport.svg` | 13 | 原教程仓库既有本地示意图 | 无外部地址记录 | 模块再导出导入模块时，对外公开的是原模块的导出集合。 |
+| `0106-1-module-scope.svg` | 9 | 原教程仓库既有本地示意图 | 无外部地址记录 | 模块通过 exports 暴露窄接口，内部 Provider 保持不可见。 |
+| `0201-2-provider-recipes.svg` | 进阶篇 01-02 | 原教程仓库既有本地示意图 | 无外部地址记录 | 四种 Provider 配方分别控制实例化、复用和注入 token。 |
+| `0202-1-lifecycle-timeline.svg` | 进阶篇 01-06 | 原教程仓库既有本地示意图 | 无外部地址记录 | 应用生命周期钩子的先后顺序与模块初始化方向。 |
+| `0204-1-reexport.svg` | 进阶篇 01-01 | 原教程仓库既有本地示意图 | 无外部地址记录 | 模块再导出导入模块时，对外公开的是原模块的导出集合。 |
 | `0301-1-adapter-layers.svg` | 43 | 原教程仓库既有本地示意图 | 无外部地址记录 | Nest 的请求管线通过 HttpAdapter 落到具体的 node:http 服务器。 |
 | `0302-1-decorator-readers.svg` | 22 | 原教程仓库既有本地示意图 | 无外部地址记录 | 装饰器写入元数据，Nest 在启动或处理请求时读取。 |
 | `0303-1-aop-pipeline.svg` | 23 | 原教程仓库既有本地示意图 | 无外部地址记录 | Nest 请求处理管线上的 AOP 扩展点与执行顺序。 |
@@ -137,14 +137,14 @@
 
 ## 四、本教程自绘示意图
 
-以下 68 张图片为本教程自绘的概念示意图，全部没有外部图片地址。
+以下 119 张图片为本教程自绘的概念示意图，全部没有外部图片地址。
 它们用统一配色和结构图方式解释概念、流程、边界或状态变化；其中 Linux、Docker 相关新图明确不是服务器执行截图。
 `25-upload-pipeline.png` 是早期自绘素材，当前正文未引用，保留在表中备查。
 
 | 本地文件 | 章节 | 用途与说明 |
 | --- | --- | --- |
-| `01-positioning.png` | 1 | NestJS 与 HTTP 适配器、数据库和部署工具的位置关系 |
-| `01-request-mainline.png` | 1、4 | 一次最小 NestJS 请求从 Controller 到 Service 的主线 |
+| `01-positioning.png` | 2、进阶篇 04-11 | NestJS 与 HTTP 适配器、数据库和部署工具的位置关系 |
+| `01-request-mainline.png` | 1、3、8、12 | 一次最小 NestJS 请求从 Controller 到 Service 的主线 |
 | `06-request-pipeline.png` | 4、23 | 请求方法与路径先匹配路由，再把路径参数、查询参数和请求体交给控制器 |
 | `03-provider-map.png` | 12、14 | Provider 在模块中的登记与注入关系 |
 | `04-module-scope.png` | 12 | 模块作用域、导入与导出的边界 |
@@ -211,6 +211,57 @@
 | `48-events-outbox.png` | 48 | 直接 emit 解决解耦但不持久化；可靠副作用要把待发送事件和业务写入放进同一事务。（本教程自绘） |
 | `52-cli-workspace.png` | 52 | 工作区包含可独立运行的 applications 和只能被导入的 libraries。（本教程自绘） |
 | `52-cli-build-flow.png` | 52 | 项目名决定入口、tsconfig 与构建输出，部署镜像只复制需要的 dist。（本教程自绘） |
+| `0321-1-cookie-roundtrip.svg` | 进阶篇 03-01 | 浏览器发送 Cookie、服务端用 Set-Cookie 写回的往返过程。（本教程自绘） |
+| `0321-2-cookie-attributes.svg` | 进阶篇 03-01 | Cookie 的 Domain、Path、HttpOnly、Secure 与 SameSite 属性作用边界。（本教程自绘） |
+| `0322-1-session-store.svg` | 进阶篇 03-02 | 浏览器只带会话编号，服务端会话存储保存用户数据。（本教程自绘） |
+| `0322-2-shared-session-store.svg` | 进阶篇 03-02 | 多实例共享会话存储，任意实例都能读取同一个会话编号。（本教程自绘） |
+| `0324-1-email-verification.svg` | 进阶篇 03-04 | 注册后发放验证令牌并校验邮箱的流程。（本教程自绘） |
+| `0324-2-reset-revocation.svg` | 进阶篇 03-04 | 重置令牌一次性使用，重置后旧会话和旧链接一起失效。（本教程自绘） |
+| `0325-1-credential-providers.svg` | 进阶篇 03-05 | OAuth、Passkey、MagicLink、两步验证与 API Key 的凭证入口对比。（本教程自绘） |
+| `0325-2-oauth-state-callback.svg` | 进阶篇 03-05 | OAuth 授权码流程中 state 校验与回调交换令牌。（本教程自绘） |
+| `0326-1-memory-auth-wiring.svg` | 进阶篇 03-06 | 内存版认证模块中 UsersService、AuthService 与守卫的接线。（本教程自绘） |
+| `0329-1-cors-preflight.svg` | 进阶篇 03-09 | 浏览器跨域预检请求先询问允许的方法和请求头。（本教程自绘） |
+| `0329-2-cors-allowlist.svg` | 进阶篇 03-09 | 服务端按来源白名单决定是否返回允许跨域的响应头。（本教程自绘） |
+| `0330-1-csrf-attack.svg` | 进阶篇 03-10 | 恶意站点借用浏览器已保存的 Cookie 发起跨站请求。（本教程自绘） |
+| `0330-2-csrf-defense.svg` | 进阶篇 03-10 | SameSite、CSRF Token 与来源校验组成的防线。（本教程自绘） |
+| `0331-1-rate-window.svg` | 进阶篇 03-11 | 固定时间窗口内累计请求并在超过上限时拒绝。（本教程自绘） |
+| `0331-2-proxy-tracking.svg` | 进阶篇 03-11 | 反向代理后按真实客户端地址限流需要正确的代理信任配置。（本教程自绘） |
+| `0342-1-als-context.svg` | 进阶篇 04-02 | AsyncLocalStorage 沿异步调用链传播请求上下文，并发请求各自独立。（本教程自绘） |
+| `0343-1-logger-adapter.svg` | 进阶篇 04-03 | Nest Logger 通过自定义适配器交给 Winston 等日志库输出。（本教程自绘） |
+| `0344-1-contract-source.svg` | 进阶篇 04-04 | Zod Schema 同时成为运行时校验与 OpenAPI 文档的契约来源。（本教程自绘） |
+| `0345-1-openapi-operation.svg` | 进阶篇 04-05 | 控制器路由与请求响应 Schema 生成 OpenAPI 操作描述。（本教程自绘） |
+| `0346-1-docs-security.svg` | 进阶篇 04-06 | OpenAPI 文档中的安全方案声明与接口认证要求。（本教程自绘） |
+| `0349-1-ws-pipeline.svg` | 进阶篇 04-09 | WebSocket 消息同样经过守卫、管道、拦截器与过滤器。（本教程自绘） |
+| `0350-1-redis-adapter.svg` | 进阶篇 04-10 | Socket.IO RedisAdapter 在多个实例之间广播房间消息。（本教程自绘） |
+| `0351-1-json-vs-view.svg` | 进阶篇 04-11 | JSON 接口返回数据与视图渲染返回 HTML 的响应路径差别。（本教程自绘） |
+| `0501-1-erase-pipeline.svg` | 深入篇 01 | TypeScript 类型经编译擦除，运行时只保留 JavaScript 值和构造函数。（本教程自绘） |
+| `0501-2-token-erasure.svg` | 深入篇 01 | 接口没有运行时 token，类与 Symbol 可以匹配 Provider。（本教程自绘） |
+| `0502-1-decorator-timeline.svg` | 深入篇 02 | 装饰器在类定义时执行一次，启动扫描和请求处理都在其后。（本教程自绘） |
+| `0502-2-decorator-kinds.svg` | 深入篇 02 | 类、方法、属性、参数四类装饰器接收的目标对象。（本教程自绘） |
+| `0503-1-metadata-store.svg` | 深入篇 03 | 类装饰器写构造函数、方法装饰器写方法函数的元数据表。（本教程自绘） |
+| `0503-2-metadata-inheritance.svg` | 深入篇 03 | getMetadata 沿原型链查找，getOwnMetadata 只看自身。（本教程自绘） |
+| `0504-1-design-paramtypes.svg` | 深入篇 04 | 编译器生成 design:paramtypes，@Inject 写入 self:paramtypes 且优先。（本教程自绘） |
+| `0504-2-design-types-table.svg` | 深入篇 04 | 类、接口、基本类型、数组、泛型与 import type 生成的 design:paramtypes 结果。（本教程自绘） |
+| `0505-1-mini-container-resolve.svg` | 深入篇 05 | 最小容器 resolve 时查缓存、读元数据、递归创建依赖。（本教程自绘） |
+| `0505-2-container-maps.svg` | 深入篇 05 | 工厂表与实例表的分工，多次解析返回同一个单例实例。（本教程自绘） |
+| `0506-1-bootstrap-stages.svg` | 深入篇 06 | Nest 启动的创建容器、配置应用、监听端口三个阶段。（本教程自绘） |
+| `0506-2-route-table.svg` | 深入篇 06 | 全局前缀、控制器路径与方法路径拼成路由表。（本教程自绘） |
+| `0507-1-token-visibility.svg` | 深入篇 07 | Provider 通过模块 imports 与 exports 决定对其他模块是否可见。（本教程自绘） |
+| `0507-2-provider-recipes.svg` | 深入篇 07 | useValue、useClass、useFactory、useExisting 四种配方的解析结果。（本教程自绘） |
+| `0508-1-request-pipeline-order.svg` | 深入篇 08 | 一次 POST /api/rooms 请求经过的处理层与异常出口。（本教程自绘） |
+| `0508-2-failure-exits.svg` | 深入篇 08 | Guard、Pipe、Controller 失败后的停止位置与统一异常过滤器。（本教程自绘） |
+| `0509-1-scope-subtrees.svg` | 深入篇 09 | 单例应用级缓存与请求作用域 ContextId 子树。（本教程自绘） |
+| `0509-2-lifecycle-timeline.svg` | 深入篇 09 | 启动与关闭阶段的 Nest 生命周期钩子顺序。（本教程自绘） |
+| `0510-1-constructor-cycle.svg` | 深入篇 10 | 两个服务在构造器里互相依赖，forwardRef 把类引用改为延迟求值。（本教程自绘） |
+| `0510-2-extract-shared-service.svg` | 深入篇 10 | 抽出公共查询服务后依赖图恢复单向。（本教程自绘） |
+| `0511-1-param-decorator-flow.svg` | 深入篇 11 | createParamDecorator 工厂按请求取值并传给方法参数。（本教程自绘） |
+| `0511-2-metadata-override.svg` | 深入篇 11 | Reflector.getAllAndOverride 按方法优先、类兜底查找元数据。（本教程自绘） |
+| `0512-1-module-ref-actions.svg` | 深入篇 12 | ModuleRef 的 get、each、resolve、create 四种动作与适用作用域。（本教程自绘） |
+| `0512-2-discovery-and-lazy.svg` | 深入篇 12 | DiscoveryService 扫描元数据，LazyModuleLoader 按需加载模块。（本教程自绘） |
+| `0513-1-adapter-layers.svg` | 深入篇 13 | Nest 应用层通过 HttpAdapter 抽象对接三种 HTTP 适配器。（本教程自绘） |
+| `0513-2-http-vs-standalone.svg` | 深入篇 13 | HTTP 应用与独立应用上下文共用依赖容器，差别在适配器与请求管线。（本教程自绘） |
+| `0514-1-decorator-to-controller.svg` | 深入篇 14 | 从装饰器登记到一次 Controller 调用的完整路径。（本教程自绘） |
+| `0514-2-request-id-trace.svg` | 深入篇 14 | 成功与失败两条请求在 requestId 关联下的处理路径对比。（本教程自绘） |
 
 ## 五、第 1、2 部分补充的公开网络图片
 
@@ -575,15 +626,36 @@
 | `70-stream-21.png` | 110 | 早期上传教程稿件 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a17f70d2588a4e59aff0f6212760e459~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1942&h=1040&s=277544&e=png&b=f9f9f9` | 文件上传/下载章节的公开示例截图或示意图 |
 | `70-stream-22.png` | 110 | 早期上传教程稿件 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/951a6246405c4b58b5b54ceaab2dd928~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1006&h=456&s=95703&e=png&b=fefefe` | 文件上传/下载章节的公开示例截图或示意图 |
 | `0102-1-startup-flow.svg` | 2 | 本教程自绘 | — | 从启动脚本到 HTTP 监听的启动顺序 |
-| `0103-1-entry-module.svg` | 3 | 本教程自绘 | — | 入口文件、根模块与功能模块的职责 |
-| `0107-1-response-modes.svg` | 6 | 本教程自绘 | — | 返回值模式与手动响应模式的差别 |
-| `0108-1-status-decision.svg` | 8 | 本教程自绘 | — | 按处理结果选择状态码 |
+| `0103-1-entry-module.svg` | 3、4、9、深入篇 06 | 本教程自绘 | — | 入口文件、根模块与功能模块的职责 |
+| `0104-1-route-match.svg` | 4 | 本教程自绘 | — | 控制器前缀、方法路径、路径参数与静态路由优先匹配 |
+| `0105-1-request-inputs.svg` | 5 | 本教程自绘 | — | 路径、查询串与请求体分别通过不同装饰器进入控制器 |
+| `0105-2-create-flow.svg` | 5 | 本教程自绘 | — | JSON 请求体解析、运行时检查与创建成功或失败的分支 |
+| `0106-1-http-methods.svg` | 6 | 本教程自绘 | — | GET、POST、PUT、PATCH、DELETE 对会议室资源的动作与幂等性 |
+| `0106-2-put-vs-patch.svg` | 6 | 本教程自绘 | — | PUT 完整替换与 PATCH 只修改出现字段的差别 |
+| `0107-1-response-modes.svg` | 7 | 本教程自绘 | — | 标准返回、passthrough 与完全手动响应三种方式 |
+| `0108-1-service-split.svg` | 8 | 本教程自绘 | — | 将路由与响应保留在控制器，把会议室数据和业务规则移入 Service |
+| `0110-1-di-token.svg` | 10 | 本教程自绘 | — | 类 token 与 Symbol token 查找 Provider 并注入构造器 |
+| `0111-1-exception-flow.svg` | 11 | 本教程自绘 | — | 内置 HTTP 异常与普通 Error 经过 Nest 异常处理层生成响应 |
+| `0108-1-status-decision.svg` | 7、11 | 本教程自绘 | — | 按处理结果选择状态码 |
 | `0109-1-conditional-request.svg` | 9 | 本教程自绘 | — | ETag 与 `If-None-Match` 的 304/200 分支 |
 | `0110-1-version-negotiation.svg` | 10 | 本教程自绘 | — | 路由前缀、版本与内容协商的分工 |
 | `0110-2-version-routing.svg` | 10 | 本教程自绘 | — | 不同接口版本的请求进入不同契约 |
-| `0210-1-provider-scope.svg` | 16 | 本教程自绘 | — | 单例、请求和临时作用域的创建与释放范围 |
-| `0212-1-config-load.svg` | 18 | 本教程自绘 | — | 配置从环境变量到业务模块的校验流程 |
-| `0212-2-config-failure.svg` | 18 | 本教程自绘 | — | 启动校验与请求到达后才报错的差别 |
+| `0210-1-provider-scope.svg` | 进阶篇 01-05 | 本教程自绘 | — | 单例、请求和临时作用域的创建与释放范围 |
+| `0212-1-config-load.svg` | 进阶篇 01-04 | 本教程自绘 | — | 配置从环境变量到业务模块的校验流程 |
+| `0212-2-config-failure.svg` | 进阶篇 01-04 | 本教程自绘 | — | 启动校验与请求到达后才报错的差别 |
+| `0201-1-module-visibility.svg` | 进阶篇 01-01 | 本教程自绘 | — | `imports` 与 `exports` 控制模块间 Provider 可见范围 |
+| `0202-1-async-provider.svg` | 进阶篇 01-02 | 本教程自绘 | — | 异步工厂完成后才创建依赖它的业务对象 |
+| `0203-1-dynamic-module.svg` | 进阶篇 01-03 | 本教程自绘 | — | 动态模块方法把导入参数变成 Provider 登记 |
+| `0203-2-register-lifecycle.svg` | 进阶篇 01-03 | 本教程自绘 | — | 同步注册与异步注册准备选项的时机差别 |
+| `0205-1-request-scope-propagation.svg` | 进阶篇 01-05 | 本教程自绘 | — | 请求作用域沿注入链向上传播 |
+| `0205-2-optional-dependency.svg` | 进阶篇 01-05 | 本教程自绘 | — | `@Optional` 允许依赖缺席，业务仍负责降级 |
+| `0206-1-lifecycle-resources.svg` | 进阶篇 01-06 | 本教程自绘 | — | 启动、停止新任务、关闭 HTTP 与释放资源的阶段分工 |
+| `0207-1-circular-dependency.svg` | 进阶篇 01-07 | 本教程自绘 | — | 两个构造器互相等待形成依赖环 |
+| `0207-2-extract-lookup.svg` | 进阶篇 01-07 | 本教程自绘 | — | 抽出共同查询服务后依赖图恢复单向 |
+| `0208-1-prefix-version.svg` | 进阶篇 01-08 | 本教程自绘 | — | 全局前缀、API 版本与资源路径的组成关系 |
+| `0208-2-version-routing.svg` | 进阶篇 01-08 | 本教程自绘 | — | 同一会议室资源为 v1 与 v2 生成不同字段 |
+| `0209-1-router-module.svg` | 进阶篇 01-09 | 本教程自绘 | — | `RouterModule` 为模块增加独立挂载路径 |
+| `0209-2-global-vs-router.svg` | 进阶篇 01-09 | 本教程自绘 | — | 全局前缀、版本与模块前缀的叠加关系 |
 | `0214-1-container-discovery.svg` | 21 | 本教程自绘 | — | `ModuleRef`、`DiscoveryService` 与懒加载的边界 |
 | `0141-1-request-timeline.svg` | 44 | 本教程自绘 | — | 创建预订请求经过的处理层与失败出口 |
 

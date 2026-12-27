@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">emitDecoratorMetadata 把构造器参数类型写进 design:paramtypes</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">只有带装饰器的声明才会生成这段元数据，容器启动时读取它来决定注入什么</text>
+
+  <rect x="50" y="145" width="335" height="240" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="217" y="183" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">TypeScript 源码</text>
+  <text x="72" y="224" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">@Controller(&#39;rooms&#39;)</text>
+  <text x="72" y="254" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">export class RoomsController {</text>
+  <text x="72" y="284" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#b91c1c">  constructor(</text>
+  <text x="72" y="314" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#b91c1c">    private readonly rooms: RoomsService,</text>
+  <text x="72" y="344" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">  ) {}</text>
+  <text x="72" y="374" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af">}</text>
+
+  <rect x="440" y="145" width="330" height="240" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="605" y="183" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#5b21b6" text-anchor="middle">编译生成的 JavaScript</text>
+  <text x="462" y="224" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#5b21b6">__decorate([</text>
+  <text x="462" y="254" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#5b21b6">  __metadata(&quot;design:paramtypes&quot;,</text>
+  <text x="462" y="284" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#b91c1c">    [RoomsService])</text>
+  <text x="462" y="314" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#5b21b6">], RoomsController);</text>
+  <text x="462" y="354" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#5b21b6">__metadata 内部调用 Reflect.metadata</text>
+
+  <rect x="830" y="145" width="320" height="240" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="990" y="183" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">容器读到的内容</text>
+  <text x="852" y="224" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">Reflect.getMetadata(</text>
+  <text x="852" y="254" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">  &#39;design:paramtypes&#39;,</text>
+  <text x="852" y="284" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">  RoomsController)</text>
+  <text x="852" y="322" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#166534">→ [RoomsService]</text>
+  <text x="990" y="362" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">第 0 个参数按 RoomsService 查找</text>
+
+  <path d="M385 265 L440 265" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M770 265 L830 265" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="120" y="450" width="960" height="150" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="490" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#9a3412" text-anchor="middle">显式 @Inject 的优先级更高</text>
+  <text x="600" y="526" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#9a3412" text-anchor="middle">@Inject(PRISMA)  →  self:paramtypes 记录 [{ index: 0, param: PRISMA }]</text>
+  <text x="600" y="564" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">参数上写了 @Inject 时，容器按这个 token 查找，不再依赖 design:paramtypes 的推断</text>
+</svg>

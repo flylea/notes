@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="54" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">把共同查询抽出去，依赖就从环变成两条直线</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">RoomAvailabilityService 只回答“会议室是否存在、是否有预订”，不依赖两个业务服务</text>
+
+  <rect x="90" y="170" width="310" height="130" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="245" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#312e81" text-anchor="middle">RoomsService</text>
+  <text x="245" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">注入 Availability</text>
+
+  <rect x="450" y="260" width="300" height="150" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="600" y="306" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#14532d" text-anchor="middle">RoomAvailabilityService</text>
+  <text x="600" y="342" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">会议室存在性</text>
+  <text x="600" y="370" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">是否仍有有效预订</text>
+
+  <rect x="800" y="170" width="310" height="130" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="955" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#78350f" text-anchor="middle">BookingsService</text>
+  <text x="955" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">注入 Availability</text>
+
+  <path d="M400 230 C440 230 470 280 520 305" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M800 230 C760 230 730 280 680 305" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="600" y="540" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">如果暂时不能拆，才在两侧构造器和模块 imports 上都使用 forwardRef()</text>
+  <text x="600" y="578" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#64748b" text-anchor="middle">forwardRef 让启动通过，但不会消除双向耦合；新代码优先拆职责</text>
+</svg>

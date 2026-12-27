@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">内存版认证把登录、令牌和守卫接到同一条请求路径</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">注册与登录产生令牌，受保护接口通过 JwtBearerProvider 换回当前用户</text>
+
+  <rect x="55" y="170" width="255" height="160" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="182" y="210" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">POST /auth/login</text>
+  <text x="182" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">AuthService 校验密码</text>
+  <text x="182" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">TokenService 签发令牌</text>
+  <text x="182" y="308" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">返回 access / refresh</text>
+
+  <rect x="360" y="170" width="235" height="160" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="477" y="210" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">UsersService</text>
+  <text x="477" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">Map 保存用户和哈希</text>
+  <text x="477" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">按 id 或 email 查询</text>
+  <text x="477" y="308" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">重启后数据消失</text>
+
+  <rect x="650" y="170" width="235" height="160" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="767" y="210" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#155e75" text-anchor="middle">全局认证守卫</text>
+  <text x="767" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">非 @Public 路由验签</text>
+  <text x="767" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">JwtBearerProvider</text>
+  <text x="767" y="308" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">失败返回 401</text>
+
+  <rect x="940" y="170" width="205" height="160" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1042" y="210" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#065f46" text-anchor="middle">RoomsController</text>
+  <text x="1042" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">@CurrentUser()</text>
+  <text x="1042" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">取得 AuthUser</text>
+  <text x="1042" y="308" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">进入业务 Service</text>
+
+  <path d="M310 250 L360 250" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M595 250 L650 250" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M885 250 L940 250" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="175" y="415" width="850" height="145" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">allowInMemoryStorage 只用于教学演示</text>
+  <text x="600" y="496" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">重启后刷新令牌失效；多实例之间互相看不到令牌状态</text>
+  <text x="600" y="528" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">正式实现要把用户与刷新令牌存入共享存储</text>
+</svg>

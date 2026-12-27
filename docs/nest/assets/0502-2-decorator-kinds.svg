@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">四类装饰器拿到不同的目标对象</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">它们都只在类定义阶段执行，返回原来的目标或修改后的描述符</text>
+
+  <rect x="55" y="150" width="500" height="190" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="305" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">类装饰器 @Controller(&#39;rooms&#39;)</text>
+  <text x="80" y="230" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">(target: Function) =&gt; void</text>
+  <text x="80" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af">target 是 RoomsController 构造函数本身</text>
+  <text x="80" y="298" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af">Nest 把路由前缀、模块信息挂在这个构造函数上</text>
+
+  <rect x="645" y="150" width="500" height="190" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="895" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">方法装饰器 @Get(&#39;:id&#39;)</text>
+  <text x="670" y="230" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9">(target, key, descriptor) =&gt; descriptor</text>
+  <text x="670" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9">target 是控制器原型 RoomsController.prototype</text>
+  <text x="670" y="298" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9">key 是方法名 findOne，descriptor.value 是方法函数</text>
+
+  <rect x="55" y="390" width="500" height="190" rx="14" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="305" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#155e75" text-anchor="middle">属性装饰器</text>
+  <text x="80" y="470" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#0e7490">(target, propertyKey) =&gt; void</text>
+  <text x="80" y="504" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490">target 是原型，propertyKey 是属性名</text>
+  <text x="80" y="538" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490">拿不到属性值，Nest 的路由不使用这类装饰器</text>
+
+  <rect x="645" y="390" width="500" height="190" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="895" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#166534" text-anchor="middle">参数装饰器 @Param(&#39;id&#39;)</text>
+  <text x="670" y="470" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">(target, key, parameterIndex) =&gt; void</text>
+  <text x="670" y="504" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534">parameterIndex 表示第几个参数，从 0 开始</text>
+  <text x="670" y="538" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534">Nest 用它决定这个参数从请求的哪个位置取值</text>
+</svg>

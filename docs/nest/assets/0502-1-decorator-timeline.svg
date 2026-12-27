@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">装饰器在类定义时执行一次，请求处理时只运行被包装的方法</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">路由、依赖和角色信息在启动前就写进元数据，Nest 启动时集中读取</text>
+
+  <rect x="40" y="150" width="195" height="130" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="137" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">1. 导入模块</text>
+  <text x="137" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">import rooms.controller</text>
+  <text x="137" y="250" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">类定义开始求值</text>
+
+  <rect x="270" y="150" width="195" height="130" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="367" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">2. 装饰器求值</text>
+  <text x="367" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">调用 @Get(&#39;:id&#39;) 等工厂</text>
+  <text x="367" y="250" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">得到真正要应用的函数</text>
+
+  <rect x="500" y="150" width="195" height="130" rx="14" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="597" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#155e75" text-anchor="middle">3. 自下而上应用</text>
+  <text x="597" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0e7490" text-anchor="middle">参数 → 方法 → 类</text>
+  <text x="597" y="250" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0e7490" text-anchor="middle">写入原型或构造函数的元数据</text>
+
+  <rect x="730" y="150" width="195" height="130" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="827" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">4. 启动扫描</text>
+  <text x="827" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">NestFactory.create</text>
+  <text x="827" y="250" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">读取元数据，建立路由与依赖图</text>
+
+  <rect x="960" y="150" width="200" height="130" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1060" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#065f46" text-anchor="middle">5. 请求到达</text>
+  <text x="1060" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#047857" text-anchor="middle">执行包装后的方法</text>
+  <text x="1060" y="250" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#047857" text-anchor="middle">装饰器本身不再执行</text>
+
+  <path d="M235 215 L270 215" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M465 215 L500 215" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M695 215 L730 215" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M925 215 L960 215" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="140" y="370" width="460" height="190" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="370" y="412" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">启动前只发生一次</text>
+  <text x="170" y="452" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">@Get(&#39;:id&#39;)  ← 求值一次</text>
+  <text x="170" y="484" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">Reflect.defineMetadata(...)  ← 写入一次</text>
+  <text x="170" y="516" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">NestFactory.create(...)  ← 读取一次</text>
+
+  <rect x="640" y="370" width="460" height="190" rx="14" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="870" y="412" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">每个请求都会执行</text>
+  <text x="670" y="452" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">findAll(query)  ← 控制器方法</text>
+  <text x="670" y="484" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">this.roomsService.findAll(...)  ← 业务逻辑</text>
+  <text x="670" y="516" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">请求结束后不保留本次调用</text>
+</svg>

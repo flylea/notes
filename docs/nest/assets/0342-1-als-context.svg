@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">AsyncLocalStorage 沿异步调用链传播请求上下文</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">同一进程里的两个并发请求各自拥有独立 store，互不覆盖</text>
+
+  <rect x="55" y="160" width="250" height="130" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="202" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">HTTP 入口</text>
+  <text x="180" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">生成 requestId</text>
+  <text x="180" y="266" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">storage.run(store, next)</text>
+
+  <rect x="475" y="160" width="250" height="130" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="202" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">Service / Logger</text>
+  <text x="600" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">context.get()</text>
+  <text x="600" y="266" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">读取 requestId / userId</text>
+
+  <rect x="895" y="160" width="250" height="130" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1020" y="202" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">异步回调</text>
+  <text x="1020" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">Promise / await / 定时器</text>
+  <text x="1020" y="266" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">继续继承同一份 store</text>
+
+  <path d="M305 225 L475 225" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M725 225 L895 225" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="370" width="405" height="165" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="382" y="412" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">请求 A 的 store</text>
+  <text x="382" y="450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e40af" text-anchor="middle">requestId = req-a</text>
+  <text x="382" y="480" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e40af" text-anchor="middle">userId = user-1</text>
+
+  <rect x="615" y="370" width="405" height="165" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="817" y="412" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">请求 B 的 store</text>
+  <text x="817" y="450" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#6d28d9" text-anchor="middle">requestId = req-b</text>
+  <text x="817" y="480" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#6d28d9" text-anchor="middle">userId = user-2</text>
+</svg>

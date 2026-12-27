@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">同一个 token 可以用四种配方交给容器，解析结果各不相同</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">useValue 给现成值，useClass 让容器 new，useFactory 交给函数，useExisting 复用已有实例</text>
+
+  <rect x="55" y="140" width="520" height="100" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="80" y="178" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#5b21b6">{ provide: PRISMA, useValue: db }</text>
+  <text x="80" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#5b21b6">直接把已有对象放进容器，不再创建</text>
+
+  <rect x="625" y="140" width="520" height="100" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="650" y="178" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e3a8a">PRISMA → 同一个 db 引用</text>
+  <text x="650" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af">适合连接池、配置对象、已有客户端</text>
+
+  <rect x="55" y="265" width="520" height="100" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="80" y="303" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e3a8a">{ provide: LoggerService, useClass: LoggerService }</text>
+  <text x="80" y="337" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af">容器读取构造器元数据并实例化</text>
+
+  <rect x="625" y="265" width="520" height="100" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="650" y="303" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e3a8a">LoggerService → 新实例</text>
+  <text x="650" y="337" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af">每个 token 各自缓存，换 token 会得到另一个实例</text>
+
+  <rect x="55" y="390" width="520" height="100" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="80" y="428" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#155e75">{ provide: &#39;CONFIG&#39;, useFactory: loadConfig }</text>
+  <text x="80" y="462" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#155e75">inject: [ConfigService] 声明工厂参数</text>
+
+  <rect x="625" y="390" width="520" height="100" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="650" y="428" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#155e75">&#39;CONFIG&#39; → loadConfig(config) 的返回值</text>
+  <text x="650" y="462" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#155e75">返回 Promise 时启动会等待它完成</text>
+
+  <rect x="55" y="515" width="520" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="80" y="553" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">{ provide: LOGGER, useExisting: LoggerService }</text>
+  <text x="80" y="587" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534">只做别名，指向已经登记的 token</text>
+
+  <rect x="625" y="515" width="520" height="100" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="650" y="553" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534">LOGGER === LoggerService 的实例</text>
+  <text x="650" y="587" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534">两个 token 共享同一个对象</text>
+</svg>

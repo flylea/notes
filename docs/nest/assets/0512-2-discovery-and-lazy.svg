@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">DiscoveryService 读取已经登记的对象，LazyModuleLoader 推迟模块初始化</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">一个用于扫描插件和注册表，一个用于按需加载很少用到的功能模块</text>
+
+  <rect x="55" y="145" width="525" height="330" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="317" y="185" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">DiscoveryService：启动后扫描</text>
+  <text x="80" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9">1. 在模块 imports 里加入 DiscoveryModule</text>
+  <text x="80" y="256" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9">2. 用 createDecorator() 生成带 KEY 的装饰器</text>
+  <text x="80" y="288" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9">3. 在 Provider 类上贴这个装饰器</text>
+  <text x="80" y="320" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9">4. onModuleInit 里调用 getProviders / getControllers</text>
+  <text x="80" y="352" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6d28d9">getProviders({ metadataKey: KEY })</text>
+  <text x="80" y="382" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6d28d9">→ InstanceWrapper[]</text>
+  <text x="80" y="416" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9">拿到的是包装对象，instance 才是实例</text>
+  <text x="80" y="450" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9">它不会创建对象，只报告容器里已经有什么</text>
+
+  <rect x="620" y="145" width="525" height="330" rx="14" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <text x="882" y="185" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#155e75" text-anchor="middle">LazyModuleLoader：首次使用时加载</text>
+  <text x="645" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0e7490">1. 注入 LazyModuleLoader</text>
+  <text x="645" y="256" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0e7490">2. 调用 load(() =&gt; import(&#39;./reports.module.js&#39;))</text>
+  <text x="645" y="288" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0e7490">3. Nest 扫描该模块并创建实例</text>
+  <text x="645" y="320" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0e7490">4. 返回这个模块的 ModuleRef</text>
+  <text x="645" y="352" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#0e7490">const ref = await lazyLoader.load(...)</text>
+  <text x="645" y="382" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#0e7490">const reports = ref.get(ReportsService)</text>
+  <text x="645" y="416" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0e7490">入口模块不需要静态 import 它</text>
+  <text x="645" y="450" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0e7490">适合导出报表、管理后台这类低频功能</text>
+
+  <path d="M580 310 L620 310" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="525" width="900" height="100" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="562" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">两者都不替代依赖注入</text>
+  <text x="600" y="594" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">能在构造器里声明的依赖继续用构造器；只有运行时才知道要拿哪个对象时，才用 ModuleRef 或 DiscoveryService</text>
+</svg>

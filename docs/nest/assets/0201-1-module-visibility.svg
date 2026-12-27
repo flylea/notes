@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">imports 决定看得见谁，exports 决定别人能看见什么</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">LoggerModule 创建并导出 LoggerService；业务模块显式 import 后才能注入</text>
+
+  <rect x="420" y="160" width="360" height="128" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="600" y="202" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#312e81" text-anchor="middle">LoggerModule</text>
+  <text x="600" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#334155" text-anchor="middle">providers: [LoggerService]</text>
+  <text x="600" y="260" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#334155" text-anchor="middle">exports: [LoggerService]</text>
+
+  <rect x="60" y="400" width="330" height="140" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="225" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#14532d" text-anchor="middle">RoomsModule</text>
+  <text x="225" y="476" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#166534" text-anchor="middle">imports: [LoggerModule]</text>
+  <text x="225" y="509" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#166534" text-anchor="middle">可以注入 LoggerService</text>
+
+  <rect x="810" y="400" width="330" height="140" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="975" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#78350f" text-anchor="middle">BookingsModule</text>
+  <text x="975" y="476" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">imports: [LoggerModule]</text>
+  <text x="975" y="509" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">也拿到同一个单例</text>
+
+  <path d="M500 288 C430 330 320 350 240 394" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M700 288 C770 330 880 350 960 394" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="370" y="338" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">导出后可导入</text>
+  <text x="835" y="338" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">导出后可导入</text>
+  <text x="600" y="626" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#64748b" text-anchor="middle">没有 imports：调用方看不到；没有 exports：声明了 imports 也拿不到</text>
+</svg>

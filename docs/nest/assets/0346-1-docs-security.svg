@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f7fffd"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#115e59" text-anchor="middle">文档里的认证标记不替换运行时守卫</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">Authorize 按钮只帮助试调，接口安全仍由认证、授权和输入校验决定</text>
+
+  <rect x="60" y="165" width="300" height="175" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="210" y="207" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#92400e" text-anchor="middle">OpenAPI 文档</text>
+  <text x="210" y="247" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">@ApiBearerAuth('access-token')</text>
+  <text x="210" y="279" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">显示锁图标与 Authorize</text>
+  <text x="210" y="311" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">不阻止未登录请求</text>
+
+  <rect x="450" y="165" width="300" height="175" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="207" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">运行时认证</text>
+  <text x="600" y="247" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">AuthenticationModule</text>
+  <text x="600" y="279" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">验证签名、过期和用户</text>
+  <text x="600" y="311" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">失败返回 401</text>
+
+  <rect x="840" y="165" width="300" height="175" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="990" y="207" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">运行时授权</text>
+  <text x="990" y="247" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">AuthorizationModule</text>
+  <text x="990" y="279" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">@Can 与资源策略</text>
+  <text x="990" y="311" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">无权限返回 403</text>
+
+  <path d="M360 250 L450 250" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M750 250 L840 250" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="415" width="780" height="130" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="600" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#115e59" text-anchor="middle">生产环境默认关闭可试调文档页面</text>
+  <text x="600" y="496" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle">内部文档可以导出 JSON 交给受控文档门户发布</text>
+</svg>

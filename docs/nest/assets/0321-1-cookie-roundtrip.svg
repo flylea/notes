@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="31" font-weight="700" fill="#1e3a8a" text-anchor="middle">Cookie 让浏览器在后续请求中自动带回标识</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">登录响应写 Set-Cookie，后续同站请求自动发送 Cookie 请求头</text>
+
+  <rect x="90" y="190" width="260" height="190" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="220" y="242" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#1e3a8a" text-anchor="middle">浏览器</text>
+  <text x="220" y="280" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">保存 Set-Cookie</text>
+  <text x="220" y="310" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">后续同站请求携带</text>
+  <text x="220" y="340" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">theme=dark</text>
+
+  <rect x="850" y="190" width="260" height="190" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="980" y="242" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#065f46" text-anchor="middle">会议室 API</text>
+  <text x="980" y="280" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">登录响应写入键值</text>
+  <text x="980" y="310" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">每个请求重新读取</text>
+  <text x="980" y="340" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">再检查签名和状态</text>
+
+  <path d="M350 245 L850 245" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M850 335 L350 335" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="600" y="224" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="600" fill="#1d4ed8" text-anchor="middle">1. 首次请求 GET /preferences/theme</text>
+  <text x="600" y="372" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="600" fill="#1d4ed8" text-anchor="middle">2. 继续访问时自动带上 Cookie</text>
+
+  <rect x="250" y="450" width="700" height="135" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="490" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">HTTP 本身没有记忆，Cookie 是保存状态的一种载体</text>
+  <text x="600" y="526" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">Cookie 不会自动证明身份，服务端必须检查内容是否可信、是否仍然有效</text>
+  <text x="600" y="556" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">主题偏好可以直接保存；用户身份应使用随机会话 ID 或受保护令牌</text>
+</svg>

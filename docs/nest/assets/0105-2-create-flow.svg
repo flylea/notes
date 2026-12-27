@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470">
+  <rect width="1100" height="470" rx="18" fill="#f6f8fb"/>
+  <style>
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .box{fill:#e8f0fa;stroke:#31527a;stroke-width:2.5}
+    .ok{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .bad{fill:#fff1f0;stroke:#b42318;stroke-width:2.5}
+    .label{font:600 18px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .value{font:15px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .arrow{fill:none;stroke:#31527a;stroke-width:3.5}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#31527a"/>
+    </marker>
+  </defs>
+  <text x="550" y="46" class="title">创建会议室时，请求体先变成对象再进入检查</text>
+  <text x="550" y="76" class="sub">TypeScript 的字段类型不会在运行时校验 JSON，控制器收到的值仍要检查</text>
+
+  <rect x="35" y="120" width="225" height="100" rx="14" class="box"/>
+  <text x="147" y="156" class="label">JSON 正文</text>
+  <text x="147" y="185" class="value">name 和 capacity</text>
+  <text x="147" y="208" class="value">来自客户端</text>
+
+  <path d="M266 170 H292" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="300" y="120" width="225" height="100" rx="14" class="box"/>
+  <text x="412" y="156" class="label">解析 JSON</text>
+  <text x="412" y="185" class="value">NodeAdapter 读取正文</text>
+  <text x="412" y="208" class="value">格式错误时返回 400</text>
+
+  <path d="M531 170 H557" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="565" y="120" width="225" height="100" rx="14" class="box"/>
+  <text x="677" y="156" class="label">@Body() body</text>
+  <text x="677" y="185" class="value">得到运行时对象</text>
+  <text x="677" y="208" class="value">字段内容仍然未知</text>
+
+  <path d="M796 170 H822" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="830" y="120" width="235" height="100" rx="14" class="box"/>
+  <text x="947" y="156" class="label">检查字段</text>
+  <text x="947" y="185" class="value">类型、整数、取值范围</text>
+  <text x="947" y="208" class="value">不合法就抛出异常</text>
+
+  <path d="M947 226 V274 H760 V304" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M947 226 V274 H250 V304" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="90" y="312" width="320" height="92" rx="14" class="ok"/>
+  <text x="250" y="347" class="label">检查通过</text>
+  <text x="250" y="378" class="value">写入数组，返回 201 和新会议室对象</text>
+
+  <rect x="620" y="312" width="320" height="92" rx="14" class="bad"/>
+  <text x="780" y="347" class="label">检查不通过</text>
+  <text x="780" y="378" class="value">抛出 BadRequestException，返回 400</text>
+
+  <text x="550" y="442" class="value">后续用 Schema 统一检查时，这一条“先检查再保存”的路径不会改变。</text>
+</svg>

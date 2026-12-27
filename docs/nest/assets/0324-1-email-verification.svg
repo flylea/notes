@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbf8ff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#5b21b6" text-anchor="middle">邮箱验证：证明用户能收到这个地址的邮件</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#6d28d9" text-anchor="middle">邮件里放原始令牌，服务端只保存哈希、用途、用户 ID 和过期时间</text>
+
+  <rect x="55" y="190" width="235" height="160" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="172" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#4c1d95" text-anchor="middle">1. 注册账号</text>
+  <text x="172" y="270" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">创建未验证用户</text>
+  <text x="172" y="300" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">生成随机令牌</text>
+
+  <rect x="345" y="190" width="235" height="160" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="462" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#3730a3" text-anchor="middle">2. 保存和发送</text>
+  <text x="462" y="270" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#4338ca" text-anchor="middle">存储 SHA-256 哈希</text>
+  <text x="462" y="300" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#4338ca" text-anchor="middle">邮件携带原始令牌</text>
+
+  <rect x="635" y="190" width="235" height="160" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="752" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#155e75" text-anchor="middle">3. 点击链接</text>
+  <text x="752" y="270" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">提交原始令牌</text>
+  <text x="752" y="300" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">服务端重新计算哈希</text>
+
+  <rect x="925" y="190" width="220" height="160" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1035" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">4. 验证通过</text>
+  <text x="1035" y="270" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">消费一次性令牌</text>
+  <text x="1035" y="300" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">标记邮箱已验证</text>
+
+  <path d="M290 270 L345 270" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M580 270 L635 270" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M870 270 L925 270" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="445" width="780" height="125" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="600" y="488" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#4c1d95" text-anchor="middle">令牌必须短时有效、只能使用一次，并且用途固定</text>
+  <text x="600" y="526" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#5b21b6" text-anchor="middle">数据库泄露时，攻击者只拿到哈希，不能直接打开验证链接</text>
+</svg>

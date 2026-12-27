@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">元数据挂在真实对象上，每个对象对应一张隐藏的登记表</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">装饰器写入键值对，Nest 启动扫描和请求管线按同一个键读出来</text>
+
+  <rect x="60" y="150" width="320" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="220" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">RoomsController 构造函数</text>
+  <text x="220" y="224" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af" text-anchor="middle">@Controller(&#39;rooms&#39;)</text>
+  <text x="220" y="250" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">类装饰器的 target</text>
+
+  <rect x="440" y="140" width="360" height="140" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="620" y="176" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">构造函数上的登记表</text>
+  <text x="465" y="212" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#5b21b6">path        → &#39;rooms&#39;</text>
+  <text x="465" y="242" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#5b21b6">isInjectable → 某一标记值</text>
+
+  <path d="M380 210 L440 210" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="60" y="370" width="320" height="140" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="220" y="410" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">findOne 方法函数</text>
+  <text x="220" y="444" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534" text-anchor="middle">descriptor.value</text>
+  <text x="220" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">方法装饰器的写入目标</text>
+
+  <rect x="440" y="360" width="360" height="160" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="620" y="396" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">方法函数上的登记表</text>
+  <text x="465" y="432" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">path   → &#39;:id&#39;</text>
+  <text x="465" y="462" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">method → RequestMethod.GET</text>
+  <text x="465" y="492" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534">summary → &#39;会议室详情&#39;</text>
+
+  <path d="M380 440 L440 440" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="845" y="185" width="305" height="290" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="997" y="225" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#9a3412" text-anchor="middle">为什么需要这张表</text>
+  <text x="870" y="265" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412">类定义时只拿到对象</text>
+  <text x="870" y="297" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412">装饰器没有别的渠道保存信息</text>
+  <text x="870" y="329" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412">Nest 启动时也只看到类和函数</text>
+  <text x="870" y="361" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412">双方约定用同一套键读写</text>
+  <text x="870" y="405" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412">对象被回收时，元数据一起消失</text>
+  <text x="870" y="437" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412">不需要额外注册全局表</text>
+</svg>

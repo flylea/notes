@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#fffdf7"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#92400e" text-anchor="middle">窗口限流按同一跟踪键累计请求次数</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#b45309" text-anchor="middle">短窗口限制瞬时突发，长窗口限制持续消耗</text>
+
+  <rect x="75" y="165" width="325" height="190" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="237" y="207" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="middle">1 秒窗口</text>
+  <text x="237" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">同一 IP 最多 5 次</text>
+  <text x="237" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">第 6 次立即返回 429</text>
+  <text x="237" y="310" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">限制瞬间刷接口</text>
+
+  <rect x="438" y="165" width="325" height="190" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="600" y="207" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#065f46" text-anchor="middle">10 秒窗口</text>
+  <text x="600" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">同一 IP 最多 30 次</text>
+  <text x="600" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">防止持续高频请求</text>
+  <text x="600" y="310" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">窗口结束后重新计数</text>
+
+  <rect x="801" y="165" width="325" height="190" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="963" y="207" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#5b21b6" text-anchor="middle">1 分钟窗口</text>
+  <text x="963" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#6d28d9" text-anchor="middle">同一 IP 最多 120 次</text>
+  <text x="963" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#6d28d9" text-anchor="middle">限制长时间脚本调用</text>
+  <text x="963" y="310" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#6d28d9" text-anchor="middle">429 后按 Retry-After 重试</text>
+
+  <rect x="255" y="425" width="690" height="145" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="2"/>
+  <text x="600" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">登录、验证码和健康检查要使用不同额度</text>
+  <text x="600" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">登录可按 IP 与账号组合，昂贵查询按用户配额</text>
+  <text x="600" y="538" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">限流只降低尝试频率，不能替代密码哈希和资源授权</text>
+</svg>

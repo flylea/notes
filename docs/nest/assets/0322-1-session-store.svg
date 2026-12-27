@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8f8ff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="31" font-weight="700" fill="#3730a3" text-anchor="middle">Session 把用户状态留在服务端</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#4338ca" text-anchor="middle">浏览器只保存随机 sid，真正的用户和过期时间保存在会话存储</text>
+
+  <rect x="70" y="180" width="260" height="190" rx="16" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="200" y="228" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#312e81" text-anchor="middle">浏览器</text>
+  <text x="200" y="270" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#3730a3" text-anchor="middle">Cookie: sid=随机值</text>
+  <text x="200" y="308" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#3730a3" text-anchor="middle">不保存 userId</text>
+  <text x="200" y="340" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#3730a3" text-anchor="middle">HttpOnly; Secure</text>
+
+  <rect x="470" y="180" width="260" height="190" rx="16" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="600" y="228" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#155e75" text-anchor="middle">SessionGuard</text>
+  <text x="600" y="270" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0e7490" text-anchor="middle">读取 sid</text>
+  <text x="600" y="302" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0e7490" text-anchor="middle">查询会话存储</text>
+  <text x="600" y="334" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0e7490" text-anchor="middle">不存在就返回 401</text>
+
+  <rect x="870" y="180" width="260" height="190" rx="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1000" y="228" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#065f46" text-anchor="middle">SessionStore</text>
+  <text x="1000" y="264" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#047857" text-anchor="middle">sid -&gt; { userId,</text>
+  <text x="1000" y="290" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#047857" text-anchor="middle">expiresAt }</text>
+  <text x="1000" y="324" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#047857" text-anchor="middle">可撤销、可过期</text>
+  <text x="1000" y="350" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">服务端决定是否仍有效</text>
+
+  <path d="M330 250 L470 250" fill="none" stroke="#4f46e5" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M730 250 L870 250" fill="none" stroke="#4f46e5" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="450" width="840" height="125" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="600" y="492" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#312e81" text-anchor="middle">注销时删除服务端记录，旧 Cookie 再次出现也会失效</text>
+  <text x="600" y="530" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#3730a3" text-anchor="middle">仅删除浏览器 Cookie 不能撤销已经泄露的会话 ID</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">Nest 应用层只依赖 HttpAdapter 抽象，具体 HTTP 库由适配器接进来</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">Controller、Guard、Interceptor、Pipe、Filter 不直接调用 node:http，也不依赖 Express 或 Fastify 类型</text>
+
+  <rect x="90" y="145" width="1020" height="115" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="184" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">Nest 应用层</text>
+  <text x="600" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">Controller 与 Service 处理业务，Guard、Interceptor、Pipe、Filter 通过 ExecutionContext 访问请求上下文</text>
+  <text x="600" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">这一层不知道底层用的是哪个 HTTP 库</text>
+
+  <rect x="90" y="300" width="1020" height="95" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="340" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">HttpAdapter 适配器接口</text>
+  <text x="600" y="372" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af" text-anchor="middle">listen() / reply() / registerRouter() / registerParserMiddleware() / getInstance()</text>
+
+  <rect x="90" y="435" width="310" height="100" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="245" y="472" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1e3a8a" text-anchor="middle">ExpressAdapter</text>
+  <text x="245" y="502" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">@nestjs/platform-express</text>
+
+  <rect x="445" y="435" width="310" height="100" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="600" y="472" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#1e3a8a" text-anchor="middle">FastifyAdapter</text>
+  <text x="600" y="502" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">@nestjs/platform-fastify</text>
+
+  <rect x="800" y="435" width="310" height="100" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="955" y="472" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#166534" text-anchor="middle">NodeAdapter（本项目）</text>
+  <text x="955" y="502" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">@nestjs/platform-node，基于 node:http</text>
+
+  <path d="M600 260 L600 300" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M245 435 L420 395" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M600 435 L600 395" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M955 435 L780 395" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="575" width="800" height="65" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="615" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">换适配器只影响 HTTP 接入层，业务 Service 不需要跟着改；但适配器之间的细微软件差异仍要查对应文档</text>
+</svg>

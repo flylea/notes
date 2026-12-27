@@ -14,6 +14,7 @@ interface ErrorBody {
   statusCode: number;
   message: string | string[];
   error: string;
+  code: string;
   requestId: string;
 }
 
@@ -41,6 +42,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const statusText = STATUS_CODES[status] ?? 'Error';
     let message: string | string[] = statusText;
     let error = statusText;
+    let code = status >= HttpStatus.INTERNAL_SERVER_ERROR ? 'INTERNAL_ERROR' : `HTTP_${status}`;
 
     if (exception instanceof HttpException) {
       const exceptionResponse = exception.getResponse();
@@ -53,6 +55,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
         }
         if (typeof exceptionResponse.error === 'string') {
           error = exceptionResponse.error;
+        }
+        if (typeof exceptionResponse.code === 'string') {
+          code = exceptionResponse.code;
         }
       }
     }
@@ -73,6 +78,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       statusCode: status,
       message,
       error,
+      code,
       requestId: request.id ?? 'unknown',
     };
 

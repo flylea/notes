@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">跨域写请求通常先发 OPTIONS 预检</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">浏览器确认来源、方法和请求头都被允许后，才发送真正的业务请求</text>
+
+  <rect x="80" y="175" width="245" height="165" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="202" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">前端页面</text>
+  <text x="202" y="254" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">Origin: localhost:5173</text>
+  <text x="202" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">准备 POST JSON</text>
+  <text x="202" y="314" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">带 Authorization 头</text>
+
+  <rect x="477" y="150" width="246" height="115" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="600" y="190" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">1. OPTIONS 预检</text>
+  <text x="600" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">询问允许的方法和请求头</text>
+
+  <rect x="477" y="310" width="246" height="115" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="600" y="350" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#065f46" text-anchor="middle">2. 204 / 200 允许</text>
+  <text x="600" y="382" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#065f46" text-anchor="middle">Allow-Origin 返回具体来源</text>
+
+  <rect x="875" y="220" width="250" height="165" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1000" y="262" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">3. 真正的 POST</text>
+  <text x="1000" y="300" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">携带业务 JSON</text>
+  <text x="1000" y="330" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">进入认证与校验</text>
+  <text x="1000" y="360" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">返回 201 / 401 / 403</text>
+
+  <path d="M325 225 C390 190 410 190 477 205" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M600 265 L600 310" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M325 300 C390 350 410 365 477 365" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M723 350 C790 330 820 315 875 305" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="200" y="475" width="800" height="115" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <text x="600" y="516" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">简单请求不需要预检，但服务端仍要说明能否读取响应</text>
+  <text x="600" y="552" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">CORS 是浏览器规则，curl 和服务端到服务端调用不经过它</text>
+</svg>

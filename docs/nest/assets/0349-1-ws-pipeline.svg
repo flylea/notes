@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L10 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbf8ff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#5b21b6" text-anchor="middle">WebSocket 消息在 Gateway 处理器前经过请求处理管线</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#6d28d9" text-anchor="middle">身份来自握手上下文，参数与资源权限在每条消息上重新检查</text>
+
+  <rect x="50" y="185" width="230" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="165" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#4c1d95" text-anchor="middle">客户端消息</text>
+  <text x="165" y="264" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#5b21b6" text-anchor="middle">meeting:join</text>
+  <text x="165" y="294" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">未知 JSON 载荷</text>
+
+  <rect x="320" y="185" width="170" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="405" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">Guard</text>
+  <text x="405" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">读取 socket.data.user</text>
+  <text x="405" y="294" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">无身份抛 WsException</text>
+
+  <rect x="530" y="185" width="170" height="150" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="615" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">Pipe</text>
+  <text x="615" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">Zod 校验载荷</text>
+  <text x="615" y="294" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">非法输入不进入业务</text>
+
+  <rect x="740" y="185" width="190" height="150" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="835" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#155e75" text-anchor="middle">Service 权限</text>
+  <text x="835" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0e7490" text-anchor="middle">检查 roomId 资源归属</text>
+  <text x="835" y="294" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0e7490" text-anchor="middle">失败返回 WsException</text>
+
+  <rect x="970" y="185" width="180" height="150" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1060" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#065f46" text-anchor="middle">处理器</text>
+  <text x="1060" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#047857" text-anchor="middle">加入 Socket.IO 房间</text>
+  <text x="1060" y="294" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#047857" text-anchor="middle">返回确认对象</text>
+
+  <path d="M280 260 L320 260" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M490 260 L530 260" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M700 260 L740 260" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M930 260 L970 260" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="430" width="780" height="130" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="600" y="472" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">HTTP 异常与 WebSocket 异常不要混用</text>
+  <text x="600" y="510" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#6d28d9" text-anchor="middle">使用 WsException 与 @UseFilters，把失败转成客户端可读的事件</text>
+</svg>

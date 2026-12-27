@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470">
+  <rect width="1100" height="470" rx="18" fill="#f6f8fb"/>
+  <style>
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .box{fill:#e8f0fa;stroke:#31527a;stroke-width:2.5}
+    .token{fill:#f3e8ff;stroke:#7e22ce;stroke-width:2.5}
+    .provider{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .label{font:600 17px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .line{font:14px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .arrow{fill:none;stroke:#31527a;stroke-width:3.2}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#31527a"/>
+    </marker>
+  </defs>
+  <text x="550" y="42" class="title">构造器参数要靠 token 找到 Provider</text>
+  <text x="550" y="72" class="sub">类名默认作为 token；接口在运行时消失，需要显式提供 token</text>
+
+  <rect x="40" y="115" width="285" height="92" rx="14" class="box"/>
+  <text x="182" y="151" class="label">RoomsController</text>
+  <text x="182" y="180" class="line">参数类型：RoomsService</text>
+
+  <path d="M332 161 H407" class="arrow" marker-end="url(#arrow)"/>
+  <text x="370" y="145" class="line">查找</text>
+
+  <rect x="415" y="115" width="270" height="92" rx="14" class="token"/>
+  <text x="550" y="151" class="label">token</text>
+  <text x="550" y="180" class="line">RoomsService 类</text>
+
+  <path d="M692 161 H767" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="775" y="115" width="285" height="92" rx="14" class="provider"/>
+  <text x="917" y="151" class="label">Provider</text>
+  <text x="917" y="180" class="line">providers: [RoomsService]</text>
+
+  <path d="M917 214 V250 H182 V233" class="arrow" marker-end="url(#arrow)"/>
+  <text x="550" y="241" class="line">创建实例并注入构造器</text>
+
+  <rect x="40" y="300" width="285" height="96" rx="14" class="box"/>
+  <text x="182" y="337" class="label">RoomsService</text>
+  <text x="182" y="366" class="line">@Inject(ROOMS_OPTIONS)</text>
+
+  <path d="M332 348 H407" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="415" y="300" width="270" height="96" rx="14" class="token"/>
+  <text x="550" y="337" class="label">Symbol token</text>
+  <text x="550" y="366" class="line">ROOMS_OPTIONS</text>
+
+  <path d="M692 348 H767" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="775" y="300" width="285" height="96" rx="14" class="provider"/>
+  <text x="917" y="337" class="label">useValue Provider</text>
+  <text x="917" y="366" class="line">{ maxCapacity: 50 }</text>
+
+  <text x="550" y="432" class="line">同一个 token 只对应一个 Provider；provide 与 @Inject 里的值必须引用同一个 Symbol。</text>
+</svg>

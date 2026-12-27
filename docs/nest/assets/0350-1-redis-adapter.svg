@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f7fffd"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#115e59" text-anchor="middle">多实例广播先发布到 Redis，再由各实例推给本机连接</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">连接 A 在实例一，连接 B 在实例二，房间广播必须跨越两个进程边界</text>
+
+  <rect x="55" y="160" width="235" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="172" y="200" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">客户端 A</text>
+  <text x="172" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">连接实例一</text>
+
+  <rect x="55" y="375" width="235" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="172" y="415" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">客户端 B</text>
+  <text x="172" y="453" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">连接实例二</text>
+
+  <rect x="390" y="145" width="275" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="527" y="185" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">Nest 实例一</text>
+  <text x="527" y="223" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">本机连接表</text>
+  <text x="527" y="253" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">server.to('room:r1').emit()</text>
+  <text x="527" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">Redis Adapter 发布消息</text>
+
+  <rect x="390" y="360" width="275" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="527" y="400" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">Nest 实例二</text>
+  <text x="527" y="438" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">订阅频道</text>
+  <text x="527" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">只推给本机房间成员</text>
+
+  <rect x="800" y="245" width="300" height="170" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <text x="950" y="287" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#92400e" text-anchor="middle">共享 Redis</text>
+  <text x="950" y="327" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">Pub / Sub 频道</text>
+  <text x="950" y="357" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">实例间广播扇出</text>
+  <text x="950" y="387" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">不保存离线聊天记录</text>
+
+  <path d="M290 220 L390 220" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M290 435 L390 435" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M665 225 L800 290" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M800 370 L665 420" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="600" y="590" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="600" fill="#115e59" text-anchor="middle">断线期间消息可能丢失，重连后通过 HTTP 快照补齐状态</text>
+</svg>

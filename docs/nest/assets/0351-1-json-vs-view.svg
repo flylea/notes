@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbf8ff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#5b21b6" text-anchor="middle">同一份 Service 数据可以选择 JSON 或 HTML 出口</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#6d28d9" text-anchor="middle">业务查询只执行一次，Controller 决定把结果序列化还是交给模板</text>
+
+  <rect x="425" y="150" width="350" height="145" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+  <text x="600" y="192" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#4c1d95" text-anchor="middle">RoomsService</text>
+  <text x="600" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#5b21b6" text-anchor="middle">返回会议室 Model</text>
+  <text x="600" y="262" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">不关心输出 JSON 还是 HTML</text>
+
+  <rect x="80" y="370" width="360" height="165" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="260" y="412" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">API Controller</text>
+  <text x="260" y="450" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">返回普通对象</text>
+  <text x="260" y="480" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">ResponseInterceptor 包装</text>
+  <text x="260" y="510" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">content-type: application/json</text>
+
+  <rect x="760" y="370" width="360" height="165" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="940" y="412" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">页面 Controller</text>
+  <text x="940" y="450" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">@Render('rooms')</text>
+  <text x="940" y="480" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">Handlebars 默认转义</text>
+  <text x="940" y="510" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">content-type: text/html</text>
+
+  <path d="M490 295 C400 320 330 335 260 370" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M710 295 C810 320 870 335 940 370" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="600" y="600" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="600" fill="#5b21b6" text-anchor="middle">当前 meeting-api 使用 NodeAdapter，只保留 JSON 出口</text>
+</svg>

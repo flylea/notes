@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+  <rect width="1100" height="440" rx="18" fill="#f6f8fb"/>
+  <style>
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .known{fill:#e8f0fa;stroke:#31527a;stroke-width:2.5}
+    .plain{fill:#fff7ed;stroke:#b45309;stroke-width:2.5}
+    .center{fill:#f3e8ff;stroke:#7e22ce;stroke-width:2.5}
+    .ok{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .fail{fill:#fff1f0;stroke:#b42318;stroke-width:2.5}
+    .label{font:600 18px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .line{font:14px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .arrow{fill:none;stroke:#31527a;stroke-width:3.2}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#31527a"/>
+    </marker>
+  </defs>
+  <text x="550" y="42" class="title">抛出的异常怎样变成 HTTP 响应</text>
+  <text x="550" y="72" class="sub">内置异常带明确状态码；普通 Error 被当成未预期失败</text>
+
+  <rect x="40" y="105" width="285" height="86" rx="14" class="known"/>
+  <text x="182" y="140" class="label">NotFoundException</text>
+  <text x="182" y="168" class="line">“会议室不存在” / 404</text>
+
+  <rect x="40" y="245" width="285" height="86" rx="14" class="plain"/>
+  <text x="182" y="280" class="label">普通 Error</text>
+  <text x="182" y="308" class="line">没有 HTTP 状态码</text>
+
+  <path d="M332 148 H398" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M332 288 H398" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="405" y="145" width="290" height="146" rx="14" class="center"/>
+  <text x="550" y="184" class="label">Nest 异常处理层</text>
+  <text x="550" y="216" class="line">读取状态码和消息</text>
+  <text x="550" y="240" class="line">组装 JSON 响应</text>
+  <text x="550" y="264" class="line">未预期错误转为 500</text>
+
+  <path d="M702 175 H770" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M702 260 H770" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="778" y="105" width="282" height="86" rx="14" class="ok"/>
+  <text x="919" y="139" class="label">HTTP 404</text>
+  <text x="919" y="167" class="line">message + error + statusCode</text>
+
+  <rect x="778" y="245" width="282" height="86" rx="14" class="fail"/>
+  <text x="919" y="279" class="label">HTTP 500</text>
+  <text x="919" y="307" class="line">对外隐藏内部错误细节</text>
+
+  <text x="550" y="395" class="line">业务代码在失败点抛出合适异常，响应状态和 JSON 由 Nest 生成。</text>
+</svg>

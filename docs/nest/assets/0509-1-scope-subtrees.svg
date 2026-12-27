@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">单例在应用级共享，请求作用域实例挂在每个请求自己的子树里</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">每个请求有一个 ContextId，请求作用域的 Provider 按 ContextId 分别缓存</text>
+
+  <rect x="380" y="135" width="440" height="100" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="172" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">应用级容器（单例缓存）</text>
+  <text x="600" y="206" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">RoomsService、RoomsRepository、ConfigService 各一份</text>
+
+  <rect x="70" y="300" width="480" height="230" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="310" y="338" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">请求 A 的子树（contextId = ctx-a）</text>
+  <text x="310" y="376" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534" text-anchor="middle">RequestContextService { requestId: &#39;req-a&#39; }</text>
+  <text x="310" y="408" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">依赖它的控制器实例也在这个子树里</text>
+  <text x="310" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">请求结束，子树中的实例一起释放</text>
+  <text x="310" y="480" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">不会出现在请求 B 的查找结果里</text>
+
+  <rect x="650" y="300" width="480" height="230" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="890" y="338" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#5b21b6" text-anchor="middle">请求 B 的子树（contextId = ctx-b）</text>
+  <text x="890" y="376" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9" text-anchor="middle">RequestContextService { requestId: &#39;req-b&#39; }</text>
+  <text x="890" y="408" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">依赖它的控制器实例也在这个子树里</text>
+  <text x="890" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">两个请求并发时实例互不覆盖</text>
+  <text x="890" y="480" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">单例里的实例仍然被两边共享</text>
+
+  <path d="M470 235 L310 300" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M730 235 L890 300" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="120" y="560" width="960" height="80" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="594" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">作用域会沿依赖链向上冒泡</text>
+  <text x="600" y="622" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">单例 Controller 注入了请求作用域 Service，Controller 也会变成每个请求创建一个实例</text>
+</svg>

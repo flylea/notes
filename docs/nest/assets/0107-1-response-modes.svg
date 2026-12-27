@@ -1,13 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="410" viewBox="0 0 1100 410">
-  <rect width="1100" height="410" rx="18" fill="#f6f8fb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460">
+  <rect width="1100" height="460" rx="18" fill="#f6f8fb"/>
   <style>
-    .left{fill:#eef7f1;stroke:#27734a;stroke-width:3}.right{fill:#fff4e9;stroke:#a95b13;stroke-width:3}.t{font:600 22px "PingFang SC",sans-serif;fill:#152238;text-anchor:middle}.s{font:17px "PingFang SC",sans-serif;fill:#42536b;text-anchor:middle}
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .standard{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .pass{fill:#e8f0fa;stroke:#31527a;stroke-width:2.5}
+    .manual{fill:#fff7ed;stroke:#b45309;stroke-width:2.5}
+    .head{font:700 20px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .code{font:600 15px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .line{font:15px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
   </style>
-  <text x="550" y="48" class="t">两种响应模式由是否注入 @Res() 决定</text>
-  <rect x="45" y="92" width="490" height="248" rx="18" class="left"/>
-  <text x="290" y="135" class="t">直接 return</text>
-  <text x="290" y="180" class="s">Nest 选择状态码</text><text x="290" y="216" class="s">Nest 序列化返回值</text><text x="290" y="252" class="s">Nest 调用 res.end()</text><text x="290" y="294" class="s">拦截器和过滤器仍能处理响应</text>
-  <rect x="565" y="92" width="490" height="248" rx="18" class="right"/>
-  <text x="810" y="135" class="t">注入 @Res() 后手动发送</text>
-  <text x="810" y="180" class="s">你必须调用 res.status() / res.json()</text><text x="810" y="216" class="s">忘记结束响应，请求会一直等待</text><text x="810" y="252" class="s">响应发出后，异常过滤器不能再改响应</text><text x="810" y="294" class="s">只在需要流、Cookie 等控制时使用</text>
+  <text x="550" y="42" class="title">三种响应发送方式</text>
+  <text x="550" y="72" class="sub">默认由 Nest 发送返回值；只有需要额外控制响应时，才逐步接管</text>
+
+  <rect x="35" y="105" width="320" height="260" rx="14" class="standard"/>
+  <text x="195" y="145" class="head">标准返回</text>
+  <text x="195" y="184" class="code">return room</text>
+  <text x="195" y="220" class="line">Nest 选择状态码</text>
+  <text x="195" y="250" class="line">Nest 序列化返回值</text>
+  <text x="195" y="280" class="line">Nest 发送响应</text>
+  <text x="195" y="314" class="line">拦截器与异常过滤器可处理</text>
+
+  <rect x="390" y="105" width="320" height="260" rx="14" class="pass"/>
+  <text x="550" y="145" class="head">passthrough</text>
+  <text x="550" y="184" class="code">@Res({ passthrough: true })</text>
+  <text x="550" y="220" class="line">方法可以设置响应头</text>
+  <text x="550" y="250" class="line">仍然 return 返回值</text>
+  <text x="550" y="280" class="line">响应仍由 Nest 发送</text>
+  <text x="550" y="314" class="line">适合动态计算出的头</text>
+
+  <rect x="745" y="105" width="320" height="260" rx="14" class="manual"/>
+  <text x="905" y="145" class="head">完全手动</text>
+  <text x="905" y="184" class="code">@Res() response</text>
+  <text x="905" y="220" class="line">方法设置状态码和响应体</text>
+  <text x="905" y="250" class="line">调用 json() 或 end() 结束响应</text>
+  <text x="905" y="280" class="line">不能再 return 第二次发送</text>
+  <text x="905" y="314" class="line">适合流、下载或特殊正文</text>
+
+  <text x="550" y="418" class="line">只补少量响应头时使用 passthrough；需要完全控制底层响应时，才省略 passthrough。</text>
 </svg>

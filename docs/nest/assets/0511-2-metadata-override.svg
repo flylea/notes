@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">Reflector 按调用时传入的顺序查找，方法上的元数据优先于类</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">getAllAndOverride(键, [handler, class]) 遇到第一个非 undefined 的值就返回</text>
+
+  <rect x="70" y="150" width="480" height="170" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="310" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">RoomsController（类）</text>
+  <text x="310" y="228" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e40af" text-anchor="middle">@Roles(&#39;USER&#39;)   ← 默认要求普通用户</text>
+  <text x="310" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">context.getClass() 返回这个构造函数</text>
+
+  <rect x="650" y="150" width="480" height="170" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="890" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">findAll 方法</text>
+  <text x="890" y="228" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534" text-anchor="middle">没有 @Roles 元数据</text>
+  <text x="890" y="264" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">context.getHandler() 返回这个方法函数</text>
+
+  <rect x="250" y="380" width="700" height="120" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="418" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">reflector.getAllAndOverride(ROLES_KEY, [handler, class])</text>
+  <text x="600" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">第 1 步读 handler：undefined → 第 2 步读 class：&#39;USER&#39; → 最终返回 &#39;USER&#39;</text>
+  <text x="600" y="484" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#5b21b6" text-anchor="middle">如果方法上也写了 @Roles(&#39;ADMIN&#39;)，第 1 步就命中，不再看类</text>
+
+  <path d="M890 320 L760 398" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M310 320 L440 398" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="545" width="760" height="90" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="580" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">键名拼错或没有装饰任何路由时</text>
+  <text x="600" y="612" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">getAllAndOverride 返回 undefined，守卫若写成“没有配置就放行”就会出现越权访问</text>
+</svg>

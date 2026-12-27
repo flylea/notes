@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="55" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">动态模块方法接收选项，返回一份模块定义</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">register() 不是创建缓存对象，而是告诉 Nest 这次导入怎样登记 Provider</text>
+
+  <rect x="60" y="170" width="300" height="150" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="210" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#312e81" text-anchor="middle">AppModule</text>
+  <text x="210" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">imports 中调用</text>
+  <text x="210" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">CacheModule.register(...)</text>
+
+  <rect x="450" y="140" width="310" height="210" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="605" y="182" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#78350f" text-anchor="middle">CacheModule.register</text>
+  <text x="605" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">{ ttlSeconds: 30 }</text>
+  <text x="605" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">生成 CACHE_OPTIONS</text>
+  <text x="605" y="286" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">返回 DynamicModule</text>
+  <text x="605" y="320" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#64748b" text-anchor="middle">module: CacheModule</text>
+
+  <rect x="850" y="170" width="300" height="150" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1000" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#14532d" text-anchor="middle">容器</text>
+  <text x="1000" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">创建 CacheService</text>
+  <text x="1000" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">注入本次配置</text>
+
+  <line x1="360" y1="245" x2="442" y2="245" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="760" y1="245" x2="842" y2="245" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="401" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">传选项</text>
+  <text x="801" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">登记并解析</text>
+  <text x="600" y="464" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" fill="#475569" text-anchor="middle">同一个类可以登记多次，每次调用都带着自己的选项</text>
+  <text x="600" y="502" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#64748b" text-anchor="middle">模块定义多了 module 字段；普通 @Module 元数据只描述固定结构</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f7fffd"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#115e59" text-anchor="middle">只有来自可信代理的转发地址才能用于限流键</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">直接相信 X-Forwarded-For 会让客户端伪造来源 IP 绕过额度</text>
+
+  <rect x="55" y="185" width="245" height="170" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="177" y="227" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">客户端浏览器</text>
+  <text x="177" y="266" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">真实公网 IP</text>
+  <text x="177" y="296" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">无法直接连接容器</text>
+  <text x="177" y="326" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">经过 Nginx 转发</text>
+
+  <rect x="475" y="185" width="250" height="170" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="600" y="227" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#92400e" text-anchor="middle">Nginx 代理</text>
+  <text x="600" y="266" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">连接来源是代理网段</text>
+  <text x="600" y="296" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">追加 X-Forwarded-For</text>
+  <text x="600" y="326" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">保留外部协议和 Host</text>
+
+  <rect x="890" y="185" width="255" height="170" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1017" y="227" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">NestJS 限流 Guard</text>
+  <text x="1017" y="266" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">trustProxy 匹配代理网段</text>
+  <text x="1017" y="296" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">解析可信客户端 IP</text>
+  <text x="1017" y="326" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">按路由和 IP 计数</text>
+
+  <path d="M300 270 L475 270" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M725 270 L890 270" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="195" y="425" width="810" height="145" rx="14" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="600" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#115e59" text-anchor="middle">NodeAdapter 只信任配置中列出的代理网段</text>
+  <text x="600" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle">trustProxy 不能盲目写成 true，网段应按部署拓扑填写</text>
+  <text x="600" y="538" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle">应用直接暴露公网时，忽略客户端自己伪造的 X-Forwarded-For</text>
+</svg>

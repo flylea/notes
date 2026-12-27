@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="55" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">全局前缀与模块前缀作用在两条不同的组织线上</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">两者可以叠加：全局 /api、版本 /v1、admin 模块 /admin、控制器 /rooms，最终 /api/v1/admin/rooms</text>
+
+  <rect x="120" y="165" width="440" height="260" rx="16" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="340" y="210" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#312e81" text-anchor="middle">app.setGlobalPrefix(&#39;api&#39;)</text>
+  <text x="340" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#334155" text-anchor="middle">应用级配置</text>
+  <text x="340" y="290" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#334155" text-anchor="middle">影响所有未排除路由</text>
+  <text x="340" y="328" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#334155" text-anchor="middle">写在 main.ts</text>
+  <text x="340" y="374" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#312e81" text-anchor="middle">/api/v1/rooms</text>
+
+  <rect x="640" y="165" width="440" height="260" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="860" y="210" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="23" font-weight="700" fill="#14532d" text-anchor="middle">RouterModule.register(...)</text>
+  <text x="860" y="252" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#166534" text-anchor="middle">模块级配置</text>
+  <text x="860" y="290" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#166534" text-anchor="middle">只影响登记的模块</text>
+  <text x="860" y="328" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#166534" text-anchor="middle">写在根模块的 imports</text>
+  <text x="860" y="374" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#14532d" text-anchor="middle">/api/v1/admin/rooms</text>
+
+  <text x="600" y="500" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">先看控制器自己的路由，再检查 RouterModule，最后看全局前缀</text>
+  <text x="600" y="548" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#64748b" text-anchor="middle">地址出现 404 时，按这三层逐层核对最终路径</text>
+</svg>

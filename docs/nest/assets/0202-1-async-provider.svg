@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="54" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">异步工厂返回 Promise 时，依赖它的对象会等结果</text>
+  <text x="600" y="90" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">启动阶段先等待 LOGGER，再创建需要 LOGGER 的 RoomsService</text>
+
+  <rect x="70" y="180" width="250" height="130" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="195" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#312e81" text-anchor="middle">启动应用</text>
+  <text x="195" y="254" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">解析依赖图</text>
+  <text x="195" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">先请求 Logger</text>
+
+  <rect x="475" y="140" width="280" height="210" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="615" y="180" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#78350f" text-anchor="middle">异步工厂</text>
+  <text x="615" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">读取日志目标配置</text>
+  <text x="615" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">await 配置读取完成</text>
+  <text x="615" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">返回 ConsoleLogger</text>
+  <text x="615" y="316" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#64748b" text-anchor="middle">Promise 被 Nest 等待</text>
+
+  <rect x="880" y="180" width="250" height="130" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1005" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#14532d" text-anchor="middle">RoomsService</text>
+  <text x="1005" y="254" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">构造器拿到最终对象</text>
+  <text x="1005" y="282" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">可以安全调用 log()</text>
+
+  <line x1="320" y1="245" x2="468" y2="245" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="755" y1="245" x2="872" y2="245" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="393" y="228" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">请求 token</text>
+  <text x="814" y="228" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">继续注入</text>
+  <rect x="390" y="418" width="420" height="112" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="600" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#991b1b" text-anchor="middle">工厂失败时</text>
+  <text x="600" y="486" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#991b1b" text-anchor="middle">Promise reject 会阻止依赖它的对象创建</text>
+  <text x="600" y="512" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#991b1b" text-anchor="middle">应用启动失败，不接收请求</text>
+</svg>

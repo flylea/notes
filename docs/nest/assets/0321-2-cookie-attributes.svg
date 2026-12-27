@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#fffdf7"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="31" font-weight="700" fill="#92400e" text-anchor="middle">Cookie 属性决定浏览器怎样保存和发送</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#b45309" text-anchor="middle">属性是浏览器行为约束，服务端仍要验证签名、过期时间和会话状态</text>
+
+  <rect x="400" y="150" width="400" height="112" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="600" y="192" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#78350f" text-anchor="middle">Set-Cookie: sid=abc...</text>
+  <text x="600" y="226" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#92400e" text-anchor="middle">HttpOnly; Secure; SameSite=Lax; Max-Age=604800</text>
+
+  <rect x="70" y="330" width="250" height="170" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="195" y="372" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">HttpOnly</text>
+  <text x="195" y="410" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">document.cookie 读不到</text>
+  <text x="195" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#1e40af" text-anchor="middle">降低脚本直接窃取风险</text>
+  <text x="195" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">不阻止 XSS 代替用户发请求</text>
+
+  <rect x="345" y="330" width="250" height="170" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="470" y="372" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#047857" text-anchor="middle">Secure</text>
+  <text x="470" y="410" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#065f46" text-anchor="middle">仅通过 HTTPS 发送</text>
+  <text x="470" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#065f46" text-anchor="middle">避免明文网络泄露</text>
+  <text x="470" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#065f46" text-anchor="middle">本地调试关闭，生产必须开启</text>
+
+  <rect x="620" y="330" width="250" height="170" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="745" y="372" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">SameSite</text>
+  <text x="745" y="410" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#5b21b6" text-anchor="middle">限制跨站是否携带</text>
+  <text x="745" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#5b21b6" text-anchor="middle">Lax 较宽松，Strict 更严格</text>
+  <text x="745" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#5b21b6" text-anchor="middle">None 必须配合 Secure</text>
+
+  <rect x="895" y="330" width="250" height="170" rx="14" fill="#fff1f2" stroke="#f43f5e" stroke-width="2"/>
+  <text x="1020" y="372" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" fill="#9f1239" text-anchor="middle">Max-Age</text>
+  <text x="1020" y="410" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#9f1239" text-anchor="middle">控制浏览器多久删除</text>
+  <text x="1020" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#9f1239" text-anchor="middle">0 表示立即删除</text>
+  <text x="1020" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9f1239" text-anchor="middle">服务端仍要独立检查过期</text>
+
+  <text x="600" y="590" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="600" fill="#92400e" text-anchor="middle">注销 = 删除服务端会话 + 让浏览器删除 Cookie</text>
+</svg>

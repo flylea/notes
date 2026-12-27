@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">容器按 token 查找 Provider，接口没有可用的 token</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">构造器参数的类型标注只影响编译，运行时查找依赖靠的是真实存在的值</text>
+
+  <rect x="45" y="140" width="330" height="105" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="210" y="180" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#991b1b" text-anchor="middle">constructor(db: Database)</text>
+  <text x="210" y="214" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#991b1b" text-anchor="middle">Database 是接口，编译后消失</text>
+
+  <rect x="45" y="285" width="330" height="105" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="210" y="325" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">constructor(rooms: RoomsService)</text>
+  <text x="210" y="359" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">RoomsService 是类，构造函数仍在</text>
+
+  <rect x="45" y="430" width="330" height="105" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="210" y="470" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">@Inject(PRISMA)</text>
+  <text x="210" y="504" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">Symbol 值写进了参数元数据</text>
+
+  <rect x="455" y="140" width="300" height="395" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="605" y="182" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">Nest 依赖容器</text>
+  <rect x="480" y="205" width="250" height="52" rx="9" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="605" y="236" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#7f1d1d" text-anchor="middle">token = Object → 无登记</text>
+  <rect x="480" y="285" width="250" height="52" rx="9" fill="#dcfce7" stroke="#86efac"/>
+  <text x="605" y="316" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#14532d" text-anchor="middle">token = RoomsService → 有</text>
+  <rect x="480" y="365" width="250" height="52" rx="9" fill="#dcfce7" stroke="#86efac"/>
+  <text x="605" y="396" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#14532d" text-anchor="middle">token = PRISMA → 有</text>
+  <text x="605" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">每一项都是运行时对象或值</text>
+
+  <rect x="805" y="140" width="350" height="105" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="980" y="180" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#991b1b" text-anchor="middle">启动失败</text>
+  <text x="980" y="210" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#991b1b" text-anchor="middle">Nest can't resolve</text>
+  <text x="980" y="232" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#991b1b" text-anchor="middle">dependencies of RoomsService</text>
+
+  <rect x="805" y="285" width="350" height="105" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="980" y="325" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">注入成功</text>
+  <text x="980" y="359" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">构造函数收到已创建好的实例</text>
+
+  <rect x="805" y="430" width="350" height="105" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="980" y="470" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">按 Symbol token 注入</text>
+  <text x="980" y="504" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">@Inject(PRISMA) 明确指定查找键</text>
+
+  <path d="M375 193 L455 231" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#bad)"/>
+  <path d="M375 338 L455 311" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M375 482 L455 391" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M755 231 L805 193" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#bad)"/>
+  <path d="M755 311 L805 338" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M755 391 L805 482" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

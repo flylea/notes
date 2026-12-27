@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">最小容器的 resolve：查缓存、读元数据、递归创建、写回缓存</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">RoomsService 的两个参数先被解析成实例，再传给构造函数</text>
+
+  <rect x="430" y="135" width="340" height="86" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="172" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">resolve(RoomsService)</text>
+  <text x="600" y="202" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">第 1 步：instances 里没有缓存</text>
+
+  <rect x="430" y="255" width="340" height="86" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="292" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">读取构造器上的元数据</text>
+  <text x="600" y="322" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9" text-anchor="middle">design:paramtypes → [Logger, RoomsRepository]</text>
+
+  <rect x="70" y="400" width="310" height="120" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="225" y="440" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">递归 resolve(Logger)</text>
+  <text x="225" y="474" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534" text-anchor="middle">new Logger()</text>
+  <text x="225" y="500" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">无依赖，写入 instances</text>
+
+  <rect x="445" y="400" width="310" height="120" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="600" y="440" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">递归 resolve(RoomsRepository)</text>
+  <text x="600" y="474" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#166534" text-anchor="middle">new RoomsRepository()</text>
+  <text x="600" y="500" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">无依赖，写入 instances</text>
+
+  <rect x="820" y="400" width="310" height="120" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="975" y="440" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#9a3412" text-anchor="middle">创建 RoomsService</text>
+  <text x="975" y="474" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#9a3412" text-anchor="middle">new RoomsService(logger, repo)</text>
+  <text x="975" y="500" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#9a3412" text-anchor="middle">再次 resolve 直接返回缓存</text>
+
+  <path d="M600 221 L600 255" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M480 341 L300 400" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M600 341 L600 400" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M225 400 L900 382 L900 400" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">从装饰器到一次 Controller 调用：启动时登记，请求时读取</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">上半部分是模块导入和启动阶段，下半部分是请求到达后的执行顺序</text>
+
+  <rect x="45" y="130" width="310" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="200" y="166" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#1e3a8a" text-anchor="middle">装饰器运行（一次）</text>
+  <text x="200" y="196" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1e40af" text-anchor="middle">@Controller / @Post / @Can</text>
+  <text x="200" y="222" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1e40af" text-anchor="middle">@Body({ schema })</text>
+  <text x="200" y="240" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">写在构造函数、方法函数和参数上</text>
+
+  <rect x="445" y="130" width="310" height="120" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="166" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#5b21b6" text-anchor="middle">元数据与模块登记表</text>
+  <text x="600" y="196" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6d28d9" text-anchor="middle">path / method / guards / schema</text>
+  <text x="600" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#6d28d9" text-anchor="middle">构造器参数 token 与模块依赖图</text>
+  <text x="600" y="240" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#6d28d9" text-anchor="middle">类、原型、方法函数是宿主</text>
+
+  <rect x="845" y="130" width="310" height="120" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1000" y="166" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">启动扫描与实例化</text>
+  <text x="1000" y="196" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#166534" text-anchor="middle">DependenciesScanner 读模块</text>
+  <text x="1000" y="222" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#166534" text-anchor="middle">InstanceLoader 创建 Provider</text>
+  <text x="1000" y="240" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#166534" text-anchor="middle">生成路由表、守卫拦截器表、管道参数表</text>
+
+  <path d="M355 190 L445 190" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M755 190 L845 190" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="45" y="305" width="1110" height="58" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="600" y="340" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#075985" text-anchor="middle">请求到达：POST /api/rooms + Authorization: Bearer ...</text>
+
+  <rect x="45" y="395" width="150" height="100" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="120" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">1 中间件</text>
+  <text x="120" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">写 request.id</text>
+  <text x="120" y="478" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#1e40af" text-anchor="middle">写响应头</text>
+
+  <rect x="215" y="395" width="150" height="100" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="290" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">2 守卫</text>
+  <text x="290" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#166534" text-anchor="middle">限流、认证</text>
+  <text x="290" y="478" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#166534" text-anchor="middle">Authorization 读 @Can</text>
+
+  <rect x="385" y="395" width="160" height="100" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="465" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">3 拦截器前置</text>
+  <text x="465" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#6d28d9" text-anchor="middle">ResponseInterceptor</text>
+  <text x="465" y="478" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#6d28d9" text-anchor="middle">准备 map 包装</text>
+
+  <rect x="565" y="395" width="170" height="100" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="650" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#155e75" text-anchor="middle">4 管道</text>
+  <text x="650" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#155e75" text-anchor="middle">读参数上的 schema</text>
+  <text x="650" y="478" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#155e75" text-anchor="middle">解析并校验请求体</text>
+
+  <rect x="755" y="395" width="190" height="100" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="850" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#854d0e" text-anchor="middle">5 Controller</text>
+  <text x="850" y="458" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#854d0e" text-anchor="middle">create(dto)</text>
+  <text x="850" y="478" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#854d0e" text-anchor="middle">→ RoomsService</text>
+
+  <rect x="965" y="395" width="190" height="100" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1060" y="430" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#5b21b6" text-anchor="middle">6 拦截器后置</text>
+  <text x="1060" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle">map 包成 { data }</text>
+  <text x="1060" y="478" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="12" fill="#7c3aed" text-anchor="middle">NodeAdapter 写 201</text>
+
+  <path d="M195 450 L215 450" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M365 450 L385 450" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M545 450 L565 450" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M735 450 L755 450" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M945 450 L965 450" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <path d="M600 250 L600 280 L290 280 L290 395" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#link)"/>
+  <path d="M700 250 L700 280 L650 280 L650 395" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#link)"/>
+  <path d="M1000 250 L1000 280 L850 280 L850 395" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#link)"/>
+
+  <text x="600" y="550" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">橙色虚线：启动时准备的信息在请求的哪一步被读取</text>
+  <text x="600" y="586" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">@Can → 授权守卫；参数上的 schema → 管道；路由元数据 → 路由器</text>
+  <text x="600" y="626" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">任何一步抛出 HttpException，剩余步骤停止，由 AllExceptionsFilter 写出错误响应</text>
+</svg>

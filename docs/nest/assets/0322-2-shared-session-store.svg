@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f7fffd"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#115e59" text-anchor="middle">多实例应用需要共享同一份会话存储</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">请求落到不同实例时，注销和过期状态必须立即对全部实例生效</text>
+
+  <rect x="100" y="175" width="230" height="125" rx="14" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+  <text x="215" y="223" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#134e4a" text-anchor="middle">API 实例 A</text>
+  <text x="215" y="258" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#115e59" text-anchor="middle">内存 Map 不可共享</text>
+
+  <rect x="100" y="360" width="230" height="125" rx="14" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+  <text x="215" y="408" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#134e4a" text-anchor="middle">API 实例 B</text>
+  <text x="215" y="443" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#115e59" text-anchor="middle">看不到 A 创建的会话</text>
+
+  <rect x="760" y="230" width="310" height="200" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="915" y="278" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#92400e" text-anchor="middle">共享会话存储</text>
+  <text x="915" y="318" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#92400e" text-anchor="middle">Redis 或数据库</text>
+  <text x="915" y="352" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">sid → userId / expiresAt</text>
+  <text x="915" y="386" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#92400e" text-anchor="middle">注销立即对所有实例可见</text>
+
+  <path d="M330 238 C520 190 610 245 760 285" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M330 422 C520 470 610 410 760 375" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="600" y="560" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="600" fill="#115e59" text-anchor="middle">单机内存会话：重启丢失，多实例偶发 401</text>
+  <text x="600" y="596" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">共享存储需要统一 TTL、撤销逻辑和连接故障处理</text>
+</svg>

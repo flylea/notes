@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fff8f8"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#991b1b" text-anchor="middle">CSRF 借用浏览器自动携带的 Cookie</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#b91c1c" text-anchor="middle">攻击页面读不到 Cookie，但可以让用户浏览器带着它发出写请求</text>
+
+  <rect x="60" y="175" width="260" height="170" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="190" y="217" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#7f1d1d" text-anchor="middle">恶意页面</text>
+  <text x="190" y="255" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#991b1b" text-anchor="middle">evil.example</text>
+  <text x="190" y="285" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#991b1b" text-anchor="middle">自动提交隐藏表单</text>
+  <text x="190" y="315" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#991b1b" text-anchor="middle">目标为删除预订接口</text>
+
+  <rect x="460" y="175" width="280" height="170" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="600" y="217" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#9a3412" text-anchor="middle">用户浏览器</text>
+  <text x="600" y="255" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">已经登录 app.example</text>
+  <text x="600" y="285" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">自动附带 SameSite 允许的 Cookie</text>
+  <text x="600" y="315" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">用户看不出页面在提交</text>
+
+  <rect x="880" y="175" width="260" height="170" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="1010" y="217" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#075985" text-anchor="middle">会议室 API</text>
+  <text x="1010" y="255" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#075985" text-anchor="middle">只看到有效 Cookie</text>
+  <text x="1010" y="285" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#075985" text-anchor="middle">误以为用户本人操作</text>
+  <text x="1010" y="315" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#075985" text-anchor="middle">执行删除或审批</text>
+
+  <path d="M320 250 L460 250" fill="none" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M320 290 C380 315 420 290 460 290" fill="none" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M740 260 L880 260" fill="none" stroke="#dc2626" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="425" width="780" height="135" rx="14" fill="#ffffff" stroke="#fecaca" stroke-width="2"/>
+  <text x="600" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#991b1b" text-anchor="middle">CORS 阻止恶意页面读取响应，但不能阻止写请求产生副作用</text>
+  <text x="600" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#b91c1c" text-anchor="middle">服务端需要检查请求来源，业务仍需确认当前用户具有删除权限</text>
+</svg>

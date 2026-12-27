@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fbf8ff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#5b21b6" text-anchor="middle">业务代码调用 Nest Logger，Winston 负责输出位置</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#6d28d9" text-anchor="middle">适配器把 log、warn、error 映射到 Winston 级别和结构化字段</text>
+
+  <rect x="55" y="175" width="260" height="165" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="185" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#4c1d95" text-anchor="middle">RoomsService</text>
+  <text x="185" y="254" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">new Logger(...)</text>
+  <text x="185" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">只调用 log / warn / error</text>
+  <text x="185" y="314" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#5b21b6" text-anchor="middle">不依赖 Winston</text>
+
+  <rect x="470" y="175" width="260" height="165" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">LoggerService</text>
+  <text x="600" y="254" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">Nest 日志接口</text>
+  <text x="600" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">app.useLogger(adapter)</text>
+  <text x="600" y="314" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">bufferLogs 承接启动日志</text>
+
+  <rect x="885" y="175" width="260" height="165" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1015" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">Winston</text>
+  <text x="1015" y="254" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">format + level + transport</text>
+  <text x="1015" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">stdout / file / remote</text>
+  <text x="1015" y="314" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">统一 JSON 格式</text>
+
+  <path d="M315 257 L470 257" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M730 257 L885 257" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="205" y="415" width="790" height="125" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+  <text x="600" y="458" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#5b21b6" text-anchor="middle">日志框架只改变输出方式，不会自动识别业务秘密</text>
+  <text x="600" y="496" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#6d28d9" text-anchor="middle">密码、令牌、连接串必须在传入 Logger 前脱敏</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500">
+  <rect width="1100" height="500" rx="18" fill="#f6f8fb"/>
+  <style>
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .box{fill:#fff;stroke:#31527a;stroke-width:2.5}
+    .target{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .label{font:600 18px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .value{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .small{font:14px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .arrow{fill:none;stroke:#31527a;stroke-width:3.5}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#31527a"/>
+    </marker>
+  </defs>
+  <text x="550" y="46" class="title">一次请求里的值可能来自三个位置</text>
+  <text x="550" y="76" class="sub">URL 中的路径和查询串来自请求地址，请求体来自单独的正文</text>
+
+  <rect x="60" y="112" width="300" height="94" rx="14" class="box"/>
+  <text x="210" y="146" class="label">路径</text>
+  <text x="210" y="179" class="value">/rooms/r1</text>
+
+  <rect x="400" y="112" width="300" height="94" rx="14" class="box"/>
+  <text x="550" y="146" class="label">查询串</text>
+  <text x="550" y="179" class="small">?status=available&amp;minCapacity=8</text>
+
+  <rect x="740" y="112" width="300" height="94" rx="14" class="box"/>
+  <text x="890" y="146" class="label">请求体</text>
+  <text x="890" y="179" class="small">{"name":"星河厅","capacity":10}</text>
+
+  <path d="M210 210 V288" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M550 210 V288" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M890 210 V288" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="60" y="300" width="300" height="94" rx="14" class="target"/>
+  <text x="210" y="334" class="label">@Param('id')</text>
+  <text x="210" y="367" class="value">得到字符串 "r1"</text>
+
+  <rect x="400" y="300" width="300" height="94" rx="14" class="target"/>
+  <text x="550" y="334" class="label">@Query('status')</text>
+  <text x="550" y="367" class="value">参数仍是字符串</text>
+
+  <rect x="740" y="300" width="300" height="94" rx="14" class="target"/>
+  <text x="890" y="334" class="label">@Body()</text>
+  <text x="890" y="367" class="value">得到解析后的对象</text>
+
+  <text x="550" y="455" class="small">路径和查询串写在 URL 里；请求体放在正文里，并通过 Content-Type 告诉服务端格式。</text>
+</svg>

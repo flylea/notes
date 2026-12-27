@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">容器按 token 查找，但要先通过模块的导入与导出关系</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">先在当前模块的 providers 找，再去 imports 的 exports 找，最后才看全局模块</text>
+
+  <rect x="430" y="140" width="340" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="178" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">AppModule</text>
+  <text x="600" y="210" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e40af" text-anchor="middle">imports: [RoomsModule, DatabaseModule]</text>
+
+  <rect x="110" y="320" width="400" height="180" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="310" y="358" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#5b21b6" text-anchor="middle">RoomsModule</text>
+  <text x="135" y="392" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6d28d9">providers: [RoomsService, RoomPolicy]</text>
+  <text x="135" y="422" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#6d28d9">imports: [DatabaseModule]</text>
+  <text x="135" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9">RoomsService 构造器要注入 PRISMA</text>
+  <text x="135" y="484" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9">RoomsModule 自己的 providers 里没有 PRISMA</text>
+
+  <rect x="650" y="320" width="460" height="180" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="880" y="358" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">DatabaseModule（@Global）</text>
+  <text x="675" y="392" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">providers: [{ provide: PRISMA, useValue: db }]</text>
+  <text x="675" y="422" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#166534">exports: [PRISMA]</text>
+  <text x="675" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534">PRISMA 登记在模块作用域里</text>
+  <text x="675" y="484" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534">exports 决定其他模块能不能看到它</text>
+
+  <path d="M500 250 L330 320" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M700 250 L860 320" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M510 410 L650 410" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="580" y="396" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#166534" text-anchor="middle">imports 引入</text>
+
+  <rect x="110" y="545" width="990" height="100" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="605" y="582" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">如果导入的模块没有 exports: [PRISMA]</text>
+  <text x="605" y="614" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">Providers 只在声明它的模块内部可见；不导出，其他模块的构造器就拿不到它，启动时报 Nest can&#39;t resolve dependencies</text>
+</svg>

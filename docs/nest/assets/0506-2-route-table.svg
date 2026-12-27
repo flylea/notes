@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">路由表由全局前缀、控制器路径和方法装饰器拼出来</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">registerRouter 扫描每个控制器的原型方法，读取方法上的路径与请求方法</text>
+
+  <rect x="50" y="145" width="330" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="215" y="183" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">全局配置</text>
+  <text x="215" y="217" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#1e40af" text-anchor="middle">setGlobalPrefix(&#39;api&#39;)</text>
+  <text x="215" y="245" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">所有路由统一加 /api 前缀</text>
+
+  <rect x="50" y="300" width="330" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="215" y="338" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">RoomsController</text>
+  <text x="215" y="372" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9" text-anchor="middle">@Controller(&#39;rooms&#39;)</text>
+  <text x="215" y="402" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9" text-anchor="middle">@Get() findAll</text>
+  <text x="215" y="430" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#6d28d9" text-anchor="middle">@Get(&#39;:id&#39;) findOne</text>
+
+  <path d="M380 205 L520 250" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M380 375 L520 360" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="525" y="145" width="625" height="360" rx="14" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="837" y="185" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#166534" text-anchor="middle">注册到 NodeAdapter 的路由表</text>
+  <line x1="545" y1="205" x2="1130" y2="205" stroke="#bbf7d0" stroke-width="2"/>
+  <text x="555" y="238" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534">GET     /api/rooms      → findAll</text>
+  <text x="555" y="274" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534">GET     /api/rooms/:id  → findOne</text>
+  <text x="555" y="310" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534">POST    /api/rooms      → create</text>
+  <text x="555" y="346" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534">PATCH   /api/rooms/:id  → update</text>
+  <text x="555" y="382" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#166534">DELETE  /api/rooms/:id  → remove</text>
+  <text x="555" y="432" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534">请求进来后按 HTTP 方法与路径匹配到方法函数</text>
+  <text x="555" y="466" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534">同一个路径可以登记不同方法，路径参数按名称交给参数装饰器</text>
+
+  <rect x="100" y="545" width="1000" height="85" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="580" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">404 先查三件事</text>
+  <text x="600" y="610" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">RoomsModule 的 controllers 有没有登记 RoomsController；AppModule 的 imports 有没有 RoomsModule；请求路径有没有 /api 前缀</text>
+</svg>

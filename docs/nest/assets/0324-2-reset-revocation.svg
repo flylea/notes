@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#be123c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#fff8f8"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#9f1239" text-anchor="middle">重置密码后，旧登录态必须一起失效</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#be123c" text-anchor="middle">只改密码字段，旧会话和旧刷新令牌仍然能继续访问会议室</text>
+
+  <rect x="55" y="180" width="245" height="145" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <text x="177" y="220" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#881337" text-anchor="middle">1. 消费重置令牌</text>
+  <text x="177" y="256" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9f1239" text-anchor="middle">校验用途和过期时间</text>
+  <text x="177" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9f1239" text-anchor="middle">使用后删除哈希</text>
+
+  <rect x="335" y="180" width="245" height="145" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="457" y="220" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#9a3412" text-anchor="middle">2. 保存新密码哈希</text>
+  <text x="457" y="256" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">使用 PasswordHasher</text>
+  <text x="457" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">永不保存明文密码</text>
+
+  <rect x="615" y="180" width="245" height="145" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="737" y="220" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">3. 撤销其他令牌</text>
+  <text x="737" y="256" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1d4ed8" text-anchor="middle">剩余重置链接失效</text>
+  <text x="737" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1d4ed8" text-anchor="middle">防止旧邮件再次使用</text>
+
+  <rect x="895" y="180" width="250" height="145" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1020" y="220" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">4. 撤销会话</text>
+  <text x="1020" y="256" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">删除 Session</text>
+  <text x="1020" y="284" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">撤销刷新令牌族</text>
+
+  <path d="M300 252 L335 252" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M580 252 L615 252" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M860 252 L895 252" fill="none" stroke="#be123c" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="205" y="400" width="790" height="145" rx="14" fill="#ffffff" stroke="#fecdd3" stroke-width="2"/>
+  <text x="600" y="443" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#9f1239" text-anchor="middle">用户完成重置后必须重新登录，这是预期的安全结果</text>
+  <text x="600" y="481" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#be123c" text-anchor="middle">更新密码和撤销会话应放入同一事务或可恢复流程</text>
+  <text x="600" y="512" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#be123c" text-anchor="middle">任何一步失败，都不能向用户返回重置成功</text>
+</svg>

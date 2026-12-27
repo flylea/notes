@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">一条失败请求和一条成功请求共享同一结构，差别在停在哪一层</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">requestId 从入口写入，成功日志、失败响应和服务端堆栈都带着它</text>
+
+  <text x="140" y="150" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#991b1b" text-anchor="middle">失败：请求体缺少字段</text>
+  <rect x="60" y="175" width="520" height="70" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="85" y="205" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e3a8a">requestIdMiddleware → request.id = &#39;req-7f3a&#39;</text>
+  <text x="85" y="230" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e3a8a">响应头 x-request-id: req-7f3a 已写好</text>
+
+  <rect x="60" y="265" width="520" height="60" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="85" y="302" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534">守卫通过：管理员令牌有效，@Can 策略允许创建</text>
+
+  <rect x="60" y="345" width="520" height="60" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+  <text x="85" y="382" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#155e75">管道拒绝：createRoomSchema 指出缺少 capacity 与 location</text>
+
+  <rect x="60" y="425" width="520" height="90" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="85" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#991b1b">过滤器写出 400，Service 没有被调用，数据库没有写入</text>
+  <text x="85" y="484" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#991b1b">{ statusCode: 400, message: [...], error: &#39;Bad Request&#39;,</text>
+  <text x="85" y="505" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#991b1b">  code: &#39;HTTP_400&#39;, requestId: &#39;req-7f3a&#39; }</text>
+
+  <text x="870" y="150" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">成功：字段齐全且角色是管理员</text>
+  <rect x="620" y="175" width="520" height="70" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="645" y="205" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e3a8a">requestIdMiddleware → request.id = &#39;req-8b21&#39;</text>
+  <text x="645" y="230" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#1e3a8a">响应头 x-request-id: req-8b21 已写好</text>
+
+  <rect x="620" y="265" width="520" height="60" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="645" y="302" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534">守卫通过、拦截器进入 next.handle()、管道校验通过</text>
+
+  <rect x="620" y="345" width="520" height="60" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+  <text x="645" y="382" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#854d0e">Controller 调 RoomsService.create(dto)，写库后返回 RoomRow</text>
+
+  <rect x="620" y="425" width="520" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="645" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#166534">拦截器 map 包装成 { data: room }，适配器返回 201</text>
+  <text x="645" y="484" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#166534">{ statusCode: 201 响应体: { data: { id: &#39;...&#39;, name: &#39;...&#39; } } }</text>
+  <text x="645" y="505" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#166534">响应头包含 x-request-id: req-8b21</text>
+
+  <path d="M320 245 L320 265" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M320 325 L320 345" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M320 405 L320 425" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#bad)"/>
+  <path d="M880 245 L880 265" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M880 325 L880 345" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M880 405 L880 425" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="170" y="550" width="860" height="90" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="585" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#9a3412" text-anchor="middle">排查时把编号带回去</text>
+  <text x="600" y="616" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#9a3412" text-anchor="middle">用户提供响应头或错误体里的 requestId，服务端按同一个值搜索访问日志与异常日志</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">不同的类型标注，编译后留下不同的 design:paramtypes</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">只有能保留成运行时值的类型才能还原成类，接口和泛型参数都会丢失信息</text>
+
+  <rect x="70" y="140" width="500" height="72" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="95" y="184" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1e3a8a">rooms: RoomsService</text>
+  <rect x="640" y="140" width="490" height="72" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="665" y="184" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#166534">[RoomsService]   ✓ 可以按类注入</text>
+
+  <rect x="70" y="228" width="500" height="72" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="95" y="272" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1e3a8a">db: Database（接口）</text>
+  <rect x="640" y="228" width="490" height="72" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="665" y="272" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#991b1b">[Object]   ✗ 必须加 @Inject(token)</text>
+
+  <rect x="70" y="316" width="500" height="72" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="95" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1e3a8a">name: string / capacity: number</text>
+  <rect x="640" y="316" width="490" height="72" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="665" y="360" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#9a3412">[String] / [Number]  包装构造函数，不是业务值</text>
+
+  <rect x="70" y="404" width="500" height="72" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="95" y="448" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1e3a8a">tags: string[] / date: Date</text>
+  <rect x="640" y="404" width="490" height="72" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="665" y="448" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#9a3412">[Array] / [Date]  数组元素类型被擦除</text>
+
+  <rect x="70" y="492" width="500" height="72" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="95" y="536" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1e3a8a">items: Promise&lt;RoomsService&gt;</text>
+  <rect x="640" y="492" width="490" height="72" rx="12" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="665" y="536" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#9a3412">[Promise]  泛型参数 RoomsService 丢失</text>
+
+  <rect x="70" y="580" width="500" height="72" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="2"/>
+  <text x="95" y="624" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#1e3a8a">import type { RoomsService }</text>
+  <rect x="640" y="580" width="490" height="72" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="665" y="624" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#991b1b">[Function]   ✗ 类被当成类型删掉了</text>
+</svg>

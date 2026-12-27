@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">一个 OpenAPI 操作把接口用途与输入输出放在一起</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">标签负责分组，摘要说明用途，参数与响应描述结构和边界</text>
+
+  <rect x="60" y="165" width="260" height="130" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="190" y="205" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">@ApiTags('rooms')</text>
+  <text x="190" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">按业务域分组</text>
+  <text x="190" y="272" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">避免内部类名出现在 UI</text>
+
+  <rect x="470" y="165" width="260" height="130" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="205" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">@ApiOperation</text>
+  <text x="600" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">summary + description</text>
+  <text x="600" y="272" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">告诉联调人员做什么</text>
+
+  <rect x="880" y="165" width="260" height="130" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1010" y="205" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">operationId</text>
+  <text x="1010" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">生成客户端 SDK 的方法名</text>
+  <text x="1010" y="272" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">避免不同控制器重名</text>
+
+  <rect x="75" y="365" width="330" height="175" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <text x="240" y="407" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#9a3412" text-anchor="middle">输入</text>
+  <text x="240" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">@Param / @Query / @Body</text>
+  <text x="240" y="476" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">参数上挂 Zod Schema</text>
+  <text x="240" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">@ApiHeader 只补特殊请求头</text>
+
+  <rect x="435" y="365" width="330" height="175" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="600" y="407" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#155e75" text-anchor="middle">业务处理</text>
+  <text x="600" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">Controller 调用 Service</text>
+  <text x="600" y="476" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">异常由全局过滤器统一输出</text>
+  <text x="600" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0e7490" text-anchor="middle">文档不改变运行时行为</text>
+
+  <rect x="795" y="365" width="330" height="175" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="960" y="407" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#065f46" text-anchor="middle">输出</text>
+  <text x="960" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">@ApiCreatedResponse</text>
+  <text x="960" y="476" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">standardSchema 响应模型</text>
+  <text x="960" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#047857" text-anchor="middle">常见错误状态码单列</text>
+</svg>

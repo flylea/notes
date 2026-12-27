@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450">
+  <rect width="1100" height="450" rx="18" fill="#f6f8fb"/>
+  <style>
+    .title{font:700 24px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .sub{font:16px "PingFang SC","Microsoft YaHei",sans-serif;fill:#5b6b82;text-anchor:middle}
+    .before{fill:#fff1f0;stroke:#b42318;stroke-width:2.5}
+    .controller{fill:#e8f0fa;stroke:#31527a;stroke-width:2.5}
+    .service{fill:#edf7ef;stroke:#27734a;stroke-width:2.5}
+    .head{font:700 20px "PingFang SC","Microsoft YaHei",sans-serif;fill:#152238;text-anchor:middle}
+    .line{font:15px "PingFang SC","Microsoft YaHei",sans-serif;fill:#42536b;text-anchor:middle}
+    .arrow{fill:none;stroke:#31527a;stroke-width:3.5}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#31527a"/>
+    </marker>
+  </defs>
+  <text x="550" y="42" class="title">把会议室业务从控制器移到 Service</text>
+  <text x="550" y="72" class="sub">拆分以后，HTTP 输入输出与会议室规则各自有明确位置</text>
+
+  <rect x="45" y="105" width="450" height="265" rx="14" class="before"/>
+  <text x="270" y="142" class="head">拆分前：控制器包办</text>
+  <text x="270" y="185" class="line">接收路由与参数</text>
+  <text x="270" y="220" class="line">检查字段</text>
+  <text x="270" y="255" class="line">保存会议室数组</text>
+  <text x="270" y="290" class="line">查找、替换、修改、删除</text>
+  <text x="270" y="325" class="line">决定响应格式和状态码</text>
+
+  <rect x="605" y="105" width="450" height="112" rx="14" class="controller"/>
+  <text x="830" y="142" class="head">RoomsController：HTTP 入口</text>
+  <text x="830" y="176" class="line">读取路径、查询串和请求体</text>
+  <text x="830" y="202" class="line">检查输入，调用 Service，返回结果</text>
+
+  <path d="M830 225 V262" class="arrow" marker-end="url(#arrow)"/>
+
+  <rect x="605" y="272" width="450" height="98" rx="14" class="service"/>
+  <text x="830" y="308" class="head">RoomsService：会议室规则</text>
+  <text x="830" y="342" class="line">保存数组，查找、创建、替换、修改和删除</text>
+
+  <text x="550" y="415" class="line">Service 返回普通对象或抛出异常，不读取请求对象，也不负责发送 HTTP 响应。</text>
+</svg>

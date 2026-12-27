@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fbff"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#1e3a8a" text-anchor="middle">TypeScript 类型在编译时被擦除，运行时只留下 JavaScript 值</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#1d4ed8" text-anchor="middle">Node.js 执行的是右侧的 JavaScript，看不到 interface、type 和泛型参数</text>
+
+  <rect x="50" y="145" width="340" height="355" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="220" y="184" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">TypeScript 源码</text>
+  <text x="74" y="226" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">interface RoomRepository { ... }</text>
+  <text x="74" y="258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#b91c1c">type RoomId = string;</text>
+  <text x="74" y="290" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">class RoomsService {</text>
+  <text x="74" y="318" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">  constructor(</text>
+  <text x="74" y="346" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">    private repo: RoomRepository,</text>
+  <text x="74" y="374" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">  ) {}</text>
+  <text x="74" y="402" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">  findOne(id: RoomId) {</text>
+  <text x="74" y="430" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">    return this.repo.findById(id);</text>
+  <text x="74" y="458" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">  }</text>
+  <text x="74" y="486" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#1e40af">}</text>
+
+  <rect x="455" y="255" width="290" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="600" y="280" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">tsc 编译</text>
+  <text x="600" y="314" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">去除类型标注、接口与类型别名</text>
+  <text x="600" y="340" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">保留类、函数、对象等运行时值</text>
+
+  <rect x="810" y="145" width="340" height="355" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="980" y="184" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#065f46" text-anchor="middle">编译后的 JavaScript</text>
+  <text x="834" y="226" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">class RoomsService {</text>
+  <text x="834" y="258" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">  constructor(repo) {</text>
+  <text x="834" y="290" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">    this.repo = repo;</text>
+  <text x="834" y="322" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">  }</text>
+  <text x="834" y="354" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">  findOne(id) {</text>
+  <text x="834" y="382" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">    return this.repo.findById(id);</text>
+  <text x="834" y="410" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">  }</text>
+  <text x="834" y="438" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#065f46">}</text>
+
+  <path d="M390 315 L455 315" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M745 315 L810 315" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="180" y="540" width="840" height="95" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+  <text x="600" y="579" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#9a3412" text-anchor="middle">运行时剩下的只有真实存在的值</text>
+  <text x="600" y="613" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#9a3412" text-anchor="middle">RoomsService 是可引用的构造函数；RoomRepository 与 RoomId 没有对应对象</text>
+</svg>

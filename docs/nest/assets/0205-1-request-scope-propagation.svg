@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="54" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">请求作用域会沿依赖方向向上传播</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">RequestContextService 每个请求一份；注入它的 RoomsService 与 RoomsController 也被提升为请求作用域</text>
+
+  <rect x="70" y="170" width="280" height="132" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="210" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#14532d" text-anchor="middle">RoomsController</text>
+  <text x="210" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">依赖 RoomsService</text>
+  <text x="210" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">每个请求新建</text>
+
+  <rect x="455" y="170" width="290" height="132" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="600" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#312e81" text-anchor="middle">RoomsService</text>
+  <text x="600" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">依赖 RequestContextService</text>
+  <text x="600" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">也被提升为请求作用域</text>
+
+  <rect x="850" y="170" width="290" height="132" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="995" y="212" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#78350f" text-anchor="middle">RequestContextService</text>
+  <text x="995" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">声明 Scope.REQUEST</text>
+  <text x="995" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">注入当前 REQUEST</text>
+
+  <line x1="350" y1="236" x2="447" y2="236" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="745" y1="236" x2="842" y2="236" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="230" y="400" width="740" height="128" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="600" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#991b1b" text-anchor="middle">作用域污染</text>
+  <text x="600" y="476" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#991b1b" text-anchor="middle">原本的单例 RoomsService 开始按请求重复创建，开销顺着依赖链扩散</text>
+  <text x="600" y="506" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#991b1b" text-anchor="middle">优先把 requestId 和用户信息作为方法参数传入，而不是扩大作用域</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="54" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">每个钩子负责不同阶段，资源关闭顺序不能颠倒</text>
+  <text x="600" y="91" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">先停止接收新任务，再等在途请求完成，最后关闭数据库和 Redis 连接</text>
+
+  <rect x="35" y="170" width="230" height="120" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="150" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#312e81" text-anchor="middle">onModuleInit</text>
+  <text x="150" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#334155" text-anchor="middle">加载索引</text>
+  <text x="150" y="263" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">可以 async</text>
+
+  <rect x="285" y="170" width="295" height="120" rx="14" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="432" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16.5" font-weight="700" fill="#312e81" text-anchor="middle">onApplicationBootstrap</text>
+  <text x="432" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#334155" text-anchor="middle">全部模块初始化后</text>
+  <text x="432" y="263" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#334155" text-anchor="middle">准备开始监听</text>
+
+  <rect x="600" y="170" width="220" height="120" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="710" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#78350f" text-anchor="middle">onModuleDestroy</text>
+  <text x="710" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">停止领取新任务</text>
+  <text x="710" y="263" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">仍允许在途请求</text>
+
+  <rect x="840" y="170" width="325" height="120" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="1002" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15.5" font-weight="700" fill="#991b1b" text-anchor="middle">beforeApplicationShutdown</text>
+  <text x="1002" y="238" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#991b1b" text-anchor="middle">HTTP 关闭前</text>
+  <text x="1002" y="263" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#991b1b" text-anchor="middle">记录关闭信号</text>
+
+  <rect x="310" y="390" width="580" height="128" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="630" y="432" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#14532d" text-anchor="middle">onApplicationShutdown(signal)</text>
+  <text x="630" y="466" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">HTTP 连接关闭后，关闭数据库与 Redis</text>
+  <text x="630" y="494" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#166534" text-anchor="middle">必须在 listen 前调用 enableShutdownHooks() 才会监听系统信号</text>
+
+  <line x1="265" y1="230" x2="278" y2="230" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="580" y1="230" x2="593" y2="230" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="820" y1="230" x2="833" y2="230" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M1002 290 L1002 340 L600 340 L600 382" fill="none" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="600" y="606" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#64748b" text-anchor="middle">初始化失败会阻止应用启动；销毁钩子里的异常要先记录，再决定是否继续关闭</text>
+</svg>
