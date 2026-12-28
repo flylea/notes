@@ -3,19 +3,14 @@
 ## 从代码生成内部结构文档
 
 打开会议室项目时，调用方需要的是接口地址和响应格式。
-
 维护代码的人还要知道哪个模块导入了数据库、控制器依赖哪些服务，以及一个方法在哪里被调用。
 
 这些关系写在 TypeScript 代码里，却不能只靠目录名称看出来。
-
 Compodoc 会扫描 Nest 项目，把模块、控制器、Provider、依赖关系和注释整理成静态网页。
 
 它面向维护代码的人；前面用 Swagger 生成的 OpenAPI 面向接口调用方。
-
 两份文档的读者不同，不需要互相替代。
-
 继续使用现有的 `meeting-api`，不另建演示项目。
-
 把 Compodoc 安装为开发依赖：
 
 ```bash
@@ -27,9 +22,7 @@ pnpm add -D @compodoc/compodoc@2.0.0
 ```
 
 这里把 compodoc 装在开发依赖里。
-
 它只在写文档和看依赖时用，线上运行不需要。
-
 生成文档：
 
 ```bash
@@ -41,7 +34,6 @@ Documentation generated in ./documentation
 ```
 
 `-p` 指定 `tsconfig.json`，`-s` 启动静态服务，`-o` 自动打开浏览器。
-
 第一次打开会看到项目 README：
 
 ![](../../assets/p1-114-01.png)
@@ -79,7 +71,6 @@ CREATE src/bbb/bbb.module.ts
 ```
 
 `--no-spec` 让生成结果保持最小。
-
 两个命令执行后，`src` 下会多出 `aaa` 和 `bbb` 两个目录。
 
 ![](../../assets/p1-114-06.png)
@@ -103,9 +94,7 @@ export class AaaModule {}
 ```
 
 `exports` 让别的模块能注入 `AaaService`。
-
 只写 `providers` 时，它只在本模块内部可见。
-
 然后让 `BbbModule` 引入 `AaaModule`：
 
 ```ts
@@ -123,10 +112,8 @@ import { AaaModule } from '../aaa/aaa.module.js';
 export class BbbModule {}
 ```
 
-这段代码把 `AaaModule` 放进 `imports`。
-
+把 `AaaModule` 放进 `imports`。
 `BbbService` 接下来就能使用 `AaaService`。
-
 在 `BbbService` 里注入：
 
 ```ts
@@ -145,9 +132,7 @@ export class BbbService {
 ```
 
 构造器参数会被 Nest 自动注入。
-
 这里没有 `new AaaService()`，实例由容器管理。
-
 先启动项目：
 
 ```bash
@@ -181,9 +166,7 @@ Documentation generated in ./documentation
 ![](../../assets/p1-114-10.png)
 
 不同颜色代表 Module、Provider 和 Exports。
-
 模块多起来以后，看依赖图比翻 `imports` 快。
-
 点左侧 Modules，可以单独看每个模块：
 
 ![](../../assets/p1-114-11.png)
@@ -193,7 +176,6 @@ Documentation generated in ./documentation
 ![](../../assets/p1-114-13.png)
 
 Controller、Service 和其他 class 也会列出来。
-
 点进去能看到属性、方法和参数：
 
 ![](../../assets/p1-114-14.png)
@@ -201,9 +183,7 @@ Controller、Service 和其他 class 也会列出来。
 ![](../../assets/p1-114-15.png)
 
 项目交接时，这份文档能让人先看结构，再看代码。
-
 compodoc 的命令行选项不少。
-
 `--theme` 可以换主题：
 
 ```bash
@@ -215,13 +195,11 @@ Documentation generated in ./documentation
 ```
 
 可选主题有 `gitbook`、`laravel`、`original`、`material`、`postmark`、`readthedocs`、`stripe`、`vagrant`。
-
 换主题后的页面：
 
 ![](../../assets/p1-114-16.png)
 
 每次都把这些参数写全很麻烦。
-
 可以在项目根目录新建 `.compodoc.json`：
 
 ```json
@@ -234,9 +212,7 @@ Documentation generated in ./documentation
 ```
 
 这段配置固定了端口、主题、输出目录和项目名。
-
 配置文件里的字段和命令行选项基本一一对应。
-
 生成时用 `-c` 指定配置：
 
 ```bash
@@ -248,19 +224,15 @@ Documentation generated in docs/code
 ```
 
 `-c` 读入 `.compodoc.json`。
-
 执行后页面会使用配置里的端口、主题和名称。
 
 ![](../../assets/p1-114-17.png)
 
 如果页面能打开，但模块和类全是空的，先看 `-p` 指向的 tsconfig。
-
 Nest 12 根目录的 `tsconfig.json` 可能只有 project references。
-
 compodoc 不展开 references，就找不到源码。
 
 生成失败时，先看命令输出的报错，再检查 `include` 有没有覆盖到源码目录。
-
 这种情况改传 `tsconfig.app.json`：
 
 ```bash
@@ -272,7 +244,6 @@ Documentation generated in ./documentation
 ```
 
 `tsconfig.app.json` 的 `include` 覆盖 `src/**/*.ts`，解析结果才完整。
-
 生成静态文件时去掉 `-s`：
 
 ```bash
@@ -284,11 +255,8 @@ Documentation generated in docs/code
 ```
 
 `-d` 指定输出目录。
-
 命令执行后，`docs/code/index.html` 就是入口。
-
 代码文档会暴露内部类名、字段名和注释。
-
 只放内网，或者加登录，不要直接挂到公网。
 
 ## Compodoc 与 Swagger/OpenAPI 的职责区别
@@ -304,11 +272,9 @@ Documentation generated in docs/code
 | Compodoc | 后端开发者 | 模块、Controller、Provider、依赖图、注释 | 否 |
 
 前端需要知道 `POST /api/bookings` 的字段与错误形状，看 OpenAPI。
-
 新加入的后端开发者需要知道 `BookingsModule` 依赖哪些 Service、哪些模块导出了 Provider，看 Compodoc。
 
 Compodoc 不执行代码，也不会验证某个路由是否真的可访问。
-
 它解析 TypeScript 源码和 Nest 装饰器元数据，把静态结构变成可浏览的 HTML。
 
 模块依赖关系写得乱，Compodoc 只会把这种乱画出来，不会替你修好。
@@ -328,11 +294,9 @@ pnpm exec compodoc -p tsconfig.app.json -d docs/code
 ```
 
 `-p` 指定解析源码使用的 tsconfig，`-d` 指定输出目录。
-
 生成后 `docs/code/index.html` 是入口，整个目录可以直接放到内部静态服务器或对象存储，但不要公开发布。
 
 Nest workspace 的 tsconfig 可能有 project references 或只包含部分目录。
-
 Compodoc 不展开所有 references 时，结果页面会出现模块为空。
 
 检查 `include` 是否包含 `apps/meeting-api/src` 和共享库的源码。
@@ -366,7 +330,6 @@ Compodoc 不展开所有 references 时，结果页面会出现模块为空。
 | `--hideGenerator` | 隐藏底部生成器信息 | 内部文档按需 |
 
 `-s` 是本地预览，不要把 `-s -o` 写进 CI。
-
 CI 只生成静态文件，预览命令留给开发者本机。
 
 ## 使用配置文件固定项目约定
@@ -392,11 +355,8 @@ pnpm exec compodoc -c .compodoc.json
 ```
 
 配置让生成结果可重复。
-
 团队约定统一主题、名称与输出目录后，不需要每个人记住一长串选项。
-
 配置文件可以提交到仓库，生成的 `docs/code` 不提交。
-
 如果 JSON 里的字段与命令行重复，命令行覆盖配置。
 
 遇到参数不生效时检查是否同时传了两份配置，以及 tsconfig 路径是否相对于当前工作目录。
@@ -404,7 +364,6 @@ pnpm exec compodoc -c .compodoc.json
 ## 用注释补充业务说明
 
 Compodoc 会读取 TypeScript 的 JSDoc 注释。
-
 给 Service 写清职责、边界和返回值，页面就能直接显示：
 
 ```ts
@@ -425,9 +384,7 @@ export class BookingsService {
 ```
 
 注释解释“为什么这样做”和“调用者需要知道什么”，不要把实现过程逐行抄到 JSDoc 里。
-
 Compodoc 会把整段注释展示出来，过时的注释比没有注释更糟。
-
 模块级说明可以放在模块类上：
 
 ```ts
@@ -444,7 +401,6 @@ export class BookingsModule {}
 ## 用依赖图检查模块边界
 
 Compodoc 的 Overview 页面会展示模块之间的依赖图。
-
 看图时关注三个问题：
 
 - `BookingsModule` 是否直接依赖了本应通过 Service 访问的数据库细节。
@@ -454,13 +410,10 @@ Compodoc 的 Overview 页面会展示模块之间的依赖图。
 - `ConfigModule`、`DatabaseModule` 是否被每个业务模块重复配置。
 
 依赖图是阅读工具，不是约束系统。
-
 图中出现一条不理想的线，不代表代码运行错误，但提示模块边界可能变得难以维护。
-
 对于大型项目，图的节点会很多，页面可能重叠或难以阅读。
 
 可以加 `--disableGraph` 暂时关闭图，或者在模块和 Provider 命名上缩短名字。
-
 不要为了图好看而把 Service 改名成无意义的缩写。
 
 ## 在 CI 和发布流程中生成文档
@@ -473,13 +426,10 @@ pnpm exec compodoc -p apps/meeting-api/tsconfig.app.json -d artifacts/code-docs
 ```
 
 第一条命令锁定依赖，第二条命令生成文档产物。
-
 CI 产物上传到内部制品库或内部静态站点，不要把 HTML 直接放到公开目录。
-
 文档发布后会被搜索引擎或外部访问，代码文档会暴露内部类名、字段、注释和模块关系。
 
 至少加内网访问控制和认证。
-
 更稳妥的做法是只让团队成员在本地或 VPN 内生成查看。
 
 ## 生成失败与页面为空时检查什么
@@ -497,7 +447,6 @@ CI 产物上传到内部制品库或内部静态站点，不要把 HTML 直接�
 - 修改注释后页面没变：重新执行生成命令；`-w` 才会自动监听。
 
 Compodoc 不负责校验代码能否构建。
-
 生成前先运行 TypeScript 类型检查和 `nest build`，构建失败时文档中的依赖关系可能只是半成品。
 
 ## 与 API 文档配合使用
@@ -509,7 +458,6 @@ Compodoc 不负责校验代码能否构建。
 - `docs/code/index.html`：面向后端开发者的 Compodoc，说明模块和类关系。
 
 不要把 Compodoc 当成接口文档发给前端；页面里没有真实的请求路径示例，也不反映运行时校验。
-
 反过来，Swagger 也无法告诉你一个 Service 被哪些模块注入。
 
 ## 常用命令速查
@@ -543,7 +491,6 @@ Compodoc 不负责校验代码能否构建。
 ```
 
 开发者需要理解模块时运行一次，生成的静态站点只在内部分享。
-
 正文里的 `README.md` 继续用于项目介绍，Compodoc 不替代 README，也不替代 Swagger。
 
 ## 从一个真实模块读懂文档
@@ -594,9 +541,7 @@ export class RoomsService {
 - 依赖图是否从 `RoomsModule` 连到 `DatabaseModule`。
 
 这些信息和你阅读源码得到的结果应该一致。
-
 如果不一致，通常是 tsconfig 没包含文件、Compodoc 缓存了旧结果，或装饰器元数据没有被正确解析。
-
 先删除输出目录再生成一次。
 
 ## 在会议室项目中检查生成结果
@@ -608,11 +553,8 @@ pnpm exec compodoc -p tsconfig.json -d docs/code
 ```
 
 页面中应能看到 `AppModule`、`RoomsModule`、`RoomsController` 和 `RoomsService`。
-
 从 `RoomsModule` 的依赖图继续检查它导入的模块与导出的 Provider。
-
 这里检查的是 Compodoc 是否读到了真实源码，不把生成结果当作新的架构依据。
-
 如果新增的文件没有出现在文档中，检查：
 
 - 文件是否位于 `src` 下；
@@ -626,7 +568,6 @@ pnpm exec compodoc -p tsconfig.json -d docs/code
 ## 用 `exclude` 控制文档范围
 
 Compodoc 可以使用 tsconfig 的 `exclude` 排除大型生成目录和测试夹层。
-
 文档配置只影响解析，不会改变应用构建。
 
 ```json
@@ -644,7 +585,6 @@ Compodoc 可以使用 tsconfig 的 `exclude` 排除大型生成目录和测试�
 ```
 
 不要把共享库完全排除：`DatabaseModule` 和 `ConfigModule` 是理解业务模块依赖的关键。
-
 排除生成的客户端代码或第三方目录即可。
 
 如果只想看某个业务模块，可以另建一个只用于文档的 tsconfig，但不要修改应用实际构建用的 tsconfig，否则类型检查和发布构建可能偏离。
@@ -664,7 +604,6 @@ Compodoc 可以使用 tsconfig 的 `exclude` 排除大型生成目录和测试�
 5. **Graph**：模块之间的关系图。
 
 Compodoc 的 Controller 页面不是 Swagger 测试器，没有“Try it out”按钮。
-
 它列出的是 TypeScript 方法和装饰器元数据，适合确认代码结构与模块边界。
 
 ## 让文档命令与项目脚本一致
@@ -681,9 +620,7 @@ Compodoc 的 Controller 页面不是 Swagger 测试器，没有“Try it out”�
 ```
 
 `docs:code` 给 CI 使用，`docs:code:serve` 给本地预览。
-
 不要把 `-o` 加进 CI 命令，因为在没有图形界面的构建机上打开浏览器会失败，甚至阻塞任务。
-
 如果 workspace 里有多个应用，分别生成：
 
 ```bash
@@ -696,7 +633,6 @@ Worker 的文档与 API 文档分开，读者能快速知道哪个应用包含�
 ## 文档内容的安全边界
 
 Compodoc 会输出全部注释、类的成员和方法签名。
-
 以下内容不应该出现在共享文档中：
 
 - 环境变量名与密钥示例；
@@ -710,13 +646,11 @@ Compodoc 会输出全部注释、类的成员和方法签名。
 - 内部服务器地址和凭据。
 
 注释中如果必须写安全说明，只写原则，不写实际密钥。
-
 文档目录不要放到公开 GitHub Pages；内部团队使用时加认证、VPN 或至少放到需要登录的内部站点。
 
 ## 在会议室项目中的位置
 
 后端文档生成后，新成员可以快速看出 `BookingsModule` 依赖 `DatabaseModule` 和 `RoomsModule`，但真正调用接口时仍然看 OpenAPI 和真实响应。
-
 两者一起构成文档层：
 
 ```text
@@ -727,13 +661,11 @@ docs/
 ```
 
 生成物和源码注释要保持同步：修改模块边界或 Service 职责时更新 JSDoc，发布前重新生成文档。
-
 不要把旧 HTML 提交到仓库后长期不更新。
 
 ## 本章小结
 
 读完并跑过本章示例后，你应该能用 Compodoc 生成内部代码文档，并与面向调用方的 OpenAPI 文档分工。
-
 需要记住的边界是：自动文档不能弥补缺失的类型和注释。
 
 ## 参考链接

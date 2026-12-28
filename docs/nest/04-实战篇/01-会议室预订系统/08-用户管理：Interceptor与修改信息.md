@@ -9,9 +9,7 @@
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3a58b258db9d4449913d0194cbbc1006~tplv-k3u1fbpfcp-watermark.image)。*
 
 这节把修改密码、修改信息的接口写完。
-
 在那之前，我们先加一个修改响应内容的拦截器。
-
 把响应的格式改成 {code、message、data} 这种。
 
 ```bash
@@ -67,7 +65,6 @@ utm_source=ext_sidebar&hl=zh-CN) 的 chrome 插件来格式化。
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6370ba96078440649a1f49a43890c2b6~tplv-k3u1fbpfcp-watermark.image)。*
 
 然后再试下其它接口：
-
 响应格式确实变了：
 
 ![图 113-1](../../assets/nest-ref/43958e8d2520.webp)
@@ -151,7 +148,6 @@ export class InvokeRecordInterceptor implements NestInterceptor {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b01861d339ca4ae2a7069f61569d5192~tplv-k3u1fbpfcp-watermark.image)。*
 
 访问管理员的登录的接口。
-
 可以看到控制台打印了请求的路径、请求方法、controller、handler 等信息：
 
 ![图 113-1](../../assets/nest-ref/ac19df74ebfd.webp)
@@ -159,9 +155,7 @@ export class InvokeRecordInterceptor implements NestInterceptor {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/399a1cf537cc4a929c99df71f26b6592~tplv-k3u1fbpfcp-watermark.image)。*
 
 这里因为是本地访问，所以是 ::1 的 ip，相当于 localhost。
-
 user 因为当前还没有，所以是 undefined
-
 响应之后打印了接口耗时以及接口返回的数据：
 
 ![图 113-1](../../assets/nest-ref/e12824f73c42.webp)
@@ -187,7 +181,6 @@ user 因为当前还没有，所以是 undefined
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d41fc558b07845c39485d3ad8851422e~tplv-k3u1fbpfcp-watermark.image)。*
 
 为什么 interceptor 里能拿到 user 信息呢？
-
 因为这是在 LoginGuard 里从 jwt 取出来放到  request.user 的，而 Guard 在 interceptor 之前调用：
 
 ![图 113-1](../../assets/nest-ref/fb5760fee7cd.webp)
@@ -195,7 +188,6 @@ user 因为当前还没有，所以是 undefined
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/24060e0f32204907887ede38c1aa018c~tplv-k3u1fbpfcp-watermark.image)。*
 
 然后实现普通用户和管理员修改密码、修改信息的接口。
-
 涉及到这 4 个页面：
 
 ![图 113-1](../../assets/nest-ref/914f03c4c6b5.webp)
@@ -217,7 +209,6 @@ user 因为当前还没有，所以是 undefined
 分别是 /user/update_password 和 /user/admin/update_password、/user/update、/user/admin/update
 
 不过在修改信息之前，需要先实现查询用户信息的接口，用来回显数据。
-
 在 UserController 添加一个 /user/info 接口：
 
 ```javascript
@@ -231,7 +222,6 @@ async info(@UserInfo('userId') userId: number) {
 加上 @RequireLogin 装饰，这样 LoginGuard 就会对 /user/info 的请求做登录检查，并把 user 信息放到 request 上。
 
 然后用前面封装的自定义装饰器 @UserInfo 从 reqeust.user 取 userId 注入 handler。
-
 在 UserService  实现 findUserDetailById 方法：
 
 ```javascript
@@ -253,7 +243,6 @@ async findUserDetailById(userId: number) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/966a6657688d4a6fa6791451b66cf3ea~tplv-k3u1fbpfcp-watermark.image)。*
 
 登录用户端，拿到 access_token。
-
 然后加到 header 里访问 /user/info
 
 ![图 113-1](../../assets/nest-ref/62b546ff9f05.webp)
@@ -261,11 +250,8 @@ async findUserDetailById(userId: number) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1cdd9f904865481d9c38f29e15d90c45~tplv-k3u1fbpfcp-watermark.image)。*
 
 成功拿到了 user 的信息。
-
 但这些信息并不是全都需要，比如密码就不需要返回。
-
 我们创建个 vo 来封装返回的结果：
-
 创建 /user/vo/user-info.vo.ts
 
 ```javascript
@@ -317,7 +303,6 @@ async info(@UserInfo('userId') userId: number) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c49feb281701423baa0616962971bd20~tplv-k3u1fbpfcp-watermark.image)。*
 
 现在返回的内容就是合理的了。
-
 然后实现修改密码的接口：
 
 ![图 113-1](../../assets/nest-ref/853070386ed9.webp)
@@ -340,11 +325,9 @@ async updatePassword(@UserInfo('userId') userId: number, @Body() passwordDto: Up
 ```
 
 @Post 写个数组，就代表数组里的这两个路由是同一个 handler 处理。
-
 这个接口同样是需要登录的，所以加上 @RequireLogin 的装饰器。
 
 用 @UserInfo 从 request.user 取 userId，其余的通过 dto 传。
-
 创建 src/user/dto/update-user-password.dto.ts
 
 ```javascript
@@ -375,9 +358,7 @@ export class UpdateUserPasswordDto {
 ```
 
 需要传的是邮箱、密码、验证码。
-
 确认密码在前端和密码对比就行，不需要传到后端。
-
 测试下：
 
 ![图 113-1](../../assets/nest-ref/8edf2c01e988.webp)
@@ -403,15 +384,11 @@ export class UpdateUserPasswordDto {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b67e1b0442614ec68ef0e765a4b7ecfa~tplv-k3u1fbpfcp-watermark.image)。*
 
 都能正常接收到数据。
-
 然后实现下具体的更新密码的逻辑：
-
 先查询 redis 中有没有邮箱对应的验证码，没有的话就返回验证码不存在或者不正确。
-
 查到的话再调用 Repository 去更新数据库中的用户密码。
 
 也就是这样的：
-
 在 UserController 里调用 UserService 的方法：
 
 ```javascript
@@ -453,9 +430,7 @@ async updatePassword(userId: number, passwordDto: UpdateUserPasswordDto) {
 ```
 
 先查询 redis 中有相对应的验证码，检查通过之后根据 id 查询用户信息，修改密码之后 save。
-
 测试下：
-
 登录 lisi 账号，拿到 access_token
 
 ![图 113-1](../../assets/nest-ref/9e230bd7d1b2.webp)
@@ -493,7 +468,6 @@ async updatePassword(userId: number, passwordDto: UpdateUserPasswordDto) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4c06ef3cd4ae4293bc9e76dfb2036261~tplv-k3u1fbpfcp-watermark.image)。*
 
 修改成功。
-
 数据库里看不到具体的密码，但也能看出确实变了：
 
 ![图 113-1](../../assets/nest-ref/5e70e8cfd66b.webp)
@@ -513,7 +487,6 @@ async updatePassword(userId: number, passwordDto: UpdateUserPasswordDto) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0a67c4ee5c824ecaa059abc98bcbbb2d~tplv-k3u1fbpfcp-watermark.image)。*
 
 用之前的密码登录，会提示密码错误。
-
 换成新密码就好了：
 
 ![图 113-1](../../assets/nest-ref/f76be04ad48d.webp)
@@ -539,7 +512,6 @@ async updatePasswordCaptcha(@Query('address') address: string) {
 ```
 
 和之前注册验证码的逻辑一样。
-
 然后还有修改个人信息的：
 
 ![图 113-1](../../assets/nest-ref/30db11fcb989.webp)
@@ -551,9 +523,7 @@ async updatePasswordCaptcha(@Query('address') address: string) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9e41292a1b954faaa343a2bf166500d5~tplv-k3u1fbpfcp-watermark.image)。*
 
 对应 /user/udpate 和 /user/admin/update 接口。
-
 回显数据的接口就用 /user/info 这个。
-
 实现流程和修改密码的差不多：
 
 ```javascript
@@ -565,7 +535,6 @@ async update(@UserInfo('userId') userId: number, @Body() updateUserDto: UpdateUs
 ```
 
 在 UserController 定义两个 post 接口。
-
 创建 src/user/dto/udpate-user.dto.ts
 
 ```javascript
@@ -593,7 +562,6 @@ export class UpdateUserDto {
 ```
 
 这里 headPic 和 nickName 就不做非空约束了，也就是说可以不改。
-
 对应的 UserService 里的逻辑和修改密码的差不多：
 
 ```javascript
@@ -630,7 +598,6 @@ async update(userId: number, updateUserDto: UpdateUserDto) {
 ```
 
 只不过现在是传了的属性才会修改，没传的不修改。
-
 测试下：
 
 ![图 113-1](../../assets/nest-ref/14917df60fd8.webp)
@@ -638,7 +605,6 @@ async update(userId: number, updateUserDto: UpdateUserDto) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e71ec42689634a16babd5168267d07e9~tplv-k3u1fbpfcp-watermark.image)。*
 
 登录 lisi 账号拿到 token
-
 带上 token 访问 /user/update 接口：
 
 ![图 113-1](../../assets/nest-ref/238dd4a30e70.webp)
@@ -664,7 +630,6 @@ async update(userId: number, updateUserDto: UpdateUserDto) {
 *图 113-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/57a1d28fd08d44abaea93fa7ee562e9e~tplv-k3u1fbpfcp-watermark.image)。*
 
 这样，修改接口就完成了。
-
 然后还要加一个发验证码的接口，这个和别的发验证码的逻辑一样：
 
 ```javascript
@@ -690,13 +655,10 @@ async updateCaptcha(@Query('address') address: string) {
 这节我们添加了 interceptor 用来对响应格式做转换，改成 {code、message、data} 的格式，用到了 map 操作符。
 
 并且还用 interceptor 实现了接口访问的日志记录，用到 tap 操作符。
-
 然后实现了修改信息、修改密码的接口。
-
 这些流程都差不多，首先实现一个查询的接口用来回显数据，通过 vo 封装返回的数据。
 
 然后提交数据进行更新，用到的 userId 通过之前封装的 @UserInfo 装饰器从 request.user 来取。
-
 还剩个列表接口，我们下节再写。
 
 ## 参考链接

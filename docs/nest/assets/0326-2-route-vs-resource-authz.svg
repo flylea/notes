@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f7fffd"/>
+  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#115e59" text-anchor="middle">路由策略先挡一道，资源归属等加载记录后再判断</text>
+  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">同一条查看预订请求 GET /api/bookings/:id 经过的两层授权</text>
+
+  <rect x="58" y="140" width="205" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="160" y="180" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">用户 A 发起请求</text>
+  <text x="160" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">已登录，带 Bearer Token</text>
+  <text x="160" y="245" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">GET /api/bookings/:id</text>
+  <text x="160" y="272" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">id 指向用户 B 的预订</text>
+
+  <rect x="308" y="140" width="245" height="150" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="430" y="180" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">AuthenticationGuard</text>
+  <text x="430" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">解析凭证，得到当前用户</text>
+  <text x="430" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">凭证无效返回 401</text>
+  <text x="430" y="274" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">此时还不知道预订归属</text>
+
+  <rect x="598" y="140" width="290" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="743" y="180" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#4c1d95" text-anchor="middle">路由策略：@Can 装饰器</text>
+  <text x="743" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#5b21b6" text-anchor="middle">AccountPolicy.authenticated</text>
+  <text x="743" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#5b21b6" text-anchor="middle">只看当前用户与路由信息</text>
+  <text x="743" y="274" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#5b21b6" text-anchor="middle">不满足直接返回 403</text>
+
+  <rect x="933" y="140" width="215" height="150" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1040" y="180" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#065f46" text-anchor="middle">Controller → Service</text>
+  <text x="1040" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#047857" text-anchor="middle">findOne(id, user)</text>
+  <text x="1040" y="246" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#047857" text-anchor="middle">进入 Service 业务方法</text>
+  <text x="1040" y="274" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#047857" text-anchor="middle">准备加载预订记录</text>
+
+  <path d="M263 215 L308 215" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M553 215 L598 215" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M888 215 L933 215" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="58" y="336" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#115e59">Service 内部：先查记录，再按资源策略判断</text>
+
+  <rect x="58" y="365" width="320" height="222" rx="14" fill="#ffffff" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="218" y="411" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#115e59" text-anchor="middle">1. 先按 id 加载记录</text>
+  <text x="218" y="452" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0f766e" text-anchor="middle">Booking.where({ id }) 查询</text>
+  <text x="218" y="482" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0f766e" text-anchor="middle">查不到抛出 NotFoundException 404</text>
+  <text x="218" y="512" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0f766e" text-anchor="middle">归属取自数据库记录</text>
+
+  <rect x="425" y="365" width="410" height="222" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="630" y="411" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">2. 资源策略：authorize()</text>
+  <text x="630" y="452" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">this.authorization.authorize(</text>
+  <text x="630" y="478" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">BookingPolicy, 'view', user, booking)</text>
+  <text x="630" y="504" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">通过条件：user.role === ADMIN</text>
+  <text x="630" y="530" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">或 booking.userId === user.id</text>
+  <text x="630" y="556" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14.5" fill="#92400e" text-anchor="middle">不通过抛出 AuthorizationError → 403</text>
+
+  <rect x="885" y="365" width="263" height="222" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <text x="1016" y="411" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#065f46" text-anchor="middle">3. 返回结果</text>
+  <text x="1016" y="452" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#047857" text-anchor="middle">通过：返回预订详情</text>
+  <text x="1016" y="482" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#047857" text-anchor="middle">查不到：404 Not Found</text>
+  <text x="1016" y="512" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#047857" text-anchor="middle">没权限：403 Forbidden</text>
+
+  <path d="M378 476 L425 476" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M835 476 L885 476" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <rect x="58" y="605" width="1090" height="44" rx="12" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+  <text x="603" y="633" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0f766e" text-anchor="middle">路由策略只回答“能不能进”；这条预订属不属于用户 A，要等 Service 查到记录后再判断。</text>
+</svg>

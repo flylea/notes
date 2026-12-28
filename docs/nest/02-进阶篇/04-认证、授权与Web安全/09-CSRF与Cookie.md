@@ -1,12 +1,11 @@
 # CSRF 与 Cookie
 
-用户已经登录会议室站点，又打开了另一个恶意页面。
+用户已经登录会议室站点，又在同一个浏览器里打开了另一个恶意页面。
+恶意页面可以在用户不知情时提交一个隐藏表单，向会议室 API 的删除或预订接口发 POST。
+浏览器会自动把会议室站点的 Cookie 带上，服务端如果只凭 Cookie 判断身份并执行写入，这个请求就会以用户的名义成功。
 
-恶意页面提交一个隐藏表单到会议室 API 的删除或预订接口。
-
-浏览器会自动带上会议室站点的 Cookie，服务端如果只看到有效 Cookie 就执行操作，用户的登录态就被借用了。
-
-这种让用户在不知情时发出已认证写请求的问题就是 CSRF。
+这种借浏览器自动携带凭证、在用户不知情时发出写请求的问题叫 CSRF，跨站请求伪造。
+它利用的是“浏览器会带凭证”，攻击者并不需要读取 Cookie 的值。
 
 ![恶意站点借浏览器自动携带的 Cookie，向已登录站点发出用户不知情的写请求](../../assets/0330-1-csrf-attack.svg)
 
@@ -14,33 +13,66 @@
 
 ## CORS 拦不住所有 CSRF
 
-跨站请求能读取响应与能产生副作用是两件事。
+跨站请求能发出和能读取响应是两件事。
+普通 HTML 表单提交跨站 POST 时不需要预检，浏览器不会先问 CORS，它会把请求发出去。
+服务端执行完删除操作，浏览器再根据 CORS 规则决定是否让恶意页面读到响应。
+副作用已经发生，CORS 只能阻止读取，不能撤回请求。
 
-浏览器用 CORS 阻止恶意页面读取响应。
+`Content-Type: application/json` 或带 `Authorization` 的请求会触发预检，但攻击者可以构造不需要预检的简单表单。
+所以不能把“前端使用 JSON”当成 CSRF 防护。
+服务端必须确认浏览器写请求来自可信任来源，或者要求请求里带一个跨站页面拿不到的随机令牌。
 
-普通 HTML 表单或不带预检的请求仍可能到达服务端并完成写入。
+好在这类请求不需要跨站读取，很多攻击用普通表单就足够。
+如果服务端同时只接受 `application/json`，会提高攻击门槛，让简单的 `application/x-www-form-urlencoded` 表单无法直接提交，但它仍然不是 CSRF 防护。
 
-所以服务端必须确认“这个写请求是否由本站前端发起”。
+## Nest 12 的来源校验
 
-Cookie 的 `SameSite` 属性是第一层限制。
+NestJS 12 提供 `app.enableCsrfProtection()`。
+它根据浏览器发送的 Fetch Metadata 请求头和 `Origin` 判断写请求是否来自可信来源，规则与 Go 的 `CrossOriginProtection` 一致，不要求每个表单携带 hidden token。
+这个保护在请求解析体和 Nest 中间件之前执行，因此攻击请求在进入 Controller 前就会被拒绝。
 
-`SameSite=Lax` 通常不随跨站 POST 携带，`SameSite=Strict` 更严格。
+启用前先对照当前项目的凭证方式。
+`meeting-api` 默认使用 `Authorization: Bearer`，跨站 HTML 表单不会自动附带这个头，所以当前没有开启来源校验。
+一旦把会话或刷新令牌放进 Cookie，写接口、登出入口和刷新接口都需要这层保护，可以在 `main.ts` 的 `app.enableCors()` 后面加入：
 
-但 `SameSite=None` 场景、旧浏览器或同站子域仍需服务端检查。
+```ts
+const corsOrigins = config.get<string[]>('corsOrigins') ?? [];
 
-服务端可以根据 `Origin`、`Referer` 或一次性 CSRF Token 判断请求来源。
+app.enableCsrfProtection({
+  trustedOrigins: corsOrigins,
+});
+```
 
-检查 `Origin` 比依赖 `Referer` 更稳定，因为很多页面不发送完整来源。
+`trustedOrigins` 是允许发跨源写请求的页面来源，每一项都必须是 `scheme://host[:port]` 形式。
+不能写路径、查询字符串、通配符或末尾斜杠，例如 `https://app.example.com` 合法，`https://app.example.com/` 不合法。
+这里不会自动读取 CORS 白名单，CORS 允许的来源必须显式写进 `trustedOrigins`，否则预检可以通过，真实写请求仍然返回 403。
 
-NestJS 12 的 `enableCsrfProtection()` 通过请求头和来源判断浏览器写请求。
+处理规则可以概括为几步：
 
-它在路由进入前运行，不需要额外安装包。
+- `GET`、`HEAD`、`OPTIONS` 被视为安全方法，直接放行。
+- 浏览器带 `Sec-Fetch-Site: same-origin` 或 `none` 时放行，分别表示同源请求和地址栏导航。
+- `Sec-Fetch-Site` 为 `same-site`、`cross-site` 或其他意外值时拒绝，除非命中可信来源或排除路由。
+- 没有 `Sec-Fetch-Site` 时，没有 `Origin` 的非浏览器请求放行，有 `Origin` 则比较它的主机和请求的 `Host`。
+- `Origin` 的主机不匹配、无法解析或是 `null` 时拒绝，除非命中可信来源或排除路由。
+
+这个规则说明 `meeting-api` 的浏览器前端如果部署在 `http://localhost:5173`，必须把该源放进 `trustedOrigins`。
+如果前端和 API 是不同站点，`same-site`、`cross-site` 都会被判定为跨站，不能依赖 SameSite 自动放行。
+如果只是不同端口或不同子域，要结合部署拓扑确认哪些来源确实由你控制。
+
+没有 `Sec-Fetch-Site` 也没有 `Origin` 的请求会放行，因为命令行、脚本和服务端调用本来就属于非浏览器客户端。
+这个行为不意味着 CSRF 防护可以替代认证：攻击者仍然需要有效凭证才能访问受保护接口。
+真正需要防的是“浏览器已经替用户带了凭证”的场景，因此不要给公开写接口错误地附加 Cookie 身份。
+
+## 排除路由和代理边界
+
+第三方支付回调、GitHub Webhook 这类入口必须从站外访问，无法满足“同源写请求”规则。
+可以按路由和方法精确排除，让它们绕过来源检查，但必须同时验证签名、时间戳和重放窗口。
 
 ```ts
 import { RequestMethod } from '@nestjs/common';
 
 app.enableCsrfProtection({
-  trustedOrigins: ['http://localhost:5173'],
+  trustedOrigins: corsOrigins,
   exclude: [
     {
       path: 'webhooks/payment',
@@ -50,175 +82,48 @@ app.enableCsrfProtection({
 });
 ```
 
-上面配置里的 `trustedOrigins` 写允许提交写请求的前端来源。
+这里的 `path` 不写全局前缀 `/api`。
+`meeting-api` 设置了全局前缀，Nest 会在初始化时把前缀加到被排除路由上；写成 `/api/webhooks/payment` 会导致路径匹配不上。
+排除匹配是精确且大小写敏感的，末尾多一个斜杠、路径中包含 `..` 或编码斜杠都不会排除。
+排除项只在请求本来会被拒绝时生效，它不会让其他方法或其他路径一起绕过保护。
+不要排除整个 `/api` 前缀，也不要把一个会修改数据的 GET 接口当成“安全方法”。
 
-`exclude` 用于必须由外部站点回调的入口，例如支付 webhook。
+代理终止 HTTPS 或改写 Host 时，来源判断会受影响。
+`enableCsrfProtection()` 在没有 `Sec-Fetch-Site` 的降级路径上比较 `Origin` 和请求的 `Host`，它不会相信 `X-Forwarded-Host`。
+如果 Nginx 把 `Host` 改成了内部地址，又没有拿到现代浏览器的 `Sec-Fetch-Site`，就需要让代理保留原始 `Host`，或者把公开来源加进 `trustedOrigins`。
 
-排除的入口不能失去保护，服务端仍需验证 webhook 签名和重放窗口。
+Nest 的安全响应头钩子会先写响应头，再执行来源检查。
+所以被 CSRF 检查拒绝的 403 响应仍然带有 Helmet 设置的安全头，排查时不要只检查业务响应而忽略错误响应。
 
-配置里的路径不带全局前缀。
+## CSRF 和 Bearer、SameSite、XSS 的分工
 
-项目有 `/api` 前缀时，排除项仍写 `webhooks/payment`。
+Cookie 由浏览器自动发送，Bearer Token 需要脚本主动放进 `Authorization` 请求头。
+普通跨站表单不会自动附加 `Authorization`，所以纯 Bearer API 不需要为新接口逐个加 CSRF 检查。
+浏览器如果通过 XSS 拿到了访问令牌，就能主动发请求，这属于 XSS 防护问题。
 
-`GET`、`HEAD` 和 `OPTIONS` 通常被视为读取方法，但业务也不能用 GET 删除预订。
-
-任何改变状态的按钮或链接都使用 POST、PUT、PATCH 或 DELETE。
-
-## Cookie 与 Bearer Token 的 CSRF 边界
-
-Cookie 由浏览器自动附加到同站请求，攻击者可以借它发请求但读不到它。
-
-Bearer Token 放在 JavaScript 内存或 `Authorization` 请求头中，普通跨站表单不会自动附加。
-
-所以纯 Bearer API 通常不需要为每个请求加 CSRF Token。
-
-这不代表 Bearer API 天然安全。
-
-页面发生 XSS 后，脚本可以读取内存中的访问令牌，再主动发请求。
-
-CSRF 防护解决“借用浏览器已有凭证”，XSS 防护解决“脚本冒充页面执行操作”。
-
-浏览器项目把刷新令牌放进 `HttpOnly` Cookie 时，刷新和登出入口仍要检查 CSRF。
-
-`HttpOnly` 只阻止脚本读取值，不阻止浏览器自动发送。
-
-如果前端和 API 在不同站点，允许来源要同时写入 CORS 和 CSRF 配置。
-
-CORS 决定能否读取响应，CSRF 配置决定能否执行写操作，两者不能互相替代。
-
-WebSocket 握手也不经过普通 HTTP 表单链路。
-
-用 Cookie 认证 WebSocket 时，服务端要检查握手请求的 `Origin`，并在连接建立后继续验证每条消息的权限。
+Cookie 的 `SameSite` 是第一层限制。
+`SameSite=Lax` 通常不会随跨站 POST 发送，`SameSite=Strict` 更严格，但 `SameSite=None`、旧浏览器和同站不同子域仍需要服务端检查。
+把 Cookie 设成 `HttpOnly` 只阻止脚本读取值，不阻止浏览器自动发送，因此不能靠 `HttpOnly` 解决 CSRF。
 
 ![Cookie 会话需要 SameSite、服务端来源校验和业务授权共同保护](../../assets/0330-2-csrf-defense.svg)
 
 *图 2：浏览器属性限制自动携带，服务端校验来源并确认当前用户具有写权限。*
 
-## 配置顺序与代理边界
+CORS 决定跨源页面能否读取响应，CSRF 防护决定跨源浏览器请求能否执行写操作，两者不能互相替代。
+前端如果和 API 不同源，CORS 允许列表与 `trustedOrigins` 都要配置成前端来源。
+WebSocket 握手使用单独的 Origin 检查，不能认为 HTTP 的 CSRF 配置已经覆盖了实时通道。
 
-CSRF 检查要早于路由处理和业务 Guard。
+## CSRF 403 怎么排查和恢复
 
-它应读取原始 `Origin`、`Host` 和代理转发的协议信息。
+浏览器写请求返回 403，而同一个页面读取接口正常时，先打开 Network 面板看请求的 `Origin`。
+确认前端实际访问的源与 `trustedOrigins` 逐字符一致，尤其检查 `http` 和 `https`、端口以及 `localhost` 与 `127.0.0.1` 的差异。
+如果请求来自另一个站点，检查部署拓扑是否真的跨站；跨站浏览器请求默认会被拒绝，不能只改 CORS。
 
-Nginx 改写 `Host` 或终止 HTTPS 后，API 看到的协议可能与应用公开地址不同。
+本地开发正常、部署后失败时，检查 Nginx 是否改写了 `Host`、是否终止 HTTPS 后把 `X-Forwarded-Proto` 作为唯一协议信息，以及浏览器是否发出了 `Sec-Fetch-Site`。
+现代浏览器会发送 Fetch Metadata，但在反向代理后面要确保代理保留请求头，不要把 `Origin` 和 `Sec-Fetch-Site` 清掉。
 
-代理要保留原始主机，并把外部协议传给受信任的应用。
+第三方回调失败时，先确认它的路径和方法是否精确命中 `exclude`，再确认回调签名校验确实存在。
+不要为了让它通过，把整个接口改成 GET 或把 `/webhooks` 整组排除；这两种做法都会让写接口失去保护。
 
-应用只能信任明确配置的代理来源。
-
-本地调试时允许 `http://localhost:5173`，生产环境只允许正式域名。
-
-不要把 `Origin` 缺失的所有请求都当成安全请求。
-
-脚本、移动端和内部服务调用不会自然带浏览器头，需要按调用方设计单独认证路径。
-
-面向浏览器的 Cookie 写接口应在没有可信来源时拒绝。
-
-## 常见失败与恢复
-
-浏览器写请求返回 403，但读取接口正常时，先检查 Network 面板里的 `Origin`。
-
-确认它是否在 `trustedOrigins` 中，以及反向代理是否保留了正确的协议和 `Host`。
-
-本地开发正常、部署后失败时，检查生产环境是否漏掉前端域名。
-
-登录后跨子域写请求失败时，检查前端的 `credentials` 设置和服务端允许来源。
-
-webhook 返回 403 时，可以为它添加精确的 `exclude`，再验证签名、时间戳和幂等键。
-
-不要把整个 `/api` 前缀加入排除，否则业务写接口也会失去 CSRF 检查。
-
-如果攻击者可以通过 GET 删除预订，应把删除接口改成 DELETE 并同步修改前端。
-
-CSRF 配置只检查写请求来源，不能修复接口本身的越权。
-
-Controller 和 Service 仍要执行认证、角色策略与资源归属检查。
-
-## 参考拆解：CSRF 的触发条件
-
-**CSRF**
-
-因为 cookie 会在请求时自动带上，那你在一个网站登录了，再访问别的网站，万一里面有个按钮会请求之前那个网站的，那 cookie 依然能带上。
-
-而这时候就不用再登录了。
-
-这样万一点了这个按钮之后做了一些危险的操作呢？
-
-是不是就很危险。
-
-而且一般这种利用 CSRF 漏洞的网站都会伪装的很好，让你很难看出破绽来，这种网站叫做钓鱼网站。
-
-为了解决这个问题，我们一般会验证 referer，就是请求是哪个网站发起的，如果发起请求的网站不对，那就阻止掉。
-
-但这样依然不能完全解决问题，万一你用的浏览器也是有问题的，能伪造 referer 呢？
-
-所以一般会用随机值来解决，每次随机生成一个值返回，后面再发起的请求需要包含这个值才行，否则就认为是非法的。
-
-这个随机值叫做 token，可以放在参数中，也可以放在 header 中，因为钓鱼网站拿不到这个随机值，就算带了 cookie 也没发通过服务端的验证。
-
-这是 session + cookie 这种方案的一个缺点，但是是有解决方案的。
-
-它还有别的缺点，比如分布式的时候：
-
-## 用双提交 Cookie 实现最小 CSRF 校验
-
-双提交方案的思路是让浏览器保存一份随机令牌，同时让页面脚本把同一份令牌放进请求头，服务端比较两处是否一致。
-
-```ts
-import { randomBytes, timingSafeEqual } from 'node:crypto';
-import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
-
-export function issueCsrfToken(response: NodeResponse): string {
-  const token = randomBytes(32).toString('base64url');
-  response.setHeader(
-    'Set-Cookie',
-    `csrf=${token}; Path=/; HttpOnly; Secure; SameSite=Lax`,
-  );
-  return token;
-}
-
-export function verifyCsrf(request: NodeRequest): boolean {
-  const cookieHeader = request.headers.cookie ?? '';
-  const cookieToken = cookieHeader
-    .split(';')
-    .map((part) => part.trim())
-    .find((part) => part.startsWith('csrf='))
-    ?.slice('csrf='.length);
-
-  const headerToken = request.headers['x-csrf-token'];
-  if (!cookieToken || typeof headerToken !== 'string') return false;
-
-  const left = Buffer.from(cookieToken);
-  const right = Buffer.from(headerToken);
-  return left.length === right.length && timingSafeEqual(left, right);
-}
-```
-
-这段代码在登录成功或打开表单时调用 `issueCsrfToken()`，之后所有改变状态的请求都需要把 token 放进 `X-CSRF-Token` 请求头。
-
-`HttpOnly` 表示脚本不能直接读取 Cookie，但页面可以从渲染表单时拿到的 token 再发送到请求头。
-
-如果校验返回 false，服务端应返回 403，不要继续执行删除会议室、修改密码这类操作。
-
-常见失败是前端只在页面加载时读取一次 token，用户登录后令牌发生轮换却没有更新，导致后续提交全部 403。
-
-登录成功或刷新会话后应重新下发 CSRF Cookie，并让前端状态同步更新。
-
-另一个失败是移动端或服务端调用没有 Cookie，这时应改用 Bearer Token 认证，而不是为所有请求关闭 CSRF 校验。
-
-## 本章小结
-
-CSRF 利用浏览器自动附带 Cookie 的特性，让恶意站点借用户的登录态发写请求。
-
-`SameSite`、CORS、服务端来源检查和 CSRF Token 分别负责不同边界。
-
-使用 Cookie 认证时，写接口、刷新接口、登出接口和 WebSocket 握手都要检查来源。
-
-下一步限制请求频率，降低登录猜测、短信发送和昂贵接口被大量调用的风险。
-
-## 参考链接
-
-- [NestJS: CSRF Protection](https://docs.nestjs.com/security/csrf)
-- [OWASP: CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
-- [MDN: SameSite cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie#samesitesamesite-value)
-- [MDN：Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site)
+如果业务接口使用 GET 查询却会删除或修改数据，改成 POST、PATCH 或 DELETE。
+`enableCsrfProtection()` 对安全方法直接放行，任何借 GET 执行副作用的接口都不会被保护，还可能被浏览器预取、爬虫或缓存误触发。

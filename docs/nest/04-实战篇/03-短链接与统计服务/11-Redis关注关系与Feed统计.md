@@ -21,35 +21,23 @@
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5f37bcdaf9ee4ad0805b2386d4841768~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这种关注、被关注，相互关注，我们每天都能见到。
-
 那它是怎么实现的呢？
-
 一般是用 redis 的 Set 实现的。
-
 Set 是集合，有很多命令：
 
 **SADD**：添加元素
-
 **SMEMBERS**：查看所有元素
-
 **SISMEMBER**：某个 key 是否在集合中
-
 **SCARD**：集合中某个 key 的元素数量
 
 **SMOVE**：移动元素从一个集合到另一个集合
-
 **SDIFF**：两个集合的差集
-
 **SINTER**：两个集合的交集
-
 **SUNION**：两个集合的并集
 
 **SINTERSTORE**：两个集合的交集，存入新集合
-
 **SUNIONSTORE**：两个集合的并集，存入新集合
-
 **SDIFFSTORE**：两个集合的差集，存入新集合
-
 更多命令可以在 [redis 文档](https://redis.io/commands/sismember/)中搜索以 S 开头的：
 
 ![图 153-1](../../assets/nest-ref/e783c1e5a6e0.webp)
@@ -57,15 +45,11 @@ Set 是集合，有很多命令：
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/57f47f68a51a4c18ab0c9f0cb694007f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 关注关系用 redis 来实现就是这样的：
-
 比如张三 的 userId 是 1
-
 那我们用一个 set 来存储它的关注者 followers:1
-
 比如其中有 2、3、4 三个用户
 
 然后用一个集合来存储他关注的人 following:1
-
 其中有 2、5、6 三个用户
 
 那相互关注的人就是 followers:1 和 following:1 的交集 SINTERSTORE 的结果，存入新集合，比如叫 follow-each-other:1
@@ -75,7 +59,6 @@ Set 是集合，有很多命令：
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/63be34aa78174e28ac576083e41f44f1~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 然后返回关注者或者关注的人的时候，用 SISMEMBER 判断下用户是否在 follow-each-other:1 这个集合中，是的话就可以标记出互相关注。
-
 思路理清了，我们来写下代码。
 
 ![图 153-1](../../assets/nest-ref/80476f33d0c1.webp)
@@ -161,9 +144,7 @@ export class User {
 ```
 
 这里用户和用户是多对多的关系，因为用户可以关注多个用户，用户也可以被多个用户关注。
-
 所以用 @ManyToMany 还有 @JoinTable 来声明。
-
 在 entities 引入这个 User：
 
 ![图 153-1](../../assets/nest-ref/7d792d97d7af.webp)
@@ -262,11 +243,8 @@ async init() {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a574da7bcdae49e88309da8c20eadac0~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 张三的 id 是 5，他的三个关注者李四、王五、赵六，他关注的人李四、刘七。
-
 关系都保存下来了。
-
 接下来实现相互关注功能，我们要引入 redis。
-
 安装 redis 的包：
 
 ```bash
@@ -352,7 +330,6 @@ export class RedisService {
 封装 SADD、SINTERSTORE、SISMEMBER、SMEMBER 命令，分别用来往集合中添加元素，求两个集合的交集创建新集合，判断元素是否在某个集合中、返回集合中的所有元素。
 
 还有 EXISTS 用来判断某个 key 是否存在，返回 1 代表存在，返回 0 代表不存在。
-
 然后在 UserService 添加一个方法：
 
 ```javascript
@@ -443,7 +420,6 @@ async getFollowRelationship(userId: number) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4eac4179dcc14c92b0ce7facdef2bc4c~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 根据 id 查询用户的信息，关联查出 followers 和 following。
-
 如果 follwers 或者 following 为空，那就没有互相关注，可以直接返回。
 
 ![图 153-1](../../assets/nest-ref/6d7925b24dda.webp)
@@ -451,11 +427,9 @@ async getFollowRelationship(userId: number) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/56c098baa25a416989b89b25e8594bc1~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 否则就分别把 follwers 和 follwing 的 id 用 SADD 添加到两个集合中。
-
 之后求两个集合的交集，存入 follow-each-other:userId 的集合。
 
 最后把 followers、following 还有求出来的相互关注的关系返回。
-
 如果 exits 判断 followers 集合存在，就是处理过了，那就直接取 redis 里的这三个集合。
 
 根据集合的 id 求出用户信息返回：
@@ -483,7 +457,6 @@ async followRelationShip(@Query('id') id: string) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b7a125740526474bab7354d8c28ecb6c~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 结果是正确的。
-
 在 RedisInsight 里可以看到这三个 set：
 
 ![图 153-1](../../assets/nest-ref/4ef489e12f85.webp)
@@ -491,7 +464,6 @@ async followRelationShip(@Query('id') id: string) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/aebac60669f74b2f9c8ab9c102a5756f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 逻辑比较复杂，我们调试下。
-
 点击 debug 面板的 create a launch.json file
 
 ![图 153-1](../../assets/nest-ref/c3ef63ba00a2.webp)
@@ -539,7 +511,6 @@ async followRelationShip(@Query('id') id: string) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/30ff0d0aed9f4666990e7904286807c7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，它走到了 else 部分。
-
 在 RedisInsight 里把这三个集合删掉：
 
 ![图 153-1](../../assets/nest-ref/675d20e0723a.webp)
@@ -553,9 +524,7 @@ async followRelationShip(@Query('id') id: string) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c10201730b174780bbeefb5edc839f2b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这时候走的就是另一个分支了。
-
 那如果有新的关注者呢？
-
 比如张三又关注了 id 为 3 的赵六：
 
 ![图 153-1](../../assets/nest-ref/97c3bf429d84.webp)
@@ -563,7 +532,6 @@ async followRelationShip(@Query('id') id: string) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/77c732eae95149668f24eac579a7ca9b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这时要更新下数据库，并且更新 redis 里的 follwing 和 follow-each-other 集合。
-
 在 UserService 添加 follow 方法：
 
 ```javascript
@@ -604,7 +572,6 @@ async follow(userId: number, userId2: number){
 先查询出 user 的数据，在 followers 添加 user2，然后 save 保存到数据库。
 
 之后查询下 redis，如果有 followers:userId 的 key，就更新下 followers 和 follow-each-other 集合。
-
 这里 user1 和 user2 的集合都要查询并更新下。
 
 然后在 UserController 里添加下路由：
@@ -644,7 +611,6 @@ async follow(@Query('id1') userId1: string, @Query('id2') userId2: string) {
 *图 153-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/140b07a1de3a4e099c5787c07f9de2e6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样，相互关注的功能就实现了。
-
 知乎、掘金这种关注关系都是这样实现的：
 
 ![图 153-1](../../assets/nest-ref/62ca5f6811ac.webp)
@@ -664,17 +630,13 @@ async follow(@Query('id1') userId1: string, @Query('id2') userId2: string) {
 ## 本章小结
 
 这节我们实现了下关注、被关注、互相关注。
-
 在 mysql 里用中间表来存储 user 和 user 的关系，在 TypeORM 里用 @ManyToMany 映射。
 
 互相关注用 redis 的 Set 来实现，先把 user 的 followers 和 following 存储到集合中。
-
 然后把两个集合的交集求出来放入一个新的集合。
-
 这样就能求出互相关注的关系。
 
 当有新的关注或者取消关注时，除了要更新数据库外，也要顺便更新下 redis。
-
 这样，查询互相关注关系的功能就完成了。
 
 ## 参考链接

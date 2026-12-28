@@ -1,11 +1,9 @@
 # Nest 定时任务与调度策略
 
 Nest 的定时任务包 `@nestjs/schedule` 提供三个装饰器：`@Cron`、`@Interval`、`@Timeout`。
-
 名字看起来只是「写法不同」，实际上对应三种不同的时间模型——选错模型，后面补多少锁都不顺。
 
 这一节把三个装饰器放在一起讲：各自的语义、参数里真正重要的那几个、以及它们共有的三个坑。
-
 写完你会知道什么任务该用哪种，以及为什么「定时任务」在多副本部署下默认是错的。
 
 ## 一、三种调度器是三种时间模型
@@ -55,19 +53,14 @@ export class ReportsService {
 ```
 
 `@nestjs/schedule` 12.0.4 依赖 `cron` 4.4.0，`CronExpression` 枚举覆盖了常见组合：`EVERY_MINUTE`（`*/1 * * * *`）、`EVERY_5_MINUTES`（`0 */5 * * * *`）、`EVERY_DAY_AT_3AM`（`0 03 * * *`）、`MONDAY_TO_FRIDAY_AT_2AM`（`0 0 02 * * 1-5`）等。
-
 注意它的星期字段是 0–6（0 是周日），而 `cron` 库解析六段表达式时最前面多一个秒字段——`CronExpression` 里的值已经带秒了，别再自己加。
 
 **时区是最容易踩的一脚。
-
 ** 容器里默认 `TZ=UTC`，你在代码里写的「凌晨 3 点」指的是 UTC 3 点，也就是北京时间 11 点。
-
 两个办法：给容器设 `TZ=Asia/Shanghai`，或者给每个任务显式写 `timeZone: 'Asia/Shanghai'`。
-
 后者更稳——同一份镜像部署到不同时区也不会错。
 
 `timeZone` 和 `utcOffset` 不要同时给，官方文档明确说会出怪事；`utcOffset` 只适合「固定偏移、不含夏令时」的场景。
-
 其余参数里，这三个值得记住：
 
 | 参数 | 作用 |
@@ -98,7 +91,6 @@ export class CacheWarmupService {
 ```
 
 `@Interval` 有重载：`@Interval(30_000)` 或 `@Interval('cache-warmup', 30_000)`。
-
 底层就是 `setInterval`，所以有两个特点：
 
 - **起算点是启动时刻**。10:00:07 启动、间隔 60 秒，触发点就是 10:01:07、10:02:07……不是整分钟；
@@ -121,7 +113,6 @@ async sync(): Promise<void> {
 ```
 
 这个布尔标志只在单进程内有效。
-
 多副本时每个进程都可以跑，需要锁——第 11.07 节讲的分布式锁就是这个位置用的。
 
 ## 四、@Timeout：只跑一次的延迟任务
@@ -139,7 +130,6 @@ export class BootstrapService implements OnApplicationBootstrap {
 ```
 
 适合的只有两类事：**预热**（延迟几秒等依赖就绪）和**一次性补偿**（比如启动时补发一条没发出去的邮件）。
-
 不要用它做「重试」：`@Timeout` 不会因为失败而重排。
 
 要重试就在任务里写 `while` + 退避，或者干脆用队列（BullMQ 的延迟任务才是干这个的）。
@@ -147,27 +137,19 @@ export class BootstrapService implements OnApplicationBootstrap {
 ## 五、三个装饰器共有的三个坑
 
 **坑一：调度器是进程内的。
-
 ** 三个装饰器都只是把任务注册到当前进程的定时器里。
-
 起 4 个副本，任务就执行 4 次。
-
 对幂等任务（刷缓存）无所谓，对「给用户发提醒」「生成账单」就是事故。
 
 **坑二：重启即丢失。
-
 ** 任务是内存状态，进程重启时没跑完的那次就没了；错过的触发也不会补。
-
 要求「至少跑一次」的业务，必须把「要做什么」先落库/入队，定时任务只负责「扫描并触发」。
-
 **坑三：异常不会自动重试。
 
 ** 装饰器方法抛出的异常会被 `@nestjs/schedule` 捕获并记录日志，但不会重新排队。
-
 要么任务内部自己 `try/catch` 并决定是否下一轮补偿，要么用队列的重试机制。
 
 这三条合起来指向同一个结论：**`@nestjs/schedule` 适合做「低价值、可重复、丢了不心疼」的周期动作**（清缓存、刷计数、探活）。
-
 真正不能丢的调度，用 BullMQ 的重复任务或数据库里的任务表 + 轮询。
 
 ## 六、把任务变成可管理的对象：SchedulerRegistry
@@ -214,7 +196,6 @@ export class JobsAdminService {
 ```
 
 配合 `@InjectCronRef('daily-report') job: CronJob` 可以直接在业务代码里拿到某个命名任务的引用，不必经过 registry 查找。
-
 `CronJob.from({...})` 是 `cron` 4.x 的构造方式；`addCronJob(name, job)` 之后，任务的启停、下一次触发时间（`job.nextDate()`）都能查。
 
 注意动态任务同样只存在于当前进程——它不会写进任何配置文件，重启就没了。
@@ -259,7 +240,6 @@ export class DynamicJobsBootstrap implements OnApplicationBootstrap {
 ## 八、错误处理：没人接住的异常
 
 `@nestjs/schedule` 会把装饰器方法包一层 try/catch，异常不会让进程崩，但也没有重试。
-
 所以每个任务自己要有明确的失败语义：
 
 ```ts
@@ -276,19 +256,15 @@ async flush(): Promise<void> {
 ```
 
 两个细节：任务里的日志要带 `name` 或任务标识，否则几十个任务混在一起排障很痛苦；失败指标要比失败日志更早接告警——日志是给人看的，指标是给机器看的。
-
 还有一类更隐蔽的失败：**任务「成功」了，但什么都没做**。
 
 比如查数据库返回 0 行、第三方接口返回空数组。
-
 加一个「处理条数」日志或指标，`processed: 0` 连续出现本身就是信号。
 
 ## 九、关机时任务在干什么
 
 `SchedulerOrchestrator` 实现了 `OnApplicationBootstrap` 和 `BeforeApplicationShutdown`：启动时挂载任务，关机时停掉并等待收尾。
-
 带 `waitForCompletion: true` 的任务，关机时会等当前这一轮跑完。
-
 这就带来一个判断题：如果任务要跑 5 分钟，而容器的 `stop_grace_period` 只有 10 秒，等待会超时、进程被 `SIGKILL`——任务被腰斩，可能留下半截状态。
 
 两个处理方式：
@@ -302,7 +278,6 @@ async flush(): Promise<void> {
 ## 十、多副本：调度器是进程内的
 
 再强调一遍，因为这是定时任务上线后最常见的事故：**四个副本 = 任务执行四次**。
-
 处理顺序建议这样：
 
 1. 先让任务**幂等**（重复执行结果相同）——这是最便宜的保险；
@@ -312,17 +287,13 @@ async flush(): Promise<void> {
 3. 规模再大就**拆独立 worker**，API 进程只处理请求，调度进程只跑任务，互不影响。
 
 锁本身也有坑：锁过期时间比任务执行时间短，会导致两个实例同时跑；所以要么让 TTL 明显大于最长执行时间，要么在任务里续期（看门狗）。
-
 这些在 11.07 里有完整代码，这里不重复。
 
 ## 十一、启用开关与选型清单
 
 还有两个容易漏的配置项。
-
 第一，**`ScheduleModule.forRoot()` 必须注册**。
-
 三个装饰器只负责把方法标记出来，真正的挂载发生在 `ScheduleModule` 初始化时。
-
 忘了 import 这个模块，任务一个都不会跑，而且没有任何报错——代码看起来完全正常。
 
 第二，`forRoot()` 可以按类型关掉：
@@ -336,7 +307,6 @@ ScheduleModule.forRoot({
 ```
 
 这适合「约定只允许用某一种调度方式」的团队，误用会直接不跑，比跑到线上才发现好。
-
 选型清单收个尾：
 
 | 需求 | 用什么 |
@@ -369,7 +339,6 @@ function Timeout(name: string, timeout: number): MethodDecorator;
 ```
 
 `CronOptions` 的默认值：`disabled: false`、`threshold: 250`、`waitForCompletion: false`、`unrefTimeout: false`。
-
 `unrefTimeout` 打开后，定时器不阻止进程退出——容器里不需要，本地脚本里有用。
 
 ## 十二、Checkpoint

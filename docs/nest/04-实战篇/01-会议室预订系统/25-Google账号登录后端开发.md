@@ -13,11 +13,8 @@
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d7e45db567c64b9bb1b4ad59555906ec~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样功能上没问题，但是不方便。
-
 用户会访问很多个网站，如果每个网站都需要注册一个账号，那对于不常用的网站，很容易忘记账号密码。
-
 解决方式就是支持三方账号登录。
-
 比如 [dockerhub 的登录](https://login.docker.com/u/login)：
 
 ![图 133-1](../../assets/nest-ref/593d1590974b.webp)
@@ -25,11 +22,9 @@
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/40d953edc6894e81ad2d610aff1810b6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 你可以登录 google、github 账号，然后授权，这样 dockerhub 网站就可以自动登录了。
-
 根本不需要单独的账号密码。
 
 原理就是他用你 github、google 的信息来给你创建了一个账号，之后只要是同样的 github、google 信息就可以自动登录了。
-
 当你第一次授权的时候：
 
 ![图 133-1](../../assets/nest-ref/53f6052c1996.gif)
@@ -43,7 +38,6 @@
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/913e3d5ed69a4d0596bdca2cfb0a44db~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 因为缺少了 username 的信息，你填上之后就可以注册了。
-
 并且它还自动给你登录了：
 
 ![图 133-1](../../assets/nest-ref/e764d9423b85.webp)
@@ -57,17 +51,12 @@
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/405f2dc31d904f4da403adac6de1cad1~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 因为你授权过，短时间内不需要再次授权，于是就直接登录了。
-
 感受下现在的登录体验。
-
 需要记住用户名密码么？
-
 不需要。
 
 你只需要点下 google 登录，然后授权，就自动登录了。
-
 我们也在会议室预定系统里集成下 google 登录。
-
 会用到 passport-google 的策略来做三方登录，所以要集成 passport。
 
 进入 backend 项目，安装 passport 的包：
@@ -122,7 +111,6 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/62633dd7a02e48a5a1be2448b5f3228e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 并把 LocalStrategy 声明为 provider。
-
 LocalStrategy 里直接复用 userService.login 来做登录认证：
 
 ![图 133-1](../../assets/nest-ref/44511f3d0b9a.webp)
@@ -130,7 +118,6 @@ LocalStrategy 里直接复用 userService.login 来做登录认证：
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/efd13f8b2569461fb01608001d4d1c40~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 passport 会把返回的 user 信息放在 request.user 上。
-
 然后 user/login 里就不需要手动调用 userService 了：
 
 ![图 133-1](../../assets/nest-ref/c0225fe27771.webp)
@@ -178,17 +165,13 @@ npm run start
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/eb32630f8da14e5a94dfdf4eaad91e0b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 没啥问题。
-
 这样，我们的 passport 就集成成功了。
 
 当然，passport-local、passport-jwt 都不集成也可以，直接用 passport-google 和 passport-github 就行。
-
 各个策略都是独立的，可以单独使用。
 
 下面我们来实现 google 和 github 登录：
-
 上节我们实现了 Github 登录，这节继续来实现下 Google 登录。
-
 在 [passport 的网站](https://www.passportjs.org/packages/)搜索：
 
 ![图 133-1](../../assets/nest-ref/c5385f9be7b3.webp)
@@ -196,7 +179,6 @@ npm run start
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2912fbdf8bf645579f2b51fdfab70107~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 找下载量最多的那个。
-
 然后安装下：
 
 ```bash
@@ -205,9 +187,7 @@ npm install --save-dev @types/passport-google-oauth20
 ```
 
 获取 client id 和 client secret 的步骤[前面章节](https://juejin.cn/book/7226988578700525605/section/7376480527337193482)讲过。
-
 授权的域名、callback url 要和应用中的对应才行，否则就重新搞一个。
-
 我这里重新注册了一个应用，拿到了 client id：
 
 ![图 133-1](../../assets/nest-ref/04f6ef2a1b16.webp)
@@ -251,7 +231,6 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
 ```
 
 这里填入刚刚的 clientID、clientSecret、callbackURL。
-
 在 AuthModule 引入：
 
 ![图 133-1](../../assets/nest-ref/b7e2506ac95f.webp)
@@ -284,7 +263,6 @@ googleAuthRedirect(@Req() req) {
 ```
 
 一个是触发登录的，一个是回调的。
-
 测试下：
 
 ![图 133-1](../../assets/nest-ref/2453dc1d01c8.gif)
@@ -298,7 +276,6 @@ googleAuthRedirect(@Req() req) {
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f22bac24b328413cacf08d69b4bad65b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 那我们只要在拿到用户信息的时候自动注册下就好了。
-
 在 user.entity.ts 添加 loginType 字段：
 
 ![图 133-1](../../assets/nest-ref/116e096927a4.webp)
@@ -323,7 +300,6 @@ export enum LoginType {
 ```
 
 默认是用户名密码登录，值是 0，当 google 或者 github 登录时，loginType 是 1 和 2。
-
 因为前几节我们把 synchronize 关掉了，所以现在并不会自动创建这一列：
 
 ![图 133-1](../../assets/nest-ref/c498778b7811.webp)
@@ -373,9 +349,7 @@ loginType 列添加成功了。
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3a1950453c0b42f9bfb05cedabc0a096~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 migrations 表也记录了这条执行记录。
-
 然后补充下 google 授权后自动注册的逻辑：
-
 在 UserService 里添加 registerByGoogleInfo 方法：
 
 ![图 133-1](../../assets/nest-ref/2e15159ecbed.webp)
@@ -404,9 +378,7 @@ email、nickName、headPic 都是基于 google 返回的信息。
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/61da221fa4834f7791e81085642ab6ef~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 username 我们就用 email + 随机数的方式生成，反正也不需要用用户名密码登录，保证唯一就行。
-
 passport 也是一样。
-
 在 UserController 调用下：
 
 ```javascript
@@ -458,7 +430,6 @@ async googleAuthRedirect(@Req() req) {
 ```
 
 就是用 google 返回的信息来自动注册，并且自动登录，返回 accessToken 和 refreshToken。
-
 测试下：
 
 ![图 133-1](../../assets/nest-ref/a1a3066a6598.gif)
@@ -478,7 +449,6 @@ async googleAuthRedirect(@Req() req) {
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c2245fe61eb7448289ac1449a2252924~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 nickName、headPic、username、loginType 都是对的。
-
 后续 refreshToken 的流程不受影响，因为它只是取出 jwt 里的 userId 来查询用户信息并重新生成 token 返回：
 
 ![图 133-1](../../assets/nest-ref/9945e32c5dd4.webp)
@@ -486,9 +456,7 @@ nickName、headPic、username、loginType 都是对的。
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d92b99beba154c82b5cb1619c6bc3e94~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 然后继续处理 google 登录：
-
 google 第一次账号授权会自动注册并登录，但是后续就不需要注册了。
-
 所以我们要加个判断：
 
 ![图 133-1](../../assets/nest-ref/cd0e26892528.webp)
@@ -612,7 +580,6 @@ async findUserByEmail(email: string) {
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/741b03d9e51e4dc7a2de29420d9ba12c~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 数据库已经注册了这个 google 账号对应的 user，再次授权，会查询注册的用户信息返回。
-
 可以看到，只执行了 select 语句：
 
 ![图 133-1](../../assets/nest-ref/2fc1b4d44b42.webp)
@@ -632,9 +599,7 @@ async findUserByEmail(email: string) {
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b6366bb960bc415898b20c07c252dd87~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，它并不是直接返回 jwt 的 token，而是重定向回首页，在 cookie 里携带 token。
-
 前端只要判断下如果 cookie 里有这些 token 就自动登录就好了。
-
 我们也处理下：
 
 操作 cookie 需要用到 cookie-parser 中间件：
@@ -670,7 +635,6 @@ npm install --save-dev @types/cookie-parser
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e5aece83909a4c4188c3b5777cf1d583~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 重定向没问题。
-
 cookie 也没问题：
 
 ![图 133-1](../../assets/nest-ref/b57d150afc4e.webp)
@@ -688,21 +652,16 @@ cookie 也没问题：
 *图 133-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7fdd12e697a3400a88240ed97fe988f0~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 google 登录的账号是不能通过用户名密码登录的。
-
 这样，google 登录的后端部分就完成了。
-
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/meeting_room_booking_system_backend)
 
 ## 本章小结
 
 我们的应用之前只支持用户名密码登录，今天实现了 google 登录的后端部分。
-
 首先我们把用户名密码的身份认证改成了用 passport。
-
 当然，这不是必须的，每个策略都是可以独立用的。
 
 然后我们创建了新的 google 应用，拿到 client id 和 client secret。
-
 用 passport-google-oauth20 的策略来实现了 google 登录。
 
 在 callback 的路由里，基于 google 返回的信息做了自动注册，如果用户已经注册过，就直接返回登录信息。

@@ -3,15 +3,12 @@
 > **技术栈边界**：以下内容保留参考项目的 Passport、`@nestjs/passport` 与 `@nestjs/jwt` 实现，只用于旧项目维护和策略模式对照。2026 主线使用 `@nestjs/authentication` 1.1.0；新项目从 [官方认证包注册、登录与刷新](./03-官方认证包注册、登录与刷新.md) 开始。
 
 我们实现过登录和身份认证，登录的时候基于用户名密码，后续基于 jwt。
-
 像这种身份认证逻辑其实很通用，每个项目都会有，自然可以抽取成一个库。
 
 先不看第三方库是怎么做的，思考下，如果让你做一个身份认证的库，你会怎么设计呢？
-
 首先，身份认证有多种方式，比如用户名密码、jwt、google 登录、github 登录等。
 
 这多种方式都可以实现身份认证，那我们就可以用策略模式把它们封装成一个个策略类（Strategy）。
-
 简单看下策略模式的介绍：
 
 ![图 73-1](../../assets/nest-ref/bd636c783c51.webp)
@@ -19,11 +16,8 @@
 *图 73-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a61d415919c94c6287c2a2f92a215859~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 其实它就是实现了一个接口的多个类，这些类可以相互替换。
-
 这里我们就可以用策略模式来做。
-
 然后每个策略类里封装什么呢？
-
 其实不同的认证方式虽然逻辑不同，但做的事情很类似：
 
 - 用户名密码登录就是从 request 的 body 里取出 username、password 来认证。
@@ -31,7 +25,6 @@
 - jwt 是从 request 的 Authorization 的 header 取出 token 来认证。
 
 **不同策略都会从 request 中取出一些东西来认证，如果认证就在 request.user 上存放认证后的 user 信息**，这就是它们的共同点。
-
 比如身份认证库 passport 的两种策略：
 
 ![图 73-1](../../assets/nest-ref/753f820d4e02.webp)
@@ -45,7 +38,6 @@
 可以看到，不管是用户名密码的身份认证，还是 jwt 的身份认证，都会从 request 的 body 或者 header 中取出一些信息来，然后认证通过之后返回 user 的信息，passport 会设置到 request.user 上。
 
 这个封装思路你理解了，那 passport 这个库也就差不多掌握了。
-
 然后我们在 nest 里用一下 passport 这个库：
 
 ```bash
@@ -63,7 +55,6 @@ npm install --save @nestjs/passport passport
 ```
 
 然后我们首先实现用户名密码的认证。
-
 这用到 passport-local 的策略，安装下：
 
 ```bash
@@ -189,11 +180,8 @@ export class UserService {
 这样，passport 的流程就完成了，它会从 request 中取出 body 的 username 和 password 交给我们的 validate 方法去认证，认证完会返回 user 信息，放到 request.user 上。
 
 那怎么应用这个策略呢？
-
 很明显，这里适合用 Guard。
-
 @nestjs/passport 已经做了封装了。
-
 我们在 AppController 里加个 login 方法：
 
 ```javascript
@@ -245,19 +233,15 @@ postman 里测试下：
 *图 73-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/80858ddf870c44488d35e5997c13b540~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样，基于 passport 的登录就完成了。
-
 不用我们自己从 request 取 body 中的 username 和 password，也不用我们把查询结果放到 request.user 上，更不用自己实现 Guard。
 
 确实减少了不少代码。
-
 接下来继续做 JWT 的认证：
 
 登录的时候通过用户名、密码认证，这时候登录认证成功会返回 jwt，然后再次访问会在 Authorization 的 header 携带 jwt，然后通过 header 的 jwt 来认证。
 
 这是一种新的认证方式，需要用新的策略。
-
 我们首先在登录成功之后返回 jwt。
-
 安装用到的包：
 
 ```bash
@@ -340,7 +324,6 @@ export class AppController {
 *图 73-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c62988bb8eef4f37a7a76f8c2f47f715~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样，登录之后返回 jwt 就完成了。
-
 然后添加 jwt.strategy.ts
 
 ```javascript
@@ -365,7 +348,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 ```
 
 指定从 request 的 header 里提取 token，然后取出 payload 之后会传入 validate 方法做验证，返回的值同样会设置到 request.user。
-
 安装用到的包：
 
 ```bash
@@ -407,15 +389,12 @@ list(@Req() req: Request) {
 *图 73-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/db21c92d5d29476e810d21e2892b81e9~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，jwt 的认证生效了。
-
 对比下用 passport 和不用有啥区别呢？
 
 不用我们自己从 request 的 header 里取 token 了，也不用自己从 token 提取的信息放到 request.user 里了，也不用自己写 Guard 了。
-
 确实方便了很多。
 
 这样，我们就用了两个 local 和 jwt 两个策略了。
-
 其他策略也是类似的流程，从 request 取一些信息，交给 validate 方法去验证，返回 user 放到 request.user 里。
 
 那如果我想对 Guard 的流程做一些扩展呢？
@@ -423,7 +402,6 @@ list(@Req() req: Request) {
 比如 jwt 的 Guard，现在需要在每个 controller 上手动应用，我想通过一个 @IsPublic 的装饰器来标识，如果有 @IsPublic 的装饰器就不需要身份认证，否则就需要。
 
 这就需要继承 AuthGuard('jwt') 做一些扩展了：
-
 首先，生成一个自定义装饰器：
 
 ```bash
@@ -459,9 +437,7 @@ bbb() {
 ```
 
 aaa 是 public 的，不需要身份认证，而 bbb 需要。
-
 这时就需要对 AuthGuard('jwt') 做下扩展。
-
 新建 auth/JwtAuthGuard.ts
 
 ```javascript
@@ -491,7 +467,6 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 ```
 
 实现就是从目标 controller、handler 上取 public 的 meatadata，如果有就直接放行，否则才做认证。
-
 然后在 AppModule 里注册为全局 Guard：
 
 ![图 73-1](../../assets/nest-ref/ff73454a48c8.webp)
@@ -520,7 +495,6 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 *图 73-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/98e582bbbe2546bda930701ebed27719~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 没啥问题，这样，对 AuthGuard('jwt') 的扩展就完成了。
-
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/nest-passport)
 
 ## 本章小结
@@ -530,13 +504,11 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 passport 把不同的认证逻辑封装成了不同 Strategy，每个 Stategy 都有 validate 方法来验证。
 
 **每个 Strategy 都是从 request 取出一些东西，交给 validate 方法验证，validate 方法返回 user 信息，自动放到 request.user 上。
-
 **
 
 并且 @nestjs/passport 提供了 Guard 可以直接用，如果你想扩展，继承 AuthGuard('xxx')  然后重写下 canActivate 方法就好了。
 
 细想一下，你做各种认证的时候，是不是也在做同样的事情呢？
-
 那既然每次都是做这些事情，那为啥不用 passport 库来简化呢？
 
 ## 参考链接

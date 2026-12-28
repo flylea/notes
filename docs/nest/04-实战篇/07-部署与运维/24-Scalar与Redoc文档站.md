@@ -9,7 +9,6 @@
 ## 一、先承认 Swagger UI 的问题
 
 不是它不好，是它 2015 年的设计目标（「把 OpenAPI 渲染出来」）和 2026 年的需求（「让前端与外部开发者愿意用」）不一样了。
-
 四个具体痛点：
 
 | 问题 | 表现 | 影响 |
@@ -41,7 +40,6 @@ flowchart LR
 ## 二、Scalar：目前最像「现代文档」的选择
 
 Scalar 是一个开源的 API 参考实现（渲染 `openapi.json`），特点是快、支持深色模式、带「代码示例多语言切换」和全局搜索。
-
 Nest 有官方风格的第一方包，装完一行挂载：
 
 ```bash
@@ -84,7 +82,6 @@ SwaggerModule.setup('api/docs/admin', app, adminDoc);
 ```
 
 对外只暴露 `public`，内部团队看 `admin`——既降体积，又顺手做了权限隔离。
-
 Scalar 的价值在于「文档即产品」：搜索、深色模式、多语言示例、Try it out 的交互都比 Swagger UI 顺。
 
 代价是它默认从 CDN 加载渲染资源——**内网/离线环境**要么配 `proxyUrl` 走自己的代理，要么改用自托管方案（下面 Redoc 的静态化就是其一）。
@@ -112,7 +109,6 @@ npx @redocly/cli preview-docs docs/openapi.json
 ```
 
 `lint` 是这里最被低估的一步：它会告诉你「某个 200 响应没有 schema」「path 参数没有声明 required」「operationId 重复」。
-
 **文档的语法错误在生成阶段是静默的**，只有 lint 会喊出来。
 
 如果不想装 CLI，也可以手写一个极简 HTML，用 CDN 版 Redoc 渲染——适合临时给外部看：
@@ -149,7 +145,6 @@ npx @redocly/cli preview-docs docs/openapi.json
 所以嵌入式方案只在你「已经有一个持续维护的前端站点」时才划算，否则不如 Redoc 一个静态页。
 
 选择顺序建议：**团队自用 → Scalar；对外发布 → Redoc 静态页；已有后台要嵌入 → RapiDoc/Elements**。
-
 别为了「好看」把四套都装上，维护成本比收益高。
 
 ## 五、Apifox / YApi：国内团队的现实选择
@@ -157,7 +152,6 @@ npx @redocly/cli preview-docs docs/openapi.json
 如果你的团队不是「文档跟着代码走」而是「产品/测试/前端一起在平台上协作」，那 Apifox、YApi 这类平台确实解决实际问题：接口集合、Mock、自动化测试、环境变量、成员权限。
 
 接入方式很简单：**导入 `openapi.json`**（Apifox 支持 OpenAPI 3.0/3.1，YApi 对 3.1 支持较弱），设置「定时同步」或 CI 里推。
-
 但要清楚代价：
 
 - **单向同步的幻觉**：平台上的修改不会回到代码，时间一长就会出现「平台文档」与「代码文档」两个真相；
@@ -167,7 +161,6 @@ npx @redocly/cli preview-docs docs/openapi.json
 - **锁定**：私有化部署要钱/要运维，导出的格式各家不完全兼容。
 
 务实做法：**代码生成的 `openapi.json` 是唯一真相**，平台只作为「消费方」——每次发布把 JSON 推上去，禁止在平台上手工改结构。
-
 这条纪律写进团队规范，比选哪个平台重要得多。
 
 这里顺便回答一个架构问题：**契约优先（design-first）还是代码优先（code-first）**？
@@ -175,15 +168,12 @@ npx @redocly/cli preview-docs docs/openapi.json
 Nest 天然是代码优先（装饰器就是契约源），好处是永远不会「文档与实现不一致」；代价是文档质量取决于代码注释与 DTO 的规范程度。
 
 契约优先（先写 `openapi.yaml`、再生成服务端骨架）适合多方对接、需要严格评审接口的团队，但对单人/小团队是纯负担。
-
 本书立场很明确：**代码优先 + CI 校验**，别去维护第二份 yaml。
 
 ## 六、codegen：把文档变成前端的类型与请求函数
 
 这才是 `openapi.json` 最大的价值。
-
 前端不用再手写 interface，也不会出现「后端改字段前端不知道」。
-
 **方案 A：`openapi-typescript`（只生成类型）**
 
 ```bash
@@ -269,7 +259,6 @@ location /docs/ {
 ```
 
 静态站有一个隐性风险：**CDN 缓存了旧文档**。
-
 前端照着「看起来是最新的」页面开发，实际后端已经改了两版。
 
 三种处理：文件名带内容哈希（`api-reference.<hash>.html`，每次发布换 URL，天然不缓存错版本）；或者保留固定 URL 但 `Cache-Control: no-cache` + 发布后主动 purge；或者干脆用「版本目录」——`/docs/v1.4.2/` 永不覆盖，`/docs/latest/` 做 302 跳到当前版本。
@@ -295,7 +284,6 @@ location /docs/ {
 别小看这个动作：半年后有人问「`roomId` 什么时候从 number 变 string 的」，你能在三十秒内给出答案，而不是 `git log` 翻半天。
 
 `oasdiff breaking` 的判定标准值得单独记一下：**删字段、改类型（`string`→`number`）、新增必填参数、收紧枚举**算破坏性；**新增可选字段、新增接口**不算。
-
 这条线划清楚，PR 里就不会再出现「前端说接口变了」的扯皮——CI 已经替你说了。
 
 ## 九、Checkpoint

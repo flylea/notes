@@ -5,30 +5,41 @@
     </marker>
   </defs>
   <rect width="1200" height="675" fill="#f7fffd"/>
-  <text x="600" y="58" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="30" font-weight="700" fill="#115e59" text-anchor="middle">一份 Zod Schema 同时驱动校验、序列化和接口文档</text>
-  <text x="600" y="94" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">字段变化只改契约源，减少文档与运行时实际行为漂移</text>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#115e59" text-anchor="middle">输入校验和接口文档共用 Schema，输出文档不等于运行时序列化</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#0f766e" text-anchor="middle">Zod 4 通过 Standard Schema 同时提供校验与 JSON Schema 转换，两条路径各自执行</text>
 
-  <rect x="420" y="150" width="360" height="135" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
-  <text x="600" y="192" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="24" font-weight="700" fill="#115e59" text-anchor="middle">roomResponseSchema</text>
-  <text x="600" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" fill="#0f766e" text-anchor="middle">字段、类型与约束只定义一次</text>
-  <text x="600" y="260" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0f766e" text-anchor="middle">Standard Schema 标准接口</text>
+  <rect x="140" y="135" width="360" height="110" rx="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+  <text x="320" y="176" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#115e59" text-anchor="middle">createRoomSchema</text>
+  <text x="320" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#0f766e" text-anchor="middle">字段、类型与约束只定义一次</text>
+  <text x="320" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0f766e" text-anchor="middle">Standard Schema 接口</text>
 
-  <rect x="75" y="375" width="280" height="150" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
-  <text x="215" y="417" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">运行时校验</text>
-  <text x="215" y="455" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">StandardSchemaValidationPipe</text>
-  <text x="215" y="485" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#1e40af" text-anchor="middle">非法请求返回 400</text>
+  <rect x="700" y="135" width="360" height="110" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+  <text x="880" y="176" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="22" font-weight="700" fill="#92400e" text-anchor="middle">roomResponseSchema</text>
+  <text x="880" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">只被 @ApiOkResponse 等装饰器读取</text>
+  <text x="880" y="232" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">用来描述响应，不参与运行时</text>
 
-  <rect x="460" y="375" width="280" height="150" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
-  <text x="600" y="417" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">响应序列化</text>
-  <text x="600" y="455" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">输出 Schema 裁剪字段</text>
-  <text x="600" y="485" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#6d28d9" text-anchor="middle">内部字段不离开服务端</text>
+  <rect x="60" y="340" width="310" height="155" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="215" y="380" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#1e3a8a" text-anchor="middle">运行时校验</text>
+  <text x="215" y="414" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">@Body({ schema })</text>
+  <text x="215" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">StandardSchemaValidationPipe</text>
+  <text x="215" y="470" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">非法请求返回 400</text>
 
-  <rect x="845" y="375" width="280" height="150" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="985" y="417" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#92400e" text-anchor="middle">OpenAPI 文档</text>
-  <text x="985" y="455" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">standardSchema 转成 JSON Schema</text>
-  <text x="985" y="485" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#92400e" text-anchor="middle">请求体 / 响应体保持一致</text>
+  <rect x="445" y="340" width="310" height="155" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="600" y="380" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">运行时响应</text>
+  <text x="600" y="414" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">Controller 返回业务数据</text>
+  <text x="600" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">ResponseInterceptor 包装 { data, meta? }</text>
+  <text x="600" y="470" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">不读取输出 Schema，也不裁剪字段</text>
 
-  <path d="M470 285 C350 315 260 340 215 375" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
-  <path d="M600 285 L600 375" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
-  <path d="M730 285 C870 315 930 340 985 375" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="830" y="340" width="310" height="155" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="985" y="380" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#92400e" text-anchor="middle">OpenAPI 文档</text>
+  <text x="985" y="414" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">requestBody / responses</text>
+  <text x="985" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">standardSchema 转成 JSON Schema</text>
+  <text x="985" y="470" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">生成文档时执行，不拦截请求</text>
+
+  <path d="M270 245 C230 280 210 305 200 336" fill="none" stroke="#0f766e" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M380 245 C560 280 760 305 900 336" fill="none" stroke="#d97706" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M880 245 C880 285 880 305 880 336" fill="none" stroke="#d97706" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <text x="600" y="555" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">要校验或裁剪运行时返回值，需要显式注册 StandardSchemaSerializerInterceptor 并给路由加 @SerializeOptions({ schema })。</text>
+  <text x="600" y="590" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#64748b" text-anchor="middle">文档 Schema 与运行时 Serializer 都挂在同一条路由上时，先确认 ResponseInterceptor 与它的先后顺序。</text>
 </svg>

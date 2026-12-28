@@ -1,11 +1,9 @@
 # OSS 对象存储与预签名地址
 
 文件上传是常见需求，一般我们不会把文件直接上传到应用服务器，因为单台服务器存储空间是有限的，不好扩展。
-
 我们会用单独的 OSS（Object Storage Service）对象存储服务来上传下载文件。
 
 比如一般会买阿里云的 OSS 服务。
-
 我们本地文件存储是目录 - 文件的组织方式：
 
 ![图 35-1](../../assets/nest-ref/c528490063ea.webp)
@@ -19,7 +17,6 @@
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/883911af24c14b3ca1ca330c965c7f9a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 一个桶里放一些文件。
-
 阿里云 OSS 的控制台也提到了对象存储没有目录层级结构：
 
 ![图 35-1](../../assets/nest-ref/097fa65c9c76.webp)
@@ -33,7 +30,6 @@
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/524c8d5b0e73481bb65bf5f6107ba273~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这其实只是模拟实现的。
-
 Object 会存储 id、文件内容、元数据三部分信息：
 
 ![图 35-1](../../assets/nest-ref/457aee016b22.webp)
@@ -41,7 +37,6 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/20e190a20da341198e36f7e45060d1b1~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 阿里云 OSS 只是用元信息部分模拟实现了目录。
-
 就像打了个 tag 一样，并不是说文件存储在这个 tag 下，只是你可以用这个 tag 来检索文件。
 
 ![图 35-1](../../assets/nest-ref/7699f5c2dcc1.webp)
@@ -55,13 +50,10 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/379e9dde7dcf42a5821fc0e1a56bb0df~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 块存储就是把整块磁盘给你用，你需要自己格式化，存储容量有限。
-
 文件存储就是有目录层次结构，你可以上传下载文件，存储容量有限。
-
 对象存储就是 key-value 存储，分布式的方式实现的，存储容量无限。
 
 这些简单了解就行，绝大多数情况下，我们都是用 OSS 对象存储。
-
 我们买个[阿里云的 OSS 服务](https://www.aliyun.com/product/oss)来试试看：
 
 ![图 35-1](../../assets/nest-ref/2ced5c03788a.webp)
@@ -69,7 +61,6 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ed1886a29f4f4b73b79dce222248c8e3~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 我买了 40G 的 OSS 国内通用资源包，花了 5 块钱。
-
 然后我们创建个 Bucket（桶）：
 
 ![图 35-1](../../assets/nest-ref/f4cfc806c354.webp)
@@ -77,9 +68,7 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/01cbf6715b734310b31d6a0c46541f48~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 在北京创建了一个 Bucket，文件就会存储在那里的服务器上。
-
 设置公共读，也就是这些文件大家都可以直接访问。
-
 不然私有的方式，你访问每个文件都要带上一些身份信息：
 
 ![图 35-1](../../assets/nest-ref/4a6d51a9869e.webp)
@@ -87,9 +76,7 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/af5578d3c2b54a4dad990925895bbd75~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 有的同学说，不是静态文件要在全国各地都能访问到么？
-
 存在北京的服务器会不会访问速度慢？
-
 这是 CDN 的活：
 
 ![图 35-1](../../assets/nest-ref/70800c3aa006.webp)
@@ -97,7 +84,6 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3ab0dead050e4bf6a95649cb1fbe9f28~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 接入 CDN 后，访问该域名会走到云服务的 DNS，然后返回一台最近的缓存服务器的地址，这台服务器会从源站拿文件来缓存，之后就不再访问源站。
-
 这里的源站就可以是 OSS 服务。
 
 ![图 35-1](../../assets/nest-ref/47b2947eab89.webp)
@@ -133,7 +119,6 @@ Object 会存储 id、文件内容、元数据三部分信息：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/69d6c8bf283d49edb00484603c3af90b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 在控制台里上传很简单，那如果想在代码里上传呢？
-
 官方文档里有示例代码，我们试试看：
 
 ![图 35-1](../../assets/nest-ref/c4df63c58b3f.webp)
@@ -187,7 +172,6 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6e4a6ba711944197982eb2b59f7bd1bd~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这里的 accessKeyId 和 acessKeySecret 是什么呢？
-
 本来我们身份认证都是通过用户名密码：
 
 ![图 35-1](../../assets/nest-ref/9ef5de43a285.webp)
@@ -229,9 +213,7 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/63cb0a38082d42c7ab1547700c7c7e79~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这就是 OSS 用 api 上传文件的用法。
-
 只是我们刚刚用的 accessKey 不够安全。
-
 打开 accessKey 管理页面的时候就提示了：
 
 ![图 35-1](../../assets/nest-ref/be106fedd04e.webp)
@@ -239,7 +221,6 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7be95451e63343ffa32be751c673048d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 让我们不要直接用 accessKey，而是创建一个子用户再创建 accessKey。
-
 那我们就创建个子用户：
 
 ![图 35-1](../../assets/nest-ref/eee99e4148a8.webp)
@@ -263,7 +244,6 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/69a7a7dc3fe249beadd65d83f41b08a8~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 会提示你 403，没有权限。
-
 需要你授权下：
 
 ![图 35-1](../../assets/nest-ref/a76e4f9e7bf4.webp)
@@ -289,9 +269,7 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/30acc180379f43b1bae31bd4d2af210b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这时候就上传成功了。
-
 回过头来看下，不得不说阿里云在安全这一块设计的就很巧妙。
-
 如果我们直接用用户名密码验证呢：
 
 ![图 35-1](../../assets/nest-ref/4646fff11e1e.webp)
@@ -299,7 +277,6 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e45fb9b6fd394448a7643ad7e2223551~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 那万一泄漏了不就完蛋了么？
-
 但是如果创建个 accessKey 用它来做身份认证：
 
 ![图 35-1](../../assets/nest-ref/f84744c0bef6.webp)
@@ -313,9 +290,7 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5d77ecadb1e14bd881fbec0e32c1ac00~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 再进一步，直接用这个 accessKey 它是有所有权限的。
-
 我们先创建个 RAM 子用户，再分配给他某些权限，这样就算泄漏了，是不是能做的事情就更少了？
-
 当然就更安全。
 
 ![图 35-1](../../assets/nest-ref/e1f21812a57e.webp)
@@ -323,13 +298,10 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/fc0239504615408d9d0f1fcbb272b168~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 所以说，阿里云这套 accessKey 和 RAM 子用户的身份认证方式，还是很不错的。
-
 再说回 OSS，一般的文件直接上传就行，涉及到大文件就要分片上传了。
 
 分片上传实现原理是前端常见面试题了，大家都能答上来，上节我们刚实现过。
-
 就是把文件用 slice 方法分成一个个小的片，然后全部上传完之后请求一个接口合并分片。
-
 [阿里云的大文件分片上传](https://help.aliyun.com/zh/oss/user-guide/multipart-upload)也是这样实现的：
 
 ![图 35-1](../../assets/nest-ref/27cb39b89b01.webp)
@@ -343,9 +315,7 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2cf86dfa4a904cfb9268562d6c5069a0~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 有了 OSS 服务之后，我们上传文件还需要经过应用服务器么？
-
 可以经过也可以不经过。
-
 如果经过应用服务器，那就要客户端上传文件之后，我们在服务里接受文件，上传 OSS：
 
 ![图 35-1](../../assets/nest-ref/ce54ef4f30a0.webp)
@@ -353,9 +323,7 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b363bfe995714131b0f25dea6ad18822~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样当然是可以的，还能保护 accessKey 不被人窃取。
-
 只是会浪费应用服务器的流量。
-
 那如果不经过呢？
 
 ![图 35-1](../../assets/nest-ref/371b09ce855b.webp)
@@ -363,11 +331,8 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d4a4d64a83884b6c8670c4ed09ccd716~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 在客户端用 accessKey 把文件传到 OSS，之后把 URL 传给应用服务器就好了。
-
 这样减少了应用服务器的流量消耗，但是增加了 accessKey 暴露的风险。
-
 各有各的坏处。
-
 那有没有啥两全其美的办法呢？
 
 有。
@@ -377,9 +342,7 @@ region 在概览里可以看到：
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a4b44d3c76ae4c1ca38230fd09f5770e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 [阿里云的文档](https://help.aliyun.com/zh/oss/user-guide/authorized-third-party-upload)里也提到了这个问题。
-
 它给出的解决方案就是生成一个临时的签名来用。
-
 代码是这样的：
 
 ```javascript
@@ -390,8 +353,9 @@ async function main() {
     const config = {
         region: 'oss-cn-beijing',
         bucket: 'guang-333',
-        accessKeyId: 'LTAI5tDemEBPwQkTx65jZCdy',
-        accessKeySecret: 'I0vHYOoqIC78lH7A5c5XB1H7Pev7bp',
+        // 示例占位符：真实 AccessKey 从环境变量读取，不要写进代码或提交到仓库。
+        accessKeyId: process.env.ALIBABA_CLOUD_ACCESS_KEY_ID ?? '<ALIBABA_CLOUD_ACCESS_KEY_ID>',
+        accessKeySecret: process.env.ALIBABA_CLOUD_ACCESS_KEY_SECRET ?? '<ALIBABA_CLOUD_ACCESS_KEY_SECRET>',
     }
 
     const client = new OSS(config);
@@ -433,7 +397,6 @@ main();
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/74c442a1f2de4861b78fe59fea1c77c3~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样就能在网页里用这些来上传文件到 OSS 了：
-
 创建个 index.html
 
 ```html
@@ -454,9 +417,10 @@ main();
         async function getOSSInfo() {
             await '请求应用服务器拿到临时凭证';
             return {
-                OSSAccessKeyId: 'LTAI5tDemEBPwQkTx65jZCdy',
-                Signature: 'NfXgq/qLIR2/v87j/XC9sjrASOA=',
-                policy: 'eyJleHBpcmF0aW9uIjoiMjAyNC0wMS0yMFQwMzoyNjowOC4xMDZaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwMF1dfQ==',
+                // 这些值应由应用服务器临时签发后返回，示例里只保留占位符。
+                OSSAccessKeyId: '<ALIBABA_CLOUD_ACCESS_KEY_ID>',
+                Signature: '<TEMPORARY_SIGNATURE>',
+                policy: '<TEMPORARY_POLICY>',
                 host: 'http://guang-333.oss-cn-beijing.aliyuncs.com'
             }
         }
@@ -491,11 +455,8 @@ main();
 ```
 
 这里 getOSSInfo 应该是请求服务端的接口，拿到刚才我们控制台输出的那些东西。
-
 这里就简化下，直接写死在代码里了。
-
 引入 axios，用这些信息来上传文件。
-
 跑个静态服务器：
 
 ```bash
@@ -525,7 +486,6 @@ npx http-server .
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7b0fa91fc6654687b2bd80c841f50477~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 上传成功了！
-
 控制台文件列表也可以看到这个文件：
 
 ![图 35-1](../../assets/nest-ref/dec1b9575431.webp)
@@ -533,33 +493,26 @@ npx http-server .
 *图 35-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/663aaf15d52046ca9f1b438a254d43ad~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这就是完美的 OSS 上传方案。
-
 服务端用 RAM 子用户的 accessKey 来生成临时签名，然后返回给客户端，客户端用这个来直传文件到 OSS。
 
 因为临时的签名过期时间很短，我们设置的是一天，所以暴露的风险也不大。
-
 这样服务端就根本没有接受文件的压力，只要等客户端上传完之后，带上 URL 就好了。
-
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/oss-test)
 
 ## 本章小结
 
 上传文件一般不会直接存在服务器目录下，这样不好扩展，一般我们会用阿里云的 OSS，它会自己做弹性扩展，所以存储空间是无限的。
-
 OSS 对象存储是在一个 bucket 桶下，存放多个文件。
 
 它是用 key-value 存储的，没有目录的概念，阿里云 OSS 的目录只是用元信息来模拟实现的。
 
 我们在测试了在控制台的文件上传，也测试过了 node 里用 ali-oss 包来上传、在网页里直传 OSS 这三种上传方式。
-
 不管在哪里上传，都需要 acessKeyId 和 acessKeySecret。
 
 这个是阿里云的安全策略，因为直接用用户名密码，一旦泄漏就很麻烦，而 acessKey 泄漏了也可以禁用。
-
 而且建议用 RAM 子用户的方式生成 accessKey，这样可以最小化权限，进一步减少泄漏的风险。
 
 客户端直传 OSS 的方式不需要消耗服务器的资源，但是会有泄漏 acessKey 的风险，所以一般都是用服务端生成临时的签名等信息，然后用这些信息来上传。
-
 这种方案就是最完美的 OSS 上传方案了。
 
 掌握了这些，就完全足够应对工作中的 OSS 使用了。

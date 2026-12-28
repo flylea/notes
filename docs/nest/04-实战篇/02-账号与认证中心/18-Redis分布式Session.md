@@ -19,7 +19,6 @@ done
 ```
 
 因为两次请求可能落到不同容器，而 `req.session` 只存在于处理登录的那个进程内存里。
-
 三种「急救」方案各有硬伤：
 
 | 方案 | 做法 | 问题 |
@@ -56,7 +55,6 @@ flowchart LR
 ## 三、接入：express-session + connect-redis
 
 Nest 没有官方 session 模块，直接挂 Express 中间件即可。
-
 `connect-redis` 11 是纯 ESM 包，导出的是命名类 `RedisStore`：
 
 ```ts
@@ -107,13 +105,11 @@ await app.listen(Number(process.env.PORT ?? 3000));
 ## 四、并发写：同一会话的两个请求谁赢
 
 把会话搬到 Redis 只是解决了「哪台机器都能读到」，还有个更隐蔽的问题：**同一个 sid 的两个并发请求，后写的会覆盖先写的**。
-
 典型场景：前端进入页面时并行发出 `/api/me` 和 `/api/stats`。
 
 express-session 在请求结束时才落盘，两个请求读到的都是旧 session，各自改完再写回，最后完成的那个把另一个的修改吞掉。
 
 如果 session 里只放 `userId`、`role` 这类**登录后不再变**的字段，这个问题不存在；一旦你把「购物车」「当前步骤」「上次访问时间」这类可变状态也放进去，就会出现「刚加的商品消失」这种玄学 bug。
-
 结论是两条纪律：
 
 1. **session 只放身份**（谁、什么角色、什么时候登录的），业务状态放数据库；
@@ -158,7 +154,6 @@ async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
 ```
 
 `regenerate` 之后必须显式 `save()`，否则响应结束时才异步落盘，紧接着的下一个请求可能读不到新 session（表现为「登录成功但立刻 401」）。
-
 `destroy` 之后要 `clearCookie`，否则浏览器还留着旧 cookie，每次请求都带一个不存在的 sid。
 
 ## 六、不用 connect-redis：四十行自己写一个 store
@@ -166,7 +161,6 @@ async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
 09.01 已经给过骨架，这里补上为什么值得自己写：`connect-redis` 11 的 peer 依赖是 **node-redis**，而本书项目用 ioredis（10.11 与 10.05 的 Redis 客户端统一）。
 
 同时引入两个客户端不是不行，但你得维护两套连接、两套重连策略。
-
 自写 store 的接口只有四个方法：
 
 ```ts
@@ -222,9 +216,7 @@ export class IoredisSessionStore extends Store {
 ## 七、过期策略：滑动过期 + 绝对上限
 
 `rolling: true` 是滑动过期：只要用户在操作，过期时间就一直续。
-
 这带来一个风险——**永不掉线**。
-
 安全上一般要加一个绝对上限（比如 7 天），超过就必须重新登录：
 
 ```ts
@@ -249,21 +241,15 @@ app.use((req, res, next) => {
 ## 八、Redis 侧的三件事：内存、淘汰、观测
 
 会话进了 Redis，Redis 就从「缓存」变成了「**有状态存储**」，配置口径要跟着变：
-
 **内存估算**。
-
 一条 session 大约 0.5–1 KB（sid + userId + role + 时间戳）。
 
 10 万在线用户 ≈ 100 MB，100 万 ≈ 1 GB。
-
 这个量级对 Redis 很轻松，但必须心里有数，因为它决定 `maxmemory` 怎么设。
-
 **淘汰策略**。
-
 缓存可以丢，会话不能丢。
 
 如果 Redis 和业务缓存共用一个实例、又配了 `allkeys-lru`，内存压力大时 Redis 会**按最近最少使用淘汰 session**——表现就是「部分用户莫名其妙掉线，且不可复现」。
-
 正确做法二选一：
 
 - 会话专用实例（或至少专用 DB），`maxmemory-policy noeviction`；
@@ -271,9 +257,7 @@ app.use((req, res, next) => {
 - 共用实例时，会话 key 不设 TTL 之外的淘汰可能，并接受「缓存先死、会话保命」的优先级排序。
 
 Redis 只支持实例级淘汰策略，不能按 key 前缀区分，所以严格来说只有「隔离」这一个干净答案。
-
 **观测**。
-
 三个命令够用：
 
 ```bash
@@ -284,15 +268,12 @@ redis-cli --scan --pattern 'sess:*' | wc -l   # 精确统计（生产用 --scan�
 ```
 
 `KEYS sess:*` 在生产上是事故——单线程 Redis 会被它阻塞几百毫秒，所有请求一起超时。
-
 用 `SCAN` 系列（`--scan`、`SSCAN`、`HSCAN`）。
-
 **安全**。
 
 Redis 里存的是「谁登录了」，它比缓存敏感得多：必须只监听内网（`bind 127.0.0.1` + 内网地址）、开 ACL 给独立账号最小权限、禁止 `requirepass` 那种共享口令；日志里打印 cookie 或 session 内容同样是泄露——`express-session` 的 sid 就等于密码。
 
 **性能代价**。
-
 每个已登录请求都会多一次 `GET`（+`EXPIRE`）。
 
 同机房 RTT 约 0.1–0.3 ms，相比业务里一次数据库查询可以忽略；但要注意三点：连接必须复用（ioredis/node-redis 都是长连接池，别在每个请求里 `new Redis()`）；Redis 不可压缩成同步阻塞点，所以超时要短（`commandTimeout`/`connectTimeout` 各 1–2 s），失败就 fail-closed 快速返回；高并发下用 `pipeline` 把「GET session + 其他 Redis 读」合并成一次往返。
@@ -302,7 +283,6 @@ Redis 里存的是「谁登录了」，它比缓存敏感得多：必须只监�
 ## 九、多端登录与踢人
 
 Session 存 Redis 的一个隐藏福利：可以做「同一账号在线设备管理」。
-
 思路是**反向索引**——按 `userId` 维护一个 sid 集合：
 
 ```ts
@@ -325,7 +305,6 @@ if (sids.length) {
 ## 十、Redis 挂了怎么办
 
 集中存储把 Redis 变成了**单点**。
-
 这里必须做一个明确选择，而不是让它随机表现：
 
 - **fail-closed**（推荐）：Redis 不可用 → 所有需要登录的接口返回 503/401。安全，但可用性下降；
@@ -365,7 +344,6 @@ curl -s -o /dev/null -w '%{http_code}\n' -b "sid=$SID" http://127.0.0.1/api/me/p
 ## 十二、什么时候干脆用 JWT
 
 Session 不是银弹。
-
 判断标准只有一条：**你需不需要「即时吊销」**。
 
 - 需要（后台管理、资金操作、封号要立刻生效）→ Session，或 JWT + 黑名单（本质又回到有状态）；

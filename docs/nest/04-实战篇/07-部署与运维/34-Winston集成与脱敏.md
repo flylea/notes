@@ -3,27 +3,22 @@
 ## 两套 API 长得像，参数却不是一回事
 
 先把这件事说清楚：把 Winston 接进 Nest，真正要接的是两边对不上的那句话，不是日志本身。
-
 同一行 `logger.log('user created', { userId: 1 })`，Nest 认为那个对象是「要一起记下来的字段」，适配层却可能把它当成「谁打的」这个标签。
 
 就像给外国电器配转换插头：电是一样的，插脚形状不一样，硬插要么不通，要么烧掉。
-
 Nest 的 `Logger` 只是门面：`new Logger('DemoService')` 里的字符串是 context，`log(message, ...optionalParams)` 后面可以跟任意个参数。
 
 真正决定日志写到哪的是 `LoggerService` 接口的实现；默认实现是 `ConsoleLogger`（第 4 章（04.04）拆过这层），`WinstonModule.forRoot()` 提供 Winston 实例，启动时还要 `app.useLogger(...)` 才真正换掉默认实现。
-
 Winston 的 API 是 `logger.info(message, meta)`，第二个参数是一个对象。
 
 两套签名都叫「日志」，形状却不同：Nest 的 context 是构造时传的字符串，适配层通常把 `{ context: 'DemoService' }` 塞进 meta。
 
 如果图省事，把 Nest 的 `optionalParams` 整个当 meta，就会出现下面这种「context 变成对象、DemoService 不见了」的输出。
-
 可以对照 [Nest Logger 文档](https://docs.nestjs.com/techniques/logger) 和 [nest-winston](https://github.com/gremo/nest-winston) 看这层适配。
 
 ## 先看接错的样子
 
 Winston 配好了，`WinstonModule.forRoot(...)` 也写进 `AppModule` 了，服务能启动。
-
 你随手在 Service 里打一条：
 
 ```ts
@@ -38,9 +33,7 @@ logger.log('user created', { userId: 1, plan: 'pro' });
 ```
 
 `DemoService` 不见了，`context` 变成了一个对象。
-
 你以为是字段配错，把 `context` 改成 `service`，结果整个对象还是塞在 `context` 里。
-
 再试框架自己打的异常日志：
 
 ```json
@@ -48,11 +41,8 @@ logger.log('user created', { userId: 1, plan: 'pro' });
 ```
 
 `error` 是空的，`stack` 是数组不是字符串。
-
 日志平台按 `stack` 建索引，直接失效。
-
 这两个问题都出在适配层的参数协议上，与 Winston 无关。
-
 这一章就是把这条接缝焊好。
 
 ## 接缝到底在哪
@@ -76,19 +66,14 @@ logger.log('user created', { userId: 1, plan: 'pro' });
 图上那条从框架组件指向门面的线，是很多人漏掉的：他们只把自己的 Service 改成注入 Winston，结果框架日志还是走默认 `ConsoleLogger`，一个请求的日志散在两个地方。
 
 像公司换了对讲机，只给销售部发了新的，保安和前台还用旧的，出事时两边对不上话。
-
 `LoggerService` 接口一共七个方法：`log`、`error`、`warn`、`debug`、`verbose`、`fatal` 六个输出方法，加一个可选的 `setLogLevels`。
-
 只有 `log/error/warn` 是必选的，其余带 `?
-
 `。
 
 `setLogLevels` 会被 `app.useLogger(['error', 'warn'])` 这种调用触发：也就是说，你传数组时，Nest 调的是当前实现的 `setLogLevels`，而不是换一个实现。
-
 想让运行中改级别生效，适配器里得实现它，否则这个调用会被静默忽略。
 
 还有一点容易误解：`new Logger('X')` 每次 new 出来的都是新对象，但它们共享同一个静态 `staticInstanceRef`。
-
 `app.useLogger()` 改的是这个静态引用，所以你在任意模块、任意层级 new 出来的 `Logger`，输出都会跟着变。
 
 这也解释了为什么适配器必须是个单例：如果每个模块各 new 一个自己的 Winston logger，框架那部分日志仍然走静态引用，两边就分叉了。
@@ -96,9 +81,7 @@ logger.log('user created', { userId: 1, plan: 'pro' });
 ## 方案一：nest-winston 的三行接法
 
 社区包 `nest-winston` 提供了现成的 `WinstonModule` 和适配器。
-
 装好之后，`AppModule` 里这样配。
-
 `forRoot()` 收的就是一份 Winston 配置：`level` 管过滤、`format` 管形状、`transports` 管去处（第 4 章（04.05）拆过这三件套），原样搬过来即可。
 
 ```ts
@@ -137,9 +120,7 @@ app.useLogger(app.get(WINSTON_MODULE_NEST_PROVIDER));
 `bufferLogs: true` 让 Nest 在 `useLogger` 生效之前先把启动日志缓冲住，等适配器装好再一次性 flush：就是第 4 章（04.04）那个摆渡车的办法：人先上车等着，登机口定了再一起走。
 
 没有它，`NestFactory` 最早那几行日志会走默认实现，直接打到终端，不进文件。
-
 缓冲有上限，默认在 `NestApplication` 初始化时自动 flush；如果你在 `create` 之后、`useLogger` 之前又打了大量日志，可以手动 `app.flushLogs()` 提前排空，免得缓冲区被截断。
-
 跑起来，`logs/nest.log` 里是这样：
 
 ```json
@@ -155,21 +136,17 @@ info: Nest application successfully started {"context":"NestApplication","timest
 ```
 
 到这里看着都对。
-
 问题出在业务代码开始打结构化参数的那一刻。
 
 ### 坑一：结构化参数被当成 context
 
 nest-winston 2.0 的适配器只认两个位置：message 和 context。
-
 它把第二个参数直接当成 context，于是结构化字段对象覆盖了真正的服务名。
 
 Nest 12 的门面签名是 log(message, ...optionalParams)：末尾那个字符串才是 context，它前面的对象全是结构化参数。
 
 适配器没做这个区分，于是 `logger.log('user created', { userId: 1, plan: 'pro' })` 里的对象被当成 `context`，执行 `Object.assign({ context }, meta)` 之后，`context` 字段就成了那个对象，真正的 `DemoService` 被覆盖。
-
 这就是开头那条日志的来历。
-
 修法有两个：业务代码退回旧写法 `logger.log('user created', 'DemoService')`（丢掉结构化参数，不推荐），或者不用这个适配器。
 
 ### 坑二：Error 被 JSON 序列化成空对象
@@ -179,13 +156,11 @@ Nest 12 的门面签名是 log(message, ...optionalParams)：末尾那个字符�
 nest-winston 的 error 分支还有两个问题：把 Error 实例直接放进 error 字段，而 JSON.stringify 对 Error 只得到空对象；stack 又被包成数组，Winston 的 errors 格式只认字符串。
 
 日志平台里 `error.message` 查不到、`stack` 不是字符串，告警规则全部要重写。
-
 这就像把一封信装进信封又套了个箱子：地址写在信封上，你却只把箱子递给邮局，邮局只能看到箱子。
 
 ## 方案二：写一个 40 行的适配器
 
 既然协议对不上，就自己实现 `LoggerService`。
-
 核心只有一件事：把 `optionalParams` 拆成「末尾的 context」和「前面的对象」。
 
 ```ts
@@ -252,11 +227,9 @@ app.useLogger(new WinstonLogger(logger));
 ```
 
 注意 logger 是在 `NestFactory.create` 之前创建的，不是模块里通过依赖注入拿的。
-
 原因是 `NestFactory` 自己就要打日志，那时候容器还没起来，拿不到 provider。
 
 如果你确实想把它放进模块（比如要用 `ConfigService` 读级别和目录），可以保留 `bufferLogs` 并在 `create` 之后用 `app.get` 取出来；但别在 `create` 之前去 `app.get`，那时 `app` 还不存在。
-
 同样的业务代码，现在输出是：
 
 ```json
@@ -266,9 +239,7 @@ app.useLogger(new WinstonLogger(logger));
 ```
 
 `context` 回到了 `DemoService`，`userId`/`plan` 摊在顶层，`stack` 是字符串，`error` 是 `{name, message}` 而不是 `{}`。
-
 顺手验一下异常路径。
-
 控制器里故意抛一个错：
 
 ```bash
@@ -277,7 +248,6 @@ curl -s http://localhost:3000/api/chunked/boom
 ```
 
 客户端只看到一句笼统的 500：这是对的，堆栈不能返回给调用方。
-
 同时日志文件里是完整的：
 
 ```json
@@ -288,13 +258,10 @@ curl -s http://localhost:3000/api/chunked/boom
 ```
 
 响应和日志的这一分工，是异常处理的基本盘：给用户看的和给排查用的，从来不是同一份内容。
-
 适配器如果直接把 `message` 塞进响应，等于把内部实现暴露出去；反过来，日志里只有 `Internal server error` 而没有堆栈，排查时等于什么都没记。
 
 有一个取舍要说明：`verbose` 我映射到了 `debug`，`fatal` 映射到 `error`。
-
 Winston 的级别是 `error/warn/info/http/verbose/debug/silly`，Nest 是 `fatal/error/warn/log/debug/verbose`。
-
 两边名字不完全对得上，映射方案没有标准答案，关键是在告警规则里统一：比如把 `fatal` 映射成 `error` 同时加 `"fatal": true` 字段，别让级别名在两边漂移。
 
 映射表最好写进团队文档，并配一条集成测试，确认 fatal 和 error 在日志平台里能分开筛选。
@@ -302,7 +269,6 @@ Winston 的级别是 `error/warn/info/http/verbose/debug/silly`，Nest 是 `fata
 ## 让 requestId 自动出现
 
 适配器只管格式，不负责请求上下文。
-
 要在每条日志上带 `requestId`，用 `AsyncLocalStorage` 最省事。
 
 它像是给每个进门的人发一个手环，之后不管走到哪个柜台，工作人员抬手就能看到编号（第 4 章（04.05）讲 `child()` 时提过同样的思路，这里是它在 Nest 里的落地）。
@@ -330,9 +296,7 @@ format: winston.format.combine(withTrace(), winston.format.timestamp(), winston.
 ```
 
 `withTrace()` 必须放在 `json()` 之前。
-
 format 是管道，后面的函数拿到的是前面函数的返回值，顺序错了字段就进不去。
-
 验证方式很直接：同一个请求里打三条日志，`grep requestId logs/custom.log` 应该三条都命中；不同请求的 `requestId` 不同。
 
 异步并发的场景（`Promise.all` 里各打一条）也要验一次，`AsyncLocalStorage` 在 `await` 之后仍然能拿到正确的 store：这是它相对「全局变量存 requestId」的唯一优势，也是必须用它的理由。
@@ -340,9 +304,7 @@ format 是管道，后面的函数拿到的是前面函数的返回值，顺序�
 ### 日志轮转：别让文件无限长
 
 `File` transport 只会追加，不会删。
-
 上线一周，`logs/` 能到几十 GB。
-
 换成 `DailyRotateFile`：
 
 ```ts
@@ -359,9 +321,7 @@ new winston.transports.DailyRotateFile({
 ```
 
 目录里是当天的明文日志，加上按天切走并压缩的历史文件。
-
 轮转效果需要让进程跨过切分时刻后再观察，例如把切分周期调到一分钟，确认新文件生成且旧文件被压缩。
-
 三个参数容易配错：
 
 - `maxSize` 单独用不会删旧文件，必须配 `maxFiles`；
@@ -393,19 +353,15 @@ new winston.transports.DailyRotateFile({
 | 时间戳是本地时间 | timestamp() 默认本地格式 | 用 timestamp({ format: () => new Date().toISOString() }) |
 
 最后一条值得展开：跨时区部署时，本地时间会让日志排序错乱。
-
 统一 ISO 8601 带 `Z`，采集端再按用户时区展示，是唯一不会出错的做法。
 
 ## 这条管道值不值
 
 接完这一套，你得到的是：框架日志和业务日志同一个文件、同一套字段、同一个 `requestId`；`Error` 能被检索；文件会轮转；级别能按环境调。
-
 代价是四十行适配器加一个社区包。
 
 如果只用内置 `ConsoleLogger`，这些都要自己再实现一遍，而且大概率实现得更差。
-
 下一篇换场景：代码要打包上服务器了。
-
 Docker 是什么、为什么前端也要懂它，从一个能双击安装的桌面应用讲起。
 
 ## 参考链接

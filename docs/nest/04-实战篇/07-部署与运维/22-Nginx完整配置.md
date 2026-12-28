@@ -1,7 +1,6 @@
 # Nginx 完整配置
 
 前四节里的配置都是一段一段贴的：为了静态站点贴三行，为了反代贴五行，为了灰度贴一个 `map`。
-
 真正维护一个站点时，这些片段必须落成**一份能放进仓库、能被 Code Review、能在机器上被 `nginx -T` 完整打印出来的配置**。
 
 这一节把 Nginx 配置的层级讲清楚，再给一份按层组织的完整配置，最后列常用指令的取值与默认值。
@@ -25,7 +24,6 @@ flowchart TD
 ```
 
 记忆方法：**`http` 里的东西所有站点共享，`server` 里的东西只对一个域名生效，`location` 里的东西只对一类路径生效**。
-
 想「全局生效」又不想复制，Nginx 没有变量继承之外的机制——要么写在 `http`，要么用 `include` 片段。
 
 ## 二、main 与 events：进程、日志、连接上限
@@ -78,7 +76,6 @@ http {
 ```
 
 `sendfile + tcp_nopush` 是静态文件的组合拳，`tcp_nodelay` 则用于「小响应立即发出」——三者不是互斥，Nginx 在内部按场景切换。
-
 `server_tokens off` 只去掉版本号（仍会显示 `nginx`），要彻底隐藏得改源码或用第三方模块，安全扫描里一般只要求前者。
 
 `gzip_static` 是另一个常被忽略的开关：如果构建时已经生成了 `.gz` 文件（Vite 插件、`gzip -k`），开它能省掉实时压缩的 CPU：
@@ -183,7 +180,6 @@ location /api/ {
 排症状对照：**502** 多为后端没起来或端口不通；**504** 是后端在 `proxy_read_timeout` 内没返回（长任务、慢查询）；**上传 413** 是 `client_max_body_size`；**大响应被截断**是 `proxy_buffer_size` 太小（响应头放不下）；**SSE/流式无输出**是 `proxy_buffering` 没关。
 
 `proxy_buffering` 默认开启是合理的：把慢客户端和快后端解耦，后端能尽快释放连接。
-
 只有流式接口要关掉。
 
 ## 七、安全与限流：写在 http 与 location 两层
@@ -207,7 +203,6 @@ add_header Strict-Transport-Security "max-age=15552000" always;   # 仅 HTTPS
 ## 八、配置文件怎么组织
 
 **不要把 300 行全塞进 `nginx.conf`**。
-
 官方镜像和发行版都留了 `include` 钩子，按「一个站点一个文件」拆：
 
 ```text
@@ -224,7 +219,6 @@ include /etc/nginx/conf.d/*.conf;
 ```
 
 **include 的顺序就是文件名字典序**，`10-`、`20-` 这种前缀比 `a.conf`、`b.conf` 更可控。
-
 把公共的 `proxy_set_header` 抽成 snippet，能让每个站点的 `location` 只剩差异部分：
 
 ```nginx
@@ -245,11 +239,9 @@ location /api/ {
 ```
 
 配置进 Git 之后，机器上的 `/etc/nginx` 只是**部署产物**：改配置走「改仓库 → 同步 → `nginx -t` → reload」，而不是直接 `vim` 线上文件。
-
 这样才有 diff、有回滚、有 review。
 
 **多环境配置**借官方镜像的模板机制就够了：把文件放在 `/etc/nginx/templates/` 下、以 `.template` 结尾，容器启动时会把其中的 `${VAR}` 替换成环境变量再落到 `/etc/nginx/conf.d/`。
-
 它只替换「确实定义了的环境变量」，所以配置里的 Nginx 变量（`$host`、`$uri`）不会被误伤：
 
 ```yaml
@@ -277,7 +269,6 @@ server {
 ## 九、变量与 map：Nginx 的「编程」能力
 
 Nginx 没有函数，但有一套内置变量和一个 `map` 指令，两者组合能覆盖大部分「按条件改行为」的需求。
-
 内置变量里最常用的十几个，记下来能少查一半文档：
 
 | 变量 | 含义 | 典型用途 |
@@ -332,13 +323,11 @@ http {
 ```
 
 `map` 的三条硬规则：**只能写在 `http` 层**；**结果只在请求开始时计算一次**（同一请求内不变）；**不能给内置变量赋值**（想让 `$uri` 变只能用 `rewrite`）。
-
 理解第三条能省掉很多「我 map 了为什么没生效」的困惑。
 
 ## 十、rewrite 与 return：跳转要写对
 
 `return` 用来「结束处理、直接返回」，`rewrite` 用来「改写 URI 再继续匹配」。
-
 跳转场景优先用 `return`，因为它不会重新走 location 匹配、语义最清楚：
 
 ```nginx
@@ -358,11 +347,9 @@ location /legacy/ {
 ```
 
 `rewrite` 的标志位决定流程：`last`（改写后重新匹配 location，最常用）、`break`（改写后在本 location 继续处理）、`redirect`（302）、`permanent`（301）。
-
 **`permanent` 会被浏览器长期缓存**，路径试错阶段先用 302，确认稳定再换 301。
 
 关于 `if` 的经典警告「if is evil」，准确的含义是：**`if` 写在 `location` 里会创建一个隐式嵌套的 location，只有少数指令（`return`、`rewrite`、`set`）行为符合直觉**。
-
 所以：
 
 ```nginx
@@ -416,7 +403,6 @@ resolver 223.5.5.5 1.1.1.1 valid=300s;   # OCSP 与变量 proxy_pass 都需要 r
 ```
 
 `resolver` 是个容易漏的点：**只要配置里出现了运行时才解析的域名**（`proxy_pass http://$backend;`、OCSP、`auth_request`），就必须显式给 DNS 服务器，Nginx 启动时不会校验，只在运行时报 `no resolver defined to resolve ...`。
-
 HTTP/2 已经用一行 `http2 on;` 开启（1.25 起取代了旧的 `listen 443 ssl http2` 写法）。
 
 HTTP/3 需要 `listen 443 quic reuseport;` 与 `add_header Alt-Svc`，还依赖编译时带 QUIC 模块，官方 `nginx:alpine` 镜像默认**不带**——想用就得换镜像或自编译，对本书的项目不是必需项，知道「有这回事、要单独编译」即可。
@@ -424,7 +410,6 @@ HTTP/3 需要 `listen 443 quic reuseport;` 与 `add_header Alt-Svc`，还依赖�
 ## 十三、常用指令速查：默认值，与建议值
 
 维护配置时最耗时的不是写，而是「这个值默认是多少、我要不要改」。
-
 下表只列真正会被问到的：
 
 | 指令 | 默认值 | 建议 | 原因 |

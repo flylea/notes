@@ -1,13 +1,10 @@
 # 元数据与 reflect-metadata
 
 上一篇看到装饰器在类定义时执行，方法是把信息写到某个对象上。
-
 写到哪个对象、写成什么形状，JavaScript 本身没有现成的语法。
-
 `reflect-metadata` 补上了这组能力，让任意对象都能挂一张“键到值”的登记表。
 
 NestJS 的路由表、模块依赖和授权策略，全部放在这些登记表里。
-
 这一章亲手写一条元数据再读出来，观察它挂在构造函数、原型还是方法函数上。
 
 ![类装饰器把信息写在构造函数上，方法装饰器把信息写在方法函数上](../assets/0503-1-metadata-store.svg)
@@ -17,9 +14,7 @@ NestJS 的路由表、模块依赖和授权策略，全部放在这些登记表�
 ## 元数据就是挂在对象上的键值记录
 
 普通对象可以存业务数据，比如 `room.name` 和 `room.capacity`。
-
 元数据存的是“关于这个对象本身的说明”，比如这个类对应哪个路由前缀。
-
 这些说明不能变成普通属性，否则会和业务字段混在一起，也会出现在遍历和序列化里。
 
 `reflect-metadata` 在 `Reflect` 上增加了一组方法，用独立的存储保存这些说明。
@@ -35,14 +30,11 @@ Reflect.defineMetadata(PATH_KEY, 'rooms', RoomsController);
 console.log(Reflect.getMetadata(PATH_KEY, RoomsController));
 ```
 
-这段代码在 `RoomsController` 构造函数上写入一条记录，键是 `'route:path'`，值是 `'rooms'`。
-
+在 `RoomsController` 构造函数上写入一条记录，键是 `'route:path'`，值是 `'rooms'`。
 运行后终端打印 `rooms`。
-
 `RoomsController` 上并不会多出 `name`、`path` 这样的属性，业务代码也遍历不到这条记录。
 
 可以把它想成对象自带的一张隐藏登记表，键是字符串或 Symbol，值可以是任意 JavaScript 值。
-
 类比的边界在这里：登记表不是普通属性，不能通过点号访问，只能通过 `Reflect` 方法读写。
 
 ## 在项目里跑一次读写
@@ -66,11 +58,8 @@ console.log(Reflect.hasMetadata('route:path', RoomsController));
 ```
 
 执行 `pnpm tsx src/dev/reflect-demo.ts`，终端先打印 `rooms`，再打印 `true`。
-
-上面的 `@route('rooms')` 和 Nest 的 `@Controller('rooms')` 走的是同一套机制。
-
+`@route('rooms')` 和 Nest 的 `@Controller('rooms')` 走的是同一套机制。
 只是 Nest 用的键名、值的结构更完整，后面还要保存请求方法、参数位置等信息。
-
 `Reflect` 上常用的读写方法有下面几个。
 
 | 方法 | 作用 |
@@ -83,9 +72,7 @@ console.log(Reflect.hasMetadata('route:path', RoomsController));
 | `Reflect.deleteMetadata(key, target)` | 删除一条记录 |
 
 这些方法由 `reflect-metadata` 包提供，Node.js 自己并没有 `Reflect.defineMetadata`。
-
 `@nestjs/common` 和 `@nestjs/core` 的入口会导入 `reflect-metadata`，项目入口 `src/main.ts` 仍然显式写 `import 'reflect-metadata';`。
-
 入口文件之后的模块才会加载控制器和服务，装饰器执行时这些方法已经就位。
 
 不经过 Nest 的独立脚本必须自己导入 `reflect-metadata`，否则运行时会报错。
@@ -93,7 +80,6 @@ console.log(Reflect.hasMetadata('route:path', RoomsController));
 ## 元数据挂在哪一个对象上
 
 同一个控制器里，类装饰器和方法装饰器面对的是不同的对象。
-
 读一下 Nest 自带装饰器的实现，可以确认写入位置。
 
 ```ts
@@ -110,24 +96,18 @@ export const SetMetadata = (metadataKey, metadataValue) => {
 };
 ```
 
-这段代码来自 `@nestjs/common` 的 `set-metadata.decorator.js`，省略了类型标注。
-
+它来自 `@nestjs/common` 的 `set-metadata.decorator.js`，省略了类型标注。
 方法装饰器能拿到 `descriptor`，于是把元数据写到 `descriptor.value`，也就是方法函数自己。
-
 类装饰器没有 `descriptor`，于是写到 `target`，也就是类构造函数。
 
 参数装饰器不经过这个方法，它把参数下标和 token 写到类构造函数上，下一篇会看到证据。
-
 因此 `@Controller('rooms')` 的信息在 `RoomsController` 构造函数上。
-
 `@Get(':id')` 的路径和方法信息在 `findOne` 这个函数对象上。
-
 同一个方法在不同实例之间共享一份函数，元数据也只写一次。
 
 ## 沿原型链读取与只读自身
 
 `Reflect.getMetadata` 在目标对象找不到记录时，会顺着原型链继续找。
-
 这对继承控制器和抽象基类很重要。
 
 ```ts
@@ -145,10 +125,8 @@ Reflect.defineMetadata('role', 'admin', RoomsController);
 console.log(Reflect.getMetadata('role', RoomsController));
 ```
 
-这段代码第一次打印 `reader`，因为 `getMetadata` 找到了父类的记录。
-
+第一次打印 `reader`，因为 `getMetadata` 找到了父类的记录。
 第二次打印 `undefined`，因为 `RoomsController` 自己没有写过 `role`。
-
 给子类写入 `admin` 之后，第三次打印 `admin`，父类上的 `reader` 保持不变。
 
 ![getMetadata 沿原型链查找，getOwnMetadata 只看对象自身](../assets/0503-2-metadata-inheritance.svg)
@@ -156,13 +134,11 @@ console.log(Reflect.getMetadata('role', RoomsController));
 *图 2：子类继承父类元数据，自己写入同名键之后覆盖，父类的记录不受影响。*
 
 Nest 的 `Reflector` 用 `getMetadata` 读取，所以父类上写的元数据会被子类读到。
-
 守卫常用 `reflector.getAllAndOverride`，按“方法优先、类兜底”的顺序找同一个键。
 
 ## 用 Reflector 读取元数据
 
 业务代码不需要直接调用 `Reflect.getMetadata`，注入 `Reflector` 更清晰。
-
 下面是一个读取路由标题的小例子，可以临时加在控制器上验证。
 
 ```ts
@@ -198,18 +174,14 @@ export class TitleInterceptor implements NestInterceptor {
 }
 ```
 
-上面的 `context.getHandler()` 返回当前路由方法函数，`reflector.get` 再到这个函数上读 `route:title`。
-
+`context.getHandler()` 返回当前路由方法函数，`reflector.get` 再到这个函数上读 `route:title`。
 读取类级别的元数据时改用 `context.getClass()`，传入的是控制器构造函数。
-
 如果装饰器写在父类的路由方法上，`getMetadata` 会沿原型链找到它；`getOwnMetadata` 不会。
 
 ## 标准装饰器的 metadata：context.metadata 与 Symbol.metadata
 
 TypeScript 5.2 为 Stage 3 标准装饰器增加了 `context.metadata`。
-
 它和 `reflect-metadata` 的 `Reflect.defineMetadata` 属于两套不同的机制。
-
 `context.metadata` 是一个普通对象，同一个类上的装饰器共享它，类定义完成后挂到类的 `Symbol.metadata` 属性上。
 
 Node.js 26 默认没有 `Symbol.metadata`，单独运行示例时需要先补一个值：
@@ -231,11 +203,8 @@ console.log((Demo as unknown as Record<symbol, unknown>)[Symbol.metadata]);
 ```
 
 用 `--lib es2023,dom,esnext.decorators` 编译并运行，终端打印 `[Object: null prototype] { role: 'admin' }`。
-
 这段结果说明，标准装饰器也能登记类级元数据，但读取方式是 `Demo[Symbol.metadata]`，不是 `Reflect.getMetadata()`。
-
 标准装饰器不支持 `emitDecoratorMetadata`，所以不会生成 `design:paramtypes`。
-
 NestJS 当前依赖 `reflect-metadata` 的 `Reflect.defineMetadata`、`@Inject` 写入的 `self:paramtypes` 和 `design:paramtypes`，主线继续使用旧版实验装饰器。
 
 项目里不要同时混用两套写法。
@@ -243,15 +212,11 @@ NestJS 当前依赖 `reflect-metadata` 的 `Reflect.defineMetadata`、`@Inject` 
 ## 常见失败与恢复
 
 运行脚本时报 `TypeError: Reflect.defineMetadata is not a function`，说明当前模块没有加载 `reflect-metadata`。
-
 在入口文件最上方补 `import 'reflect-metadata';`，并确认它排在其他业务导入之前。
-
 读取结果一直是 `undefined` 时，先检查写入和读取用的键是不是同一个值。
-
 写成 `Reflect.defineMetadata('route:title', ...)`，读取时用 `Symbol('route:title')`，两者不相等。
 
 把键提取成模块级常量或导出的 Symbol，让读写双方引用同一个变量。
-
 如果元数据在子类实例上读不到，检查读取的是不是 `getOwnMetadata`，以及装饰器是不是写在子类自己重写的方法上。
 
 子类重写了同名方法后，父类方法上的元数据不会自动复制到子类方法，需要在子类方法上重新加装饰器。
@@ -259,15 +224,12 @@ NestJS 当前依赖 `reflect-metadata` 的 `Reflect.defineMetadata`、`@Inject` 
 ## 参考拆解：Reflect metadata API 怎样保存信息
 
 不知道大家有没有感觉很神奇，只是通过装饰器声明了一下，然后启动 Nest 应用，这时候对象就给创建好了，依赖也给注入了。
-
 那它是怎么实现的呢？
 
 大家如果就这样去思考它的实现原理，还真不一定能想出来，因为缺少了一些前置知识。
-
 也就是实现 Nest 最核心的一些 api：Reflect 的 metadata 的 api。
 
 有的同学会说，Reflect 的 api 我很熟呀，就是操作对象的属性、方法、构造器的一些 api：
-
 比如 Reflect.get 是获取对象属性值
 
 ![图 3](../assets/nest-ref/942a082b5434.png)
@@ -319,15 +281,11 @@ let result = Reflect.getMetadata(metadataKey, target, propertyKey);
 ```
 
 Reflect.defineMetadata 和 Reflect.getMetadata 分别用于设置和获取某个类的元数据，如果最后传入了属性名，还可以单独为某个属性设置元数据。
-
 那元数据存在哪呢？
 
 元数据保存在目标对象对应的内部表里。
-
 给类或静态属性添加元数据时，目标是类构造函数；给实例属性或方法添加元数据时，目标通常是原型或实例。
-
 `reflect-metadata` 内部用 `WeakMap` 记录这些表，不会在对象上新增 `[[Metadata]]` 这样的普通属性。
-
 这有啥用呢？
 
 看上面的 api 确实看不出啥来，但它也支持装饰器的方式使用：
@@ -342,8 +300,6 @@ class C {
 }
 
 ```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
 
 Reflect.metadata 装饰器当然也可以再封装一层：
 
@@ -385,9 +341,7 @@ let paramTypes = Reflect.getMetadata("design:paramtypes", obj, "add");
 ```
 
 这里我们用 Reflect.getMetadata 的 api 取出了 add 方法的参数的类型。
-
 看到这里，大家是否明白 nest 的原理了呢？
-
 我们再看下 nest 的源码：
 
 ![图 9](../assets/nest-ref/184594c7d821.png)
@@ -395,7 +349,6 @@ let paramTypes = Reflect.getMetadata("design:paramtypes", obj, "add");
 *图 9：参考教程中与“我们再看下 nest 的源码：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f2bb578b9b624bf993aaedc250ec053d~tplv-k3u1fbpfcp-watermark.image?)。*
 
 上面就是 @Module 装饰器的实现，里面就调用了 Reflect.defineMetadata 来给这个类添加了一些元数据。
-
 所以我们这样用的时候：
 
 ```ts
@@ -411,7 +364,6 @@ export class CatsModule {}
 ```
 
 其实就是给 CatsModule 添加了 controllers 的元数据和 providers 的元数据。
-
 后面创建 IOC 容器的时候就会取出这些元数据来处理：
 
 ![图 10](../assets/nest-ref/71a5483f8d74.png)
@@ -435,7 +387,6 @@ export class CatsModule {}
 Nest 的实现原理就是通过装饰器给 class 或者对象添加元数据，然后初始化的时候取出这些元数据，进行依赖的分析，然后创建对应的实例对象就可以了。
 
 所以说，nest 实现的核心就是 Reflect metadata 的 api。
-
 这组 `Reflect.defineMetadata` API 没有进入 ECMAScript 标准，使用时需要加载 `reflect-metadata` 包。
 
 它现在主要服务旧版 `experimentalDecorators` 项目；TC39 后来推进的 Stage 3 decorator metadata 对应 TypeScript 的 5.2 版本引入的 `context.metadata`，两者不要混为一谈。
@@ -466,7 +417,6 @@ export class CatsController {
 ```
 
 这就不得不提到 TypeScript 的优势了，TypeScript 支持编译时自动添加一些 metadata 数据：
-
 比如这段代码：
 
 ```ts
@@ -480,8 +430,6 @@ class Guang {
 }
 ```
 
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
 按理说我们只添加了一个元数据，生成的代码也确实是这样的：
 
 ![图 14](../assets/nest-ref/a66e087b1a1e.png)
@@ -491,13 +439,10 @@ class Guang {
 ## 本章小结
 
 `reflect-metadata` 让任意对象可以保存键值对形式的说明，读写通过 `Reflect` 上的方法完成。
-
 类装饰器写入构造函数，方法装饰器写入方法函数，两者是不同宿主。
-
 `getMetadata` 会沿原型链查找，`getOwnMetadata` 只看自身，`Reflector` 封装了常用读取方式。
 
 `reflect-metadata` 的 API 来自早期提案；TypeScript 的 5.2 版本引入的 `context.metadata` 和 `Symbol.metadata` 属于标准装饰器的另一套机制，两者不要混用。
-
 下一篇看 TypeScript 在编译时自动生成的 `design:paramtypes`，它也是写到构造函数上的一类元数据。
 
 ## 参考链接

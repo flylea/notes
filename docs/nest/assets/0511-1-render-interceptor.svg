@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">NodeAdapter 渲染视图时，全局 ResponseInterceptor 也在链上</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">拦截器先处理 Controller 的返回值，@Render 再拿处理后的对象去渲染模板</text>
+
+  <rect x="55" y="150" width="250" height="110" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="186" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">GET /api/pages/rooms</text>
+  <text x="180" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">@Render('rooms')</text>
+  <text x="180" y="240" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">return { title, rooms }</text>
+
+  <rect x="365" y="150" width="330" height="110" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="530" y="186" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">ResponseInterceptor（全局）</text>
+  <text x="530" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">默认：把返回值包成 { data: model }</text>
+  <text x="530" y="240" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">加了 @SkipEnvelope()：原样返回 model</text>
+
+  <rect x="755" y="150" width="390" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="950" y="186" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">NodeAdapter.render()</text>
+  <text x="950" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">setViewEngine() 注册的引擎按 views/rooms.hbs 找模板</text>
+  <text x="950" y="240" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">渲染为 text/html 写回浏览器</text>
+
+  <path d="M305 205 L361 205" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M695 205 L751 205" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="330" width="520" height="160" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="315" y="366" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">默认路径：模板拿到 { data: { title, rooms } }</text>
+  <text x="315" y="396" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">模板里写 {{data.title}} 与 {{#each data.rooms}}</text>
+  <text x="315" y="424" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">不改拦截器就能工作，但模板多了一层 data 前缀</text>
+  <text x="315" y="454" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">如果在模板里写 {{title}}，会渲染成空白，而不是报错</text>
+
+  <rect x="625" y="330" width="520" height="160" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+  <text x="885" y="366" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#115e59" text-anchor="middle">跳过外壳：模板拿到 { title, rooms }</text>
+  <text x="885" y="396" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0f766e" text-anchor="middle">用 @SkipEnvelope() 标记页面路由</text>
+  <text x="885" y="424" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#0f766e" text-anchor="middle">ResponseInterceptor 读到元数据后直接 next.handle()</text>
+  <text x="885" y="454" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0f766e" text-anchor="middle">模板拿到原始 model，字段名不用加前缀，也不用按路径猜测</text>
+
+  <text x="600" y="560" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">Nest 12 的 NodeAdapter 自带视图能力（setViewEngine / setBaseViewsDir / setLocal / @Render），不需要换成 Express adapter。</text>
+  <text x="600" y="594" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#64748b" text-anchor="middle">当前 meeting-api 没有安装模板引擎，也没有 views 目录；这一章给出的是需要服务端页面时的接入做法。</text>
+</svg>

@@ -1,14 +1,11 @@
 # 动态生成 PPT
 
 假设有一天，你需要整理一份中国所有大学信息的 ppt。
-
 大学的信息是能搜到的，但是一份份整理到 ppt 里也太麻烦了。
-
 能不能用代码自动生成 PPT 呢？
-
 自然是可以的。
 
-这里大学的信息可以从[中国大学 MOOC](https://www.icourse163.org/university/view/all.htm#/)这里抓取：
+这里大学的信息可以从[中国大学 MOOC](https://www.icourse163.org/university/view/all.htm#/) 抓取：
 
 ![图 106-1](../../assets/nest-ref/3b2f7ff8c2bf.webp)
 
@@ -19,7 +16,6 @@
 *图 106-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/41ede95f567f4a94a1ca714818cdc2fe~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 我们用 puppeteer 来爬取大学的校徽、名字、介绍，然后用这些信息来生成 pdf 等。
-
 创建个 Nest 项目：
 
 ```bash
@@ -89,11 +85,8 @@ export class AppService {
 ```
 
 这里用 puppeteer 抓取中国大学 mooc 的学校列表的信息。
-
 headless 指定 true，不用看界面了。
-
 然后简单在内存做了下 cache，没用 redis。
-
 在 AppController 里加个路由：
 
 ```javascript
@@ -229,7 +222,6 @@ export class AppService {
 ```
 
 主要是返回一个 rxjs 的 Observable 然后不断用 observer.next 返回数据。
-
 试一下：
 
 ![图 106-1](../../assets/nest-ref/e2d58359c492.gif)
@@ -237,11 +229,8 @@ export class AppService {
 *图 106-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b6b115e9a3e44e3db881934be842c497~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 **SSE 和爬虫简直是绝配！
-
 **
-
 接下来生成 ppt，用 [pptxgenjs](https://www.npmjs.com/package/pptxgenjs) 这个包。
-
 用法很简单：
 
 ![图 106-1](../../assets/nest-ref/757810e07b16.webp)
@@ -253,7 +242,6 @@ export class AppService {
 *图 106-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4faa895370a748c789116de57ccf4923~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 new 一个实例，添加一个 Slide，然后添加 text image 等内容，最后写入文件。
-
 我们先测试下：
 
 ```bash
@@ -287,7 +275,6 @@ ppt.writeFile({
 ```
 
 分别指定文字和图片的 x、y，对齐方式 align。
-
 跑一下：
 
 ```bash
@@ -305,9 +292,7 @@ node ./test.js
 *图 106-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0fcade45cdec4a529c275070e3c92fb5~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 没问题。
-
 然后我们在 list 接口里加一下这个：
-
 顺便替换下校徽图片，之前取的这个：
 
 ![图 106-1](../../assets/nest-ref/8eb734632f9a.webp)
@@ -431,9 +416,7 @@ export class AppService {
 ## 本章小结
 
 我们使用 puppeteer 抓取了大学的信息，用 SSE 的方式创建了接口，不断返回爬取到的数据。
-
 然后用 pptxgenjs 来生成了 ppt。
-
 这样，400 多张 PPT 瞬间就生成了，不用自己手动搞。
 
 ## 参考链接

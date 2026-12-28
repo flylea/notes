@@ -1,15 +1,11 @@
 # emitDecoratorMetadata 与 design 类型元数据
 
 `RoomsController` 的构造器只写了 `private readonly rooms: RoomsService`，没有 `@Inject`。
-
 Nest 启动时仍然知道要注入 `RoomsService`，并把已经创建好的实例传进来。
-
 这条线索来自 TypeScript 编译器自动生成的一段额外代码。
-
 打开 `tsconfig.json` 里的 `emitDecoratorMetadata` 之后，每个带装饰器的声明都会多出 `design:` 开头的元数据。
 
 这项能力属于旧版实验装饰器规则。
-
 TypeScript 5.0 的标准装饰器不支持 `emitDecoratorMetadata`，只开这一项也会被编译器拒绝：
 
 ```text
@@ -45,14 +41,11 @@ __decorate([
 ], RoomsController);
 ```
 
-上面这段输出由编译器插入，`__metadata` 最终调用 `Reflect.metadata` 把数组写到构造函数上。
-
+输出由编译器插入，`__metadata` 最终调用 `Reflect.metadata` 把数组写到构造函数上。
 它与上一章的 `Reflect.defineMetadata` 写入的是同一张登记表，键名固定为 `design:paramtypes`。
-
 读取时拿到的就是 `[RoomsService]`，数组下标对应构造器参数的位置。
 
 Nest 的依赖注入正是把这个数组里的每一项当作 token 去查找 Provider。
-
 `design:` 元数据一共有三种键。
 
 | 键 | 写在哪里 | 内容 |
@@ -107,11 +100,8 @@ class Generics {
 ```
 
 上面第一行来自接口 `RoomRepository`，运行时只剩 `Object`。
-
 第二行来自基本类型和数组、日期，它们对应 JavaScript 内置的包装构造函数。
-
 第三行原本写的是 `Promise<RoomsService>`，泛型参数被擦除，只剩下 `Promise`。
-
 这三行结果说明，`design:paramtypes` 只能作为“类注入”的线索。
 
 接口、联合类型、字面量类型和泛型参数都没有对应的运行时类，不能靠它推断。
@@ -119,17 +109,12 @@ class Generics {
 ## 装饰器是生成元数据的前提
 
 `emitDecoratorMetadata` 不会给所有类都生成元数据。
-
 只有带至少一个装饰器的声明，编译器才会插入 `__metadata` 调用。
-
 所以项目里的服务类都要写 `@Injectable()`，控制器要写 `@Controller()`。
-
 如果 `RoomsService` 有构造器依赖，却没有 `@Injectable()`，编译器不会为它生成 `design:paramtypes`。
 
 容器还能从 `RoomsController` 的参数类型知道要创建 `RoomsService`，但创建 `RoomsService` 时读不到它的依赖，启动时就会报依赖解析失败。
-
 恢复办法是在类上补回 `@Injectable()`，然后重新编译并启动。
-
 `@Injectable()` 除了触发元数据生成，还会在类上写入一个可注入标记。
 
 即使类的构造器为空，保留 `@Injectable()` 也不会带来额外开销。
@@ -137,7 +122,6 @@ class Generics {
 ## 显式 `@Inject` 与自动推断的关系
 
 `@Inject(token)` 会把自己的记录写到另一个键 `self:paramtypes`，Nest 源码里的常量名是 `SELF_DECLARED_DEPS_METADATA`。
-
 看 `@nestjs/common` 12.7.6 里的实现，可以确认它怎样处理参数位置：
 
 ```ts
@@ -160,36 +144,27 @@ export function Inject(token) {
 }
 ```
 
-上面这段代码省略了常量导入、属性注入分支和类型标注。
-
+省略了常量导入、属性注入分支和类型标注。
 它把 `{ index, param }` 追加到构造函数上的 `self:paramtypes` 数组里。
-
 容器解析构造器时，先看 `self:paramtypes` 里有没有这个位置的显式 token。
-
 有就按这个 token 查找，没有才退回去看 `design:paramtypes`。
 
 这就是 `RoomsService` 写成 `@Inject(PRISMA) private readonly db: Database` 能正常工作的原因。
-
 `Database` 是接口，自动推断只会得到 `Object`，显式 token 把查找键改成了 `PRISMA`。
 
 ## 常见失败与恢复
 
 启动时报 `Nest can't resolve dependencies`，先确认出问题的参数有没有 `@Inject`。
-
 参数类型是接口或联合类型时必须写 `@Inject(token)`，因为编译器只能生成 `Object`。
-
 参数类型是类时，检查三件事：类上有没有 `@Injectable()`、导入语句有没有带 `type`、提供它的模块有没有导出。
 
 导入写成 `import type { RoomsService }` 时，当前配置下 `design:paramtypes` 记录的是 `Function`。
-
 改成普通 `import { RoomsService }` 后，记录变回 `RoomsService`，容器才能按类找到 Provider。
-
 如果改完仍失败，打开编译产物搜索 `design:paramtypes`，看实际生成的数组是不是你以为的那个类。
 
 ## 参考拆解：emitDecoratorMetadata 生成哪些元数据
 
 但是呢，ts 有一个编译选项叫做 emitDecoratorMetadata，开启它就会自动添加一些元数据。
-
 开启之后再试一下：
 
 ![图 3](../assets/nest-ref/10b0d4656980.png)
@@ -197,17 +172,13 @@ export function Inject(token) {
 *图 3：参考教程中与“开启之后再试一下：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d14d5736bef144a9a6830c7626b15b9f~tplv-k3u1fbpfcp-watermark.image?)。*
 
 你会看到多了三个元数据：
-
 design:type 是 Function，很明显，这个是描述装饰目标的元数据，这里装饰的是函数
-
 design:paramtypes 是 \[Number]，很容易理解，就是参数的类型
 
 design:returntype 是 String，也很容易理解，就是返回值的类型
-
 所以说，只要开启了这个编译选项，ts 生成的代码会自动添加一些元数据。
 
 然后创建对象的时候就可以通过 design:paramtypes 来拿到构造器参数的类型了，那不就知道怎么注入依赖了么？
-
 所以，nest 源码里你会看到这样的代码：
 
 ![图 4](../assets/nest-ref/351dd2026e66.png)
@@ -215,7 +186,6 @@ design:returntype 是 String，也很容易理解，就是返回值的类型
 *图 4：参考教程中与“所以，nest 源码里你会看到这样的代码：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/af6a8ad0ce814857881fbf2a7c503e7c~tplv-k3u1fbpfcp-watermark.image?)。*
 
 就是获取构造器的参数类型的。
-
 这个常量就是我们上面说的那个：
 
 ![图 5](../assets/nest-ref/6c507a94c8d8.png)
@@ -223,7 +193,6 @@ design:returntype 是 String，也很容易理解，就是返回值的类型
 *图 5：参考教程中与“就是获取构造器的参数类型的。这个常量就是我们上面说的那个：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3c6b32199ab1443794f56bdac63a2a5b~tplv-k3u1fbpfcp-watermark.image?)。*
 
 这也是为什么 nest 会用 ts 来写，因为它很依赖这个 emitDecoratorMetadata 的编译选项。
-
 你用 cli 生成的代码模版里也都默认开启了这个编译选项：
 
 ![图 6](../assets/nest-ref/e3dfa6b612b3.png)
@@ -258,11 +227,9 @@ console.log(types);
 ```
 
 运行这段代码后，`types` 里保存的是构造器参数在运行时的类引用，而不是 TypeScript 文本类型。
-
 如果参数写的是接口或联合类型，`Reflect.getMetadata()` 只会得到 `Object`，容器无法根据它找到 Provider。
 
 所以接口依赖必须配合 `@Inject(token)`，普通类才可以只靠类型元数据自动注入。
-
 验证时可以把读取到的数组打印出来，再看每个元素的 `name`，确认它和构造器参数顺序一致。
 
 如果数组是空数组，先检查 `tsconfig.json` 是否开启了 `emitDecoratorMetadata`，再检查类上是否真的使用了装饰器。
@@ -270,11 +237,8 @@ console.log(types);
 ## 本章小结
 
 `emitDecoratorMetadata` 让编译器为带装饰器的声明生成 `design:type`、`design:paramtypes` 和 `design:returntype`。
-
 类类型能还原成构造函数，接口变成 `Object`，泛型参数丢失，基本类型变成包装构造函数。
-
 `@Inject(token)` 写入 `self:paramtypes`，优先级高于自动推断。
-
 这项能力只在旧版 `experimentalDecorators` 规则下生效，标准装饰器不会生成这些 `design:` 元数据。
 
 装饰器生成数据，元数据保存数据，下一篇自己写一个容器，用这两类信息把对象创建和注入串起来。

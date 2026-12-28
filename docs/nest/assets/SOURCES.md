@@ -135,11 +135,11 @@
 | `1008-1-nginx-request-flow.png` | 50 | 原教程仓库既有本地示意图 | 无外部地址记录 | Nginx 接收请求后的静态资源、反向代理与上游转发流程。 |
 | `1101-1-swagger-ui.png` | 42 | 原教程仓库既有本地示意图 | 无外部地址记录 | Swagger UI 按标签分组展示 OpenAPI 路径与操作。 |
 | `1102-1-scalar-ui.png` | 42 | 原教程仓库既有本地示意图 | 无外部地址记录 | Scalar 展示同一份 OpenAPI 文档的另一种界面。 |
-| `2104-1-log-pipeline.svg` | 40 | 原教程仓库既有本地示意图 | 无外部地址记录 | 结构化日志从标准输出进入采集器并按 requestId 关联。 |
+| `2104-1-log-pipeline.svg` | 40 | 原教程仓库既有本地示意图，2026-12 修正应用框文字 | 无外部地址记录 | 结构化日志从 Nest Logger 写到标准输出，再由采集器收集并按 requestId 关联。 |
 
 ## 四、本教程自绘示意图
 
-以下 119 张图片为本教程自绘的概念示意图，全部没有外部图片地址。
+以下 126 张图片为本教程自绘的概念示意图，全部没有外部图片地址。
 它们用统一配色和结构图方式解释概念、流程、边界或状态变化；其中 Linux、Docker 相关新图明确不是服务器执行截图。
 `25-upload-pipeline.png` 是早期自绘素材，当前正文未引用，保留在表中备查。
 
@@ -222,6 +222,7 @@
 | `0325-1-credential-providers.svg` | 进阶篇 03-05 | OAuth、Passkey、MagicLink、两步验证与 API Key 的凭证入口对比。（本教程自绘） |
 | `0325-2-oauth-state-callback.svg` | 进阶篇 03-05 | OAuth 授权码流程中 state 校验与回调交换令牌。（本教程自绘） |
 | `0326-1-memory-auth-wiring.svg` | 进阶篇 03-06 | 内存版认证模块中 UsersService、AuthService 与守卫的接线。（本教程自绘） |
+| `0326-2-route-vs-resource-authz.svg` | 进阶篇 03-06 | 查看预订请求先过认证与路由策略，再由 Service 加载记录做资源归属判断。（本教程自绘） |
 | `0329-1-cors-preflight.svg` | 进阶篇 03-09 | 浏览器跨域预检请求先询问允许的方法和请求头。（本教程自绘） |
 | `0329-2-cors-allowlist.svg` | 进阶篇 03-09 | 服务端按来源白名单决定是否返回允许跨域的响应头。（本教程自绘） |
 | `0330-1-csrf-attack.svg` | 进阶篇 03-10 | 恶意站点借用浏览器已保存的 Cookie 发起跨站请求。（本教程自绘） |
@@ -230,12 +231,18 @@
 | `0331-2-proxy-tracking.svg` | 进阶篇 03-11 | 反向代理后按真实客户端地址限流需要正确的代理信任配置。（本教程自绘） |
 | `0342-1-als-context.svg` | 进阶篇 04-02 | AsyncLocalStorage 沿异步调用链传播请求上下文，并发请求各自独立。（本教程自绘） |
 | `0343-1-logger-adapter.svg` | 进阶篇 04-03 | Nest Logger 通过自定义适配器交给 Winston 等日志库输出。（本教程自绘） |
-| `0344-1-contract-source.svg` | 进阶篇 04-04 | Zod Schema 同时成为运行时校验与 OpenAPI 文档的契约来源。（本教程自绘） |
+| `0344-1-contract-source.svg` | 进阶篇 04-04 | 输入 Schema 同时驱动运行时校验与 OpenAPI 文档；输出 Schema 只在生成文档时读取，运行时响应由 ResponseInterceptor 包装。（本教程重绘） |
 | `0345-1-openapi-operation.svg` | 进阶篇 04-05 | 控制器路由与请求响应 Schema 生成 OpenAPI 操作描述。（本教程自绘） |
 | `0346-1-docs-security.svg` | 进阶篇 04-06 | OpenAPI 文档中的安全方案声明与接口认证要求。（本教程自绘） |
-| `0349-1-ws-pipeline.svg` | 进阶篇 04-09 | WebSocket 消息同样经过守卫、管道、拦截器与过滤器。（本教程自绘） |
+| `0349-1-ws-pipeline.svg` | 进阶篇 04-09 | WebSocket 消息经过守卫、管道、拦截器与处理器；全局 Guard 与 Pipe 会作用到 WebSocket，全局 APP_FILTER 不会。（本教程自绘） |
 | `0350-1-redis-adapter.svg` | 进阶篇 04-10 | Socket.IO RedisAdapter 在多个实例之间广播房间消息。（本教程自绘） |
 | `0351-1-json-vs-view.svg` | 进阶篇 04-11 | JSON 接口返回数据与视图渲染返回 HTML 的响应路径差别。（本教程自绘） |
+| `0507-1-streamable-file-flow.svg` | 进阶篇 04-07 | StreamableFile 由 NodeAdapter 发送：pipe 处理背压，客户端断开时销毁源流，响应头发出后出错只能中断连接。（本教程自绘） |
+| `0508-1-ws-rooms.svg` | 进阶篇 04-08 | Gateway 通过 room:join 把连接加入对应房间，HTTP API 在事务提交后通知 Gateway，再用 server.to(room).emit() 广播 roomId 与 changedAt。（本教程自绘） |
+| `0508-2-ws-auth-flow.svg` | 进阶篇 04-08 | 连接建立后由 WsAuthenticator 完成认证，每条 Socket.IO 消息再经过认证、授权与校验；失败以 close 或 exception 事件返回。（本教程自绘） |
+| `0509-1-ws-ack-error.svg` | 进阶篇 04-09 | WebSocket handler 的自动 ack、@Ack() 手动确认与 WsException 异常事件三条出口，以及超时重试的幂等边界。（本教程自绘） |
+| `0510-1-ws-adapter-layers.svg` | 进阶篇 04-10 | Gateway 描述消息处理；IoAdapter 提供 Socket.IO 的房间与确认能力，换成 WsAdapter 需要自行实现；多实例在 IoAdapter 上换成共享 Redis Adapter。（本教程自绘） |
+| `0511-1-render-interceptor.svg` | 进阶篇 04-11 | NodeAdapter 渲染视图时全局 ResponseInterceptor 会先包装返回值，页面路由通过 @SkipEnvelope() 元数据跳过外壳。（本教程自绘） |
 | `0501-1-erase-pipeline.svg` | 深入篇 01 | TypeScript 类型经编译擦除，运行时只保留 JavaScript 值和构造函数。（本教程自绘） |
 | `0501-2-token-erasure.svg` | 深入篇 01 | 接口没有运行时 token，类与 Symbol 可以匹配 Provider。（本教程自绘） |
 | `0502-1-decorator-timeline.svg` | 深入篇 02 | 装饰器在类定义时执行一次，启动扫描和请求处理都在其后。（本教程自绘） |
@@ -2013,3 +2020,22 @@
 | `nest-ref/ffd6a9a8d5bd.png` | 参考教程第 85 章《class- validator 的内置装饰器，如何自定义装饰器》 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5416023b3e8f4e64a42b9416bc7f8f8f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1532&h=510&s=244441&e=png&b=181818` | 请求头校验与错误消息 | 参考实现的操作界面、运行结果或结构示意 |
 | `nest-ref/ffe2a3641860.png` | 参考教程第 200 章《如何调试 Nest 源码？》 | `https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3d0ee28fc8bc44d7a79c782afa0feba7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1012&h=1062&s=143708&e=png&b=1f1f1f` | Nest 启动过程：模块扫描、路由表与依赖图 | 参考实现的操作界面、运行结果或结构示意 |
 | `nest-ref/fff28031cb9e.png` | 参考教程第 12 章《Nest 如何自定义装饰器》 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/049a351152e84649ac59ac1794270c09~tplv-k3u1fbpfcp-watermark.image?` | 自定义参数装饰器 | 参考实现的操作界面、运行结果或结构示意 |
+
+## 九、01-入门篇重写时补充登记的参考图
+
+以下 12 张图片此前已保存到 `nest-ref/`，2026-12-28 重写 01-入门篇第 11～13 章时补登记来源。
+
+| 本地文件 | 章节 | 来源页面 | 原始图片地址 | 用途与说明 |
+| --- | --- | --- | --- | --- |
+| `nest-ref/fb5760fee7cd.webp` | 参考教程第 23 章《图解串一串 Nest 核心概念》 | `https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/24060e0f32204907887ede38c1aa018c~tplv-k3u1fbpfcp-watermark.image?` | 请求管线与异常处理 | 参考实现的结构示意 |
+| `nest-ref/5c73e21e03e9.webp` | 参考教程第 66 章《两种登录状态保存方式：JWT、Session》 | `https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7a447e0090f047c5ba6d5ed4df8d3207~tplv-k3u1fbpfcp-watermark.image?` | 后端基础概念：Session 与 Cookie | 参考实现的结构示意 |
+| `nest-ref/d589434b68db.webp` | 参考教程第 66 章《两种登录状态保存方式：JWT、Session》 | `https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/84a780b5c8ba496b8c72bd60c7d7e1cc~tplv-k3u1fbpfcp-watermark.image?` | 后端基础概念：分布式 Session | 参考实现的结构示意 |
+| `nest-ref/01cf989bd40b.webp` | 参考教程第 66 章《两种登录状态保存方式：JWT、Session》 | `https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d04f84f204e64ae48e94579b1e21a19f~tplv-k3u1fbpfcp-watermark.image?` | 后端基础概念：Cookie 属性 | 参考实现的结构示意 |
+| `nest-ref/60fb86bdb7a9.webp` | 参考教程第 66 章《两种登录状态保存方式：JWT、Session》 | `https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8fc3b58e61d34f4a9096c55aad5bd8c7~tplv-k3u1fbpfcp-watermark.image?` | 后端基础概念：JWT 结构 | 参考实现的结构示意 |
+| `nest-ref/7f578622f892.webp` | 参考教程第 66 章《两种登录状态保存方式：JWT、Session》 | `https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8b161071501442dfa83e639dac13a89b~tplv-k3u1fbpfcp-watermark.image?` | 后端基础概念：JWT 携带状态 | 参考实现的结构示意 |
+| `nest-ref/753f820d4e02.webp` | 参考教程第 73 章《使用 passport 做身份认证》 | `https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f5bb06800a4f4d3f8b082dcc6e88e230~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1120&h=546&s=105492&e=png&b=1f1f1f` | 认证 Provider 的设计思路 | 参考实现的结构示意 |
+| `nest-ref/f835078e71a8.webp` | 参考教程第 73 章《使用 passport 做身份认证》 | `https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/98742b56090242089178eda25ab90cf4~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1062&h=560&s=100048&e=png&b=1f1f1f` | 认证 Provider 的设计思路 | 参考实现的结构示意 |
+| `nest-ref/963758183888.webp` | 参考教程第 109 章《会议室预订系统：需求分析和原型图》 | `https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e4d405db23da46e2982f7b4404c2125a~tplv-k3u1fbpfcp-watermark.image?` | 会议室实战：功能划分 | 参考项目原型图 |
+| `nest-ref/95e2079f87c5.webp` | 参考教程第 109 章《会议室预订系统：需求分析和原型图》 | `https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5a6f760e036d49bab8ff8191b8c5a8ff~tplv-k3u1fbpfcp-watermark.image?` | 会议室实战：用户端列表原型 | 参考项目原型图 |
+| `nest-ref/ca71228e6bd7.webp` | 参考教程第 109 章《会议室预订系统：需求分析和原型图》 | `https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d1794ecbb9564d5fb3fe5daee2fc6f9a~tplv-k3u1fbpfcp-watermark.image?` | 会议室实战：管理端会议室管理原型 | 参考项目原型图 |
+| `nest-ref/0531a016d87b.webp` | 参考教程第 109 章《会议室预订系统：需求分析和原型图》 | `https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e3114dba5c0d49ac8b24936c8115f7da~tplv-k3u1fbpfcp-watermark.image?` | 会议室实战：添加和修改会议室原型 | 参考项目原型图 |

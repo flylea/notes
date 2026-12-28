@@ -1,376 +1,185 @@
 # OpenAPI 类型、参数、响应与操作
 
-自动生成的文档如果只有路径和方法名，联调人员仍然看不懂每个接口做什么。
-
-会议室接口还需要分组、摘要、路径参数说明、成功响应和常见失败响应。
-
-这些信息由 OpenAPI 装饰器补在 Controller 上，同时不会改变运行时校验。
+基础接入只能让文档页面打开，接口列表里仍然只有路径和方法名。
+联调的人真正需要的是：这个接口做什么、参数在 query 还是 body、成功时返回什么、常见失败长什么样。
+`meeting-api` 的控制器已经用标签、摘要和 Schema 响应把这些信息补上，这一章解释每个装饰器在文档里的位置，以及 DTO、VO、Entity 这些词在当前项目里对应什么。
+页面用什么样式由 Swagger UI 或 Scalar 决定，影响接口理解的是控制器上的这些元数据。
 
 ![一个 OpenAPI 操作由标签、摘要、参数、请求体和响应组成](../../assets/0345-1-openapi-operation.svg)
 
-*图 1：文档把一个接口拆成可检索的操作，输入来自参数装饰器，输出来自响应装饰器和 Schema。*
+*图 1：标签负责分组，摘要说明用途，参数装饰器提供输入，响应装饰器提供输出模型，文档生成器只读取这些元数据。*
 
-## 按业务域分组并补摘要
+## 标签与操作摘要
 
-`@ApiTags('rooms')` 把会议室接口放进同一组。
-
-`@ApiOperation()` 给操作补简短摘要和说明。
+会议室控制器上的 `@ApiTags('rooms')` 把这一组接口放进“rooms”分组，`@ApiOperation()` 给每个方法补充摘要。
 
 ```ts
 @ApiTags('rooms')
-@ApiBearerAuth('access-token')
 @Controller('rooms')
 export class RoomsController {
+  @Public()
+  @Get()
+  @ApiOperation({ summary: '会议室列表（登录前也可浏览）' })
+  @ApiOkResponse({ standardSchema: roomListDoc })
+  findAll(@Query({ schema: queryRoomsSchema }) query: QueryRoomsInput) {
+    return this.roomsService.findAll(query);
+  }
+
+  @Public()
   @Get(':id')
-  @ApiOperation({
-    summary: '查询会议室详情',
-    description: '按会议室编号返回名称、容量和当前状态。',
-  })
-  findOne(@Param('id', { schema: roomIdSchema }) id: string) {
-    return this.roomsService.findOne(id);
+  @ApiOperation({ summary: '会议室详情' })
+  @ApiOkResponse({ standardSchema: roomDoc })
+  findOne(@Param('id', { schema: z.uuid() }) id: string) {
+    return this.roomsService.findById(id);
   }
 }
 ```
 
-上面的 `@ApiTags()` 让文档按业务域折叠，而不是按内部类名混杂。
+`@ApiTags()` 写在控制器上时，该控制器下的方法都归入同一组；写在方法上则只移动那一个操作，适合跨模块的辅助接口。
+`summary` 显示在接口列表里，`description` 在展开后显示，摘要只回答“这个操作完成什么”，不要把实现步骤写进去。
 
-`summary` 显示在接口列表中，`description` 在展开后显示。
+像 `findAll` 这种返回分页载荷的方法，响应 Schema 用 `paginatedSchema(roomResponseSchema)`，形状是 `{ data: [], meta }`，与 `ResponseInterceptor` 对 `{ items, meta }` 的包装结果一致。
+文档里的分组名直接用业务域（rooms、bookings、auth、uploads），查看时能按模块折叠，比按 Controller 类名分组更容易定位。
 
-摘要写清楚“这个接口完成什么”，不要把实现细节写成一篇说明。
+## 参数位置由参数装饰器决定
 
-查询参数和路径参数来自 `@Query({ schema })`、`@Param('id', { schema })`。
+文档里的 query、path、body、header 位置来自控制器里的参数装饰器，而不是靠手写 `@ApiQuery` 猜。
 
-文档生成器会读取这些 Schema，不需要再手写一份字段名。
+```ts
+@Get()
+findAll(@Query({ schema: queryRoomsSchema }) query: QueryRoomsInput) {
+  return this.roomsService.findAll(query);
+}
 
-请求头确实参与业务时，再用 `@ApiHeader()` 补充说明。
+@Patch(':id')
+update(
+  @Param('id', { schema: z.uuid() }) id: string,
+  @Body({ schema: updateRoomSchema }) dto: UpdateRoomInput,
+) {
+  return this.roomsService.update(id, dto);
+}
+```
 
-## 描述成功和失败响应
+`@Query({ schema })` 告诉文档这些字段在查询字符串里，并读取 Schema 的默认值、约束和枚举；`@Param('id', { schema: z.uuid() })` 把路径参数声明成 UUID。
+`@Body({ schema })` 生成 JSON 请求体模型，校验失败时由全局管道返回 400，文档里同时能看到字段约束。
 
-成功响应用 `@ApiOkResponse()`、`@ApiCreatedResponse()` 等快捷装饰器。
-
-响应模型继续使用输出 Schema。
+只有元数据无法表达的细节才需要额外装饰器，比如给 query 参数补示例、给请求头写说明，或者像上传接口那样描述 multipart 表单。
 
 ```ts
 @Post()
-@ApiCreatedResponse({
-  description: '创建成功',
-  standardSchema: roomResponseSchema,
-})
-@ApiConflictResponse({
-  description: '会议室名称已存在',
-})
-create(@Body({ schema: createRoomSchema }) input: CreateRoomInput) {
-  return this.roomsService.create(input);
-}
-```
-
-这段代码把 201 成功响应和 409 冲突响应一起写进文档。
-
-`standardSchema` 决定 201 响应体的字段结构。
-
-409 只有描述时，响应体仍使用统一错误过滤器生成的结构。
-
-如果前端需要根据错误码处理，错误响应也应挂上统一的错误 Schema。
-
-常见状态码都有对应快捷装饰器，例如 `@ApiBadRequestResponse()`、`@ApiUnauthorizedResponse()` 和 `@ApiNotFoundResponse()`。
-
-需要更复杂示例时使用 `@ApiResponse({ status, description, standardSchema })`。
-
-`description` 说明业务条件，具体触发规则仍然写在 Service 和错误处理章节。
-
-## 控制 Operation ID 和排除内部接口
-
-客户端 SDK 生成器常用 `operationId` 作为方法名。
-
-默认值会带控制器名，可以在 `createDocument()` 中用工厂函数缩短。
-
-```ts
-const documentFactory = () =>
-  SwaggerModule.createDocument(app, config, {
-    operationIdFactory: (_controllerKey, methodKey) => methodKey,
-  });
-```
-
-上面的配置让 `RoomsController.findOne` 的 operationId 变成 `findOne`。
-
-如果不同控制器都有 `findOne`，短名称会冲突，需要带上资源名。
-
-内部健康检查、调试路由不在对外文档中时，使用 `@ApiExcludeEndpoint()` 或 `@ApiExcludeController()`。
-
-需要只展示明确标记的接口时，可以打开 `onlyIncludeDecoratedEndpoints`，再给目标接口加 `@ApiIncludeEndpoint()`。
-
-这类选项适合内部接口很多的单体应用，但规则要在团队内保持一致。
-
-![Scalar 可以读取同一份 OpenAPI JSON，只改变文档界面的展示方式](../../assets/1102-1-scalar-ui.png)
-
-*图 2：切换 UI 不会改变接口契约；影响字段和状态码的是 Controller 与 Schema 的文档元数据。*
-
-## 常见失败与恢复
-
-文档里缺少请求体模型时，检查参数是否写了 `@Body({ schema })`。
-
-查询参数出现在错误位置时，检查使用的是 `@Query()` 还是手写的 `@ApiQuery()`。
-
-错误响应的 Schema 和实际响应不一致时，检查全局异常过滤器与 `@ApiResponse()` 是否引用同一个标准错误结构。
-
-operationId 重复导致客户端生成失败时，把控制器资源名加回生成规则。
-
-内部接口出现在生产文档时，先确认文档只在需要的环境注册，再用排除装饰器补充边界。
-
-## 参考拆解：DTO、响应模型与接口分组
-
-下面保留参考教程的完整步骤、代码和截图，用来把概念和实际操作对应起来。
-
-代码里出现的 TypeORM、MySQL、class-validator、Passport、@nestjs/jwt、Swagger 或 Express 写法属于参考项目背景；当前项目按 NestJS 12、NodeAdapter、Zod 4 与官方认证包编写，读到旧写法时只对照思路，不直接照抄进新项目。
-
-然后再来写 ccc 接口的文档：
-
-ccc 接收的是请求体的参数，我们创建个 CccDto。
-
-![图 3](../../assets/nest-ref/c11594ab6426.png)
-
-*图 3：参考教程中与“ccc 接收的是请求体的参数，我们创建个 CccDto。”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/185022403c7a4b05bcb40432470b2e50~tplv-k3u1fbpfcp-watermark.image?)。*
-
-```ts
-export class CccDto {
-    aaa: string;
-    bbb: number;
-    ccc: Array<string>;
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-接收参数通过 dto 来接收，而返回值放在 vo 里：
-
-```ts
-@Post('ccc')
-ccc(@Body('ccc') ccc: CccDto) {
-    console.log(ccc);
-    return {
-      aaa: 111,
-      bbb: 222
-    };
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-创建个 vo 的 class：
-
-![图 4](../../assets/nest-ref/a0fac10a3416.png)
-
-*图 4：参考教程中与“创建个 vo 的 class：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d057b89a9f934284bdc503a5ab75cb63~tplv-k3u1fbpfcp-watermark.image?)。*
-
-```ts
-export class CccVo {
-    aaa: number;
-    bbb: number;
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-返回值就可以改成这样了：
-
-```ts
-@Post('ccc')
-ccc(@Body('ccc') ccc: CccDto) {
-    console.log(ccc);
-
-    const vo = new CccVo();
-    vo.aaa = 111;
-    vo.bbb = 222;
-    return vo;
-}
-```
-
-这里的 dto、vo 随便搜一下就能查到解释：
-
-![图 5](../../assets/nest-ref/9881a7e14c17.png)
-
-*图 5：参考教程中与“这里的 dto、vo 随便搜一下就能查到解释：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7b8dc9e339e846f19a8129d2836abd43~tplv-k3u1fbpfcp-watermark.image?)。*
-
-在 Nest 里要能清楚的区分 dto、vo、entity 的区别：
-
-![图 6](../../assets/nest-ref/78517e7ae44e.png)
-
-*图 6：参考教程中与“在 Nest 里要能清楚的区分 dto、vo、entity 的区别：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/edaa8bcb7b60410381818bb437fc9e9e~tplv-k3u1fbpfcp-watermark.image?)。*
-
-dto 是 data transfer object，用于参数的接收。
-
-vo 是 view object，用于返回给视图的数据的封装。
-
-而 entity 是和数据库表对应的实体类。
-
-然后我们继续来写 ccc 接口的 swagger 文档。
-
-很容易想到，body 的描述是通过 @ApiBody 的装饰器：
-
-![图 7](../../assets/nest-ref/555a595b40ab.png)
-
-*图 7：参考教程中与“很容易想到，body 的描述是通过 @ApiBody 的装饰器：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/39542f0b140443f185e16d6284e94628~tplv-k3u1fbpfcp-watermark.image?)。*
-
-```ts
-@ApiOperation({summary:'测试 ccc'})
-@ApiResponse({
-    status: HttpStatus.OK,
-    description: 'ccc 成功',
-    type: CccVo
-})
+@ApiConsumes('multipart/form-data')
 @ApiBody({
-    type: CccDto
+  schema: {
+    type: 'object',
+    properties: { file: { type: 'string', format: 'binary' } },
+    required: ['file'],
+  },
 })
-@Post('ccc')
-ccc(@Body('ccc') ccc: CccDto) {
-    console.log(ccc);
-
-    const vo = new CccVo();
-    vo.aaa = 111;
-    vo.bbb = 222;
-    return vo;
+@ApiOperation({ summary: '上传 PNG、JPEG、WebP 或 PDF（最大 5 MB）' })
+upload(
+  @UploadedFile() file: UploadedMulterFile | undefined,
+  @CurrentUser() user: AuthUser,
+) {
+  return this.uploadsService.create(file, user);
 }
 ```
 
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
+上传接口用 `@UploadedFile()` 接收 `FileInterceptor` 解析出来的文件，没有 Zod Schema 可以挂给 `@Body({ schema })`，所以用 `@ApiBody()` 手写一个只含 `file` 的对象模型。
+`@ApiConsumes('multipart/form-data')` 让 Swagger UI 显示文件选择框，用户才能直接在页面上选文件试调。
 
-刷新页面，你会看到除了接口外，还生成了俩 schema。
+这段描述要和 `FileInterceptor` 里的限制保持一致：项目限制单个文件 5 MB、只允许 PNG、JPEG、WebP 和 PDF，文档摘要里的状态码和限制一旦漏改，试调的人会先撞到 413 或 415。
 
-![图 8](../../assets/nest-ref/54662393102d.png)
+## DTO、VO 与 Entity 在项目里对应什么
 
-*图 8：参考教程中与“刷新页面，你会看到除了接口外，还生成了俩 schema。”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8d78231587744afbacb85f8c3c7fc3e9~tplv-k3u1fbpfcp-watermark.image?)。*
+DTO 是 Data Transfer Object，指进入接口的输入形状；VO 是 View Object，指返回给调用方的视图对象；Entity 通常指与数据库表结构对应的一行数据。
+这三个词描述的是数据在不同阶段的角色，Nest 并没有强制要求把它们写成三个类。
 
-也就是说对象的响应会对应 swagger 的 schema。
+当前项目用 Zod Schema 定义输入输出，再把推断出来的类型当 DTO 和 VO 使用：`CreateRoomInput` 来自 `createRoomSchema`，`RoomResponse` 来自 `roomResponseSchema`，`RoomRow` 是 Service 从数据库查出来的记录。
+文件名放在 `dto/` 目录下只是沿用后端习惯，里面装的是 `.schema.ts`，不是带装饰器的 class。
 
-只不过现在 CccDto、CccVo 的 schema 没有内容，这是因为我们还没有标注。
-
-在 CccDto 加一下：
-
-![图 9](../../assets/nest-ref/556210155d43.png)
-
-*图 9：参考教程中与“在 CccDto 加一下：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/abb3e22b2a6447c8a5232f2a7e57c1cb~tplv-k3u1fbpfcp-watermark.image?)。*
-
-aaa、bbb、ccc 通过 @ApiProperty 标识下，并且 bbb 是 @ApiPropertyOptional，也就是可选，这个和 @ApiProperty({ required: false }) 等价。
-
-aaa 可以传 enum 的值，取值范围是 a1、a2、a3。
-
-同样，CccVo 也加一下：
+如果维护的是类 DTO 项目，文档字段来自 `@ApiProperty()` 和 `@ApiPropertyOptional()`。
 
 ```ts
-import { ApiProperty } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
-export class CccVo {
-    @ApiProperty({ name: 'aaa' })
-    aaa: number;
+export class CreateRoomDto {
+  @ApiProperty({ minLength: 2, maxLength: 100, example: '青松厅' })
+  name!: string;
 
-    @ApiProperty({ name: 'bbb' })
-    bbb: number;
+  @ApiProperty({ minimum: 1, maximum: 500, example: 20 })
+  capacity!: number;
+
+  @ApiPropertyOptional({ description: '设备列表', example: ['投影仪'] })
+  equipment?: string[];
 }
 ```
 
-刷新下，现在就可以看到 CccDto、CccVo 的 schema 有属性了：
+类 DTO 的每个字段都要靠 `@ApiProperty()` 把类型和约束写进元数据，`@ApiPropertyOptional()` 表示可选字段，等价于 `required: false`。
+只在当前 Zod 项目里混入一套 class DTO 并不会自动生成文档，反而会多维护一套字段定义；两套规则迟早会有一边过期。
 
-![图 10](../../assets/nest-ref/002e15756ef5.png)
+确定项目统一使用 Zod 后，DTO、VO 这些词可以继续用来讨论职责，但代码里只保留 Schema 和推导类型这一套来源。
 
-*图 10：参考教程中与“刷新下，现在就可以看到 CccDto、CccVo 的 schema 有属性了…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/433d58322cd84bbf964323d28a4e7b74~tplv-k3u1fbpfcp-watermark.image?)。*
+## 成功响应和失败响应都写进文档
 
-其中 bbb 是没有 * 的，代表可不传。
-
-上面的接口部分也有了请求和响应的示例：
-
-![图 11](../../assets/nest-ref/b625e35f5caf.png)
-
-*图 11：参考教程中与“上面的接口部分也有了请求和响应的示例：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/cee6fce3f6d34449a210dbf71fe613f0~tplv-k3u1fbpfcp-watermark.image?)。*
-
-点下 try it out，可以自己编辑请求体：
-
-![图 12](../../assets/nest-ref/a64eb645599a.png)
-
-*图 12：参考教程中与“点下 try it out，可以自己编辑请求体：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f08047115ad04ef9a5f8fabeec948dfa~tplv-k3u1fbpfcp-watermark.image?)。*
-
-然后点击 execute 就可以看到响应的内容和 header：
-
-![图 13](../../assets/nest-ref/f68b33515c1a.png)
-
-*图 13：参考教程中与“然后点击 execute 就可以看到响应的内容和 header：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d831fe310e9a41128c3c5f6e01bdbd24~tplv-k3u1fbpfcp-watermark.image?)。*
-
-服务端也确实接收到了这个请求：
-
-![图 14](../../assets/nest-ref/da4ced86d0ab.png)
-
-*图 14：参考教程中与“服务端也确实接收到了这个请求：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/89aa180b109e45688f5db458e6188dc9~tplv-k3u1fbpfcp-watermark.image?)。*
-
-可以用 swagger 来方便的测试接口。
-
-此外，还可以通过 @ApiTags 来给接口分组：
-
-![图 15](../../assets/nest-ref/6aacac777490.png)
-
-*图 15：参考教程中与“此外，还可以通过 @ApiTags 来给接口分组：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d963555e47bc4ac7979999931a7bfeea~tplv-k3u1fbpfcp-watermark.image?)。*
-
-比如 controller 是 xxx 开头的，那可以用 @ApiTags 来分组到 xxx。
-
-显示的时候，就会把这个 controller 的接口分到一个组下：
-
-![图 16](../../assets/nest-ref/9fe519fd8e56.png)
-
-*图 16：参考教程中与“显示的时候，就会把这个 controller 的接口分到一个组下：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f4d6cc0150aa4f8d962ea13af2eec87f~tplv-k3u1fbpfcp-watermark.image?)。*
-
-也可以添加在 handler 上：
-
-![图 17](../../assets/nest-ref/5ea6e44ff91f.png)
-
-*图 17：参考教程中与“也可以添加在 handler 上：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e1c1e08988874b2d912f7cf5f48fb4b6~tplv-k3u1fbpfcp-watermark.image?)。*
-
-![图 18](../../assets/nest-ref/e784f8bd02f2.png)
-
-*图 18：参考教程中与“也可以添加在 handler 上：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9c16f33a37034a33b31c882438507b38~tplv-k3u1fbpfcp-watermark.image?)。*
-
-比如把 aaa、bbb 接口分到 xxx-get 的组。
-
-那显示的时候就会把这俩接口分出来：
-
-![图 19](../../assets/nest-ref/e6123f8be381.png)
-
-*图 19：参考教程中与“那显示的时候就会把这俩接口分出来：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/901666caeb6240dc88e1ab6cd0777bc4~tplv-k3u1fbpfcp-watermark.image?)。*
-
-当接口多了之后，分组还是很有必要的。
-
-回过头来，再讲下 @ApiProperty，其实它还有很多属性：
+成功响应使用 `@ApiOkResponse()`、`@ApiCreatedResponse()` 这类快捷装饰器，配合 `standardSchema` 描述响应体。
+失败响应如果只写一句描述，前端知道可能出现 409，却不知道响应体里有没有错误码，也不知道怎么把错误提示给用户。
+当前全局异常过滤器 `AllExceptionsFilter` 把所有 HTTP 错误统一成下面的结构，文档里也应该复用同一个 Schema。
 
 ```ts
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+const errorDoc = z.object({
+  statusCode: z.number().int(),
+  message: z.union([z.string(), z.array(z.string())]),
+  error: z.string(),
+  code: z.string(),
+  requestId: z.string(),
+});
 
-export class CccDto {
-    @ApiProperty({ name: 'aaa', enum: ['a1', 'a2', 'a3'], maxLength: 30, minLength: 2, required: true})
-    aaa: string;
-
-    @ApiPropertyOptional({ name: 'bbb', maximum: 60, minimum: 40, default: 50, example: 55})
-    bbb: number;
-
-    @ApiProperty({ name: 'ccc' })
-    ccc: Array<string>;
+@Post()
+@ApiCreatedResponse({ description: '创建成功', standardSchema: roomDoc })
+@ApiBadRequestResponse({ description: '字段校验失败', standardSchema: errorDoc })
+@ApiConflictResponse({ description: '会议室名称已存在', standardSchema: errorDoc })
+@ApiUnauthorizedResponse({ description: '未登录或令牌过期', standardSchema: errorDoc })
+create(@Body({ schema: createRoomSchema }) dto: CreateRoomInput) {
+  return this.roomsService.create(dto);
 }
 ```
 
-比如 required、minium、maximum、default、maxLength 等。
+`errorDoc` 的五个字段对应过滤器实际输出的 `statusCode`、`message`、`error`、`code` 和 `requestId`，其中 `message` 在参数校验失败时可能是字符串数组。
+`@ApiBadRequestResponse`、`@ApiConflictResponse`、`@ApiUnauthorizedResponse` 都接受和 `@ApiCreatedResponse` 相同的 `standardSchema` 选项，只是预先填好了状态码。
 
-![图 20](../../assets/nest-ref/e7690227c3cf.png)
+常见状态码的说明写业务条件即可，具体触发逻辑仍然留在 Service 和错误处理章节；500 的细节不要写进公开文档，响应里的 `message` 已经被过滤器替换成通用文案。
+当前项目只有部分成功响应挂了 Schema，错误响应还没逐条补齐；补的时候从会被前端单独处理的 400、401、403、404、409 开始，比把整组错误都贴一遍更有用。
 
-*图 20：参考教程中与“比如 required、minium、maximum、default、max…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/94fb118bab6d4056acce8341bedcddb0~tplv-k3u1fbpfcp-watermark.image?)。*
+## operationId、内部接口和文档界面
 
-## 本章小结
+生成客户端 SDK 时，`operationId` 会成为方法名。
+Swagger 的默认规则是 `控制器类名_方法名`，带版本时再追加版本号；当前项目没有覆盖这个默认值。
 
-接口文档用标签分组，用摘要说明用途，用请求和响应 Schema 描述数据结构。
+```ts
+const document = SwaggerModule.createDocument(app, swaggerConfig, {
+  operationIdFactory: (controllerKey, methodKey) => `${controllerKey}_${methodKey}`,
+});
+```
 
-成功响应和常见失败响应都要进入文档，但不能替代运行时校验和异常处理。
+自定义 `operationIdFactory` 可以缩短或统一命名，但不要只返回 `methodKey`，否则 `RoomsController.findOne` 和 `UsersController.findOne` 会生成同一个 `findOne`，客户端生成器会冲突甚至覆盖方法。
+内部健康检查、调试路由不希望出现在文档里时，用 `@ApiExcludeEndpoint()` 排除单个方法，或用 `@ApiExcludeController()` 排除整个控制器。
 
-operationId 和内部接口排除规则要在生成客户端或发布文档前统一检查。
+当项目里大多数路由都不该进入文档时，可以在 `createDocument()` 里打开 `onlyIncludeDecoratedEndpoints: true`，再给需要展示的方法加 `@ApiIncludeEndpoint()`，这样新接口默认隐藏，必须显式加入。
+这两种策略选一种并写进团队约定，别一边用排除、一边用白名单，最后没人说得清某个接口为什么消失。
 
-下一篇处理文档里的认证标记、多份文档和安全边界，说明“文档标记”和“运行时守卫”为什么是两件事。
+![Scalar 读取同一份 OpenAPI JSON，只改变文档界面的展示方式](../../assets/1102-1-scalar-ui.png)
 
-## 参考链接
+*图 2：换成 Scalar 或别的 OpenAPI 查看器不需要改 Controller，影响字段和状态码的仍然是 Schema 与响应装饰器。*
 
-- [NestJS: OpenAPI Operations](https://docs.nestjs.com/openapi/operations)
-- [NestJS: OpenAPI Decorators](https://docs.nestjs.com/openapi/decorators)
-- [OpenAPI: Paths and Operations](https://spec.openapis.org/oas/latest.html#paths-object)
+## 文档和实际行为不一致时怎么查
+
+请求体字段缺失，检查参数是否写成 `@Body({ schema })`；用了单独的 `@Body('field')` 时，Swagger 只能看到一个无类型的字段，补 `@ApiBody()` 或在参数上挂完整 Schema。
+query 参数显示成字符串但实际接收数字，检查 Schema 是否用了 `z.coerce.number()`；文档里的类型和运行时转换规则必须来自同一份定义。
+
+接口的 409 说明写了但响应体是空的，确认对应的 `@ApiConflictResponse()` 是否也传了 `standardSchema`，只写 `description` 时 Swagger 不会凭空生成错误结构。
+生成的客户端出现重复方法名，打印文档里的 `operationId`，把控制器资源名加回生成规则，或者直接使用默认工厂。
+
+内部接口出现在对外文档里，检查是否漏了 `@ApiExcludeEndpoint()`，以及文档是否在受控环境生成；只控制页面可见性不等于控制 JSON 文档。
+上传接口试调返回 415 或 413，对照 `FileInterceptor` 的 `limits` 和 `file-type` 白名单更新摘要与说明，别让文档里的“最大 5 MB”停留在旧值。
+
+下一章处理文档里的认证标记，并说明安全方案名称、真实 Guard 和 Swagger CLI 插件分别负责什么。

@@ -1,16 +1,68 @@
 # 实战：内存版会议室 CRUD
 
-前面各章分别完成了项目启动、路由、参数、Service、依赖注入、模块、Guard、Pipe、Interceptor 和异常处理。
+学到这里，我们前面零散的 Nest 基础就串过一遍了。
+我们学了 CLI、路由、参数、DTO、Provider、Module、依赖注入、Guard、Pipe、Interceptor 和 ExceptionFilter。
+在正式引入数据库、缓存和 Docker 之前，这些东西已经足够做一个能跑起来的小项目了。
 
-这一章把最终文件放在一起，用一组请求完成内存版会议室 API 的创建、读取、更新和删除。
+这一章就把它们放回 `meeting-api`，把会议室管理模块做成完整的创建、查询、更新和删除接口。
+数据仍然保存在 Node.js 进程内存里，先不碰 MySQL、Prisma 和 Docker。
 
-数据仍然保存在 Node.js 进程内存中，不需要数据库、Docker 或 ORM。
+## 先把需求说清楚
 
-![一条会议室请求经过控制器与 Service](../assets/01-request-mainline.png)
+我们先来分析下需求。
+一个会议室预订系统通常会分成用户、会议室、预订和统计几个部分。
 
-*图 1：Controller 读取 HTTP 输入并调用 Service，Service 返回对象或抛出异常，Nest 再生成响应；来源：本教程整理。*
+![](../assets/nest-ref/963758183888.webp)
 
-## 最终目录和对象职责
+*图 1：参考教程会议室预订系统的功能划分，本章先完成其中的会议室管理。*
+
+这一章的入门项目只做会议室管理，不提前塞进审批、邮件和统计。
+会议室模块包含这些功能：
+
+- 会议室列表，可以按状态和最小容纳人数筛选
+- 查看某个会议室的详情
+- 新增会议室
+- 修改会议室
+- 删除会议室
+
+用户模块的注册和登录放到下一章。
+完整项目里的审批、邮件和统计等内容，会在后面的进阶篇和实战篇继续展开。
+
+先看看参考教程画出来的会议室原型图：
+
+![](../assets/nest-ref/95e2079f87c5.webp)
+
+*图 2：用户端的会议室列表原型，列表中展示名称、容纳人数、位置和设备等信息。*
+
+![](../assets/nest-ref/ca71228e6bd7.webp)
+
+*图 3：管理端的会议室管理原型，可以搜索、查看和删除会议室。*
+
+![](../assets/nest-ref/0531a016d87b.webp)
+
+*图 4：管理端的会议室添加和修改原型。*
+
+这一章不写前端页面，先把页面背后的 HTTP 接口做出来。
+后面的实战篇会再把页面接上；现在用 `curl` 就能验证接口是不是按预期工作。
+
+## 把接口和文件结构定下来
+
+参考教程的会议室模块有列表、详情、创建、更新、删除五个接口。
+`meeting-api` 使用 REST 风格，把会议室看成一个资源：
+
+| 请求 | 作用 |
+| --- | --- |
+| `GET /rooms` | 查询会议室列表 |
+| `GET /rooms/available` | 只查询可用会议室 |
+| `GET /rooms/export.csv` | 导出会议室 CSV |
+| `GET /rooms/:id` | 查看一个会议室 |
+| `POST /rooms` | 创建会议室 |
+| `PUT /rooms/:id` | 整体替换会议室 |
+| `PATCH /rooms/:id` | 修改部分字段 |
+| `DELETE /rooms/:id` | 删除会议室 |
+
+这些路径都在 `/rooms` 下面，语义由 HTTP 方法区分。
+创建和修改接口需要带演示身份请求头，读接口先开放。
 
 完成后的 `src/` 目录如下：
 
@@ -35,86 +87,92 @@ src/
       update-room.schema.ts
 ```
 
-`main.ts` 创建应用并注册全局 Pipe、Interceptor 和 Filter。
+`main.ts` 负责创建应用和注册全局 Pipe。
+`AppModule` 导入 `RoomsModule`，并通过 `APP_INTERCEPTOR` 和 `APP_FILTER` 注册全局 Interceptor 与异常过滤器。
+`RoomsModule` 登记 Controller、Service、演示 Guard 和容量配置 Provider。
 
-`AppModule` 导入会议室模块，并保留默认问候接口。
+`RoomsController` 处理 HTTP 路由、参数装饰器和响应设置。
+`RoomsService` 保存会议室数组并执行增删改查。
+`dto/` 下的 Schema 负责检查请求格式。
 
-`RoomsModule` 登记 Controller、Service、示例 Guard 和配置 Provider。
+## 先写请求 Schema
 
-`RoomsController` 负责 HTTP 路由、参数装饰器和响应控制。
+参考教程的图书模块创建了 `CreateBookDto` 和 `UpdateBookDto`，根据原型图确定字段，并在 DTO 上挂校验规则。
+`meeting-api` 在前面章节已经改用 Zod 4 写规则，再由 `StandardSchemaValidationPipe` 执行校验。
 
-`RoomsService` 负责会议室数组、增删改查和业务错误。
-
-`dto/` 下的 Schema 负责输入转换和格式校验。
-
-`common/` 下的对象负责耗时日志和统一错误输出。
-
-## 入口文件与根模块
-
-`src/main.ts` 的最终内容是：
+新建 `src/rooms/dto/create-room.schema.ts`：
 
 ```ts
-import 'reflect-metadata';
-import {
-  StandardSchemaValidationPipe,
-} from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-import { NodeAdapter } from '@nestjs/platform-node';
-import { AppModule } from './app.module.js';
-import { HttpExceptionFilter } from './common/http-exception.filter.js';
-import { LoggingInterceptor } from './common/logging.interceptor.js';
+import { z } from 'zod';
 
-const app = await NestFactory.create(AppModule, new NodeAdapter());
-app.useGlobalPipes(new StandardSchemaValidationPipe());
-app.useGlobalInterceptors(new LoggingInterceptor());
-app.useGlobalFilters(new HttpExceptionFilter());
-await app.listen(Number(process.env.PORT ?? 3000));
+export const createRoomSchema = z.object({
+  name: z.string().trim().min(1),
+  capacity: z.number().int().positive(),
+});
+
+export type CreateRoomDto = z.infer<typeof createRoomSchema>;
 ```
 
-上面的入口文件之后，`src/app.module.ts` 导入 `RoomsModule`：
+创建 Schema 规定名称去掉首尾空格后非空，容量是正整数。
+容量上限 50 不在 Schema 里写死，它属于业务规则，由 Service 里的 `ROOM_LIMITS` 判断。
+这样以后把上限改成 30，只需要改配置 Provider。
+
+新建 `src/rooms/dto/query-rooms.schema.ts`：
 
 ```ts
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
-import { RoomsModule } from './rooms/rooms.module.js';
+import { z } from 'zod';
 
-@Module({
-  imports: [RoomsModule],
-  controllers: [AppController],
-  providers: [AppService],
-})
-export class AppModule {}
+export const queryRoomsSchema = z.object({
+  status: z.enum(['available', 'maintenance']).optional(),
+  minCapacity: z.coerce.number().int().min(0).optional(),
+});
+
+export type QueryRoomsDto = z.infer<typeof queryRoomsSchema>;
 ```
 
-上面的根模块只保留应用级入口，会议室对象全部由 `RoomsModule` 管理。
+查询参数里的值天生都是字符串。
+`z.coerce.number()` 把 `?minCapacity=8` 里的 `"8"` 转成数字 8，`status` 则只接受 `available` 和 `maintenance`。
 
-## 会议室模块和 Service
-
-`src/rooms/rooms.module.ts` 登记会议室相关对象：
+新建 `src/rooms/dto/replace-room.schema.ts`：
 
 ```ts
-import { Module } from '@nestjs/common';
-import { DemoAuthGuard } from './demo-auth.guard.js';
-import { RoomsController } from './rooms.controller.js';
-import { ROOMS_OPTIONS, RoomsService } from './rooms.service.js';
+import { z } from 'zod';
 
-@Module({
-  controllers: [RoomsController],
-  providers: [
-    RoomsService,
-    DemoAuthGuard,
-    {
-      provide: ROOMS_OPTIONS,
-      useValue: { maxCapacity: 50 },
-    },
-  ],
-  exports: [RoomsService],
-})
-export class RoomsModule {}
+export const replaceRoomSchema = z.object({
+  name: z.string().trim().min(1),
+  capacity: z.number().int().positive(),
+  status: z.enum(['available', 'maintenance']),
+});
+
+export type ReplaceRoomDto = z.infer<typeof replaceRoomSchema>;
 ```
 
-上面的模块登记完成后，`RoomsService` 的完整内容是：
+PUT 是整体替换，所以 `name`、`capacity` 和 `status` 都必须传。
+
+新建 `src/rooms/dto/update-room.schema.ts`：
+
+```ts
+import { z } from 'zod';
+import { replaceRoomSchema } from './replace-room.schema.js';
+
+export const updateRoomSchema = replaceRoomSchema
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, {
+    message: '至少提供一个要修改的字段',
+  });
+
+export type UpdateRoomDto = z.infer<typeof updateRoomSchema>;
+```
+
+PATCH 允许只传一部分字段，`.partial()` 让三个字段都变成可选。
+`.refine()` 再拒绝空对象，避免客户端什么都没改也调用一次更新。
+
+## 会议室 Service
+
+参考教程的图书模块里，`BookService` 通过 `DbService` 读写 JSON 文件，再在数组里找书、改书、删书。
+这个入门项目的 `RoomsService` 结构类似，只是数据先放在内存数组里。
+
+`src/rooms/rooms.service.ts` 的完整内容：
 
 ```ts
 import {
@@ -125,9 +183,9 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-export const ROOMS_OPTIONS = Symbol('ROOMS_OPTIONS');
+export const ROOM_LIMITS = Symbol('ROOM_LIMITS');
 
-export type RoomsOptions = {
+export type RoomLimits = {
   maxCapacity: number;
 };
 
@@ -161,7 +219,7 @@ export type UpdateRoomInput = Partial<ReplaceRoomInput>;
 @Injectable()
 export class RoomsService {
   constructor(
-    @Inject(ROOMS_OPTIONS) private readonly options: RoomsOptions,
+    @Inject(ROOM_LIMITS) private readonly limits: RoomLimits,
   ) {}
 
   private readonly rooms: Room[] = [
@@ -172,9 +230,9 @@ export class RoomsService {
   private nextId = 4;
 
   private assertCapacity(capacity: number): void {
-    if (capacity > this.options.maxCapacity) {
+    if (capacity > this.limits.maxCapacity) {
       throw new BadRequestException(
-        `capacity 不能超过 ${this.options.maxCapacity}`,
+        `capacity 不能超过 ${this.limits.maxCapacity}`,
       );
     }
   }
@@ -271,82 +329,18 @@ export class RoomsService {
 }
 ```
 
-上面的 Service 把容量上限和名称唯一性都放在私有检查方法中。
+虽然代码看起来有点长，但逻辑都比较直接：读取 `rooms`，找到对应的会议室，做完增删改后再写回数组。
+`assertCapacity()` 和 `assertUniqueName()` 把两个业务规则集中起来，创建、替换和部分修改共用。
 
-创建、替换和部分修改共用同一套业务规则。
+`replace()` 和 `update()` 检查重名时都传入当前编号作为排除项，这样保留原名称不会被误判成重复。
+异常都在真正修改数组之前抛出，失败请求不会留下更新到一半的数据。
 
-替换和修改都传入当前编号作为排除项，因此保留原名称不会被误判为重复。
+和参考教程里用随机数生成图书编号不同，这里的 `nextId` 保证同一进程内每次创建都拿到不重复的编号。
+应用重启后 `rooms` 恢复成三条初始数据，`nextId` 也会回到 4；这是因为数据没有持久化，不是创建失败。
 
-异常在写入数组前抛出，失败请求不会留下半条数据。
+## 控制器和模块
 
-## 请求 Schema
-
-`src/rooms/dto/create-room.schema.ts`：
-
-```ts
-import { z } from 'zod';
-
-export const createRoomSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  capacity: z.coerce.number().int().min(1),
-});
-
-export type CreateRoomDto = z.infer<typeof createRoomSchema>;
-```
-
-上面的创建 Schema 建好后，再建 `src/rooms/dto/query-rooms.schema.ts`：
-
-```ts
-import { z } from 'zod';
-
-export const queryRoomsSchema = z.object({
-  status: z.enum(['available', 'maintenance']).optional(),
-  minCapacity: z.coerce.number().int().min(0).optional(),
-});
-
-export type QueryRoomsDto = z.infer<typeof queryRoomsSchema>;
-```
-
-上面的查询 Schema 之后，新建 `src/rooms/dto/replace-room.schema.ts`：
-
-```ts
-import { z } from 'zod';
-
-export const replaceRoomSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  capacity: z.coerce.number().int().min(1),
-  status: z.enum(['available', 'maintenance']),
-});
-
-export type ReplaceRoomDto = z.infer<typeof replaceRoomSchema>;
-```
-
-上面的替换 Schema 之后，新建 `src/rooms/dto/update-room.schema.ts`：
-
-```ts
-import { z } from 'zod';
-import { replaceRoomSchema } from './replace-room.schema.js';
-
-export const updateRoomSchema = replaceRoomSchema
-  .partial()
-  .refine((value) => Object.keys(value).length > 0, {
-    message: '至少提供一个要修改的字段',
-  });
-
-export type UpdateRoomDto = z.infer<typeof updateRoomSchema>;
-```
-
-上面的创建和替换 Schema 要求完整字段。
-
-修改使用 `.partial()` 允许只传部分字段，再用 `.refine()` 拒绝空对象。
-
-Schema 只检查请求格式。
-
-容量上限和名称重复仍然由 Service 判断。
-
-## 会议室控制器
-
-`src/rooms/rooms.controller.ts` 的完整内容是：
+`src/rooms/rooms.controller.ts` 负责把 HTTP 请求交给 Service：
 
 ```ts
 import {
@@ -383,7 +377,8 @@ import {
   updateRoomSchema,
   type UpdateRoomDto,
 } from './dto/update-room.schema.js';
-import { RoomsService, type Room } from './rooms.service.js';
+import { RoomsService } from './rooms.service.js';
+import type { Room } from './rooms.service.js';
 
 @Controller('rooms')
 export class RoomsController {
@@ -400,14 +395,16 @@ export class RoomsController {
 
   @Header('cache-control', 'no-store')
   @Get('available')
-  available(@Res({ passthrough: true }) response: NodeResponse): Room[] {
+  available(
+    @Res({ passthrough: true }) response: NodeResponse,
+  ): Room[] {
     const rooms = this.roomsService.list({ status: 'available' });
     response.setHeader('x-result-count', String(rooms.length));
     return rooms;
   }
 
   @Get('export.csv')
-  exportCsv(@Res() response: NodeResponse) {
+  exportCsv(@Res() response: NodeResponse): void {
     const rows = this.roomsService
       .list()
       .map((room) => `${room.id},${room.name}`);
@@ -466,23 +463,102 @@ export class RoomsController {
 }
 ```
 
-固定路径 `available` 和 `export.csv` 放在 `:id` 前面，便于阅读。
+Controller 只负责 HTTP 相关的工作：路由装饰器、参数装饰器、状态码和响应头。
+`@Query({ schema: queryRoomsSchema })` 和 `@Body({ schema: createRoomSchema })` 把校验交给全局 Pipe。
+`available` 和 `export.csv` 是固定路径，排在 `:id` 前面，避免被当成编号。
 
-查询、创建、替换、修改和删除只负责 HTTP 装饰器、参数装饰器和响应设置。
+`create` 用 `@Res({ passthrough: true })` 设置 `Location` 后仍让 Nest 处理返回值。
+`exportCsv` 用完整响应模式自己 `end()`，所以没有返回值。
 
-业务规则全部交给 `RoomsService`。
+`src/rooms/rooms.module.ts` 把 Controller、Service、Guard 和容量配置登记到一起：
 
-## 启动并完成创建流程
+```ts
+import { Module } from '@nestjs/common';
+import { DemoAuthGuard } from './demo-auth.guard.js';
+import { RoomsController } from './rooms.controller.js';
+import {
+  ROOM_LIMITS,
+  RoomsService,
+  type RoomLimits,
+} from './rooms.service.js';
 
-在项目根目录运行：
+@Module({
+  controllers: [RoomsController],
+  providers: [
+    RoomsService,
+    DemoAuthGuard,
+    {
+      provide: ROOM_LIMITS,
+      useValue: { maxCapacity: 50 } satisfies RoomLimits,
+    },
+  ],
+  exports: [RoomsService],
+})
+export class RoomsModule {}
+```
+
+`ROOM_LIMITS` 和第 8 章的配置 Provider 对上，`DemoAuthGuard` 和第 9 章的示例 Guard 对上。
+`exports: [RoomsService]` 让以后预订模块可以在自己的模块里注入会议室服务。
+
+`src/app.module.ts` 把会议室模块和全局切面接起来：
+
+```ts
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { HttpExceptionFilter } from './common/http-exception.filter.js';
+import { LoggingInterceptor } from './common/logging.interceptor.js';
+import { RoomsModule } from './rooms/rooms.module.js';
+
+@Module({
+  imports: [RoomsModule],
+  controllers: [AppController],
+  providers: [
+    AppService,
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: LoggingInterceptor,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: HttpExceptionFilter,
+    },
+  ],
+})
+export class AppModule {}
+```
+
+这里没有再在 `main.ts` 里手动 `new` Interceptor 和 Filter。
+`APP_INTERCEPTOR` 和 `APP_FILTER` 让它们参与依赖注入，放在 `AppModule` 的 `providers` 中也不会漏注册。
+
+`src/main.ts` 保留创建应用、全局 Pipe 和监听端口：
+
+```ts
+import 'reflect-metadata';
+import { StandardSchemaValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { NodeAdapter } from '@nestjs/platform-node';
+import { AppModule } from './app.module.js';
+
+const app = await NestFactory.create(AppModule, new NodeAdapter());
+app.useGlobalPipes(new StandardSchemaValidationPipe());
+await app.listen(Number(process.env.PORT ?? 3000));
+```
+
+启动以后，`rooms.controller.ts` 里的路由都会经过 `LoggingInterceptor`，抛出的异常都会进入 `HttpExceptionFilter`。
+
+## 测试一轮增删改查
+
+参考教程的图书模块是先新增三本书，再查单本、修改、删除，每做一步就在 Postman 里看结果。
+我们用 `curl` 按同样的顺序走一遍。
+先在项目根目录启动开发进程：
 
 ```bash
 pnpm start:dev
 ```
 
-上面的开发命令启动后，终端会打印路由映射和成功日志。
-
-创建一间会议室：
+先创建两间会议室：
 
 ```bash
 curl -i -X POST http://localhost:3000/rooms \
@@ -491,39 +567,26 @@ curl -i -X POST http://localhost:3000/rooms \
   -d '{"name":"星河厅","capacity":10}'
 ```
 
-上面的创建请求返回成功，响应为：
+创建请求返回 201，响应头里有 `Location: /rooms/r4`，响应体是新建的会议室对象。
+再创建一间“云杉厅”，它拿到编号 `r5`。
+现在内存数组里有初始的 `r1`、`r2`、`r3` 和刚创建的两间。
 
-```text
-HTTP/1.1 201 Created
-Location: /rooms/r4
-Content-Type: application/json; charset=utf-8
-
-{"id":"r4","name":"星河厅","capacity":10,"status":"available"}
-```
-
-201 表示会议室已经写入内存数组，`Location` 给出新资源地址。
-
-查询列表并筛选：
+查看列表并筛选：
 
 ```bash
 curl -i 'http://localhost:3000/rooms?status=available&minCapacity=8'
 ```
 
-上面的筛选请求结果包含 `r1`、`r2` 和刚创建的 `r4`。
-
-维护中的 `r3` 被过滤掉。
-
-请求新会议室详情：
+筛选结果包含 `r1`、`r2`、`r4` 和 `r5`，维护中的 `r3` 被过滤掉。
+查看单间会议室：
 
 ```bash
 curl -i http://localhost:3000/rooms/r4
 ```
 
-上面的详情请求返回 200 和 `r4` 的完整对象。
+详情请求返回 200 和 `r4` 的完整对象，和参考教程里查询单本书信息的效果一样。
 
-## 替换、部分修改和删除
-
-用完整内容替换 `r4`：
+用 PUT 整体替换 `r4`：
 
 ```bash
 curl -i -X PUT http://localhost:3000/rooms/r4 \
@@ -532,9 +595,8 @@ curl -i -X PUT http://localhost:3000/rooms/r4 \
   -d '{"name":"星河厅","capacity":20,"status":"maintenance"}'
 ```
 
-上面的替换请求中，三个字段都按请求内容保存，编号仍然为 `r4`。
-
-再只修改容量：
+替换后编号仍然是 `r4`，三个字段都按请求内容保存。
+再用 PATCH 只改容量：
 
 ```bash
 curl -i -X PATCH http://localhost:3000/rooms/r4 \
@@ -543,9 +605,8 @@ curl -i -X PATCH http://localhost:3000/rooms/r4 \
   -d '{"capacity":24}'
 ```
 
-上面的部分修改请求中，名称和状态保持不变，只有容量变成 24。
-
-提交空对象：
+部分修改后名称和状态不变，只有 `capacity` 变成 24。
+提交空对象则会被 Schema 拒绝：
 
 ```bash
 curl -i -X PATCH http://localhost:3000/rooms/r4 \
@@ -554,38 +615,20 @@ curl -i -X PATCH http://localhost:3000/rooms/r4 \
   -d '{}'
 ```
 
-上面的空对象请求会被 Schema 的 `.refine()` 拒绝，返回 400。
-
-删除 `r4`：
+空对象返回 400，消息是“至少提供一个要修改的字段”。
+最后删除 `r4`：
 
 ```bash
 curl -i -X DELETE http://localhost:3000/rooms/r4 \
   -H 'x-user-id: u1'
 ```
 
-上面的删除请求返回 204，响应为：
+删除成功返回 204，没有响应体。
+再次读取 `r4` 返回 404，服务端日志里能看到 `RoomsController.remove` 和 `RoomsController.findOne` 各自的耗时。
 
-```text
-HTTP/1.1 204 No Content
-```
+## 错误分支与恢复
 
-再次读取同一编号：
-
-```bash
-curl -i http://localhost:3000/rooms/r4
-```
-
-上面的再次读取返回 404，消息为“会议室不存在”。
-
-![状态码和响应体由实际处理结果决定](../assets/0104-1-status-codes.svg)
-
-*图 2:201 表示创建成功，204 表示无正文成功，200 表示普通读取，异常由过滤器生成对应错误响应；来源：本教程整理。*
-
-## 验证失败分支
-
-重启开发进程，让内存数据恢复成 `r1`、`r2`、`r3`。
-
-不带身份创建：
+不带身份创建会议室：
 
 ```bash
 curl -i -X POST http://localhost:3000/rooms \
@@ -593,20 +636,9 @@ curl -i -X POST http://localhost:3000/rooms \
   -d '{"name":"星河厅","capacity":10}'
 ```
 
-上面的匿名请求中，Guard 在 Pipe 之前执行并返回 401。
-
-带上身份，但名称为空：
-
-```bash
-curl -i -X POST http://localhost:3000/rooms \
-  -H 'content-type: application/json' \
-  -H 'x-user-id: u1' \
-  -d '{"name":"","capacity":10}'
-```
-
-上面的非法名称请求由 Pipe 返回 400，消息指出长度不符合 Schema。
-
-格式合法但容量超过业务上限：
+请求在进入 Controller 前被 `DemoAuthGuard` 拦下，返回 401。
+带上身份但名称为空，Pipe 返回 400，`message` 里指出 `name` 不满足 Schema。
+格式合法但容量超过配置上限，Service 抛出 `BadRequestException`，返回 400：
 
 ```bash
 curl -i -X POST http://localhost:3000/rooms \
@@ -615,101 +647,26 @@ curl -i -X POST http://localhost:3000/rooms \
   -d '{"name":"巨幕厅","capacity":51}'
 ```
 
-上面的超限请求通过 Controller 和 Pipe，再由 Service 抛出 400。
+连续创建同名会议室时，第一次返回 201，第二次返回 409。
+PUT 缺少 `status` 字段时返回 400，因为 PUT 要求三个字段完整。
+修改不存在的编号返回 404。
 
-连续创建同名会议室：
+这些失败都不会写入新记录，也不会留下只改了一半的数据。
+响应格式统一由第 11 章的 `HttpExceptionFilter` 生成。
+如果返回 401，先检查 `x-user-id`；如果返回 400，先对照 Schema 和 `ROOM_LIMITS`；如果返回 409，换一个名称。
+修改代码后开发进程会自动重新编译，等终端不再报错再发请求。
 
-```bash
-curl -i -X POST http://localhost:3000/rooms \
-  -H 'content-type: application/json' \
-  -H 'x-user-id: u1' \
-  -d '{"name":"星河厅","capacity":10}'
-```
+## 做完之后再回头看
 
-上面的同名创建请求第一次返回 201，第二次返回 409。
+参考教程做完图书管理的增删改查后，列了几件还需要完善的事。
+放到会议室项目里，同样的问题还在：
 
-换成另一个名称后可以继续创建。
+- 登录之后怎么保存登录状态？现在写接口只靠可以伪造的 `x-user-id`，还没有真正的用户和令牌。
+- 数据保存在数组里，应用重启就没了，需要换成数据库和 ORM。
+- 接口怎么提供文档？需要 OpenAPI。
+- 导出文件或上传附件后放在哪里？需要对象存储。
+- 怎么部署到服务器？需要 Docker、Nginx 和进程管理。
+- 怎么实现邮箱验证码？需要发邮件和 Redis 保存临时数据。
 
-PUT 缺少 `status` 字段时返回 400。
-
-PATCH 提交空对象时返回 400。
-
-修改不存在编号时返回 404。
-
-这些失败都不会写入新记录，也不会留下更新了一半的数据。
-
-## 这份 API 怎样使用 HTTP 方法
-
-CRUD、REST 以及 PUT 和 PATCH 的区别在第 2 章已经讲过。
-
-回到会议室 API，当前实现的六条路由如下：
-
-| 请求 | 作用 |
-| --- | --- |
-| `GET /rooms` | 读取会议室集合 |
-| `GET /rooms/:id` | 读取其中一条 |
-| `POST /rooms` | 向集合提交新资源 |
-| `PUT /rooms/:id` | 整体替换资源 |
-| `PATCH /rooms/:id` | 修改部分字段 |
-| `DELETE /rooms/:id` | 删除指定资源 |
-
-![五个 HTTP 方法对会议室资源的动作](../assets/0106-1-http-methods.svg)
-
-*图 3：同一个会议室资源使用不同方法表达读取、创建、替换、部分修改和删除。*
-
-`PUT` 要求提交完整资源，`PATCH` 只提交要修改的字段。
-
-`PUT` 和 `DELETE` 重复执行后最终状态不变，`POST /rooms` 每执行一次会新建一条记录。
-
-### 当前完成范围
-
-现在你有一条完整的内存版会议室 API。
-
-它能列出和筛选会议室、查看详情、创建、整体替换、部分修改、删除并导出 CSV。
-
-请求会经过 Guard、Interceptor、Pipe、Controller、Service 和 ExceptionFilter。
-
-输入校验使用 Zod Schema，业务规则放在 Service，错误由统一过滤器输出。
-
-数据仍保存在进程内存中。
-
-应用重启后，运行时创建、修改和删除的结果全部消失，重新回到三条初始数据。
-
-持久化、事务和并发控制会在接入 PostgreSQL 与 Prisma 后展开。
-
-## 常见失败与恢复
-
-创建或修改返回 401，先检查示例身份请求头。
-
-接入真实认证后，再检查访问令牌。
-
-返回 400，检查请求体或查询参数是否符合对应 Schema。
-
-消息会指出具体字段。
-
-返回 404，检查会议室编号是否存在。
-
-返回 409，检查名称是否已经被其他会议室使用。
-
-返回 500，查看开发终端中 `HttpExceptionFilter` 记录的异常堆栈。
-
-修改代码后等待重新编译，再重新发送请求。
-
-## 本章小结
-
-这一章把内存版会议室 API 的文件和请求流程放在了一起。
-
-入口负责启动和全局组件注册，根模块负责组合，会议室模块负责登记，Controller 负责 HTTP，Schema 负责输入格式，Service 负责业务规则。
-
-成功路径使用 200、201 和 204，失败路径使用 400、401、403、404 和 409。
-
-下一章加入注册、登录和 Token，把示例身份请求头替换成真实签发的访问令牌。
-
-## 参考链接
-
-- [NestJS Controllers](https://docs.nestjs.com/controllers)
-- [NestJS Providers](https://docs.nestjs.com/providers)
-- [NestJS Modules](https://docs.nestjs.com/modules)
-- [NestJS Pipes](https://docs.nestjs.com/pipes)
-- [NestJS Guards](https://docs.nestjs.com/guards)
-- [NestJS Exception filters](https://docs.nestjs.com/exception-filters)
+这一章只是把前面学到的基础知识串了一遍，真正的项目还要补齐数据库、认证、日志、文档和部署。
+下一章先解决第一个问题：加入用户注册、登录和 Token，把 `x-user-id` 换成真实的访问令牌，并把会议室写接口保护起来。

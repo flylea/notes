@@ -1,349 +1,290 @@
 # Controller 与路由
 
-上一章的应用只处理根路径 `/`。
+Nest 的功能大多是通过装饰器来使用的。
+上一章把 `meeting-api` 跑起来了，这一章把和 Controller、路由有关的装饰器过一遍。
+装饰器写在 class、方法或者参数前面，用来声明路由、参数来源和响应行为。
 
-现在要让客户端访问会议室，需要新增一个 Controller，并把 URL 对应到具体处理方法。
+## 声明 Controller
 
-这一章完成会议室列表、详情和可用会议室查询，同时观察 404 是怎样产生的。
+Nest 提供了一套模块系统，通过 `@Module` 声明模块：
 
-先在 `meeting-api` 项目里生成会议室控制器：
+![](../assets/nest-ref/d4b8451a9259.png)
+
+*图 1：用 `@Module` 声明一个模块。*
+
+通过 `@Controller`、`@Injectable` 分别声明其中的 controller 和 provider：
+
+![](../assets/nest-ref/8f36a35ced6c.png)
+
+*图 2：`@Controller` 声明控制器。*
+
+![](../assets/nest-ref/9ba1650c89da.png)
+
+*图 3：`@Injectable` 声明可以注入的 provider。*
+
+`@Controller('rooms')` 给这个控制器里的路由统一加上 `rooms` 前缀。
+方法上的 `@Get(':id')` 再拼上路径，就得到完整的 `GET /rooms/:id`。
+
+## 从请求里取参数
+
+`@Query` 是取 url 后的 `?bbb=true`，而 `@Param` 是取路径中的参数，比如 `/xxx/111` 中的 `111`：
+
+![](../assets/nest-ref/52c3779f5d8c.png)
+
+*图 4：`@Query` 取查询串里的参数。*
+
+![](../assets/nest-ref/e640ded44a80.png)
+
+*图 5：`@Param` 取路径里的参数。*
+
+这里要注意路由的书写顺序：`@Controller('rooms')` 的路由和 `@Get(':id')` 的路由会拼到一起。
+如果同一个控制器里还有 `@Get('available')` 这样的固定路径，要把它放到 `:id` 的前面。
+因为 Nest 是从上往下匹配的，放在后面就会被 `:id` 先匹配走。
+
+此外，如果是 `@Post` 请求，可以通过 `@Body` 取到 body 部分：
+
+![](../assets/nest-ref/b20486f5d13f.png)
+
+*图 6：`@Body` 取请求体。*
+
+我们一般用 dto 的 class 来接受请求体里的参数：
+
+![](../assets/nest-ref/8d8a1befae67.png)
+
+*图 7：定义一个 DTO class 描述请求体。*
+
+nest 会实例化一个 dto 对象：
+
+用 postman 发个 post 请求：
+
+![](../assets/nest-ref/0a361ce85a61.png)
+
+*图 8：在 Postman 里发一个 POST 请求。*
+
+可以看到 nest 接受到了 body 里的参数：
+
+![](../assets/nest-ref/c2ba8480ef40.png)
+
+*图 9：服务端拿到了 body 里的参数。*
+
+除了 `@Get`、`@Post` 外，还可以用 `@Put`、`@Delete`、`@Patch`、`@Options`、`@Head` 装饰器分别接受 put、delete、patch、options、head 请求：
+
+![](../assets/nest-ref/d1a31f8a91e4.png)
+
+*图 10：`@Get`、`@Post`、`@Put` 等请求方法装饰器。*
+
+你可以通过 `@Headers` 装饰器取某个请求头或者全部请求头：
+
+![](../assets/nest-ref/a8e323bed50e.png)
+
+*图 11：`@Headers` 取全部请求头。*
+
+![](../assets/nest-ref/76ad5f799cfa.png)
+
+*图 12：`@Headers('xxx')` 取某一个请求头。*
+
+通过 `@Ip` 拿到请求的 ip：
+
+![](../assets/nest-ref/2d40cc2c9245.png)
+
+*图 13：`@Ip` 取客户端 IP。*
+
+## 按域名匹配和直接拿请求对象
+
+`@HostParam` 用于取域名部分的参数。
+我们通过 CLI 再创建一个 controller：
 
 ```bash
-pnpm exec nest g controller rooms --no-spec
+pnpm exec nest generate controller aaa --no-spec --flat
 ```
 
-命令会创建 `src/rooms/rooms.controller.ts`，并把 `RoomsController` 登记到 `AppModule` 的 `controllers` 数组。
+上面的命令会在 `src` 下生成一个 Controller 文件。
 
-生成出来的类只有 `@Controller('rooms')`，没有具体路由。
+![](../assets/nest-ref/100631a1e6af.png)
 
-## 一条 GET 路由怎样声明
+*图 14：用 CLI 生成一个 Controller。*
 
-打开 `src/rooms/rooms.controller.ts`，先实现返回全部会议室的方法：
+这样指定 controller 的生效路径：
 
-```ts
-import { Controller, Get } from '@nestjs/common';
-
-type Room = {
-  id: string;
-  name: string;
-  capacity: number;
-  status: 'available' | 'maintenance';
-};
-
-@Controller('rooms')
-export class RoomsController {
-  private readonly rooms: Room[] = [
-    { id: 'r1', name: '青松厅', capacity: 8, status: 'available' },
-    { id: 'r2', name: '海风厅', capacity: 12, status: 'available' },
-    { id: 'r3', name: '远山厅', capacity: 6, status: 'maintenance' },
-  ];
-
-  @Get()
-  list() {
-    return this.rooms;
-  }
+```javascript
+import { Controller, Get, HostParam } from '@nestjs/common';
+@Controller({ host: ':host.0.0.1', path: 'aaa' })
+export class AaaController {
+    @Get('bbb')
+    hello() {
+        return 'hello';
+    }
 }
 ```
 
-上面的 `Room` 类型描述一条会议室记录包含哪些字段。
+上面的代码把匹配的 host 限定为 `:host.0.0.1`，路径前缀为 `aaa`。
 
-`rooms` 是控制器里的私有数组，当前保存三间会议室。
+controller 除了可以指定某些 path 生效外，还可以指定 host：
 
-这些数据只存在于 Node.js 进程内存中，应用重启后会恢复成代码中的初始值。
+![](../assets/nest-ref/074a175e7fe8.png)
 
-类上的 `@Controller('rooms')` 声明统一前缀 `/rooms`。
+*图 15：`@Controller` 里同时指定 host 和 path。*
 
-方法上的 `@Get()` 没有补充路径，所以它匹配 `GET /rooms`。
+然后再访问一下：
 
-`list()` 返回数组，Nest 把数组序列化成 JSON，并返回 200。
+![](../assets/nest-ref/2b703200e7e2.gif)
 
-开发终端出现下面两条日志时，说明控制器和路由已经注册：
+*图 16：只有 host 满足 `xx.0.0.1` 时才会路由到这个 controller。*
 
-```text
-[RoutesResolver] RoomsController {/rooms}
-[RouterExplorer] Mapped {/rooms, GET} route
-```
+这时候你会发现只有 host 满足 `xx.0.0.1` 的时候才会路由到这个 controller。
+host 里的参数就可以通过 `@HostParam` 取出来：
 
-`RoutesResolver` 中的 `/rooms` 来自类装饰器。
-
-`Mapped` 中的 `/rooms` 是类前缀与方法路径组合后的结果。
-
-请求列表：
-
-```bash
-curl -i http://localhost:3000/rooms
-```
-
-上面的请求返回列表，响应如下：
-
-```text
-HTTP/1.1 200 OK
-Content-Type: application/json; charset=utf-8
-
-[{"id":"r1","name":"青松厅","capacity":8,"status":"available"},{"id":"r2","name":"海风厅","capacity":12,"status":"available"},{"id":"r3","name":"远山厅","capacity":6,"status":"maintenance"}]
-```
-
-方括号表示响应体是数组。
-
-数组中的每个对象与 `Room` 类型声明的字段对应。
-
-## 用路径参数查询一条记录
-
-列表返回全部记录以后，还需要按编号查看一间会议室。
-
-在 `@nestjs/common` 的导入中加入 `NotFoundException` 和 `Param`，再添加详情方法：
-
-```ts
-import {
-  Controller,
-  Get,
-  NotFoundException,
-  Param,
-} from '@nestjs/common';
-
-type Room = {
-  id: string;
-  name: string;
-  capacity: number;
-  status: 'available' | 'maintenance';
-};
-
-@Controller('rooms')
-export class RoomsController {
-  private readonly rooms: Room[] = [
-    { id: 'r1', name: '青松厅', capacity: 8, status: 'available' },
-    { id: 'r2', name: '海风厅', capacity: 12, status: 'available' },
-    { id: 'r3', name: '远山厅', capacity: 6, status: 'maintenance' },
-  ];
-
-  @Get()
-  list() {
-    return this.rooms;
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    const room = this.rooms.find((item) => item.id === id);
-
-    if (!room) {
-      throw new NotFoundException('会议室不存在');
+```javascript
+import { Controller, Get, HostParam } from '@nestjs/common';
+@Controller({ host: ':host.0.0.1', path: 'aaa' })
+export class AaaController {
+    @Get('bbb')
+    hello(@HostParam('host') host) {
+        return host;
     }
-
-    return room;
-  }
 }
 ```
 
-`@Get(':id')` 声明一段可变路径。
+这段代码把 host 里的 `xx` 通过 `@HostParam('host')` 取出来返回。
 
-冒号开头的 `:id` 表示这里可以接收一个路径片段。
+![](../assets/nest-ref/d48824b9c420.gif)
 
-`@Param('id')` 从路径参数中取出同名的值，再传给 `findOne()`。
+*图 17：访问 `xx.0.0.1` 时返回取到的 host 参数。*
 
-请求 `/rooms/r1` 时，方法收到的 `id` 是字符串 `r1`。
+前面取的这些都是 request 里的属性，当然也可以直接注入 request 对象：
 
-查找使用 `Array.find()`，找到后返回会议室对象。
+![](../assets/nest-ref/be72c11e4af9.png)
 
-请求存在的会议室：
+*图 18：在 handler 里直接声明 `@Req()`。*
 
-```bash
-curl -i http://localhost:3000/rooms/r1
-```
+通过 `@Req` 或者 `@Request` 装饰器，这俩是同一个东西：
 
-上面的详情请求返回成功，响应为：
+![](../assets/nest-ref/85d7c46017db.png)
 
-```text
-HTTP/1.1 200 OK
-Content-Type: application/json; charset=utf-8
+*图 19：`@Req()` 与 `@Request()` 等价。*
 
-{"id":"r1","name":"青松厅","capacity":8,"status":"available"}
-```
+注入 request 对象后，可以手动取任何参数：
 
-请求不存在的编号：
+![](../assets/nest-ref/bddc1055ff03.png)
 
-```bash
-curl -i http://localhost:3000/rooms/r9
-```
+*图 20：通过 request 对象手动读取参数。*
 
-上面的请求查找不存在的编号，响应变成：
+当然，也可以 `@Res` 或者 `@Response` 注入 response 对象，只不过 response 对象有点特殊：
 
-```text
-HTTP/1.1 404 Not Found
-Content-Type: application/json; charset=utf-8
+![](../assets/nest-ref/78d32fb8e737.png)
 
-{"message":"会议室不存在","error":"Not Found","statusCode":404}
-```
+*图 21：在 handler 里注入 `@Res()`。*
 
-`NotFoundException` 是 Nest 内置的 HTTP 异常。
+当你注入 response 对象之后，服务器会一直没有响应：
 
-抛出它以后，Nest 把异常转换成 404，并生成包含 `message`、`error` 和 `statusCode` 的 JSON。
+![](../assets/nest-ref/de6c32f4d8a5.png)
 
-如果删掉 `if (!room)` 判断，直接返回 `undefined`，Nest 会发送 200 和空响应体。
+*图 22：注入 `@Res()` 后没有返回值，请求一直挂着。*
 
-200 表示查询成功，空响应体却没有告诉客户端会议室为什么不存在。
+因为这时候 Nest 就不会再把 handler 返回值作为响应内容了。
+你可以自己返回响应：
 
-所以找不到记录时要明确抛出 404。
+![](../assets/nest-ref/8450a89095d8.png)
 
-## 固定路径和参数路径同时存在
+*图 23：用 `res.end()` 自己写出响应。*
 
-再增加一条固定路径，只返回当前可用的会议室：
+Nest 这么设计是为了避免你自己返回的响应和 Nest 返回的响应的冲突。
+如果你不会自己返回响应，可以通过 `passthrough` 参数告诉 Nest：
 
-```ts
-  @Get('available')
-  available() {
-    return this.rooms.filter((room) => room.status === 'available');
-  }
-```
+![](../assets/nest-ref/dbc3f65b4881.png)
 
-`available` 是一段固定路径。
+*图 24：`@Res({ passthrough: true })` 让 Nest 仍然处理返回值。*
 
-`@Get(':id')` 可以匹配任意一个路径片段，所以 `/rooms/available` 也能被它匹配。
+除了注入 `@Res` 不会返回响应外，注入 `@Next` 也不会：
 
-把静态方法写在 `:id` 方法前面更便于阅读。
+![](../assets/nest-ref/320f68d173d2.png)
 
-当前 `NodeAdapter` 会优先匹配更具体的静态路径，实际选择不依赖声明顺序。
+*图 25：注入 `@Next()` 时 Nest 不处理返回值。*
 
-控制器中现在有三个查询：
+当你有两个 handler 来处理同一个路由的时候，可以在第一个 handler 里注入 next，调用它来把请求转发到第二个 handler：
 
-```ts
-  @Get()
-  list() {
-    return this.rooms;
-  }
+![](../assets/nest-ref/9396c7b03b51.png)
 
-  @Get('available')
-  available() {
-    return this.rooms.filter((room) => room.status === 'available');
-  }
+*图 26：用 `next()` 把同一个路由交给下一个 handler。*
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    const room = this.rooms.find((item) => item.id === id);
+Nest 不会处理注入 `@Next` 的 handler 的返回值。
 
-    if (!room) {
-      throw new NotFoundException('会议室不存在');
+## 控制响应的状态码、响应头和重定向
+
+handler 默认返回的是 200 的状态码，你可以通过 `@HttpCode` 修改它：
+
+![](../assets/nest-ref/f5217f44c87c.png)
+
+*图 27：`@HttpCode(200)` 修改状态码。*
+
+![](../assets/nest-ref/63a5e8d42940.png)
+
+*图 28：`@HttpCode(404)` 修改状态码。*
+
+当然，你也可以修改 response header，通过 `@Header` 装饰器：
+
+![](../assets/nest-ref/1d42847c5de6.png)
+
+*图 29：`@Header('xxx', 'yyy')` 添加响应头。*
+
+![](../assets/nest-ref/de1600eb74c7.png)
+
+*图 30：响应里出现设置好的 header。*
+
+此外，你还可以通过 `@Redirect` 装饰器来指定路由重定向的 url：
+
+![](../assets/nest-ref/20c10159ca26.png)
+
+*图 31：`@Redirect` 指定重定向地址。*
+
+![](../assets/nest-ref/ed46081a4c57.gif)
+
+*图 32：浏览器访问被重定向到新的地址。*
+
+或者在返回值的地方设置 url：
+
+```javascript
+@Get('xxx')
+@Redirect()
+async jump() {
+    return {
+      url: 'https://www.baidu.com',
+      statusCode: 302
     }
-
-    return room;
-  }
+}
 ```
 
-![Controller 前缀、方法路径与路由匹配结果](../assets/0104-1-route-match.svg)
+这段代码不在装饰器里写死地址，而是在返回值里给出 `url` 和 `statusCode`。
 
-*图 1：Controller 前缀和方法路径拼成完整 URL；固定路径比参数路径更具体，`/rooms/available` 会进入 `available()`。*
+## 写路由时常见的失败
 
-请求固定路径：
+请求返回 404，先核对请求方法和完整路径是否和装饰器拼出来的路由一致。
+注意控制器上的前缀和方法上的路径会拼在一起，`@Controller('rooms')` 加 `@Get(':id')` 得到的是 `GET /rooms/:id`。
 
-```bash
-curl http://localhost:3000/rooms/available
-```
+同一个控制器里既有固定路径又有 `:id` 时，固定路径要写在前面。
+顺序反了，`/rooms/available` 会被当成 `id = available` 的详情请求，接口返回 404 或查不到数据。
 
-上面的固定路径请求只返回两间状态为 `available` 的会议室：
+注入 `@Res()` 之后请求一直没有响应，是另一类常见现象。
+要么调用 `res.end()` 自己把响应写完，要么在不需要接管响应时去掉 `@Res()`，或者加上 `{ passthrough: true }`。
 
-```text
-[{"id":"r1","name":"青松厅","capacity":8,"status":"available"},{"id":"r2","name":"海风厅","capacity":12,"status":"available"}]
-```
+## 总结
 
-如果忘记写 `@Get('available')`，`/rooms/available` 会进入 `findOne()`，`available` 被当作会议室编号，最后返回 404。
+这节我们梳理了下 Controller 和路由相关的装饰器：
 
-补上固定路径方法，等开发进程重新编译后，同一地址会进入正确的方法。
+- `@Controller`：声明模块里的 controller
+- `@Get`、`@Post`、`@Put`、`@Delete`、`@Patch`、`@Options`、`@Head`：声明 get、post、put、delete、patch、options、head 的请求方式
+- `@Param`：取出 url 中的参数，比如 `/aaa/:id` 中的 id
+- `@Query`：取出 query 部分的参数，比如 `/aaa?name=xx` 中的 name
+- `@Body`：取出请求 body，通过 dto class 来接收
+- `@Headers`：取出某个或全部请求头
+- `@Ip`：取客户端 IP
+- `@HostParam`：取出 host 里的参数
+- `@Req`、`@Request`：注入 request 对象
+- `@Res`、`@Response`：注入 response 对象，一旦注入了这个 Nest 就不会把返回值作为响应了，除非指定 `passthrough` 为 true
+- `@Next`：注入调用下一个 handler 的 next 方法
+- `@HttpCode`：修改响应的状态码
+- `@Header`：修改响应头
+- `@Redirect`：指定重定向的 url
 
-## Controller 的职责边界
-
-请求到达时，Controller 做三件事。
-
-它根据 Controller 前缀和方法装饰器接收请求。
-
-它从请求中取出路径、查询或请求体数据。
-
-它调用业务对象，再把返回对象或异常交回 NestJS。
-
-Nest 读取装饰器元数据，把 HTTP 方法和路径写进路由表。
-
-![入口文件、根模块与控制器之间的调用关系](../assets/0103-1-entry-module.svg)
-
-*图 2：根模块登记 Controller，Nest 根据装饰器生成路由，请求进入对应方法。*
-
-这一章暂时把会议室数组和查找逻辑放在 Controller 中，目的是先观察路由。
-
-继续增加创建、修改和删除以后，字段检查、编号生成和会议室规则会让 Controller 变长。
-
-下一组章节会把业务操作移到 Service，再由 Module 组织这些对象。
-
-## 其他 HTTP 方法怎样声明
-
-查询路由使用 `@Get()`，创建资源和修改资源使用不同的装饰器。
-
-Nest 常用的路由装饰器如下：
-
-| 装饰器 | 对应请求方法 | 常见用途 |
-| --- | --- | --- |
-| `@Get()` | `GET` | 查询资源 |
-| `@Post()` | `POST` | 创建资源 |
-| `@Put()` | `PUT` | 整体替换资源 |
-| `@Patch()` | `PATCH` | 修改部分字段 |
-| `@Delete()` | `DELETE` | 删除资源 |
-| `@Options()` | `OPTIONS` | 查询服务器支持的方法 |
-| `@Head()` | `HEAD` | 获取响应头，不返回正文 |
-| `@All()` | 任意方法 | 接收同一路径的所有请求方法 |
-
-创建会议室时，方法上会写 `@Post()`，路径仍然由 Controller 前缀和方法路径组合。
-
-`@Post()` 写在 `RoomsController` 中，对应 `POST /rooms`。
-
-具体请求体怎样读取、成功时返回什么状态码，在下一章处理。
-
-路由装饰器只负责匹配方法和路径。
-
-状态码、响应头和请求体由其他装饰器或返回结果控制。
-
-## 路径不匹配时怎样恢复
-
-请求单数路径：
-
-```bash
-curl -i http://localhost:3000/room
-```
-
-上面的错误路径请求返回 404，响应为：
-
-```text
-HTTP/1.1 404 Not Found
-Content-Type: application/json; charset=utf-8
-
-{"message":"Cannot GET /room","error":"Not Found","statusCode":404}
-```
-
-`Cannot GET /room` 表示路由表里没有这个方法和路径的组合。
-
-先检查类装饰器是否写成复数 `rooms`。
-
-再检查方法装饰器上的路径和请求方法是否与 `curl` 命令一致。
-
-日志里没有 `Mapped {/rooms/:id, GET} route` 时，检查 `RoomsController` 是否已登记到当前模块。
-
-文件存在但模块没有登记，Nest 启动时不会扫描它。
-
-请求 `/rooms/available` 却返回“会议室不存在”时，检查静态路径方法是否存在。
-
-开发终端出现 TypeScript 错误时，先修复缺少的导入、括号或类型错误，再发送请求。
-
-## 本章小结
-
-现在你可以用一个 Controller 处理同一组 URL 下的多个 GET 请求。
-
-`@Controller()` 声明统一前缀，`@Get()` 声明方法和路径。
-
-路径参数用 `@Param()` 取出。
-
-查询不到记录时，抛出 `NotFoundException` 返回 404。
-
-静态路径比参数路径更具体，可以同时存在。
-
-Controller 当前同时承担 HTTP 入口和会议室查找，下一步要分出请求参数与响应控制，再把业务逻辑移到 Service。
-
-## 参考链接
-
-- [NestJS Controllers](https://docs.nestjs.com/controllers)
-- [NestJS Routing](https://docs.nestjs.com/controllers#routing)
-- [NestJS Route Parameters](https://docs.nestjs.com/controllers#route-parameters)
+把这些装饰器用熟，就掌握了 nest 大部分功能了。
+下一章把它们对到会议室接口上，看路径参数、查询参数、请求体和响应各怎么写。

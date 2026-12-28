@@ -1,7 +1,6 @@
 # Prometheus 监控
 
 「接口变慢了」这句话，没有数据之前只是感觉。
-
 Prometheus 是把这种感觉变成数字的最常用方案：应用暴露一个 `/metrics` 文本端点，Prometheus 定期来抓，Grafana 画图，Alertmanager 告警。
 
 这一节讲 Node/Nest 侧要做什么：装哪个包、记哪些指标、标签怎么设计、`/metrics` 怎么暴露才安全，以及最容易把监控系统搞挂的「标签基数爆炸」。
@@ -19,7 +18,6 @@ Prometheus 是把这种感觉变成数字的最常用方案：应用暴露一个
 | Traces | 「这一次为什么慢」——链路每一段耗时 | 中 | Jaeger / Tempo |
 
 Prometheus 是**拉模型**：它按 `scrape_interval` 主动来抓你的 `/metrics`，你不需要推送。
-
 好处是「应用挂了 Prometheus 立刻知道」，坏处是短生命周期任务（批处理脚本）抓不到——那种要用 Pushgateway。
 
 ```mermaid
@@ -37,11 +35,9 @@ flowchart LR
 ```
 
 注意图里没有「应用主动推送」这条线。
-
 很多人第一反应是「让应用定时 POST 指标给服务端」，那会带来一批额外问题：目标列表要自己维护、应用挂了没人知道、重试可能重复计数。
 
 拉模型把「谁活着」这件事交给 Prometheus 的 target 状态管理，省掉一整类代码。
-
 Prometheus 侧的抓取配置长这样（`prometheus.yml`）：
 
 ```yaml
@@ -61,7 +57,6 @@ rule_files:
 ```
 
 `scrape_interval: 15s` 意味着 PromQL 里 `rate(...[1m])` 只有 4 个采样点，抖动会比较明显；想看更平滑的曲线就缩短抓取间隔或拉长 `rate` 窗口。
-
 反过来，抓取太频繁会让「序列数 × 频率」变成存储压力，15–30 秒是常见折中。
 
 ## 二、装哪个包：注意改名
@@ -100,11 +95,9 @@ collectDefaultMetrics({ prefix: 'meeting_booking_' });
 ```
 
 `prefix` 让同一套 Grafana 面板能区分多个服务。
-
 `collectDefaultMetrics` 还可以传 `register`（自定义 registry）、`gcDurationBuckets`、`eventLoopUtilization*` 这些细项。
 
 **事件循环延迟**是 Node 最该盯的指标：它涨到几十毫秒，说明有同步阻塞——这种问题 CPU 使用率不一定高，但用户会觉得「卡」。
-
 常见成因按出现频率排：
 
 | 成因 | 现象 | 查法 |
@@ -138,21 +131,16 @@ collectDefaultMetrics({ prefix: 'meeting_booking_' });
 | Summary | 客户端算分位 | 一般不用，分位数无法跨实例聚合 |
 
 新手最常见的错误是「用 Gauge 记请求数」——重启归零、也没法 `rate()`。
-
 另一类错误是「用 Counter 记当前连接数」——它减不回去。
-
 判断方法：**这个值会不会变小？
-
 会就用 Gauge。
 
 **
-
 分位数一定用 Histogram，不要用 Summary：Summary 在应用内算好 P95，多副本时没法合并（P95 不能求平均），Prometheus 里查不出全局 P95。
 
 ## 五、HTTP 的 RED 指标
 
 RED = Rate、Errors、Duration。
-
 一个 interceptor 就能覆盖：
 
 ```ts
@@ -201,15 +189,11 @@ export class HttpMetricsInterceptor implements NestInterceptor {
 ```
 
 两个细节决定这套指标能不能用：
-
 **1. `route` 必须是路由模板。
-
 ** `req.route?
-
 .path` 在 Express 里是 `/bookings/:id`，而不是 `/bookings/8f3a...`。
 
 如果用真实路径，每个订单 id 都会创建一条时间序列——这就是标签基数爆炸，Prometheus 内存几小时内被吃光。
-
 **2. 状态码分桶。
 
 ** 把 `status` 做成 `2xx/4xx/5xx` 三类或保留精确值都行，但精确值只有几十种，可控；不要用 status + 错误信息做标签。
@@ -232,7 +216,6 @@ export class MetricsController {
 ```
 
 `register.contentType` 是 `text/plain; version=0.0.4; charset=utf-8`，别自己写字符串。
-
 安全上要收口：
 
 - **不要挂在公网入口**。Prometheus 抓取走内网端口，或者 Nginx 上 `allow 10.0.0.0/8; deny all;`；
@@ -284,9 +267,7 @@ groups:
 ```
 
 `for` 是关键：不加 `for` 的话，一次抖动就告警，值班会被吵到关通知。
-
 **分位数是插值算出来的，不是精确值。
-
 ** `histogram_quantile(0.95, ...)` 先累积桶计数，再在「包含第 95 百分位的那个桶」里做线性插值。
 
 所以它的误差上限约等于该桶的宽度：如果桶是 `[0.5, 1, 2.5]`，P95 落在 `(1, 2.5]` 区间，报出来的 1.4s 可能真实值在 1.0–2.5s 之间。
@@ -294,7 +275,6 @@ groups:
 这意味着**桶要按 SLO 设计**，不能随便抄一组：SLO 是「P95 < 800ms」，就得在 500ms、750ms、1000ms 附近放桶边；如果桶是 `[0.1, 1, 10]`，P95 只能给你「大概 1 到 10 秒之间」，等于没有。
 
 常用的起点是 `[0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5]`，再根据真实分布加密目标区间。
-
 另外两个容易踩的查询坑：
 
 - `rate()` 至少要有两个采样点，`rate(x[30s])` 在 15s 抓取下经常算出空值或抖动——窗口至少是抓取间隔的 4 倍；
@@ -304,9 +284,7 @@ groups:
 ## 八、标签设计：基数是你最大的敌人
 
 一条时间序列 = 指标名 + 所有标签值的组合。
-
 **标签值的「种类数」乘起来，就是序列数。
-
 **
 
 | 标签 | 种类数 | 风险 |
@@ -324,7 +302,6 @@ groups:
 | `orderId` | 1000 万 | **灾难** |
 
 经验规则：**任何「用户输入」或「业务主键」都不许当标签**。
-
 需要关联到具体请求时，用 **exemplar**——`@prometheus-io/client` 的 `observe` 支持传 exemplar，把 traceId 带进直方图，Grafana 里能从慢请求直接跳到 Trace：
 
 ```ts
@@ -341,17 +318,13 @@ http_request_duration_seconds_bucket：
 ```
 
 这还在可接受范围。
-
 但如果把 `userId` 加进去，假设 10 万用户，同一时刻的序列数直接到 25 万 × 10 万——Prometheus 不是「慢一点」，而是内存打满、抓取超时、整个监控栈雪崩。
 
 **监控系统被业务流量拖垮，通常就是这一步做错的。
-
 **
-
 还有一条更隐蔽：`route` 用了真实 URL 后，序列数会随流量增长。
 
 上线第一天 200 条，一周后 20 万条，问题不是「立刻崩」，而是「慢慢变慢到所有人都以为是 Prometheus 不行了」。
-
 另一个纪律：**指标名和标签名一旦上线就别改**。
 
 改名字等于所有 Grafana 面板和告警都要同步改，成本远高于当初多想五分钟。
@@ -367,7 +340,6 @@ http_request_duration_seconds_bucket：
 ## 十、业务指标比技术指标更有用
 
 技术指标告诉你「服务是不是健康」，业务指标告诉你「生意有没有问题」。
-
 每个核心链路至少加一条：
 
 ```ts
@@ -384,7 +356,6 @@ const queueDepth = new Gauge({
 ```
 
 `queueDepth` 这类「积压量」指标，比 CPU 更能提前预警——积压持续上涨，说明消费者跟不上，迟早雪崩。
-
 业务指标还有一个常被忽略的用途：**给告警定阈值**。
 
 技术指标涨多少算异常，往往说不清；业务指标可以直接说「下单成功率低于 99.5% 就告警」，这个数和业务方对得上，也就不用半夜争论「内存 80% 该不该打电话」。
@@ -407,7 +378,6 @@ groups:
 ## 十一、和 `@nestjs/observe`、OpenTelemetry 的关系
 
 Nest 12 官方出了 `@nestjs/observe`（0.3.27，2026-11-19 更新），定位是「traces + 运行时指标 + 自定义指标」的 APM agent，用 `NestFactory.create(AppModule, { instrument: ObserveInstrument })` 接入。
-
 两者的关系可以这样理解：
 
 | | Prometheus 方案 | `@nestjs/observe` |
@@ -423,7 +393,6 @@ Nest 12 官方出了 `@nestjs/observe`（0.3.27，2026-11-19 更新），定位�
 | 适合 | 已有监控体系 | 从零开始、想少搭一套 |
 
 实践中最常见的是**两者并存**：observe 出 trace 和开箱指标，业务指标仍用 Prometheus 暴露给现有 Grafana。
-
 别为了「统一」把已经跑通的面板推倒重来。
 
 ## 十二、Checkpoint
@@ -444,7 +413,6 @@ promtool check rules rules.yml
 ```
 
 判断监控是否真的在工作，看三件事：**计数器在涨、直方图有分桶、标签种类数没有异常增长**。
-
 第三条可以在 Prometheus 里查：
 
 ```promql

@@ -1,610 +1,219 @@
 # Session 与会话存储
 
-登录成功后，浏览器只带回一个 Cookie，服务器怎样知道它属于哪个用户。
+会议室页面登录以后，浏览器每次请求只带回一个 Cookie。
+服务器需要凭这个 Cookie 找到用户、判断登录有没有过期，还能在用户点击“退出所有设备”时立刻让旧会话失效。
 
-常见做法是让浏览器保存随机会话 ID，把用户资料和过期时间保存在服务端。
-
-这种服务端保存的登录状态就是 Session，浏览器携带的随机会话 ID 常叫 `sid`。
+这种把登录状态保存在服务端、浏览器只保存随机会话 ID 的方式叫 Session。
+会话 ID 本身没有用户信息，猜不到也不代表能冒充，真正的身份记录保存在服务端。
 
 ![浏览器只保存 sid，服务端会话存储保存用户、过期时间和撤销状态](../../assets/0322-1-session-store.svg)
 
-*图 1：Session 把用户状态留在服务端，Cookie 中只放无法猜测的会话 ID。*
+*图 1：Session 把用户状态留在服务端，Cookie 只放随机会话 ID；注销和过期都由服务端判定。*
 
-## 把登录状态保存在服务端
+## 登录后浏览器拿到什么
 
-先用内存 `Map` 写一个教学版 `SessionStore`。
+用户提交邮箱和密码，服务端验证成功后创建一条会话记录，再把随机会话 ID 写进 `HttpOnly` Cookie。
 
-真实项目会把同一份结构放进 Redis 或数据库，方法职责保持不变。
+会话记录通常包含这些字段：
 
 ```ts
-import { Injectable } from '@nestjs/common';
-import { randomBytes } from 'node:crypto';
-
 interface SessionRecord {
+  id: string;
   userId: string;
-  expiresAt: number;
+  createdAt: Date;
+  expiresAt: Date;
+  lastActiveAt: Date;
+  metadata?: Record<string, unknown>;
 }
+```
+
+`id` 保存的是会话令牌的 SHA-256 哈希，原始 Cookie 值不会写进会话记录。
+数据库泄露时，攻击者拿到的哈希不能直接当 Cookie 使用，这一点和密码只保存哈希是同一个思路。
+`expiresAt` 是绝对过期时间，到了这个时间，无论用户多活跃都必须重新登录。
+`lastActiveAt` 用来计算空闲过期时间，长时间没有操作的会话会被清理。
+`metadata` 可以保存设备名、浏览器、IP 等供“登录设备”页面展示，但不要在这里存密码或完整令牌。
+
+浏览器看到的 Cookie 可能长这样：
+
+```http
+Set-Cookie: __Host-sid=<random-token>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800
+```
+
+Cookie 里没有 `userId`，也没有角色。
+服务端拿到 `<random-token>` 后计算哈希，再用哈希查询会话记录，最后根据 `userId` 读取当前用户。
+这样用户修改昵称、角色或状态时，不需要改动 Cookie，下一次请求就能读到新数据。
+
+## 官方 SessionService 负责什么
+
+`@nestjs/authentication` 已经把会话创建、校验、轮换和撤销封装成 `SessionService`。
+在 `meeting-api` 开启浏览器会话时，可以在 `AuthenticationModule.forRootAsync()` 里增加 `session` 配置。
+
+```ts
+AuthenticationModule.forRootAsync({
+  inject: [ConfigService],
+  useFactory: (config: ConfigService) => ({
+    session: {
+      absoluteTtl: '7d',
+      idleTtl: '1d',
+      touchInterval: '1m',
+      cookie: {
+        secure: true,
+        sameSite: 'lax',
+      },
+      trustedOrigins: config.get<string[]>('corsOrigins') ?? [],
+      metadata: (request) => ({
+        userAgent: request.headers['user-agent'] ?? 'unknown',
+        ip: request.ip ?? 'unknown',
+      }),
+    },
+  }),
+})
+```
+
+`absoluteTtl` 限制会话最长寿命，`idleTtl` 限制连续不活动时间。
+`touchInterval` 控制多久更新一次活跃时间，默认一分钟，避免每个请求都写一次存储。
+浏览器每次请求仍会读取会话验证身份，活跃时间则按这个间隔合并写入。
+`trustedOrigins` 要和 CORS 允许的前端来源保持一致，否则跨源登录或写请求可能被拒绝。
+
+认证模块只在会话里保存 `userId`，应用还要提供从 `userId` 读出用户的路径。
+继承 `SessionCookieProvider`，在 `validate()` 中读取用户，并在构造函数里注册到 `AuthenticationRegistry`。
+
+```ts
+import {
+  AuthenticationRegistry,
+  SessionCookieProvider,
+  type SessionRecord,
+} from '@nestjs/authentication';
+import { Injectable } from '@nestjs/common';
+import type { AuthUser } from '../../common/types/auth-user.js';
+import { UsersService } from '../users/users.service.js';
 
 @Injectable()
-export class SessionStore {
-  private readonly sessions = new Map<string, SessionRecord>();
-
-  create(userId: string, ttlMs = 7 * 24 * 60 * 60 * 1000): string {
-    const sessionId = randomBytes(32).toString('base64url');
-    this.sessions.set(sessionId, {
-      userId,
-      expiresAt: Date.now() + ttlMs,
-    });
-    return sessionId;
+export class SessionAuth extends SessionCookieProvider<AuthUser> {
+  constructor(
+    private readonly users: UsersService,
+    registry: AuthenticationRegistry,
+  ) {
+    super();
+    registry.registerProvider(this, { order: 1 });
   }
 
-  read(sessionId: string): SessionRecord | undefined {
-    const record = this.sessions.get(sessionId);
-    if (!record) return undefined;
-
-    if (record.expiresAt <= Date.now()) {
-      this.sessions.delete(sessionId);
-      return undefined;
+  protected async validate(session: SessionRecord): Promise<AuthUser | null> {
+    const user = await this.users.findById(session.userId);
+    if (!user) {
+      return null;
     }
-    return record;
-  }
 
-  destroy(sessionId: string): void {
-    this.sessions.delete(sessionId);
+    return {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+      avatarUrl: user.avatarUrl,
+    };
   }
 }
 ```
 
-`create()` 生成 32 字节随机值，并用独立过期时间记录这次登录，攻击者无法通过递增数字猜到其他会话。
+`SessionCookieProvider` 自己负责读取 Cookie、校验哈希、检查过期时间和调用 `validate()`，不需要在控制器里再手动解析 COOKIE 请求头。
+返回 `null` 表示这个用户已经不存在或被禁用，认证包会同时销毁这条会话，避免一个无效 `userId` 反复通过存储查询。
+`order` 决定多个认证提供者的尝试顺序；接入 Session 和 Bearer 后，两个都返回用户时以先注册的为准。
 
-`read()` 在每次读取时检查过期时间，过期记录会从存储中删除。
-
-`destroy()` 删除服务端记录，注销是否生效由这里决定。
-
-登录接口创建会话后，把 `sid` 写入 `HttpOnly` Cookie。
+登录接口改用 `SignInService.signIn()`，它会在当前 HTTP 响应上写入会话 Cookie。
 
 ```ts
+@Public()
+@HttpCode(200)
 @Post('login')
-async login(
-  @Body({ schema: loginSchema }) input: LoginInput,
-  @Res({ passthrough: true }) response: NodeResponse,
-) {
+async login(@Body({ schema: loginSchema }) input: LoginInput) {
   const user = await this.authService.verifyCredentials(input);
-  const sessionId = this.sessions.create(user.id);
-
-  response.setHeader(
-    'Set-Cookie',
-    `sid=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800`,
-  );
+  await this.signIn.signIn(user.id, {
+    method: 'password',
+    metadata: { device: 'web' },
+  });
   return { user };
 }
 ```
 
-上面的登录接口把用户 ID 交给 `SessionStore`，响应只把随机会话 ID 交给浏览器。
+`signIn()` 会自动删除浏览器原来带的那条会话，再创建新会话，避免会话固定攻击。
+返回体里不要再把原始会话 Cookie 或 `token` 发给前端。
+Cookie 已经通过响应头设置，前端不需要、也不应该用 JavaScript 读取它。
 
-密码验证成功后不保留旧会话 ID，可以降低会话固定攻击的机会。
+## 会话过期、注销与多设备
 
-用户本来已经有匿名 Cookie 时，登录成功也应生成新的 `sid` 并让旧值失效。
+会话有两种过期时间。
+绝对过期从创建时开始计算，永远不因用户操作延长；空闲过期从最后一次有意义的操作开始计算，`touchInterval` 到了才更新存储。
+只设置空闲过期会让一个长期开着的页面永远保持登录，只设置绝对过期又会让活跃用户突然被踢下线，两者一起用更符合真实产品。
 
-保护接口的 Guard 读取 Cookie，再用会话 ID 查询服务端记录。
+用户退出当前设备时调用 `SignInService.signOut()`。
+它删除服务端会话并给浏览器发清除 Cookie 的响应头，旧 Cookie 再从其他设备发回来也会查不到记录。
+只清 Cookie、不删服务端会话，会留下一个可用的已泄露凭证。
 
-```ts
-@Injectable()
-export class SessionGuard implements CanActivate {
-  constructor(private readonly sessions: SessionStore) {}
+用户点击“退出所有设备”时调用 `SignInService.signOutEverywhere(userId)`。
+它撤销该用户的所有会话和刷新令牌族；如果你同时管理 API Key，API Key 存在自己的表里，需要在该用户的撤销流程中另外处理。
+“查看登录设备”页面用 `SessionService.list(userId)` 读取会话列表，逐个注销时调用 `SessionService.revoke(sessionId, { userId })`，不要相信前端传来的 `userId`。
 
-  canActivate(context: ExecutionContext): boolean {
-    const request = context.switchToHttp().getRequest<NodeRequest>();
-    const sid = readCookie(request.headers.cookie, 'sid');
-    const session = sid ? this.sessions.read(sid) : undefined;
+修改密码或提升角色后，当前浏览器可以调用 `SignInService.rotateSession()` 换一个新的会话 ID。
+轮换保留原用户和过期时间，但让已经泄露的旧会话 ID 不再代表当前会话，适合权限发生变化时使用。
+修改密码后则更应该撤销其他设备的全部会话，再让当前设备重新登录或仅保留当前会话。
 
-    if (!session) {
-      throw new UnauthorizedException('请先登录');
-    }
+会话记录可以作为审计和排错材料，但要限制内容。
+`metadata` 里只记录排查需要的最小信息，不要写入完整令牌、密码或请求体中的敏感字段。
+给用户展示设备列表时，IP 和 User-Agent 只作为辅助信息，不要把它们当作身份验证依据。
 
-    Object.assign(request, { userId: session.userId });
-    return true;
-  }
-}
-```
-
-这段 `SessionGuard` 不信任 Cookie 里的用户编号，只把随机会话 ID 当成服务端查询键。
-
-会话 ID 不存在、已经过期或已经注销时，接口统一返回 401。
-
-控制器可以从 `request.userId` 读取用户 ID，不需要客户端再提交一次。
-
-## 注销、过期与共享存储
-
-注销接口先从服务端删除会话，再返回过期 Cookie。
-
-```ts
-@Post('logout')
-@HttpCode(204)
-logout(
-  @Req() request: NodeRequest,
-  @Res({ passthrough: true }) response: NodeResponse,
-) {
-  const sid = readCookie(request.headers.cookie, 'sid');
-  if (sid) this.sessions.destroy(sid);
-
-  response.setHeader(
-    'Set-Cookie',
-    'sid=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax',
-  );
-}
-```
-
-这段代码先删除服务端记录，再让浏览器删除 `sid`。
-
-即使有人保留了旧 Cookie，再次请求也查不到会话。
-
-修改密码、禁用账号和发现异常登录时，应删除该用户的全部会话。
-
-`SessionStore` 还需要按 `userId` 保存索引，才能一次撤销该用户的所有登录设备。
+## 多实例为什么必须共享会话
 
 ![多个 API 实例共享同一个会话存储，注销或过期状态对所有实例生效](../../assets/0322-2-shared-session-store.svg)
 
-*图 2：单机内存会话在重启或多实例后互相不可见，共享存储让所有实例读取同一份登录状态。*
+*图 2：单机内存会话只在当前进程有效；共享存储让多个实例读取同一份登录状态。*
 
-内存 `Map` 只在当前进程有效。
+`InMemorySessionStore` 适合本地演示和单进程运行。
+应用重启后内存清空，用户会全部掉线；启动两个实例时，第一个实例创建的会话第二个实例看不到，用户会看到“刷新后偶尔自动退出”。
+`@nestjs/authentication` 在配置了需要会话的功能时，生产环境默认拒绝无存储启动，除非显式允许 `allowInMemoryStorage`。
+这项检查能让配置遗漏在启动阶段暴露，而不是等到流量上来后才发现。
 
-应用重启后所有会话消失，用户会被要求重新登录。
-
-部署两个 API 实例时，请求落到不同实例会看到不同的 `Map`，表现为“偶尔自动退出”。
-
-这类问题需要把会话记录移到 Redis 或数据库，并给过期时间设置存储层 TTL。
-
-共享存储只保存随机会话 ID 和用户关系，不保存密码。
-
-把会话 ID 放进日志、错误上报或前端可读 Cookie 都会扩大泄露面。
-
-## 常见失败与恢复
-
-所有受保护请求都返回 401 时，先检查浏览器是否发送了 `sid`。
-
-再检查 `Secure` 是否让本地 HTTP 调试无法带回 Cookie。
-
-本地开发可以只在 `NODE_ENV=development` 时关闭 `Secure`，生产环境保持开启。
-
-登录后偶发 401 时，检查是否配置了多个实例却仍使用进程内存。
-
-注销后旧请求仍然成功时，检查 Guard 是否只验证 Cookie 签名而没有查询服务端会话。
-
-会话记录泄露时，删除受影响用户的全部会话并要求重新登录。
-
-服务端还需要限制登录尝试次数，避免攻击者通过大量密码猜测建立会话。
-
-Session 解决了服务端撤销问题，但跨域 API 和移动端更习惯在请求头中携带 Bearer Token。
-
-下一篇比较会话 ID、JWT、访问令牌和刷新令牌各自保存了什么。
-
-## 参考拆解：分布式 Session
-
-下面保留参考教程的步骤、代码和截图，用来对照理解概念。示例里出现的 Express、`@nestjs/platform-express`、`@nestjs/swagger`、`class-validator`、cookie-parser 或 Redis 依赖属于参考项目背景；当前主线按 NestJS 12、NodeAdapter、Zod 4、Prisma 8 与官方认证包编写，新项目不要直接照抄这些依赖组合。
-
-**分布式 session**
-
-session 是把状态数据保存在服务端，那么问题来了，如果有多台服务器呢？
-
-当并发量上去了，单台服务器根本承受不了，自然需要做集群，也就需要多台服务器来提供服务。
-
-而且现在后端还会把不同的功能拆分到不同的服务中，也就是微服务架构，自然也需要多台服务器。
-
-那不同服务器之间的 session 怎么同步？
-
-![图 3](../../assets/nest-ref/d589434b68db.webp)
-
-*图 3：参考教程中与“那不同服务器之间的 session 怎么同步？”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/84a780b5c8ba496b8c72bd60c7d7e1cc~tplv-k3u1fbpfcp-watermark.image?)。*
-
-登录之后 session 是保存在某一台服务器的，之后可能会访问到别的服务器，这时候那台服务器是没有对应的 session 的，就没法完成对应的功能。
-
-这个问题的解决有两种方案：
-
-一种是 session 复制，也就是通过一种机制在各台机器自动复制 session，并且每次修改都同步下。
-
-这个有对应的框架来做，比如 java 的 spring-session。
-
-各台服务器都做了 session 复制了，那你访问任何一台都能找到对应的 session。
-
-还有一种方案是把 session 保存在 redis，这样每台服务器都去那里查，只要一台服务器登录了，其他的服务器也就能查到 session，这样就不需要复制了。
-
-分布式会话的场景，redis + session 的方案更常用一点。
-
-还好，session 在分布式时的这个问题也算是有解决方案的。
-
-但你你以为这就完了么？
-
-session + cookie 还有跨域的问题：
-
-## 参考拆解：基于 Redis 实现分布式 Session
-
-前面我们学习了登录鉴权的两种方式 session 和 jwt。
-
-session 是在服务端保存用户数据，然后通过 cookie 返回 sessionId。
-
-cookie 在每次请求的时候会自动带上，服务端就能根据 sessionId 找到对应的 session，拿到用户的数据
-
-![图 4](../../assets/nest-ref/3543a4cdc6f9.png)
-
-*图 4：参考教程中与“session 是在服务端保存用户数据，然后通过 cookie 返回 ses…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c5298508d5b74d4585c58b0034a96125~tplv-k3u1fbpfcp-watermark.image?)。*
-
-而 jwt 是把所有的用户数据保存在加密后的 token 里返回，客户端只要在 authorization 的 header 里带上 token，服务端就能从中解析出用户数据。
-
-![图 5](../../assets/nest-ref/8fdb51d24c99.png)
-
-*图 5：参考教程中与“而 jwt 是把所有的用户数据保存在加密后的 token 里返回，客户端只要…”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/95fd322ae4ec4b2bba3973405a659de4~tplv-k3u1fbpfcp-watermark.image?)。*
-
-jwt 天然是支持分布式的，比如有两个服务器的时候，任何一个服务器都能从 token 出拿到用户数据：
-
-![图 6](../../assets/nest-ref/e373e82b63ee.png)
-
-*图 6：参考教程中与“jwt 天然是支持分布式的，比如有两个服务器的时候，任何一个服务器都能从 t…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c2d4af048e3e4c1f965b23f6184f7a70~tplv-k3u1fbpfcp-watermark.image?)。*
-
-但是 session 的方式不行，它的数据是存在单台服务器的内存的，如果再请求另一台服务器就找不到对应的 session 了：
-
-![图 7](../../assets/nest-ref/9a856eebffbf.png)
-
-*图 7：参考教程中与“但是 session 的方式不行，它的数据是存在单台服务器的内存的，如果再请…”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/76f00b76e0d944d584927aa6e913ba0d~tplv-k3u1fbpfcp-watermark.image?)。*
-
-那如何让 session 支持分布式环境呢？
-
-一种方式就是做 session 的同步，在多台服务器之间复制 session。
-
-另一种方式就是自己基于 redis 实现一个分布式 session 了。
-
-这节我们就来实现一下。
-
-首先我们来分析下思路：
-
-分布式 session 就是在多台服务器都可以访问到同一个 session。
-
-我们可以在 redis 里存储它：
-
-![图 8](../../assets/nest-ref/82d0ea49e9b6.png)
-
-*图 8：参考教程中与“我们可以在 redis 里存储它：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c92708cac3374e99a3e4a813bcfe7fe3~tplv-k3u1fbpfcp-watermark.image?)。*
-
-用户第一次请求的时候，生成一个随机 id，以它作为 key，存储的对象作为 value 放到 redis 里。
-
-之后携带 cookie 的时候，根据其中的 sid 来取 redis 中的值，注入 handler。
-
-修改 session 之后再设置到 redis 里。
-
-这样就完成了 session 的创建、保存、修改。
-
-我们具体实现下：
-
-```bash
-nest new redis-session-test -p npm
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 9](../../assets/nest-ref/0899a5fc2020.png)
-
-*图 9：参考教程中与“我们具体实现下：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/875d542bb4a1407f90c43798f4fe6098~tplv-k3u1fbpfcp-watermark.image?)。*
-
-创建 nest 项目。
-
-安装 redis 的包：
-
-```bash
-npm install --save redis
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-然后创建个 redis 模块：
-
-```bash
-nest g module redis
-nest g service redis
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 10](../../assets/nest-ref/05fe13cd2d84.webp)
-
-*图 10：参考教程中与“然后创建个 redis 模块：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/eaf36dbe385544309bc35de23c2a45a7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=722&h=196&e=webp&b=1f1f1f)。*
-
-在 RedisModule 创建连接 redis 的 provider，导出 RedisService，并把这个模块标记为 @Global 模块
+生产环境要实现 `SessionStore`，把记录放进 Redis 或数据库，再在 Provider 构造函数中注册：
 
 ```ts
-import { Global, Module } from '@nestjs/common';
-import { createClient } from 'redis';
-import { RedisService } from './redis.service';
-
-@Global()
-@Module({
-  providers: [
-    RedisService,
-    {
-      provide: 'REDIS_CLIENT',
-      async useFactory() {
-        const client = createClient({
-            socket: {
-                host: 'localhost',
-                port: 6379
-            }
-        });
-        await client.connect();
-        return client;
-      }
-    }
-  ],
-  exports: [RedisService]
-})
-export class RedisModule {}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-然后在 RedisService 里注入 REDIS_CLIENT，并封装一些方法：
-
-```ts
-import { Inject, Injectable } from '@nestjs/common';
-import { RedisClientType } from 'redis';
-
 @Injectable()
-export class RedisService {
+export class RedisSessionStore implements SessionStore {
+  constructor(
+    private readonly redis: RedisService,
+    storage: AuthenticationStorage,
+  ) {
+    storage.registerSource({ sessions: this });
+  }
 
-    @Inject('REDIS_CLIENT')
-    private redisClient: RedisClientType;
-
-    async hashGet(key: string) {
-        return await this.redisClient.hGetAll(key);
-    }
-
-    async hashSet(key: string, obj: Record<string, any>, ttl?: number) {
-        for(let name in obj) {
-            await this.redisClient.hSet(key, name, obj[name]);
-        }
-
-        if(ttl) {
-            await this.redisClient.expire(key, ttl);
-        }
-    }
+  // 实现 getSession、createSession、touchSession、deleteSession、
+  // listUserSessions、deleteUserSessions。
 }
 ```
 
-因为我们要操作的是对象结构，比较适合使用 hash。
-
-redis 的 hash 有这些方法：
-
-- `HSET key field value`：设置指定哈希表 key 中字段 field 的值为 value。
-- `HGET key field`：获取指定哈希表 key 中字段 field 的值。
-- `HMSET key field1 value1 field2 value2 ...`：同时设置多个字段的值到哈希表 key 中。
-- `HMGET key field1 field2 ...`：同时获取多个字段的值从哈希表 key 中。
-- `HGETALL key`：获取哈希表 key 中所有字段和值。
-- `HDEL key field1 field2 ...`：删除哈希表 key 中一个或多个字段。
-- `HEXISTS key field`：检查哈希表 key 中是否存在字段 field。
-- `HKEYS key`：获取哈希表 key 中的所有字段。
-- `HVALUES key`：获取哈希表 key 中所有的值。
--`HLEN key`：获取哈希表 key 中字段的数量。
-- `HINCRBY key field increment`：将哈希表 key 中字段 field 的值增加 increment。
-- `HSETNX key field value`：只在字段 field 不存在时，设置其值为 value。
-
-这里我们就用到 hGetAll 和 hSet 方法，再就是用 expire 设置 key 的过期时间。
-
-这里的 Record<string, any> 是对象类型的意思。
-
-然后再封装个 SessionModule：
-
-```bash
-nest g module session
-nest g service session --no-spec
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 11](../../assets/nest-ref/71fe3890dcfd.png)
-
-*图 11：参考教程中与“然后再封装个 SessionModule：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2c8d0a8556f24180825e213dd36958b2~tplv-k3u1fbpfcp-watermark.image?)。*
-
-导出 SessionService，并且设置 SessionModule 为 Global：
-```ts
-import { Global, Module } from '@nestjs/common';
-import { SessionService } from './session.service';
-
-@Global()
-@Module({
-  providers: [SessionService],
-  exports: [SessionService]
-})
-export class SessionModule {}
-
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-![图 12](../../assets/nest-ref/4bdad28c88de.png)
-
-*图 12：参考教程中与“导出 SessionService，并且设置 SessionModule 为…”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/af5a3f5a84854fa9aa7f9af167eb7575~tplv-k3u1fbpfcp-watermark.image?)。*
-
-然后实现 SessionService：
-
-```ts
-import { Inject, Injectable } from '@nestjs/common';
-import { RedisService } from 'src/redis/redis.service';
-
-@Injectable()
-export class SessionService {
-
-    @Inject(RedisService)
-    private redisService: RedisService;
-
-    async setSession(sid: string, value: Record<string, any>, ttl: number = 30 * 60) {
-        if(!sid) {
-            sid = this.generateSid();
-        }
-        await this.redisService.hashSet(`sid_${sid}`, value, ttl);
-        return sid;
-    }
-
-    async getSession(sid: string) {
-        return await this.redisService.hashGet(`sid_${sid}`);
-    }
-
-    generateSid() {
-        return Math.random().toString().slice(2,12);
-    }
-}
-```
-
-setSession 就是用 sid_xx 的 key 在 redis 里创建 string 的数据结构。
-
-getSession 是用 sid_xx 从 redis 取值。
-
-generateSid 是生成随机的 session id
-
-![图 13](../../assets/nest-ref/4ea7dddb8ce5.png)
-
-*图 13：参考教程中与“generateSid 是生成随机的 session id”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/29816011bc1741f49df6715d3513503a~tplv-k3u1fbpfcp-watermark.image?)。*
-
-setSession 的时候如果没有传入 sid，则随机生成一个，并返回 sid。
-
-我们在 AppController 添加个方法测试下：
-
-```ts
-@Inject(SessionService)
-private sessionService: SessionService;
-
-@Get('count')
-async count(@Req() req: Request, @Res() res: Response) {
-    const sid = req.cookies?.sid;
-
-    const session = await this.sessionService.getSession(sid);
-
-}
-
-```
-
-这里用到 cookie，需要安装 cookie-parser 的包：
-
-```bash
-npm install --save cookie-parser
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-在 main.ts 里启用：
-
-![图 14](../../assets/nest-ref/4e0b0f9c3c43.png)
-
-*图 14：参考教程中与“在 main.ts 里启用：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a881300cf443467e8540debaa894ec23~tplv-k3u1fbpfcp-watermark.image?)。*
-
-现在 getSession 返回的是 Record<string, any> 也就是对象类型，但并不知道有啥具体的属性。
-
-![图 15](../../assets/nest-ref/5d4e49692d17.png)
-
-*图 15：参考教程中与“现在 getSession 返回的是 Record<string, any>…”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4c14008ddf454a5ea7f0b823b1aed9ac~tplv-k3u1fbpfcp-watermark.image?)。*
-
-所以我们改造下 getSession 的类型声明加个重载：
-
-```ts
-async getSession<SessionType extends Record<string,any>>(sid: string): Promise<SessionType>;
-async getSession(sid: string) {
-    return await this.redisService.hashGet(`sid_${sid}`);
-}
-```
-
-这样再用的时候，当不传类型参数，返回的是默认类型 Record<string, any>：
-
-![图 16](../../assets/nest-ref/fb52c4508ee9.png)
-
-*图 16：参考教程中与“这样再用的时候，当不传类型参数，返回的是默认类型 Record<string…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1be5e6fc8e0142cb8212d9089b2ecde4~tplv-k3u1fbpfcp-watermark.image?)。*
-
-传入类型参数之后，返回的就是该类型了：
-
-![图 17](../../assets/nest-ref/bc52a6b0a34b.png)
-
-*图 17：参考教程中与“传入类型参数之后，返回的就是该类型了：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/13e8b607cf6244ffb9fcb78770892ec1~tplv-k3u1fbpfcp-watermark.image?)。*
-
-为什么这里是 string 呢？
-
-因为 redis 虽然可以存整数、浮点数，但是它会转为 string 来存，所以取到的是 string，需要自己转换一下。
-
-我们实现下计数逻辑：
-
-```ts
-@Inject(SessionService)
-private sessionService: SessionService;
-
-@Get('count')
-async count(@Req() req: Request, @Res({ passthrough: true}) res: Response) {
-    const sid = req.cookies?.sid;
-
-    const session = await this.sessionService.getSession<{count: string}>(sid);
-
-    const curCount = session.count ? parseInt(session.count) + 1 : 1;
-    const curSid = await this.sessionService.setSession(sid, {
-      count: curCount
-    });
-
-    res.cookie('sid', curSid, { maxAge: 1800000 });
-    return curCount;
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-先根据 cookie 的 sid 调用 getSession 取 session。
-
-拿到的如果有 count，就 + 1 之后放回去，没有就设置 1
-
-然后 setSession 更新 session。
-
-在 cookie 中返回 sid。
-
-默认用了 @Res 传入 response 之后就需要手动返回响应了，比如 res.end('xxx')，如果还是想让 nest 把返回值作为响应，就加个 passthrough: true。
-
-我们测试下：
-
-![图 18](../../assets/nest-ref/652f521b1ae5.gif)
-
-*图 18：参考教程中与“我们测试下：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/09b4d078662e4fc2908d1e284d4866d1~tplv-k3u1fbpfcp-watermark.image?)。*
-
-我们自己实现的 session 就生效了：
-
-![图 19](../../assets/nest-ref/149358aad579.png)
-
-*图 19：参考教程中与“我们自己实现的 session 就生效了：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/faaa9f20ae824c8294941553cd3f39e5~tplv-k3u1fbpfcp-watermark.image?)。*
-
-在 Redis Insight 里可以看到 session 的值
-
-![图 20](../../assets/nest-ref/d761bbef2ef0.png)
-
-*图 20：参考教程中与“在 Redis Insight 里可以看到 session 的值”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5ee658369fbd4a0cb212cf4f2aefd361~tplv-k3u1fbpfcp-watermark.image?)。*
-
-而且这个 session 是支持分布式的。
-
-![图 21](../../assets/nest-ref/c6c454562fce.png)
-
-*图 21：参考教程中与“而且这个 session 是支持分布式的。”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/991dd7dd3a6440d1bb63999a63bb2881~tplv-k3u1fbpfcp-watermark.image?)。*
-
-我们用 nginx 做网关层，使用轮询的负载均衡策略，那请求可能到任何一台服务器上。
-
-如果是之前的 session，当前机器没有对应的 session 对象，就拿不到登录状态。
-
-而现在基于 redis 存储的 session，不管请求到了哪台服务器，都能从 redis 中取出对应的 session 从而拿到登录状态、用户数据。
-
-这就是分布式 session。
-
-案例代码在[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/redis-session-test)。
-
-## 本章小结
-
-Session 把用户状态保存在服务端，浏览器只保存随机 `sid`。
-
-注销和强制下线依赖服务端删除会话，不能只删除浏览器 Cookie。
-
-内存会话适合单进程练习，多实例部署需要共享存储和统一过期策略。
-
-下一篇会解释 Bearer Token 的请求格式、JWT 的签名与声明，以及刷新令牌为什么通常单独保存。
-
-## 参考链接
-
-- [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
-- [MDN: HTTP Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies)
-- [NestJS：Authentication](https://docs.nestjs.com/security/authentication)
+接口方法看似简单，真正容易出错的是并发写入。
+`touchSession()` 必须只更新仍然存在且活跃时间更早的会话，不能先读再写，否则一个已经被注销的会话会被并发请求写回来。
+`deleteSession()` 要返回是否真的删除成功，服务端才能知道轮换和注销谁先完成。
+`deleteUserSessions()` 删除后再用 `listUserSessions()` 核对一遍，防止删除过程中另一个请求刚创建了新会话。
+`listUserSessions()` 要读主库或主节点，不能读延迟复制的从库，否则“退出所有设备”可能在复制完成前被绕过。
+
+共享存储不需要保存密码，也不应该缓存用户的最新角色。
+会话只保存 `userId` 和会话自身状态，角色在每次认证校验时从用户表读取。
+这样管理员降级一个用户后，下一次请求就能立即失效，不必等会话过期。
+代价是每个已登录请求都要查一次用户，如果用户量很大，可以加短 TTL 缓存，但要接受角色变更的延迟。
+
+## 会话常见故障与恢复
+
+用户登录后马上又收到 401，先看响应的 `Set-Cookie` 有没有发出去。
+检查 `secure: true` 是否被用于普通 HTTP 地址，检查前端请求有没有带 `credentials: 'include'`，也检查反向代理有没有把 `Set-Cookie` 头过滤掉。
+本地开发如果确实需要非 `localhost` 的 HTTP 地址，可以只为开发环境关闭 `secure`，生产环境保持开启。
+
+同一个浏览器在两个标签页里频繁刷新，偶尔提示会话失效，检查会话存储的轮换逻辑。
+并发请求同时读到同一个会话时，只有一个请求应该完成轮换，其余请求重新读取或接受旧会话，不要把每一次读取都当成轮换。
+如果会话 ID 只在登录时生成，普通页面刷新不应改变 Cookie。
+
+用户注销后仍然能访问，优先检查接口是否真的查询了服务端会话。
+只验证 Cookie 签名、把 `userId` 直接放进请求上下文，属于签名 Cookie 方案，不是 Session。
+另外检查多实例是否共用了同一个存储和同一套过期时间，实例时钟偏差过大也会让会话提前或延后过期。
+
+存储服务暂时不可用时，不要把“查不到会话”当成“未登录”并允许继续请求。
+认证失败应当返回 401，存储不可用属于基础设施错误，应该交给异常过滤器返回 5xx 并记录告警。
+如果系统允许降级放行，要明确它只适用于只读、低风险接口，不能把管理员接口一起放开。

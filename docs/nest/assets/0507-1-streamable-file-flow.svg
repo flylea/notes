@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">StreamableFile 交给 NodeAdapter 发送，背压与断开清理由 adapter 接管</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">pipe() 按下游写缓冲反压源流；响应头发出后再出错，只能中断连接而不是改写成 JSON 500</text>
+
+  <rect x="55" y="150" width="300" height="160" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="205" y="188" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#1e3a8a" text-anchor="middle">Controller</text>
+  <text x="205" y="220" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">@Res({ passthrough: true })</text>
+  <text x="205" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">设置状态码 / Content-Range</text>
+  <text x="205" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">return new StreamableFile(stream, opts)</text>
+
+  <rect x="55" y="380" width="300" height="140" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="205" y="415" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">数据源</text>
+  <text x="205" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">createReadStream(start, end)</text>
+  <text x="205" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">或 Readable.from(async generator)</text>
+  <text x="205" y="500" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#15803d" text-anchor="middle">只产出 string 或 Uint8Array</text>
+
+  <rect x="445" y="150" width="330" height="370" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="610" y="190" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="21" font-weight="700" fill="#5b21b6" text-anchor="middle">NodeAdapter.reply()</text>
+  <text x="610" y="226" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">1. 流在发送前已报错：走 errorHandler</text>
+  <text x="610" y="258" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">2. 设置 Content-Type / Disposition / Length</text>
+  <text x="610" y="290" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">3. 监听 close：客户端断开就 destroy 源流</text>
+  <text x="610" y="322" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">4. 用 pipe(response) 处理背压</text>
+  <text x="610" y="354" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">5. HEAD 请求不读取整个文件</text>
+  <text x="610" y="386" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">6. 头已发出后流转 error：销毁连接</text>
+  <rect x="475" y="414" width="270" height="82" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="610" y="444" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#991b1b" text-anchor="middle">发送前失败 → 还能返回 400 / 404</text>
+  <text x="610" y="472" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" font-weight="600" fill="#991b1b" text-anchor="middle">发送后失败 → destroy，日志记原因</text>
+
+  <rect x="865" y="150" width="280" height="160" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="1005" y="188" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#92400e" text-anchor="middle">ServerResponse</text>
+  <text x="1005" y="220" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">按客户端接收速度写出</text>
+  <text x="1005" y="248" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">写缓冲满时源流暂停</text>
+  <text x="1005" y="276" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">写完触发 finish</text>
+
+  <rect x="865" y="380" width="280" height="140" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="1005" y="415" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#991b1b" text-anchor="middle">客户端中途断开</text>
+  <text x="1005" y="446" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#991b1b" text-anchor="middle">response 触发 close</text>
+  <text x="1005" y="474" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#991b1b" text-anchor="middle">adapter 调用 source.destroy()</text>
+  <text x="1005" y="500" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#b91c1c" text-anchor="middle">外部请求需另传 AbortSignal 取消</text>
+
+  <path d="M355 230 L441 230" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M205 380 L205 314" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="222" y="352" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#334155" text-anchor="start">stream</text>
+  <path d="M355 420 C400 420 410 390 441 370" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M775 230 L861 230" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="818" y="216" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#334155" text-anchor="middle">pipe</text>
+  <path d="M1005 380 L1005 314" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)"/>
+  <path d="M775 460 C800 520 360 560 215 524" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)" stroke-dasharray="8 6"/>
+  <text x="470" y="556" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#b91c1c" text-anchor="middle">close 时销毁源流，异步生成器在 finally 里关闭游标</text>
+
+  <text x="600" y="628" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#64748b" text-anchor="middle">手写 write 循环时要检查返回值并在 false 时等待 drain；取消只是尽力而为，已提交的数据库写入不会自动回滚。</text>
+</svg>

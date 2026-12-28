@@ -3,9 +3,7 @@
 > **技术栈边界**：本章保留了参考项目的旧实现，只用于对照业务流程和旧项目维护。当前主线使用 NestJS 12、PostgreSQL 17、Prisma 8、Zod 4 和 `@nestjs/authentication`；新项目不要直接照抄这里的 TypeORM、MySQL、Passport、`@nestjs/jwt` 或旧版前端依赖。
 
 后端写完接口，都会提供一份接口文档给前端。
-
 这节我们就来做下这件事情，通过 swagger 生成接口文档。
-
 安装 swagger 的包：
 
 ```bash
@@ -29,7 +27,6 @@ SwaggerModule.setup('api-doc', app, document);
 ```
 
 用 SwaggerModule 生成接口文档，url 是 /api-doc
-
 访问下：
 
 ![图 115-1](../../assets/nest-ref/e6efc93b7642.webp)
@@ -49,7 +46,6 @@ SwaggerModule.setup('api-doc', app, document);
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/422a5f7fc0074ab896e81c8a23ac8f3d~tplv-k3u1fbpfcp-watermark.image)。*
 
 只不过很多接口的文档是不对的：
-
 比如用户列表接口，这些参数都不是必选的，而且也没有响应相关的信息：
 
 ![图 115-1](../../assets/nest-ref/8387d57e5df7.webp)
@@ -57,9 +53,7 @@ SwaggerModule.setup('api-doc', app, document);
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8db08cdb95824d03817172059cc059a5~tplv-k3u1fbpfcp-watermark.image)。*
 
 还有 schema 也没有具体的内容。
-
 这些需要我们加一些装饰器来告诉 swagger。
-
 在 UserController 添加一个 @ApiTags
 
 ![图 115-1](../../assets/nest-ref/2506fd387ad6.webp)
@@ -106,7 +100,6 @@ SwaggerModule.setup('api-doc', app, document);
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c226a2c226604c82b080bc06a776aa28~tplv-k3u1fbpfcp-watermark.image)。*
 
 然后是 /user/register 接口：
-
 它一共有 2 种状态码，200 和 400：
 
 ![图 115-1](../../assets/nest-ref/47b1cca944e0.webp)
@@ -158,7 +151,6 @@ SwaggerModule.setup('api-doc', app, document);
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/507510e54dca43c2a52a79abbec80b1e~tplv-k3u1fbpfcp-watermark.image)。*
 
 接下来是 /user/login 接口：
-
 它也是有 400 和 200 两种响应：
 
 ![图 115-1](../../assets/nest-ref/ba44690c1bfa.webp)
@@ -186,9 +178,7 @@ SwaggerModule.setup('api-doc', app, document);
 ```
 
 通过 @ApiResponse 标识两种响应，通过 @ApiBody 标识请求体。
-
 然后在 LoginUserDto 和 LoginUserVo 里标识下属性：
-
 LoginUserDto：
 
 ![图 115-1](../../assets/nest-ref/bfe7dcfe869d.webp)
@@ -248,7 +238,6 @@ export class LoginUserVo {
 ```
 
 之前这里的 UserInfo 是 interface，这里要改成 class 才能加装饰器。
-
 测试下：
 
 ![图 115-1](../../assets/nest-ref/be04f623660e.webp)
@@ -260,7 +249,6 @@ export class LoginUserVo {
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e6e1168f077343d4908e1616bbaa9a8b~tplv-k3u1fbpfcp-watermark.image)。*
 
 /user/admin/login 的 swagger 装饰器和 /user/login 一样。
-
 然后继续看 /user/refresh 接口：
 
 ![图 115-1](../../assets/nest-ref/579380468e46.webp)
@@ -292,7 +280,6 @@ export class LoginUserVo {
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/cb5d7836c77d445482bd6e1d90414ab2~tplv-k3u1fbpfcp-watermark.image)。*
 
 但现在刷新成功的 access_token 和 refresh_token 没有显示。
-
 所以我们也需要把这个返回值封装成 vo：
 
 ![图 115-1](../../assets/nest-ref/bc2177f92995.webp)
@@ -341,7 +328,6 @@ return vo;
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8725ded96f484f40acc168a8526547e9~tplv-k3u1fbpfcp-watermark.image)。*
 
 /user/admin/login 的处理方式一样。
-
 接下来是 /user/info 接口：
 
 ![图 115-1](../../assets/nest-ref/b0fefa4d081b.webp)
@@ -349,7 +335,6 @@ return vo;
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1bdef74a687d4786ac2e4b483b1dffdd~tplv-k3u1fbpfcp-watermark.image)。*
 
 加一下返回的数据的标识 @ApiResponse。
-
 然后在 UserDetailVo 里加一下 @ApiProperty：
 
 ```javascript
@@ -413,7 +398,6 @@ export class UserDetailVo {
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4e90bb9dd2914fc7864dc067df8a3845~tplv-k3u1fbpfcp-watermark.image)。*
 
 比如我输入 xxx，然后点击 authorize
-
 然后点击 try it out 和 execute，可以看到浏览器发送了这个请求，并且带上了 authorization 的 header
 
 ![图 115-1](../../assets/nest-ref/10cfeb3ef6c4.webp)
@@ -421,7 +405,6 @@ export class UserDetailVo {
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/de975505b4374adc932e8980b8602ee7~tplv-k3u1fbpfcp-watermark.image)。*
 
 可以在 swagger 文档里测试这个接口。
-
 接下来是 /user/update_password
 
 ![图 115-1](../../assets/nest-ref/3970275c0e06.webp)
@@ -538,7 +521,6 @@ export class UserDetailVo {
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/bc42883dc2c24c5e94c3c82af1982836~tplv-k3u1fbpfcp-watermark.image)。*
 
 没啥问题。
-
 最后，还剩下 /user/list 接口：
 
 ![图 115-1](../../assets/nest-ref/6f7c05614404.webp)
@@ -629,7 +611,6 @@ export class UserListVo {
 ```
 
 注意这里标识 User 数组要用 [User]
-
 然后把 findUsers 的返回值改为 UserListVo
 
 ![图 115-1](../../assets/nest-ref/07bcb9a31259.webp)
@@ -655,23 +636,18 @@ return vo;
 *图 115-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9b502e1a38ba4aff97c84993d23778cf~tplv-k3u1fbpfcp-watermark.image)。*
 
 没啥问题。
-
 这样，我们就给所有的接口生成了 api 文档。
-
 代码在[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/meeting_room_booking_system_backend)。
 
 ## 本章小结
 
 这节我们用 swagger 生成了接口文档。
-
 在 main.ts 里调用 SwaggerModule.setup 来生成接口文档。
 
 然后用 @ApiQuery、@ApiBody、@ApiResponse、@ApiProperty 等来标识每个接口的参数和响应。
-
 并且通过 @ApiBearerAuth 标识需要 jwt 认证的接口。
 
 返回对象的接口需要把它封装成 vo，然后再添加 @ApiProperty。
-
 接口文档提供给前端之后，前端就可以基于这个来写页面了。
 
 ## 参考链接

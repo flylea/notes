@@ -1,44 +1,35 @@
 # CORS
 
 会议室前端运行在 `http://localhost:5173`，API 运行在 `http://localhost:3000`。
-
-这两个地址端口不同，在浏览器眼里属于不同源。
-
-前端发送请求后，浏览器会检查服务端有没有允许它读取响应。
-
-允许浏览器跨源访问的规则由 CORS 配置，它不负责判断用户能否操作某个会议室。
+它们端口不同，在浏览器眼里就是两个源。
+前端发送带 JSON 或 `Authorization` 的请求时，浏览器会先检查服务端是否允许这个跨源访问，这套规则就是 CORS。
 
 ![简单请求直接发送，带 JSON 或 Authorization 的跨域请求先发送 OPTIONS 预检](../../assets/0329-1-cors-preflight.svg)
 
-*图 1：跨域写请求通常先发预检，浏览器根据允许的来源、方法和头决定是否继续发送真实请求。*
+*图 1：跨域写请求通常先发 OPTIONS 预检，浏览器根据允许的来源、方法和头决定是否继续发送真实请求。*
 
-## 浏览器先检查源和预检
+## 浏览器先问，再由浏览器判断
 
 源由协议、主机和端口三部分组成。
-
 `https://app.example.com` 和 `https://admin.example.com` 是不同源，`http://localhost:5173` 和 `http://localhost:3000` 也是不同源。
+浏览器发起跨域请求时，会先判断请求是否需要预检。
 
-浏览器发送跨域请求前，会根据请求方法和头判断是否需要预检。
+带 `Content-Type: application/json`、`Authorization` 或自定义请求头的请求通常会先发送 `OPTIONS`。
+预检请求不带业务数据，只询问服务端允许哪些源、方法和请求头。
+服务端同意后，浏览器才会发送真正的 `POST`、`PATCH` 或 `DELETE` 请求。
 
-带 `Content-Type: application/json` 或 `Authorization` 的请求通常会先发 `OPTIONS`。
+GET、HEAD 和 POST 配 `text/plain`、`multipart/form-data`、`application/x-www-form-urlencoded` 的请求属于简单请求，可能不经过预检。
+简单请求仍然会被 CORS 限制读取响应，但请求本身可能已经到达服务端并产生副作用。
+这一点决定了 CORS 不能替代认证、授权和 CSRF 防护。
 
-预检请求不携带业务数据，只询问服务端允许哪些源、方法和请求头。
-
-服务端同意后，浏览器才发送 `POST` 或 `DELETE` 请求。
-
-简单请求不需要预检，但服务端仍会用响应头说明是否允许页面脚本读取结果。
-
-CORS 是浏览器执行的安全策略。
-
-`curl`、Postman 和服务端到服务端调用不受它限制。
-
-所以 CORS 不能替代认证和授权，也不要因为它拦下了浏览器请求就认为接口不会受到服务端调用。
+CORS 是浏览器执行的策略。
+`curl`、Postman 和服务端到服务端的调用不会执行它，浏览器地址栏也不会因为 CORS 错误阻止服务端收到请求。
+不要因为 `curl` 能访问就认为前端一定能访问，也不要因为浏览器报 CORS 错误就认为接口不会受到攻击。
 
 ## 在会议室 API 中配置白名单
 
-NestJS 的 `enableCors()` 在应用层面设置允许来源。
-
-项目把允许的来源放进配置，再传给 `main.ts`。
+`meeting-api` 把允许的来源放进 `CORS_ORIGINS` 环境变量。
+配置读取时会按逗号拆分、裁剪空白并去掉空值，再交给 `main.ts` 的 `enableCors()`。
 
 ```ts
 const corsOrigins = config.get<string[]>('corsOrigins') ?? [];
@@ -52,167 +43,53 @@ app.enableCors({
 });
 ```
 
-`origin` 是允许的页面来源列表，空列表时 `false` 表示不把跨源响应交给页面脚本。
+`origin` 是允许的来源列表。
+列表为空时传 `false`，表示不向跨源页面暴露允许响应，而不是放开所有来源。
+不要为了“先跑起来”改成 `origin: true` 或 `origin: '*'`，浏览器会拒绝把携带凭证的响应交给页面脚本。
+如果确实有多个前端域名，把它们逐个放进环境变量；末尾斜杠、子域名和协议不同都算不同来源。
 
-`credentials` 表示允许浏览器发送 Cookie 和 HTTP 认证信息。
+`credentials: true` 允许浏览器在跨域请求中携带 Cookie 和 HTTP 认证信息。
+启用它时，服务端返回的允许来源必须是具体域名，不能是通配符。
+前端请求也要设置 `credentials: 'include'`，两者缺一不可。
 
-启用 `credentials` 后，服务端不能把允许来源写成通配符 `*`。
-
-浏览器看到 `Access-Control-Allow-Origin: *` 时会拒绝携带凭证的响应。
-
-`methods` 和 `allowedHeaders` 要与前端实际使用的请求保持一致。
-
-`exposedHeaders` 指定页面脚本可以读取的额外响应头，例如请求追踪 ID。
-
-本地开发把 `http://localhost:5173` 放进 `CORS_ORIGINS`，生产环境只放真实域名。
-
-来源是完整比较，末尾斜杠、子域名和协议不同都不匹配。
+`methods` 和 `allowedHeaders` 要与前端实际使用的请求匹配。
+前端发送 `x-request-id` 但后端允许头列表里没有它，预检就会失败；响应里的 `x-request-id` 没有放进 `exposedHeaders`，页面脚本就读不到这个追踪 ID。
+新增自定义请求头或方法时，同步更新这两项，不要通过放开全部来源来解决。
 
 ![每个跨域请求只匹配白名单中的具体源，通配符不能放行带凭证的请求](../../assets/0329-2-cors-allowlist.svg)
 
-*图 2：允许来源逐项匹配协议、主机和端口；API 的认证与授权仍独立执行。*
+*图 2：允许来源逐项匹配协议、主机和端口；CORS 只决定页面能否读取响应，API 认证与授权仍独立执行。*
 
 ## 预检、凭证和实际请求
 
-浏览器会按 `Access-Control-Max-Age` 缓存预检结果，再次发送同类请求前先复用这份判断。
+浏览器可能缓存预检结果，`Access-Control-Max-Age` 决定缓存多久。
+来源不在白名单时，浏览器通常不会发送需要预检的真实请求。
+如果浏览器发出了预检，服务端返回的 `Access-Control-Allow-Methods` 必须包含实际方法，`Access-Control-Allow-Headers` 必须包含实际请求头。
 
-来源不在白名单时，浏览器通常不会把 `POST` 发给 API。
+浏览器看到允许来源与当前页面来源完全一致时，才会让脚本读取响应。
+`Access-Control-Allow-Origin` 回显的是浏览器发送的 `Origin`，不是配置数组里的任意字符串。
+把多个来源拼成逗号分隔的字符串不合规范，浏览器不会接受，应该使用数组或回调函数逐项判断。
 
-如果浏览器发出了预检，服务端返回的 `Access-Control-Allow-Methods` 必须包含实际方法。
+只有 `Authorization: Bearer` 的 API 一般不需要浏览器自动携带 Cookie，前端不需要 `credentials: 'include'`。
+但这不代表可以放开所有来源，允许列表仍应只包含自己的前端站点，减少页面被第三方脚本利用的机会。
+浏览器 Cookie 认证的 API 则必须同时处理 `credentials`、`SameSite` 和 CSRF。
 
-`Access-Control-Allow-Headers` 必须包含 `Content-Type` 和 `Authorization` 等自定义头。
+允许 CORS 不会跳过认证 Guard 和授权策略。
+跨域请求到达控制器后，缺少访问令牌仍然返回 401，角色不够仍然返回 403。
+只有预检请求由浏览器和 CORS 中间件处理，不需要业务登录；业务接口本身仍按正常认证流程检查。
 
-页面要携带 Cookie 时，前端请求需要 `credentials: 'include'`。
+## CORS 不生效时怎么恢复
 
-服务端同时返回 `Access-Control-Allow-Credentials: true`，并且允许来源必须是具体值。
+浏览器控制台显示跨域错误，但服务端日志没有真实请求时，先看 Network 面板里的 `OPTIONS`。
+检查 `Origin` 是否与 `CORS_ORIGINS` 中某一项完全相同，包括协议、端口和有没有末尾斜杠。
+本地开发最常见的错误是前端跑在 `http://127.0.0.1:5173`，配置里写的是 `http://localhost:5173`，浏览器认为它们是两个来源。
 
-只使用 `Authorization: Bearer` 的 API 通常不需要浏览器自动携带 Cookie。
+浏览器发出了真实请求，服务端也返回了 200，但页面脚本读不到响应时，检查响应头里有没有 `Access-Control-Allow-Origin`，以及它的值是否等于页面的 `Origin`。
+同时检查 `Access-Control-Allow-Credentials` 是否为 `true`，前端 `fetch` 是否设置了 `credentials: 'include'`。
 
-即使不启用凭证，来源白名单仍应只包含前端站点。
+预检请求返回 404 或 405 时，检查 `app.enableCors()` 是否在 `app.listen()` 之前调用，以及全局前缀和代理有没有改写 `OPTIONS` 路由。
+生产环境使用 CDN 缓存预检响应时，要确认缓存按 `Origin` 区分，或直接不缓存带 `Vary: Origin` 的动态响应，避免一个域名的允许结果被另一个域名复用。
 
-CORS 放行的是页面读取响应的权限，不会跳过认证 Guard 和授权策略。
-
-跨域请求成功到达控制器后，缺少令牌仍然返回 401，无权限仍然返回 403。
-
-## 常见失败与恢复
-
-浏览器显示 CORS 错误，但服务端日志没有真实请求时，先看 Network 面板里的 `OPTIONS`。
-
-检查 `Origin` 是否与配置项完全一致，以及预检响应有没有返回允许方法和头。
-
-`curl` 可以访问而浏览器失败，通常说明 CORS 或响应头没有满足浏览器要求。
-
-这时不要直接用 `origin: true` 放宽全部来源，先确认实际请求来自哪个站点。
-
-登录后带 Cookie 的请求全部失败时，检查 `credentials` 与允许来源是否同时满足约束。
-
-允许来源是 `*` 时，把来源改成明确域名。
-
-生产环境出现跨域失败，检查反向代理有没有改写 `Host`、协议或响应头。
-
-安全中间件、CSRF 校验或限流命中规则时，会让预检提前返回 403 或 429。
-
-预检请求不需要业务身份时，可以按路由和来源单独处理，但不要把全局鉴权关掉。
-
-如果允许列表意外包含开发地址，先移除再发布，不要留下一个可被任意本地页面调用的入口。
-
-## 参考拆解：跨域请求与 Cookie
-
-**跨域**
-
-cookie 为了安全，是做了 domain 的限制的，设置 cookie 的时候会指定一个 domain，只有这个 domain 的请求才会带上这个 cookie。
-
-而且还可以设置过期时间、路径等：
-
-![图 3](../../assets/nest-ref/01cf989bd40b.webp)
-
-*图 3：参考教程中与“而且还可以设置过期时间、路径等：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d04f84f204e64ae48e94579b1e21a19f~tplv-k3u1fbpfcp-watermark.image?)。*
-
-那万一是不同 domain 的请求呢？
-
-也就是跨域的时候，怎么带 cookie 呢？
-
-a.xxx.com 和 b.xxx.com 这种还好，只要把 domain 设置为顶级域名 xxx.com 就可以了，那二三级域名不同也能自动带上。
-
-但如果顶级域名也不同就没办法了，这种只能在服务端做下中转，把这俩个域名统一成同一个。
-
-上面说的不是 ajax 请求，ajax 请求有额外的机制：
-
-ajax 请求跨域的时候是不会挟带 cookie 的，除非手动设置 withCredentials 为 true 才可以。
-
-而且也要求后端代码设置了对应的 header：
-
-    Access-Control-Allow-Origin: "当前域名";
-    Access-Control-Allow-Credentials: true
-
-这里的 allow origin 设置 \* 都不行，必须指定具体的域名才能接收跨域 cookie。
-
-这是 session + cookie 方式的第三个坑，好在也是有解决方案的。
-
-我们做下小结：
-
-**session + cookie 的给 http 添加状态的方案是服务端保存 session 数据，然后把 id 放入 cookie 返回，cookie 是自动携带的，每个请求可以通过 cookie 里的 id 查找到对应的 session，从而实现请求的标识。这种方案能实现需求，但是有 CSRF、分布式 session、跨域等问题，不过都是有解决方案的。**
-
-session + cookie 的方案确实不太完美，我们再来看另一种方式怎么样：
-
-## 用白名单回调拒绝未知来源
-
-前端域名可能不止一个，除了静态数组，还可以用回调函数读取配置并统一判断。
-
-```ts
-import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
-
-const allowedOrigins = new Set(
-  (process.env.CORS_ORIGINS ?? 'http://localhost:5173')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean),
-);
-
-export function corsOrigin(
-  origin: string | undefined,
-  callback: (error: Error | null, allow?: boolean) => void,
-): void {
-  if (!origin || allowedOrigins.has(origin)) {
-    callback(null, true);
-    return;
-  }
-  callback(null, false);
-}
-```
-
-这段函数在 `enableCors()` 的 `origin` 选项里使用，允许列表中的来源才会收到 `Access-Control-Allow-Origin`。
-
-不带 `Origin` 的请求通常来自命令行或服务端调用，不属于浏览器跨域场景，可以放行。
-
-浏览器报错 `No Access-Control-Allow-Origin header` 时，先看请求的 `Origin` 是否在 `CORS_ORIGINS` 中，再确认服务重启后环境变量是否已经加载。
-
-如果预检请求 OPTIONS 返回 404，检查全局前缀是否也作用到了预检路由，以及 `enableCors()` 是否在全局前缀设置之前执行。
-
-预检响应被 CDN 或 Nginx 缓存时，A 域名的允许结果会被 B 域名复用，响应里应当包含按 `Origin` 变化的 `Vary` 头。
-
-带登录态的前端请求要同时设置 `credentials: 'include'` 和服务端的 `credentials: true`，并避免把 `Access-Control-Allow-Origin` 写成 `*`。
-
-## 本地联调失败时怎样恢复
-
-本地前端如果跑在随机端口，可以把端口写进 `.env` 的 `CORS_ORIGINS`，不要让开发环境默认放行所有域名。
-
-修改 `.env` 后需要重启 Nest 服务，运行中的进程不会自动重新读取环境变量。
-
-如果浏览器缓存了旧的预检结果，可以用开发者工具禁用缓存后再试一次，并在响应头里确认 `Access-Control-Max-Age` 是否过长。
-
-## 本章小结
-
-CORS 告诉浏览器哪些跨源页面可以读取 API 响应。
-
-JSON 和带 `Authorization` 的请求通常会先发送 `OPTIONS` 预检。
-
-携带 Cookie 时必须使用明确的允许来源，CORS 不能替代认证、授权或 CSRF 防护。
-
-浏览器会按规则阻止读取响应，却仍可能发送写操作，下一篇解释 Cookie 登录场景中的 CSRF 与服务端校验。
-
-## 参考链接
-
-- [NestJS：CORS](https://docs.nestjs.com/security/cors)
-- [MDN：Cross-Origin Resource Sharing](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
-- [Fetch 标准：CORS protocol](https://fetch.spec.whatwg.org/#http-cors-protocol)
+修改 `.env` 后记得重启进程，运行中的应用不会自动重新读取环境变量。
+如果是代理部署，检查 Nginx 或 CDN 是否把 `Origin` 请求头删掉，或者把上游的 `Access-Control-Allow-Origin` 改写成了固定值。
+恢复跨域访问时只补需要的来源和方法，不要临时使用 `origin: true` 或把整个环境变量留空后靠通配符兜底。

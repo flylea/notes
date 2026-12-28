@@ -1,493 +1,205 @@
 # WebSocketAdapter：Socket.IO、ws 与 Redis Adapter
 
-Gateway 只描述事件和生命周期，不直接绑定某一种 WebSocket 协议库。
+单实例运行时，`MeetingGateway` 的 `server.to('room:xxx').emit()` 能把预订变化推给所有加入了房间的浏览器。
+把 `meeting-api` 扩成两个实例后，用户 A 连在实例一、用户 B 连在实例二，审批请求落在实例一，B 的页面很可能一直收不到通知。
+原因不在 Gateway 的事件名，而在 Socket.IO 的房间成员表只存在各自进程的内存里。
+这一章从 Adapter 这一层解释连接和广播由谁实现，以及多实例部署时怎样把广播接到共享的 Redis 上。
 
-NestJS 通过 WebSocket Adapter 创建服务器、接管连接并把消息交给 Gateway。
+![Gateway 描述消息处理，连接、房间与广播交给 WebSocketAdapter](../../assets/0510-1-ws-adapter-layers.svg)
 
-项目默认使用 Socket.IO Adapter，后面接入多个实例时再讨论 Redis 广播 Adapter。
+*图 1：Gateway 描述消息处理，`IoAdapter` 负责 Socket.IO 的连接、房间和广播；共享 Redis Adapter 挂在 `IoAdapter` 上，Gateway 的房间调用不变，换成 `WsAdapter` 时依赖 Socket.IO 的房间和确认逻辑需要重写。*
 
-![NestJS 的 Gateway 通过 Adapter 连接到 Socket.IO、ws 或共享广播实现](../../assets/0301-1-adapter-layers.svg)
+## Adapter 负责什么
 
-*图 1：应用层只依赖 Gateway 抽象，具体连接、房间和事件格式由 Adapter 实现。*
+Gateway 上的 `@WebSocketGateway()`、`@SubscribeMessage()` 和 `@WebSocketServer()` 都只是 Nest 定义的元数据。
+真正创建服务器、接收连接、把消息交给处理器、在连接关闭时清理资源的，是实现了 `WebSocketAdapter` 接口的适配器。
 
-## 选择 Socket.IO 还是 ws
+`IoAdapter` 把 Gateway 接到 Socket.IO 的 `Server` 上，`WsAdapter` 把它接到 `ws` 库，后续要讲的 Redis Adapter 也是挂在 `IoAdapter` 之上。
 
-Socket.IO 自带房间、命名空间、确认回调、心跳和浏览器重连。
-
-`ws` 更接近标准 WebSocket，依赖少，但房间管理和重连策略需要应用自己实现。
-
-会议室需要按房间广播和浏览器断线重连，因此默认选择 Socket.IO。
-
-在 `main.ts` 中显式安装与 HTTP 服务共用的适配器。
+项目已经安装了 `@nestjs/platform-socket.io`，Nest 在启动时会自动加载 `IoAdapter`。
+不传任何配置时，默认值已经够房间加入和普通广播使用，但默认值不一定适合生产流量，也可能需要在 `main.ts` 里显式指定适配器。
+在创建应用之后、调用 `listen()` 之前安装自定义选项。
 
 ```ts
-import { NestFactory } from '@nestjs/core';
-import { NodeAdapter } from '@nestjs/platform-node';
 import { IoAdapter } from '@nestjs/platform-socket.io';
-import { AppModule } from './app.module.js';
 
 const app = await NestFactory.create(AppModule, new NodeAdapter());
-app.useWebSocketAdapter(new IoAdapter(app));
-await app.listen(3000);
+
+app.useWebSocketAdapter(
+  new IoAdapter(app, {
+    maxConcurrentMessages: 200,
+    maxWaitingMessages: 2000,
+  }),
+);
+
+await app.listen(port, '0.0.0.0');
 ```
 
-这段入口把 Socket.IO Adapter 绑定到当前应用实例。
+`IoAdapter` 接收当前应用实例后，会复用它的 HTTP 服务器和关闭流程，不需要再单独监听一个端口。
+两个选项都在限制同一个客户端对同一个事件的并发量。
 
-传入 `app` 让 Adapter 复用 HTTP 服务器和关闭流程。
+`maxConcurrentMessages` 默认是 1000，表示同一事件最多同时处理 1000 条消息，后面的消息进入等待；`maxWaitingMessages` 默认是 10000，等待队列超过上限时，服务器会断开这个客户端并记录一条警告日志。
+这两个上限防的是一个客户端连续发送大量慢消息把内存堆满，不是用来限制不同用户之间的总流量。
 
-如果使用 `ws`，项目要安装 `@nestjs/platform-ws` 并改用 `WsAdapter`。
+显式传入 `IoAdapter` 还有一个容易遇到的限制：同一个 HTTP 服务器上，两个 Gateway 的 `path` 不能互相嵌套。
+例如一个 Gateway 用默认的 `/socket.io`，另一个用 `/ws` 可以；一个用 `/ws`，另一个用 `/ws/admin` 会在启动时报错。
 
-两种 Adapter 的 Gateway 装饰器写法相近，但协议、房间和客户端事件语义并不相同。
+engine.io 会接管所有以该路径开头的握手请求，嵌套路径会让两个服务器争抢同一个连接。
+需要区分业务域时用命名空间（`namespace`），或者改成 `/ws` 和 `/ws-admin` 这种不嵌套的路径。
 
-不要把 Socket.IO 客户端的 `emit` 和 `socket.on` 直接拿来连接纯 `ws` 服务。
+如果项目里根本没有安装 `@nestjs/platform-socket.io` 也没有安装其他适配器包，Nest 启动找不到适配器会直接报错，不会静默地让 Gateway 失效。
 
-## 多实例为什么需要 Redis Adapter
+所以排查“Gateway 没有监听”时，先看启动日志里有没有适配器加载失败，再检查模块有没有注册 Gateway。
 
-单个 Nest 进程的房间成员表保存在本机内存里。
+## Socket.IO 与 ws 怎么选
 
-实例 A 收到预订变更后调用 `server.to('room:r1').emit()`，只能找到连接在实例 A 的客户端。
+`IoAdapter` 使用 Socket.IO，开箱提供房间（room）、命名空间、确认回调、心跳、浏览器自动重连和 HTTP long-polling 降级。
+项目里的 `client.join()`、`server.to()` 和客户端 `emit()` 回调都依赖 Socket.IO 的这些能力，会议室的房间广播很自然地落在它上面。
 
-连接在实例 B 的客户端没有收到消息，因为 B 不知道 A 刚发生了广播。
+`WsAdapter` 使用 `ws` 库，协议更接近浏览器原生 WebSocket，依赖更少，但房间、确认回调、心跳和重连策略都要应用自己实现。
 
-Redis Adapter 会让每个实例把广播消息发布到共享 Redis，其他实例订阅后再发给本机连接。
+项目当前只安装了 Socket.IO 平台包，没有安装 `@nestjs/platform-ws`。
+要切换到 `ws`，先安装平台包和 `ws` 本身，再把入口里的适配器换成 `WsAdapter`。
 
-![多个应用实例通过 Redis 交换房间广播，客户端仍只连接一个实例](../../assets/0350-1-redis-adapter.svg)
+```bash
+pnpm add @nestjs/platform-ws ws
+```
 
-*图 2：共享 Adapter 负责实例间广播，业务状态仍以数据库为准，Redis 不保存完整页面数据。*
+安装完成后，在入口文件里把适配器换成 `WsAdapter`。
+模块注册方式不变，但 Gateway 里依赖 Socket.IO 的 `client.join()` 和 `import type { Server, Socket } from 'socket.io'` 都要跟着改。
 
-Adapter 运行在主从发布订阅通道上，发送消息后不等待离线客户端。
+```ts
+import { WsAdapter } from '@nestjs/platform-ws';
 
-客户端断线期间广播会丢失，重连后需要用 HTTP 快照补齐状态。
+app.useWebSocketAdapter(new WsAdapter(app));
+```
 
-它不是消息队列，不能保证“每个用户必须收到且只收到一次”。
+换适配器不是只改一行导入，客户端也要从 `socket.io-client` 换成原生 `WebSocket` 或其他 `ws` 客户端。
+房间分发、消息确认和断线重连的逻辑都要重新写。
+这张表可以帮助判断当前功能是否值得切换。
 
-需要可靠通知时把事件写数据库或进入队列，再让在线通道只负责提示。
+| 能力 | Socket.IO（IoAdapter） | 原生 ws（WsAdapter） |
+| --- | --- | --- |
+| 房间广播 | 内置 `join`、`to`、`emit` | 需要自己维护连接集合 |
+| 确认回调 | 处理器返回值自动确认或 `@Ack()` | 需要自己定义消息 ID 和应答格式 |
+| 心跳与断线检测 | 内置心跳、自动重连 | 需要自己实现 |
+| 传输降级 | polling 与 WebSocket | 只有 WebSocket |
+| 当前项目 | 已安装 | 未安装 |
 
-## 使用共享 Adapter 的边界
+会议室需要按房间广播、客户端断线后自动重连，继续使用 Socket.IO 更省事。
+如果外部系统只支持标准 WebSocket，或者连接数很少、只想控制协议细节，再考虑 `WsAdapter`；不要为了“协议更原生”把现有客户端代码全部重写。
 
-启用 Redis Adapter 前要安装对应的 Socket.IO Redis Adapter 包和 Redis 客户端。
+## 多实例部署时的共享 Adapter
 
-每个实例都必须连接同一个 Redis，并使用相同的 key 前缀。
+一个 Socket.IO 服务器在进程内维护一份“房间名到连接集合”的表。
+实例一收到 `server.to('room:xxx').emit()` 时，它只查自己进程里的表，连接在实例二的浏览器不在表里，所以收不到。
 
-生产部署还要处理 Redis 断线、重连和 Adapter 关闭。
+如果负载均衡把不同用户的连接分到不同实例，同一个房间的成员会分散在两个进程里，单靠 `server.to()` 无法跨进程广播。
 
-Socket.IO 的 HTTP long-polling 模式依赖会话黏性，负载均衡要开启 sticky session。
+共享 Redis Adapter 的做法是：每个实例把广播消息发布到一个 Redis Pub/Sub 频道，其他实例订阅这个频道，收到后只把消息发给本机对应房间里的连接。
+客户端仍然只连接其中一个实例，不需要知道其他实例的地址；房间成员表仍然各自维护，Redis 只负责在实例之间转发广播。
 
-只使用 `transports: ['websocket']` 可以省掉 polling 的黏性要求，但客户端失去降级手段。
+![多个 Nest 实例通过 Redis 发布订阅交换房间广播](../../assets/0350-1-redis-adapter.svg)
+
+*图 2：客户端 A 和 B 分别连接实例一和实例二，实例一把广播发布到 Redis 频道，实例二收到后推给本机的房间成员；Redis 不保存离线消息。*
+
+在 `IoAdapter` 上接入 Redis Adapter，需要先安装 Socket.IO 的 Redis 适配器包。
+项目已经安装了 `ioredis`，不需要再装一个 Redis 客户端库；安装新包前先确认它的 peerDependencies 支持当前使用的 `ioredis` 主版本。
+
+```bash
+pnpm add @socket.io/redis-adapter
+```
+
+接入时的最小 Adapter 子类如下，项目当前没有安装 `@socket.io/redis-adapter`，把依赖装上之后再加入入口。
+它继承 `IoAdapter`，在 `createIOServer()` 创建好 Socket.IO 服务器后，把服务器使用的 adapter 工厂换成 Redis 版本。
+
+```ts
+import { IoAdapter } from '@nestjs/platform-socket.io';
+import { createAdapter } from '@socket.io/redis-adapter';
+import { Redis } from 'ioredis';
+import type { Server, ServerOptions } from 'socket.io';
+
+export class RedisIoAdapter extends IoAdapter {
+  private adapterFactory?: ReturnType<typeof createAdapter>;
+  private pubClient?: Redis;
+  private subClient?: Redis;
+
+  async connectToRedis(url: string): Promise<void> {
+    const pubClient = new Redis(url, { lazyConnect: true });
+    const subClient = pubClient.duplicate();
+    await Promise.all([pubClient.connect(), subClient.connect()]);
+    this.pubClient = pubClient;
+    this.subClient = subClient;
+    this.adapterFactory = createAdapter(pubClient, subClient);
+  }
+
+  override createIOServer(port: number | undefined, options?: ServerOptions): Server {
+    const server = super.createIOServer(port, options) as Server;
+    if (this.adapterFactory) {
+      server.adapter(this.adapterFactory);
+    }
+    return server;
+  }
+
+  override async dispose(): Promise<void> {
+    await Promise.allSettled([this.pubClient?.quit(), this.subClient?.quit()]);
+    await super.dispose();
+  }
+}
+```
+
+发布客户端和订阅客户端必须是两条独立的 Redis 连接。
+订阅连接进入 Pub/Sub 模式后不能再执行普通的 Redis 命令。
+
+`connectToRedis()` 在 `app.listen()` 之前执行，保证 `createIOServer()` 运行时 `adapterFactory` 已经准备好。
+入口代码改成这样，Redis 地址继续从 `ConfigService` 读取，不要硬编码。
+
+```ts
+const adapter = new RedisIoAdapter(app);
+await adapter.connectToRedis(config.getOrThrow<string>('redis.url'));
+app.useWebSocketAdapter(adapter);
+await app.listen(port, '0.0.0.0');
+```
+
+`dispose()` 会在应用关闭时退出两条 Redis 连接，`super.dispose()` 负责关闭 Socket.IO 服务器。
+如果漏掉这一步，进程退出时 Redis 连接可能还挂着，重启部署时会在 Redis 上看到残留连接。
+
+项目里的 `RedisService` 是为统计缓存设计的，未配置 `REDIS_URL` 时会降级成空操作。
+WebSocket 多实例不能这样降级，Redis 不可用时跨实例广播就停了，需要监控和告警。
+
+## 共享 Adapter 不能解决什么
+
+Redis Adapter 只负责把在线实例之间的广播转发出去，它不保存离线消息。
+客户端断线期间触发的事件不会排队，重连后也不会补发；页面恢复连接后应该重新通过 HTTP 请求一次会议室和预订列表，拿到当前状态。
+
+它也不是消息队列，不提供“每个用户必须收到且只收到一次”的保证；真正需要可靠通知的业务，要把事件写入数据库或消息队列，在线通道只用来提示客户端去拉取。
+
+如果 Socket.IO 还启用了 HTTP long-polling，负载均衡必须开启会话黏性（sticky session）。
+这样同一个客户端的多次轮询请求才会落到同一个实例。
+
+只使用 `transports: ['websocket']` 可以避免轮询阶段要求黏性，但客户端也就失去了 polling 降级能力；网络环境里有只能走 HTTP 代理的用户时，要提前确认他们能否建立 WebSocket。
+反向代理除了要转发 WebSocket 的 Upgrade 头，还要把空闲超时设置得长于 Socket.IO 的心跳间隔，否则代理会先断开连接。
+
+多实例验证时，分别用两个端口启动同一份应用，连接同一个 PostgreSQL 和 Redis。
+浏览器 A 连接 `http://localhost:3001` 并加入某个会议室，浏览器 B 连接 `http://localhost:3002` 加入同一个会议室；通过 `3001` 的 HTTP 接口审批一条预订，观察两个页面的 `room:changed` 事件。
+
+如果 A 收到了而 B 没收到，先确认两个实例都用了同一个 RedisIoAdapter、同一个 Redis 地址和同一个 key 前缀，再检查 Redis 的网络连通性。
 
 ## 常见失败与恢复
 
-单实例正常、扩容后部分用户收不到消息时，检查所有实例是否都启用同一个共享 Adapter。
+单实例时广播正常，部署两个实例后部分用户收不到消息，先确认每个实例都调用了 `app.useWebSocketAdapter()` 并连接同一个 Redis，而不是只有其中一个实例改了入口。
+如果本机日志里能看到发布，但另一个实例没有收到，检查两个实例的 Redis 地址、数据库编号和适配器 key 前缀是否一致，再确认 Redis Pub/Sub 频道没有被网络策略拦截。
 
-本机广播正常但跨实例失败时，检查 Redis 地址、频道前缀和网络连通性。
+启动时报 `A gateway on path ... cannot share the HTTP server`，检查两个 Gateway 的 `path` 是否互相嵌套，改成命名空间或平级路径。
+如果启动时报找不到适配器，检查 `@nestjs/platform-socket.io` 是否安装，以及 `import` 路径是否和已有依赖版本匹配。
 
-Redis 断开期间不要等待广播自动补齐，重连后让客户端重新获取状态。
+客户端频繁被断开，日志里出现 `Disconnecting a client with more than "maxWaitingMessages"`，说明某个事件的处理速度跟不上发送速度。
+先检查处理器里有没有慢查询或同步阻塞操作，再考虑调大 `maxWaitingMessages`；单纯调大上限只能把内存压力推迟，不能解决处理不过来。
 
-应用关闭时同时关闭 WebSocket 服务、Adapter 和 Redis 连接，避免 goroutine 或连接泄漏。
+通过代理访问时浏览器控制台报 WebSocket 握手失败，对照 [Nginx 常见业务场景](../../../nginx/11-常见业务场景.md) 检查 Upgrade、Connection 和超时配置。
+只改了负载均衡但没有开启黏性会话时，轮询请求可能落到不同实例，表现为连接反复重建或房间状态时有时无；要么开启黏性会话，要么明确只使用 `transports: ['websocket']`。
 
-## 参考拆解：基于 Socket.IO room 实现群聊
+Redis 断开期间广播会停止，不要把广播当成唯一的数据来源。
+页面收不到推送时提供手动刷新入口，Redis 恢复后让客户端重新拉取状态；应用关闭时确认 `dispose()` 执行，避免重启后旧连接和 Pub/Sub 订阅残留。
 
-下面保留参考教程的完整步骤、代码和截图，用来把概念和实际操作对应起来。
-
-代码里出现的 TypeORM、MySQL、class-validator、Passport、@nestjs/jwt、Swagger 或 Express 写法属于参考项目背景；当前项目按 NestJS 12、NodeAdapter、Zod 4 与官方认证包编写，读到旧写法时只对照思路，不直接照抄进新项目。
-
-上节学了 Nest 里如何创建 WebSocket 服务，这节我们实现下群聊功能。
-
-微信我们可以在不同的群聊里聊天：
-
-![图 3](../../assets/nest-ref/b6112f0294dd.gif)
-
-*图 3：参考教程中与“微信我们可以在不同的群聊里聊天：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/78cbd671d30a44b493f1a22db475bd8a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1856&h=990&s=850849&e=gif&f=43&b=fbfbfb)。*
-
-如何实现这种功能呢？
-
-这就要用到 socket.io 的 room 功能了。
-
-socket.io 支持加入房间：
-
-```js
-socket.join('room666')
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-可以向对应房间发消息：
-
-```js
-serveer.to("room666").emit("新成员加入了群聊")
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-![图 4](../../assets/nest-ref/dbc4c1354e90.png)
-
-*图 4：参考教程中与“可以向对应房间发消息：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d03109a9ec564ea2b9e5d272177fd954~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1116&h=652&s=46037&e=png&b=ffffff)。*
-
-这样就实现了群聊功能。
-
-我们来写一下：
-
-```bash
-nest new group-chat-room
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 5](../../assets/nest-ref/4f6c7a80cc48.png)
-
-*图 5：参考教程中与“我们来写一下：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/7a38bb4f1a794b37a96bf10b8f6eef67~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=928&h=686&s=165382&e=png&b=010101)。*
-
-进入项目，安装 websocket 的包：
-```bash
-npm i --save @nestjs/websockets @nestjs/platform-socket.io socket.io
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-然后创建个 websocket 模块：
-
-```bash
-nest g resource chatroom
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 6](../../assets/nest-ref/b5a71ecdb4ca.png)
-
-*图 6：参考教程中与“然后创建个 websocket 模块：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b18987ef24a54aa5afd4c4aab283fe32~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=934&h=474&s=117958&e=png&b=191919)。*
-
-注意，选择生成 WebSockets 类型的代码。
-
-这样，基于 websocket 的 crud 代码就生成了：
-
-![图 7](../../assets/nest-ref/eb25cee0e983.png)
-
-*图 7：参考教程中与“这样，基于 websocket 的 crud 代码就生成了：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/dac03b2dffcc4a268b907255fe039d19~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1334&h=1122&s=300426&e=png&b=1f1f1f)。*
-
-这些我们上节写过。
-
-在 main.ts 里支持下 pages 这个静态目录的访问：
-
-```ts
-import { NestApplication, NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { NestExpressApplication } from '@nestjs/platform-express';
-
-async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
-
-  app.useStaticAssets('pages');
-  await app.listen(3000);
-}
-bootstrap();
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-创建 pages/index.html
-
-![图 8](../../assets/nest-ref/7b266c158477.png)
-
-*图 8：参考教程中与“创建 pages/index.html”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3e13557d0dc1493eaad999b4db1b120f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1916&h=796&s=240370&e=png&b=1d1d1d)。*
-
-```html
-<html>
-  <head>
-    <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
-    <script>
-      const socket = io('http://localhost:3000');
-      socket.on('connect', function() {
-        console.log('Connected');
-
-        socket.emit('findAllChatroom', function(data) {
-            console.log('allChatroom', data);
-        });
-      });
-      socket.on('disconnect', function() {
-        console.log('Disconnected');
-      });
-    </script>
-  </head>
-
-  <body></body>
-</html>
-
-```
-
-这段示例配合前面的步骤使用，可以对照下文说明观察执行结果。
-
-把服务跑起来：
-
-```bash
-npm run start:dev
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 9](../../assets/nest-ref/234d9d619b03.png)
-
-*图 9：参考教程中与“把服务跑起来：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/dc04833e63b140d680fd6fe8d08cb6e4~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1936&h=512&s=243151&e=png&b=181818)。*
-
-浏览器访问下：
-
-![图 10](../../assets/nest-ref/e5bfc8820b8e.png)
-
-*图 10：参考教程中与“浏览器访问下：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/bfb531bba221417dbe04ee68446e476c~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1052&h=694&s=60891&e=png&b=ffffff)。*
-
-![图 11](../../assets/nest-ref/1dd9a35efd02.png)
-
-*图 11：参考教程中与“浏览器访问下：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/aa24591ddcc24477a58710e6ea42c3f3~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=904&h=410&s=77022&e=png&b=1f1f1f)。*
-
-打印了返回的消息。
-
-然后我们实现下房间的功能：
-
-```ts
-import { MessageBody,SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
-import { Server, Socket } from 'socket.io';
-
-@WebSocketGateway()
-export class ChatroomGateway {
-  @WebSocketServer() server: Server;
-
-  @SubscribeMessage('joinRoom')
-  joinRoom(client: Socket, room: string): void {
-    console.log(room);
-    client.join(room);
-    this.server.to(room).emit('message', `新用户加入了 ${room} 房间`);
-  }
-
-  @SubscribeMessage('sendMessage')
-  sendMessage(client: Socket, payload: any): void {
-    console.log(payload);
-    this.server.to(payload.room).emit('message', payload.message);
-  }
-}
-```
-
-添加一个 joinRoom 的路由，它接收 room 参数，把 client 加入对应房间。
-
-然后给这个房间发送一个欢迎消息。
-
-然后加一个 sendMessage 的路由，接收房间和消息，可以给对应 room 发送消息。
-
-之前我们都是这样取消息：
-
-![图 12](../../assets/nest-ref/1ac343e0b600.png)
-
-*图 12：参考教程中与“之前我们都是这样取消息：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/04b029daad2f4cc69293547155b04335~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=494&h=122&s=32664&e=png&b=202020)。*
-
-这两种是等价写法：
-
-![图 13](../../assets/nest-ref/fa308da39874.png)
-
-*图 13：参考教程中与“这两种是等价写法：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6164cd253d0144168db2937de8c714e6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1044&h=430&s=105891&e=png&b=1f1f1f)。*
-
-然后我们在客户端也加入 room 功能：
-
-```ts
-<html>
-  <head>
-    <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
-    <script>
-        const roomName = prompt('输入群聊名');
-        if(roomName) {
-            const socket = io('http://localhost:3000');
-            socket.on('connect', function() {
-                console.log('Connected');
-
-                socket.emit('joinRoom', roomName);
-
-                socket.on('message', (message) => {
-                    console.log('收到来自房间的消息:', message);
-                });
-
-                socket.emit('sendMessage', { room: roomName, message: 'Hello, everyone!' });
-            });
-            socket.on('disconnect', function() {
-                console.log('Disconnected');
-            });
-        } else {
-            alert('请输入群聊名');
-        }
-    </script>
-  </head>
-
-  <body></body>
-</html>
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-进入页面首先输入群聊名，然后加入对应房间，并发一个消息。
-
-测试下：
-
-打开页面，进入 aaa 房间，发送了一条消息：
-![图 14](../../assets/nest-ref/d5ea9130b994.gif)
-
-*图 14：参考教程中与“打开页面，进入 aaa 房间，发送了一条消息：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8b2fa67c8c6f470da1a228e4c516e99f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2330&h=1190&s=391234&e=gif&f=33&b=fefefe)。*
-
-再打开一个页面，进入 aaa 房间：
-
-![图 15](../../assets/nest-ref/11f9c62ab73b.gif)
-
-*图 15：参考教程中与“再打开一个页面，进入 aaa 房间：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0a36abc648794055abf56bb79f3555f2~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2330&h=1190&s=345205&e=gif&f=30&b=fefefe)。*
-
-这时候之前那个房间就有 2 条消息了：
-
-![图 16](../../assets/nest-ref/dfc3ef2778e2.png)
-
-*图 16：参考教程中与“这时候之前那个房间就有 2 条消息了：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ad962768273b4329addecc1ac6ac7c20~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1046&h=518&s=76599&e=png&b=fefefe)。*
-
-再打开一个页面，进入 bbb 房间，这时候之前的 aaa 房间并没有收到消息：
-
-![图 17](../../assets/nest-ref/3c0d3dd13dba.gif)
-
-*图 17：参考教程中与“再打开一个页面，进入 bbb 房间，这时候之前的 aaa 房间并没有收到消息…”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9ce2856443d94522b05ab45a17aec725~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2330&h=1190&s=332133&e=gif&f=46&b=fefefe)。*
-
-这样，群聊房间功能就实现了。
-
-我们再完善一下：
-
-首先 payload 都传入 room 和 nickName。
-
-![图 18](../../assets/nest-ref/fbf9cc366dbc.png)
-
-*图 18：参考教程中与“首先 payload 都传入 room 和 nickName。”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e1dd912e7b1a409eb56ff2781656c6ef~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1664&h=1028&s=277622&e=png&b=1f1f1f)。*
-
-```ts
-import { MessageBody,SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
-import { Server, Socket } from 'socket.io';
-
-@WebSocketGateway()
-export class ChatroomGateway {
-  @WebSocketServer() server: Server;
-
-  @SubscribeMessage('joinRoom')
-  joinRoom(client: Socket, payload: any): void {
-    console.log(payload.roomName);
-    client.join(payload.roomName);
-    this.server.to(payload.roomName).emit('message', {
-      nickName: payload.nickName,
-      message: `${payload.nickName} 加入了 ${payload.roomName} 房间`
-    });
-  }
-
-  @SubscribeMessage('sendMessage')
-  sendMessage(@MessageBody() payload: any): void {
-    console.log(payload);
-    this.server.to(payload.room).emit('message', { nickName: payload.nickName, message: payload.message});
-  }
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-然后改下 client：
-
-```ts
-<html>
-  <head>
-    <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
-  </head>
-  <body>
-
-    <div id="messageBox">
-    </div>
-
-    <input id="messageInput"/>
-    <button id="sendMessage">发送</button>
-
-    <script>
-        const messageBox = document.getElementById('messageBox');
-        const messageInput = document.getElementById('messageInput');
-        const sendMessage = document.getElementById('sendMessage');
-
-        const roomName = prompt('输入群聊名');
-        const nickName = prompt('输入昵称');
-        if(roomName && nickName) {
-            const socket = io('http://localhost:3000');
-            socket.on('connect', function() {
-                console.log('Connected');
-
-                socket.emit('joinRoom', { roomName, nickName});
-
-                socket.on('message', (payload) => {
-                    console.log('收到来自房间的消息:', payload);
-
-                    const item = document.createElement('div');
-                    item.className = 'message'
-                    item.textContent = payload.nickName + ':  ' + payload.message;
-                    messageBox.appendChild(item);
-                });
-            });
-
-            sendMessage.onclick = function() {
-                socket.emit('sendMessage', { room: roomName, nickName, message: messageInput.value });
-            }
-
-            socket.on('disconnect', function() {
-                console.log('Disconnected');
-            });
-        }
-    </script>
-  </body>
-</html>
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-进入页面输入群聊名和昵称。
-
-加上 messageBox 用于显示消息。
-
-在输入框输入内容，点击的时候发送消息。
-
-测试下：
-
-打开一个页面发消息：
-
-![图 19](../../assets/nest-ref/db687ca50d51.gif)
-
-*图 19：参考教程中与“打开一个页面发消息：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ce82af4dff494d04a83d7b240c88028b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2330&h=1190&s=535450&e=gif&f=68&b=fdfdfd)。*
-
-再打开一个页面：
-
-![图 20](../../assets/nest-ref/dbe8b17db9d0.gif)
-
-*图 20：参考教程中与“再打开一个页面：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f013372d705049edaa8491c710beb7ee~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2330&h=1190&s=499130&e=gif&f=70&b=fdfdfd)。*
-
-可以看到，另一个页面也收到消息了，因为这俩在一个房间。
-
-我们进入其他房间发消息试试：
-
-![图 21](../../assets/nest-ref/934b6d597dc7.gif)
-
-*图 21：参考教程中与“我们进入其他房间发消息试试：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/92661f053938417bb5e3e4e3af905a03~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=2330&h=1190&s=353709&e=gif&f=70&b=fdfdfd)。*
-
-这时候另外两个页面就没收到消息了：
-
-![图 22](../../assets/nest-ref/8eb5df479ee9.png)
-
-*图 22：参考教程中与“这时候另外两个页面就没收到消息了：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/70802698f41d4d85a2784aa8f1f5ba4a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=748&h=370&s=41575&e=png&b=fefefe)。*
-
-因为在不同房间。
-
-代码在[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/group-chat-room)。
-
-## 本章小结
-
-Adapter 决定底层 WebSocket 库和广播实现，Gateway 只处理应用事件。
-
-Socket.IO 适合当前会议室房间模型，`ws` 需要自行实现更多连接管理。
-
-Redis Adapter 解决多实例广播扇出，不保证离线消息和业务数据一致性。
-
-下一篇作为选读，介绍在需要服务端输出 HTML 时怎样接入 MVC 和模板。
-
-## 参考链接
-
-- [NestJS: WebSockets Adapters](https://docs.nestjs.com/websockets/adapter)
-- [Socket.IO: Redis Adapter](https://socket.io/docs/v4/redis-adapter/)
-- [Socket.IO: Using multiple nodes](https://socket.io/docs/v4/using-multiple-nodes/)
+下一章换一个输出方向：不返回 JSON，而是让 Nest 用模板引擎直接生成 HTML 页面，并观察全局 `ResponseInterceptor` 在视图渲染时还会带来什么影响。

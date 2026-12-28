@@ -1,7 +1,6 @@
 # 服务器 CPU、内存与磁盘状态
 
 在很多系统中，会有展示服务器信息的页面。
-
 比如 CPU、内存、磁盘等：
 
 ![图 107-1](../../assets/nest-ref/2cb33909f687.webp)
@@ -9,9 +8,7 @@
 *图 107-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/559b3f430278402cb932f3ef737c85b7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这是怎么实现的呢？
-
 其实通过 node 的原生 api 就可以做到。
-
 我们还是用 Nest 写个接口来返回这些信息：
 
 ```bash
@@ -62,7 +59,6 @@ npm run start:dev
 *图 107-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8176b06d7dc446b5ac6fad92a26eb6f6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 返回的数组元素个数就是 cpu 数。
-
 那具体的属性是什么意思呢？
 
 ![图 107-1](../../assets/nest-ref/409614df2a06.gif)
@@ -103,7 +99,6 @@ status() {
 ```
 
 用 reduce 方法累加 cpu 的数量、user、sys、idle 以及总的 cpu 时间。
-
 然后 cpu 的系统使用率就是 sys/total，用户使用率是 user/total 而空置率就是 idle/total。
 
 ![图 107-1](../../assets/nest-ref/bc41f38fc2f4.webp)
@@ -179,7 +174,6 @@ export class AppController {
 ```
 
 os.totalmem 是总内存，os.freemem 是空闲内存，那差值就是已使用的内存。
-
 这样也可以求出内存使用率。
 
 ![图 107-1](../../assets/nest-ref/7161a0d8bc8e.webp)
@@ -220,7 +214,6 @@ getMemInfo() {
 *图 107-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/099a22854ab24f95b9616e374df31cd6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 然后是磁盘信息：
-
 这里用到 [node-disk-info](https://www.npmjs.com/package/node-disk-info) 这个包：
 
 ![图 107-1](../../assets/nest-ref/62e5a3693dd5.webp)
@@ -371,9 +364,7 @@ getServerIP() {
 *图 107-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4122d908e2bf4d288fd9ad009a65cc85~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 从中过滤出非 IPv4 的外部网卡的 ip 来返回。
-
 此外，我们还通过 os.homename、os.platform、os.arch 分别拿到了主机名、操作系统、操作系统架构等信息。
-
 试一下：
 
 ![图 107-1](../../assets/nest-ref/3abf90e5e4a4.webp)
@@ -393,7 +384,6 @@ getServerIP() {
 *图 107-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9231ba0033264253a0e0d44b10627b2e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样，服务器的状态数据就都拿到了。
-
 可以实现这样的服务监控页面：
 
 ![图 107-1](../../assets/nest-ref/c1b83d2030f9.webp)
@@ -405,9 +395,7 @@ getServerIP() {
 ## 本章小结
 
 这节我们拿到了服务器的 cpu、内存、磁盘、ip 等信息。
-
 通过 node 的 os 模块的 api 以及 node-disk-info 这个包。
-
 可以在后台管理系统加一个页面来展示这些信息。
 
 ## 参考链接

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">连接建立后认证，每条消息再认证与授权</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">WsAuthenticator 在连接建立后认证并断开无效连接；全局 Guard 在每条消息上重新验证凭证和权限</text>
+
+  <rect x="55" y="140" width="235" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="176" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">Socket.IO 客户端</text>
+  <text x="180" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">auth: { token }</text>
+  <text x="180" y="236" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">令牌不放在 URL 中</text>
+
+  <rect x="320" y="140" width="340" height="120" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="490" y="176" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">handleConnection()</text>
+  <text x="490" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#92400e" text-anchor="middle">await wsAuth.authenticateConnection(client)</text>
+  <text x="490" y="236" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">在握手完成后执行，只做连接级认证</text>
+
+  <rect x="695" y="140" width="450" height="120" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="920" y="176" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">AuthenticationRegistry → JwtBearerProvider</text>
+  <text x="920" y="208" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">校验签名、过期、issuer、audience，再映射用户</text>
+  <text x="920" y="236" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#15803d" text-anchor="middle">失败时断开连接；认证服务异常会记录日志</text>
+
+  <path d="M290 200 L316 200" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M660 200 L691 200" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="345" width="1090" height="185" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="75" y="382" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#334155" text-anchor="start">每条业务消息（例如 room:join）</text>
+
+  <rect x="75" y="410" width="210" height="90" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="180" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#312e81" text-anchor="middle">AuthenticationGuard</text>
+  <text x="180" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#3730a3" text-anchor="middle">每条消息重新读取凭证</text>
+  <text x="180" y="490" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#4338ca" text-anchor="middle">令牌过期或会话撤销立即失效</text>
+
+  <rect x="345" y="410" width="210" height="90" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="450" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#831843" text-anchor="middle">AuthorizationGuard</text>
+  <text x="450" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#9d174d" text-anchor="middle">@Can 策略 + args 解析器</text>
+  <text x="450" y="490" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#be185d" text-anchor="middle">在 Pipe 之前执行</text>
+
+  <rect x="615" y="410" width="210" height="90" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="720" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#115e59" text-anchor="middle">Pipe</text>
+  <text x="720" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0f766e" text-anchor="middle">校验载荷，失败抛 HttpException</text>
+  <text x="720" y="490" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#0f766e" text-anchor="middle">非法输入不进入 Service</text>
+
+  <rect x="885" y="410" width="240" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1005" y="442" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" font-weight="600" fill="#92400e" text-anchor="middle">Handler + Service</text>
+  <text x="1005" y="468" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">@CurrentUser() 取本条消息用户</text>
+  <text x="1005" y="490" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#92400e" text-anchor="middle">再查会议室是否存在</text>
+
+  <path d="M285 455 L341 455" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M555 455 L611 455" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M825 455 L881 455" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <path d="M490 260 C490 300 180 300 180 341" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen)" stroke-dasharray="8 6"/>
+  <text x="330" y="305" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">连接通过后，后续消息仍要逐条检查</text>
+
+  <text x="600" y="588" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#334155" text-anchor="middle">JwtBearerProvider 在 Socket.IO 下也会读取 handshake.auth.token；WsAuthenticator 会把升级请求保存下来，供消息级 Guard 复核。</text>
+  <text x="600" y="622" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#64748b" text-anchor="middle">连接认证成功只代表当时有身份，不能代替房间和资源的权限判断。</text>
+</svg>

@@ -13,11 +13,8 @@ Excel 是常用的办公软件，我们会用它来做数据的整理。
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c36b870e0ce24a9e86fae6f06bb63876~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 那这种功能是如何实现的呢？
-
 在 Node 和浏览器里，如何解析、生成 Excel 文件呢？
-
 一般我们会用 [exceljs](https://www.npmjs.com/package/exceljs) 这个包来做。
-
 在 npm 官网可以看到，这个包每周有 30w+ 的下载量，用的还是很多的：
 
 ![图 105-1](../../assets/nest-ref/738224ce575f.webp)
@@ -87,9 +84,7 @@ main();
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/cb7c74166adc4b50ba7af7a6db9b2fa2~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 每个工作表下都是独立的表格。
-
 也就是 workbook（工作簿） > worksheet（工作表） > row（行） > cell（列）这样的层级关系。
-
 每一层都可以遍历：
 
 ![图 105-1](../../assets/nest-ref/578b3c71e627.webp)
@@ -97,7 +92,6 @@ main();
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2a8e52d5819d4f6ca1cefaab0b32e173~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 所以我们遍历 sheet、row、cell 这几层，就能拿到所有的数据。
-
 跑下看看：
 
 ![图 105-1](../../assets/nest-ref/2e28043786d8.webp)
@@ -105,7 +99,6 @@ main();
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/28013f43c3ce4ae89200190d697944f9~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 确实都拿到了。
-
 这样就是数据导入，我们从 excel 文件里解析出数据，然后存入数据库。
 
 exceljs 还提供了简便的方法，可以直接调用 worksheet 的 getSheetValues 来拿到表格数据，不用自己遍历：
@@ -115,9 +108,7 @@ exceljs 还提供了简便的方法，可以直接调用 worksheet 的 getSheetV
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1bb978d8799d4752ab3832eb744818ce~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 解析 excel 文件还是很简单的。
-
 导入数据的时候，按照格式从中解析数据然后存入数据库就行。
-
 有同学可能会说，那如果 excel 的格式不符合要求呢？
 
 ![图 105-1](../../assets/nest-ref/f44d8ab0169e.webp)
@@ -125,7 +116,6 @@ exceljs 还提供了简便的方法，可以直接调用 worksheet 的 getSheetV
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0cb4f54f3eaf4ad78b3604395a42759a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 一般我们都会提供一个 excel 模版，用这个模版来填数据，然后再导入。
-
 excel 解析我们会了，再来看下 excel 的生成：
 
 ```javascript
@@ -163,9 +153,7 @@ main();
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5e2e9d654fbf476a9bcbf843929e9385~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到 worksheet 的名字，还有每行的数据都是对的。
-
 右边手机号那一列最宽，因为我们设置了 width 是 50。
-
 excel 是可以设置格式的，比如字体、背景色等，在代码里同样可以。
 
 ![图 105-1](../../assets/nest-ref/3c4d10afc290.webp)
@@ -217,7 +205,6 @@ worksheet.eachRow((row, rowIndex) => {
 ```
 
 style 可以设置 font、fill、border、alignment 这些。
-
 跑下看看：
 
 ![图 105-1](../../assets/nest-ref/ad4434d6d011.webp)
@@ -225,9 +212,7 @@ style 可以设置 font、fill、border、alignment 这些。
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3233def7c38d4047b0ea9eb90c555aa9~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样，就完成了数据的导出。
-
 而且，exceljs 这个库可以直接在浏览器里用。
-
 我们试试：
 
 ![图 105-1](../../assets/nest-ref/a6b145472283.webp)
@@ -235,7 +220,6 @@ style 可以设置 font、fill、border、alignment 这些。
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5d20a3d223934f0296f629780100f8a8~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 创建 index.html，引入 exceljs 包。
-
 添加一个 file 类型的 input，onchange 的时候解析其中的内容，解析逻辑和之前一样，只是从 readFile 换成 load。
 
 ```html
@@ -290,7 +274,6 @@ npx http-server .
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ffb5b97548c14580b1e626946525853c~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，同样解析出了 excel 的内容。
-
 然后再试试生成 excel：
 
 ![图 105-1](../../assets/nest-ref/5aecf85fb375.webp)
@@ -298,7 +281,6 @@ npx http-server .
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e726e420d33844ee9b87f0e273d0f03f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 前面的逻辑一样，只是把 writeFile 换成了 writeBuffer。
-
 这里我创建了一个 10M 的 ArrayBuffer 来写入数据，之后再读取。
 
 ```html
@@ -392,11 +374,8 @@ npx http-server .
 *图 105-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/348ad82e55ee4618b12c071c7d7300ea~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，确实有数据了。
-
 那有了 arraybuffer 的数据，如何触发下载呢？
-
 创建一个 a 标签，设置 download 属性，然后触发点击就可以了。
-
 也就是这样：
 
 ![图 105-1](../../assets/nest-ref/5e790129b6a6.webp)
@@ -440,17 +419,14 @@ function download(arrayBuffer) {
 ## 本章小结
 
 Excel 的导入导出是后台管理系统的常见功能，我们一般用 exceljs 来实现。
-
 excel 文件分为 workbook、worksheet、row、cell 这 4 层，解析和生成都是按照这个层次结构来。
 
 解析就是 readFile 之后，遍历 worksheet、row，拿到 cell 中的数据。
-
 生成就是 addWorkSheet、addRow 添加数据，然后 writeFile 来写入文件。
 
 如果是在浏览器里，就把 readFile 换成 load，把 writeFile 换成 writeBuffer 就好了。
 
 浏览器里生成 excel 之后，可以通过 a 标签触发下载，设置 download 属性之后，触发点击就好了。
-
 这样，我们就分别在 node 和浏览器里完成了 excel 的解析和生成。
 
 ## 参考链接

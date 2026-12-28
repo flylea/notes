@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">消息的返回值、手动确认和异常事件是三条不同的出口</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">返回非 null 值时框架自动 ack；@Ack() 改为手动调用；抛出的 WsException 由 Filter 变成 exception 事件</text>
+
+  <rect x="60" y="150" width="280" height="120" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="200" y="186" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">客户端发送事件</text>
+  <text x="200" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">socket.emit('room:join', data, cb)</text>
+  <text x="200" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">第二段回调就是 ack 通道</text>
+
+  <rect x="440" y="150" width="320" height="120" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="600" y="186" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">Gateway Handler</text>
+  <text x="600" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#92400e" text-anchor="middle">Guard → Pipe → Interceptor → Service</text>
+  <text x="600" y="244" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">业务写操作与广播都在这里之后发生</text>
+
+  <path d="M340 210 L436 210" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="860" y="130" width="290" height="100" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="1005" y="166" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">自动 ack</text>
+  <text x="1005" y="196" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#166534" text-anchor="middle">返回 false 或 0 也会发送</text>
+  <text x="1005" y="218" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#15803d" text-anchor="middle">只有 null / undefined 不确认</text>
+
+  <rect x="860" y="255" width="290" height="100" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1005" y="291" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#5b21b6" text-anchor="middle">@Ack() 手动确认</text>
+  <text x="1005" y="321" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#6d28d9" text-anchor="middle">框架不再自动发送</text>
+  <text x="1005" y="343" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">handler 自己调用 ack 一次</text>
+
+  <path d="M760 190 C800 170 820 170 856 176" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <path d="M760 225 C800 255 820 285 856 296" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="811" y="158" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#166534" text-anchor="middle">return result</text>
+
+  <rect x="440" y="330" width="320" height="115" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="600" y="364" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#991b1b" text-anchor="middle">throw WsException</text>
+  <text x="600" y="394" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#991b1b" text-anchor="middle">@UseFilters(WsExceptionFilter)</text>
+  <text x="600" y="424" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#b91c1c" text-anchor="middle">关闭 includeCause，避免回显客户端消息数据</text>
+
+  <rect x="860" y="390" width="290" height="110" rx="14" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+  <text x="1005" y="426" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#991b1b" text-anchor="middle">exception 事件</text>
+  <text x="1005" y="456" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#991b1b" text-anchor="middle">socket.on('exception', payload)</text>
+  <text x="1005" y="482" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#b91c1c" text-anchor="middle">客户端读取 statusCode 与 message</text>
+
+  <path d="M600 270 L600 326" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)"/>
+  <path d="M760 388 L856 430" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)"/>
+
+  <rect x="60" y="500" width="1090" height="100" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="600" y="536" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">客户端 ack 超时不代表服务端没有执行：网络在“写完库、没发出 ack”时断开，客户端重试会再次进入 handler。</text>
+  <text x="600" y="570" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="16" fill="#475569" text-anchor="middle">写操作要有幂等键、唯一约束或“只有 PENDING 才能改成 APPROVED”这样的状态条件，重试才不会重复扣减或重复审批。</text>
+</svg>

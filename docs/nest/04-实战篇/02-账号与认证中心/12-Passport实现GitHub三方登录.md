@@ -3,7 +3,6 @@
 > **技术栈边界**：以下内容保留参考项目的 Passport GitHub 策略，只用于旧项目维护和 OAuth 流程对照。2026 主线使用 `@nestjs/authentication` 1.1.0 与标准 OAuth 2.0 授权码流程；新项目见 [OAuth、Passkey、MagicLink 与两步验证](./09-OAuth、Passkey、MagicLink与两步验证.md)。
 
 我们每天都会登录各种网站，这些网站除了用户名、密码登录外，一般也都支持三方登录。
-
 比如 google 登录、github 登录：
 
 ![图 74-1](../../assets/nest-ref/bce959d8646b.webp)
@@ -11,11 +10,8 @@
 *图 74-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/725ac02344fb4a939ef66777c077c941~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样免去了输入用户名密码的麻烦，直接用别的账号来登录当前网站。
-
 那这种三方登录是怎么实现的呢？
-
 今天我们做一下基于 github 的登录来体验下。
-
 我们还是用 passport 这个包。
 
 它提供了非常多的[策略](https://www.passportjs.org/packages/)。
@@ -25,11 +21,9 @@
 *图 74-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/23d094ef71dd4c9ca46f4aa4e1105247~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 上节我们用的 passport-local（用户名密码认证）、passport-jwt（jwt 认证）只是最基础的。
-
 这节用 [passport-github2](https://www.passportjs.org/packages/passport-github2/) 来实现基于 github 的三方登录。
 
 这个的关键是要拿到 client id 和 secret。
-
 我们来生成一下：
 
 ![图 74-1](../../assets/nest-ref/896a1cd97449.webp)
@@ -45,7 +39,6 @@
 *图 74-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/37b7ae17dc65469690c47e40ba586fc7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 点击 settings > developer settings > new OAuth App
-
 填入信息后，点击 register application：
 
 ![图 74-1](../../assets/nest-ref/655ca2d35bb4.webp)
@@ -65,7 +58,6 @@
 *图 74-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4f382063da4e46d99e9e44272475ef7f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 有了 client id 和 secret 之后，就能实现 github 登录了。
-
 我们新建个 nest 项目：
 
 ```bash
@@ -124,9 +116,7 @@ export class GithubStrategy extends PassportStrategy(Strategy, 'github') {
 ```
 
 这里的 clientID 和 clientSecret 要换成你自己的。
-
 callbackURL 是登录成功后回调的 url。
-
 scope 是请求的数据的范围。
 
 在 AuthModule 引入下这个 GithubStategy：
@@ -166,13 +156,10 @@ export class AppController {
 ```
 
 login 是触发 github 登录的，然后 callback 是回调的 url。
-
 前面讲过 passport 的策略会在验证过后把 validate 的返回值放在 request.user 上。
 
 所以这里可以从 req.user 取到返回的用户信息。
-
 跑一下：
-
 当你访问 http://localhost:3000/login，会跳转 github 登录授权页面：
 
 ![图 74-1](../../assets/nest-ref/8cf10b205b5a.webp)
@@ -190,7 +177,6 @@ login 是触发 github 登录的，然后 callback 是回调的 url。
 可以在用户表里添加一个 githubId 的字段，第一次用 github 登录的时候，记录返回的 id、username、avater 等信息，然后打开一个页面让用户完善其他信息，比如 email、password 等，。
 
 然后后续用 github 登录的时候，直接根据 githubId 来查询用户即可。
-
 我们改下 AppService：
 
 ```javascript
@@ -224,7 +210,6 @@ export class AppService {
 ```
 
 guanggaung 用户用 github 登录过，记录了他的 githubId。
-
 然后在 AppController 里取出 github 返回的 id 来，查询用户信息，即可登录。
 
 ```javascript
@@ -240,27 +225,21 @@ async authCallback(@Req() req) {
 *图 74-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f3c93e536a2749f183022b2aa96f8d14~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，现在访问 http://localhost:3000/login 会跳转 github 登录，然后授权后访问 callback，我们根据 id 查询出了用户信息返回。
-
 这样就实现了 github 的登录。
 
 当然，这里应该是返回 jwt，然后后续直接用 jwt 来认证就好了。
-
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/github-login)
 
 ## 本章小结
 
 很多网站都支持三方登录，这样，不用每次都输入用户名密码，可以用别的账号来登录。
-
 我们基于 passport 的 GitHub 策略实现了三方登录。
-
 它核心就是要获取 clientID、clientSecret。
 
 然后在 GithubStrategy 的构造函数传入这些信息，在 validate 方法里就可以拿到返回的 profile。
 
 我们只要在用户表存一个 githubId 的字段，用 github 登录之后根据 id 查询用户信息，实现登录就好了。
-
 这样就免去了每次登录都输入用户名密码的麻烦。
-
 你平时用的三方登录就是这么实现的。
 
 ## 参考链接

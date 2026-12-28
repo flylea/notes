@@ -7,7 +7,6 @@
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0cc1b4c36782437a8dfdcd6495161e30~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这两天国庆节，大家出去玩可能会借用共享充电宝。
-
 它也是基于你的位置来搜索附近充电宝：
 
 ![图 82-1](../../assets/nest-ref/390aa87c341b.webp)
@@ -15,9 +14,7 @@
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/162332a323994cd0adc59478b4524747~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 再就是大家搜索附近的酒店、餐厅等，也是基于位置的搜索。
-
 那么问题来了：这种附近的人、附近的酒店、附近的充电宝的功能是怎么实现的呢？
-
 答案是用 Redis 实现的。
 
 很多人对 Redis 的认识停留在它能做缓存，也就是从数据库中查询出来的数据，放到 redis 里，下次直接拿 redis 的数据返回：
@@ -27,9 +24,7 @@
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/55f331ce98fe4a00a7cbcdfce9b1e1ac~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 确实，缓存是 redis 的常见应用。
-
 但它并不只是可以做缓存，很多临时的数据，比如验证码、token 等，都可以放到 redis 里。
-
 redis 是 key-value 的数据库，value 有很多种类型：
 
 - **string**：可以存数字、字符串，比如存验证码就是这种类型
@@ -51,9 +46,7 @@ redis 是 key-value 的数据库，value 有很多种类型：
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5e010dc001c742ee998f14e3b4f988f3~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 比如大众点评、美团外卖这种，就是用 redis 实现的基于地理位置的功能。
-
 今天我们就来实现一下：
-
 在 RedisInsight 里输入命令，点击执行：
 
 ```redis
@@ -65,9 +58,7 @@ geoadd loc 13.361389 38.115556 "guangguang" 15.087269 37.502669 "dongdong"
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/682a25f128d44b2f8b34196a1d774499~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 我们用 geoadd 命令添加了两个位置。
-
 guangguang 的位置是经度 13.361389，纬度 38.11556
-
 dongdong 的位置是经度 15.08729，纬度 37.502669
 
 点击刷新，就可以看到 loc 的 key：
@@ -87,7 +78,6 @@ geodist loc guangguang dongdong
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2e02e4b19c5e4a2fae164a35701b2912~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到相距差不多 166 km
-
 然后用 georadius 分别查找经度 15、纬度 37 位置的附近 100km 半径和 200km 半径的点：
 
 ```text
@@ -102,9 +92,7 @@ georadius loc 15 37 200 km
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1a259b3ff0314f5386c66eb5abc5b65d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 因为两个点相距 166km，所以搜索 100km 以内的点，只能搜到一个。
-
 而 200km 的内的点，能搜到两个。
-
 这样，我们就可以实现搜索附近 1km 的充电宝的功能。
 
 ![图 82-1](../../assets/nest-ref/1b381426bbf7.webp)
@@ -112,9 +100,7 @@ georadius loc 15 37 200 km
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ff90584ad1994d4d8aa43c3a23ed94cd~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 服务端提供一个接口，让充电宝机器上传位置信息，然后把它存到 redis 里。
-
 再提供个搜索的接口，基于传入的位置用 georadius 来搜索附近的充电宝机器，返回客户端。
-
 客户端可以在地图上把这些点画出来。
 
 这里用高德地图或者百度地图都行，他们都支持在地图上绘制 marker 标记的功能：
@@ -124,7 +110,6 @@ georadius loc 15 37 200 km
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/50accb5e2298400bb92f97bab49cb5ad~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 比如上面我们分别在地图上绘制了 marker 和 circle：
-
 这是添加 Marker 的代码：
 
 ![图 82-1](../../assets/nest-ref/d7dd6f75aef1.webp)
@@ -132,7 +117,6 @@ georadius loc 15 37 200 km
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/cf7986d1420f40cd9da90d72a2c11614~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 指定 marker 的经纬度和图片就行。
-
 这是添加 Circle 的代码：
 
 ![图 82-1](../../assets/nest-ref/4455d8e967c6.webp)
@@ -140,11 +124,8 @@ georadius loc 15 37 200 km
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f877c980ae7343c3a04a5f69f5f4c047~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 指定圆心经纬度和半径就行。
-
 都挺简单的。
-
 这样，后端和前端分别怎么实现，我们就都理清了。
-
 接下来用代码实现下。
 
 创建个 nest 项目：
@@ -244,7 +225,6 @@ export class RedisService {
 ```
 
 我们先添加了一个 geoAdd 的方法，传入 key 和位置信息，底层调用 redis 的 geoadd 来添加数据。
-
 在 AppController 里注入 RedisService，然后添加一个路由：
 
 ![图 82-1](../../assets/nest-ref/8ed861881cae.webp)
@@ -293,9 +273,7 @@ export class AppController {
 ```
 
 测试下：
-
 /addPos?
-
 name=guang
 
 ![图 82-1](../../assets/nest-ref/3b7a40143326.webp)
@@ -303,7 +281,6 @@ name=guang
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a6f12110e3294c50b2e68b50c20b55ef~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 /addPos?
-
 name=guang&longitude=15&latitude=35
 
 ![图 82-1](../../assets/nest-ref/ca854b51a797.webp)
@@ -311,7 +288,6 @@ name=guang&longitude=15&latitude=35
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a93b4b67a4d340b1b5dbce4eb653150b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 /addPos?
-
 name=dong&longitude=15&latitude=85
 
 ![图 82-1](../../assets/nest-ref/5ce80b5a4bbf.webp)
@@ -325,7 +301,6 @@ name=dong&longitude=15&latitude=85
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2e114cfd7b084284b9f4baee1009746a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 点击刷新，可以看到确实有了 positions 的数据。
-
 然后我们再添加个查询位置列表的接口：
 
 ![图 82-1](../../assets/nest-ref/2f9a5f447e89.webp)
@@ -357,11 +332,9 @@ async geoList(key: string) {
 ```
 
 因为 geo 信息底层使用 zset 存储的，所以查询所有的 key 使用 zrange。
-
 zset 是有序列表，列表项会有一个分数，zrange 是返回某个分数段的 key，传入 0、-1 就是返回所有的。
 
 然后再用 geoPos 拿到它对应的位置信息。
-
 我们先在 RedisInsight 测试下这两个命令：
 
 ![图 82-1](../../assets/nest-ref/3814d7bb1da6.webp)
@@ -369,7 +342,6 @@ zset 是有序列表，列表项会有一个分数，zrange 是返回某个分�
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d204e7129f734932b9b87422691d74d2~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 没啥问题。
-
 在 AppController 添加两个路由：
 
 ![图 82-1](../../assets/nest-ref/1c46bc9edd06.webp)
@@ -399,7 +371,6 @@ async pos(@Query('name') name: string) {
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6ca48e0678864b64b80f3192d15f2073~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 最后，还要提供一个搜索附近的点的接口：
-
 在 RedisService 添加 geoSearch 方法，传入 key，经纬度、搜索半径，返回附近的点：
 
 ![图 82-1](../../assets/nest-ref/1a15e521a74c.webp)
@@ -426,7 +397,6 @@ async geoSearch(key: string, pos: [number, number], radius: number) {
 ```
 
 先用 geoRadius 搜索半径内的点，然后再用 geoPos 拿到点的经纬度返回。
-
 在 AppController 添加 nearbySearch 接口：
 
 ![图 82-1](../../assets/nest-ref/eea9c568ad02.webp)
@@ -458,11 +428,8 @@ async nearbySearch(
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/e3c061264dd14b9287f3b5b7cf1d8f2f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 大概 5561 km
-
 在 guang 附近搜索半径 5000km 内的位置：
-
 /nearbySearch?
-
 longitude=15&latitude=35&radius=5000
 
 ![图 82-1](../../assets/nest-ref/d5c99b963a38.webp)
@@ -470,11 +437,8 @@ longitude=15&latitude=35&radius=5000
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3f6ac88afcb34c3586635f29a1f3187f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 找到了一个点。
-
 然后搜索半径 6000km 内的位置：
-
 /nearbySearch?
-
 longitude=15&latitude=35&radius=6000
 
 ![图 82-1](../../assets/nest-ref/d1be2d76260c.webp)
@@ -482,7 +446,6 @@ longitude=15&latitude=35&radius=6000
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a45cf75b41544bdfa537a6ee02e3364a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 不过现在的经纬度我们是随便给的。
-
 可以用高德地图的坐标拾取工具来取几个位置：
 
 ![图 82-1](../../assets/nest-ref/b0e7553cc73d.webp)
@@ -514,19 +477,14 @@ longitude=15&latitude=35&radius=6000
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5dca4d64e6774277835632f2842f597d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 把这样 4 个位置添加到系统中：
-
 /addPos?
-
 name=天安门&longitude=116.397444&latitude=39.909183
-
 /addPos?
 
 name=文化宫科技馆&longitude=116.3993&latitude=39.908578
-
 /addPos?
 
 name=售票处&longitude=116.397283&latitude=39.90943
-
 /addPos?
 
 name=故宫彩扩部&longitude=116.398002&latitude=39.909175
@@ -546,15 +504,11 @@ GEODIST positions 天安门 故宫彩扩部 km
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3e9c32db99ae43a597e398e3b5c02ca8~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 是 0.0476km
-
 那么我们在天安门的位置搜索 0.04km 内的点，应该搜不到它。
-
 搜索 0.05 km 的点的时候，才能搜到。
-
 试一下：
 
 /nearbySearch?
-
 longitude=116.397444&latitude=39.909183&radius=0.04
 
 ![图 82-1](../../assets/nest-ref/e65e68efac61.webp)
@@ -562,7 +516,6 @@ longitude=116.397444&latitude=39.909183&radius=0.04
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/97a07d29baa54e68a92473888e921935~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 /nearbySearch?
-
 longitude=116.397444&latitude=39.909183&radius=0.05
 
 ![图 82-1](../../assets/nest-ref/73d554b58e8f.webp)
@@ -570,9 +523,7 @@ longitude=116.397444&latitude=39.909183&radius=0.05
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0c39141f291c45758c09ba655f8320fc~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 没啥问题，这样我们搜索附近的充电宝的后端功能就完成了。
-
 然后写下前端页面。
-
 在 main.ts 指定 public 目录为静态文件的目录：
 
 ![图 82-1](../../assets/nest-ref/c15df5306af7.webp)
@@ -617,7 +568,6 @@ bootstrap();
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5d94267c266948a9a60ef3126813091f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 接下来要接入高德地图。
-
 先按照[文档](https://lbs.amap.com/api/javascript-api-v2/getting-started)的步骤获取 key
 
 ![图 82-1](../../assets/nest-ref/c935c4738649.webp)
@@ -625,7 +575,6 @@ bootstrap();
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9309773ea1294e8caad93a28821e1b0a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这个很简单，填一下信息就好。
-
 点击[创建新应用](https://console.amap.com/dev/key/app)，选择 web 应用，就可以生成 key 了
 
 ![图 82-1](../../assets/nest-ref/13b4b6178b8a.webp)
@@ -802,23 +751,18 @@ map.setFitView();
 *图 82-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/498e4b77aee8419fb8d10b3d06a4861a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这样就实现了查找附近的充电宝的功能。
-
 代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/nearby-search)
 
 ## 本章小结
 
 我们经常会使用基于位置的功能，比如附近的充电宝、酒店，打车，附近的人等功能。
-
 这些都是基于 redis 实现的，因为 redis 有 geo 的数据结构，可以方便的计算两点的距离，计算某个半径内的点。
 
 前端部分使用地图的 sdk 分别在搜出的点处绘制 marker 就好了。
-
 geo 的底层数据结构是 zset，所以可以使用 zset 的命令。
 
 我们在 Nest 里封装了 geoadd、geopos、zrange、georadius 等 redis 命令。
-
 实现了添加点，搜索附近的点的功能。
-
 以后再用这类附近的 xxx 功能，你是否会想起 redis 呢？
 
 ## 参考链接

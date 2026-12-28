@@ -1,129 +1,107 @@
 # 异常与 ExceptionFilter
 
-控制器抛出 `NotFoundException` 时，Nest 默认会生成 404 JSON。
+请求 `GET /api/rooms/:id` 时，传一个格式正确但不存在的 UUID。
+`RoomsService.findById()` 查不到记录，会抛出 `NotFoundException('会议室不存在')`。
 
-数据库连接失败时，普通 `Error` 会变成 500。
+这一步很自然：Service 发现资源不存在，直接抛错，控制器不用写 `if (!room) return ...`。
+问题在错误到达客户端之前：谁来把它变成 HTTP 响应，响应的 JSON 又长什么样？
 
-每个接口都自己写 `try/catch`，错误格式很快会分叉。
+如果什么都不配，Nest 内置的异常层会兜底。
+它会返回一个 JSON，404 时有 `message`、`error`、`statusCode` 三个字段。
 
-有的返回 `{ message }`，有的返回 `{ error }`，前端无法稳定处理。
+参数校验失败时是 400，也大致是这三个字段；遇到普通 `Error` 是 500，只有 `statusCode` 和 `message`。
+这个结构够用，但项目还需要业务码 `code` 和请求编号 `requestId`。
 
-异常过滤器集中接住异常，再生成一个固定的错误形状。
+更麻烦的是 500 时默认过滤器只给通用消息，排查时缺少能和请求关联的编号。
 
-Service 只需要表达“请求失败”。
+![参考教程里访问不存在路由时的默认 404](../../assets/nest-ref/57ba1e7d551b.png)
 
-HTTP 响应由全局异常过滤器负责。
+*图 1：访问不存在的路由时，Nest 默认返回 404，包含 message、error 和 statusCode。*
 
-## 先认识内置 HTTP 异常
+![参考教程里普通 Error 的默认 500](../../assets/nest-ref/53741c72ba25.png)
 
-Nest 为常见状态码提供了一组异常类。
+*图 2：未处理的普通 Error 默认返回 500，响应体只有 statusCode 和 message。*
+
+![参考教程里参数校验失败的默认 400](../../assets/nest-ref/b18a6a1bdfba.png)
+
+*图 3：参数校验失败默认返回 400，message 已经是可读的错误说明。*
+
+项目里的 `AllExceptionsFilter` 把这几条路径统一了：固定五个字段，500 隐藏内部细节，并带上 `requestId`。
+这一章先认识内置异常，再看过滤器如何接住它们，最后用 404、400、500 三条路径走一遍。
+
+## 内置异常对应哪些失败
+
+Nest 在 `@nestjs/common` 里提供了一组 HTTP 异常类。
+它们的名字对应状态码，实例携带状态码和一段可读消息。
+项目里常用的有下面这些。
+
+| 异常类 | 状态码 | 项目里的抛出位置 |
+| --- | --- | --- |
+| `BadRequestException` | 400 | `BookingsService` 校验时间范围和时长 |
+| `UnauthorizedException` | 401 | `AuthService` 登录失败和认证守卫 |
+| `ForbiddenException` | 403 | 授权守卫判断权限不足 |
+| `NotFoundException` | 404 | `RoomsService`、`BookingsService`、`UsersService` 查不到记录 |
+| `ConflictException` | 409 | 时间冲突、状态不允许、删除有预订的会议室 |
+| `ServiceUnavailableException` | 503 | `AppController.ready()` 数据库不可用 |
+
+这张表里大部分是项目已经在抛的，比如 `findById()` 的 404 和删除会议室时的 409。
+异常类不会自己写 HTTP 响应，它只是被抛出来，沿调用栈向上走，直到被异常过滤器接住。
 
 ```ts
-import {
-  BadRequestException,
-  ConflictException,
-  ForbiddenException,
-  NotFoundException,
-  UnauthorizedException,
-} from '@nestjs/common';
-```
+import { NotFoundException } from '@nestjs/common';
 
-上面的异常类分别对应 400、409、403、404 和 401。
-
-Service 可以用这些异常表达业务失败。
-
-```ts
-import {
-  BadRequestException,
-  ConflictException,
-  NotFoundException,
-} from '@nestjs/common';
-
-interface BookingWindow {
-  roomId: string;
-  startAt: Date;
-  endAt: Date;
-}
-
-export class BookingsService {
-  private readonly bookings = new Map<
-    string,
-    BookingWindow & { id: string }
-  >();
-  private readonly windows: BookingWindow[] = [];
-
-  create(window: BookingWindow) {
-    const { startAt, endAt } = window;
-
-    if (endAt <= startAt) {
-      throw new BadRequestException(
-        '结束时间必须晚于开始时间',
-      );
-    }
-
-    if (this.hasConflict(startAt, endAt)) {
-      throw new ConflictException(
-        '该时间段已被预订',
-      );
-    }
-
-    const booking = { id: 'b-1', ...window };
-    this.bookings.set(booking.id, booking);
-    this.windows.push(window);
-    return booking;
-  }
-
-  findOne(id: string) {
-    const booking = this.bookings.get(id);
-
-    if (!booking) {
-      throw new NotFoundException(
-        '预订不存在',
-      );
-    }
-
-    return booking;
-  }
-
-  private hasConflict(
-    startAt: Date,
-    endAt: Date,
-  ): boolean {
-    return this.windows.some(
-      (item) =>
-        startAt < item.endAt &&
-        endAt > item.startAt,
-    );
-  }
+const room = await this.db.orm.public.Room.where({ id }).select(...ROOM_FIELDS).first();
+if (!room) {
+  throw new NotFoundException('会议室不存在');
 }
 ```
 
-上面列出的异常都继承自 `HttpException`。
+这段来自 `RoomsService.findById()`。
+方法签名返回 `Promise<RoomRow>`，一旦进入 `if` 分支就抛异常，后面的代码不会执行。
 
-异常对象带有状态码和响应内容。
+调用方要么正常拿到记录，要么在 `await` 处收到异常，不存在 `null` 和记录混在一起的情况。
+对 HTTP 来说，`NotFoundException` 最终会被翻译成 404，但 Service 自己不关心 HTTP，它只表达“找不到”。
 
-它不会自行写入 HTTP 响应。
+也可以直接抛 `HttpException`：`throw new HttpException('xxxx', HttpStatus.BAD_REQUEST)`。
+`HttpException` 是通用父类，`getStatus()` 返回状态码，`getResponse()` 返回响应内容。
 
-统一处理动作发生在异常过滤器里。
+`new NotFoundException('会议室不存在').getResponse()` 得到 `{ message: '会议室不存在', error: 'Not Found', statusCode: 404 }`。
 
-## 写一个能接住所有错误的过滤器
+具体异常类只是帮你把英文错误名和状态码准备好了。
+业务代码优先用具体异常，可读性更好；需要非标准状态码或自定义响应结构时再用 `HttpException`。
 
-在 `meeting-api/src/common/all-exceptions.filter.ts` 中使用 `@Catch()`。
+## 为什么不在每个接口里 try/catch
 
-不传参数时，过滤器会处理所有异常。
+最直接的做法是在控制器里 `try/catch`，抓到错误后拼 JSON。
+一个两个接口还能接受，接口多了之后会出现三个问题。
+
+- 错误格式会在每个方法里复制一遍，某个接口少写一个 `code`，前端就要单独兼容。
+- Service 里抛出的异常容易被吞掉或重复包装，排查时看不到原始错误。
+- 守卫、Pipe、拦截器里抛出的异常不在控制器的 `try` 块里，`try/catch` 根本接不到。
+
+异常过滤器是 Nest 统一处理异常的地方。
+控制器、Service、守卫、Pipe、拦截器抛出的异常都会沿着调用链进入它。
+
+过滤器只做一件事：把异常翻译成合适的 HTTP 响应。
+业务代码只管抛，格式由全局过滤器统一决定。
+
+## 写一个兜底的过滤器
+
+项目里的过滤器在 `apps/nest_example/src/common/filters/all-exceptions.filter.ts`。
+先用 `@Catch()` 装饰类，声明它接住所有类型的异常；`catch(exception, host)` 是唯一需要实现的方法。
 
 ```ts
 import {
-  ArgumentsHost,
+  type ArgumentsHost,
   Catch,
-  ExceptionFilter,
+  type ExceptionFilter,
   HttpException,
   HttpStatus,
   Logger,
 } from '@nestjs/common';
 import type { NodeResponse } from '@nestjs/platform-node';
 import { STATUS_CODES } from 'node:http';
-import type { RequestWithId } from './types/request-with-id.js';
+import type { RequestWithId } from '../types/request-with-id.js';
 
 interface ErrorBody {
   statusCode: number;
@@ -133,79 +111,49 @@ interface ErrorBody {
   requestId: string;
 }
 
-const isRecord = (
-  value: unknown,
-): value is Record<string, unknown> =>
+const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
 @Catch()
-export class AllExceptionsFilter
-  implements ExceptionFilter
-{
-  private readonly logger = new Logger(
-    AllExceptionsFilter.name,
-  );
+export class AllExceptionsFilter implements ExceptionFilter {
+  private readonly logger = new Logger(AllExceptionsFilter.name);
 
-  catch(
-    exception: unknown,
-    host: ArgumentsHost,
-  ): void {
+  catch(exception: unknown, host: ArgumentsHost): void {
     const context = host.switchToHttp();
-    const response =
-      context.getResponse<NodeResponse>();
-    const request =
-      context.getRequest<RequestWithId>();
+    const response = context.getResponse<NodeResponse>();
+    const request = context.getRequest<RequestWithId>();
 
     const status =
       exception instanceof HttpException
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    const statusText =
-      STATUS_CODES[status] ?? 'Error';
+    const statusText = STATUS_CODES[status] ?? 'Error';
     let message: string | string[] = statusText;
     let error = statusText;
-    let code =
-      status >= HttpStatus.INTERNAL_SERVER_ERROR
-        ? 'INTERNAL_ERROR'
-        : `HTTP_${status}`;
+    let code = status >= HttpStatus.INTERNAL_SERVER_ERROR ? 'INTERNAL_ERROR' : `HTTP_${status}`;
 
     if (exception instanceof HttpException) {
-      const payload = exception.getResponse();
-
-      if (typeof payload === 'string') {
-        message = payload;
-      } else if (isRecord(payload)) {
-        if (
-          typeof payload.message === 'string' ||
-          Array.isArray(payload.message)
-        ) {
-          message = payload.message as
-            | string
-            | string[];
+      const exceptionResponse = exception.getResponse();
+      if (typeof exceptionResponse === 'string') {
+        message = exceptionResponse;
+      } else if (isRecord(exceptionResponse)) {
+        const bodyMessage = exceptionResponse.message;
+        if (typeof bodyMessage === 'string' || Array.isArray(bodyMessage)) {
+          message = bodyMessage as string | string[];
         }
-
-        if (typeof payload.error === 'string') {
-          error = payload.error;
+        if (typeof exceptionResponse.error === 'string') {
+          error = exceptionResponse.error;
         }
-
-        if (typeof payload.code === 'string') {
-          code = payload.code;
+        if (typeof exceptionResponse.code === 'string') {
+          code = exceptionResponse.code;
         }
       }
     }
 
     if (status >= HttpStatus.INTERNAL_SERVER_ERROR) {
-      const detail =
-        exception instanceof Error
-          ? exception.stack
-          : String(exception);
-
-      this.logger.error(
-        `${request.method} ${request.url} -> ${status}`,
-        detail,
-      );
-
+      const stack = exception instanceof Error ? exception.stack : String(exception);
+      this.logger.error(`${request.method} ${request.url} -> ${status}`, stack);
       message = statusText;
       error = statusText;
     }
@@ -227,601 +175,173 @@ export class AllExceptionsFilter
 }
 ```
 
-这段过滤器先判断异常是不是 `HttpException`。
+这段过滤器先从 `host.switchToHttp()` 拿到请求和响应对象。
+`exception instanceof HttpException` 决定状态码：是 HTTP 异常就取 `getStatus()`，不是就一律当作 500。
 
-HTTP 异常保留状态码和可读消息。
+`STATUS_CODES` 来自 `node:http`，把状态码转成 `Not Found`、`Conflict` 这样的英文短语，用作兜底的 `message` 和 `error`。
+`code` 的默认值分两种：4xx 用 `HTTP_404`、`HTTP_409` 这种按状态码生成的编码，5xx 统一用 `INTERNAL_ERROR`。
 
-普通 `Error` 一律转成 500。
+接着处理 `HttpException.getResponse()` 的返回值。
+它可能是字符串，也可能是对象；对象里的 `message` 可能是字符串，也可能是数组。
 
-500 的错误详情只写入服务端日志。
+这段代码只在 `typeof` 或 `Array.isArray` 判断通过时才覆盖字段，否则保留兜底值。
+这样即使有人传了一个形状奇怪的响应对象，过滤器也不会写出 `undefined` 字段。
 
-客户端只收到通用的 `Internal Server Error`。
+5xx 分支把 `message` 和 `error` 改成 `Internal Server Error`、`Service Unavailable` 这类状态短语，并用 `Logger.error` 记录方法、路径和堆栈。
+客户端只看到通用消息，具体堆栈留在服务端日志里。
 
-这样做可以避免数据库连接串、SQL 或堆栈泄漏。
+最后检查 `response.headersSent`：响应头已经发出去时不能再改状态码或重写 JSON，直接返回。
+没发过响应时，用 `statusCode`、`message`、`error`、`code`、`requestId` 五个字段组装 body，再调用 `response.status(status).json(body)`。
 
-`request.id` 来自请求编号中间件。
+![异常过滤器统一错误出口](../../assets/0315-1-exception-filter.svg)
 
-客户端和服务端日志因此可以按同一个编号关联。
+*图 4：HttpException 保留状态码，普通 Error 变成 500；两者在过滤器里统一成同一个错误体。*
 
-`headersSent` 用于避免已经开始的响应再次写入。
+`request` 的类型是 `RequestWithId`，`request.id` 由 `requestIdMiddleware` 写入。
+中间件没跑到时它是 `undefined`，过滤器用 `'unknown'` 兜底，日志里仍然有这一项。
+过滤器里没有再包一层 `try/catch` 去接 `response.json()` 的异常：连接如果已经异常，能做的只是让 Nest 记录这次失败。
 
-![异常统一交给过滤器处理](../../assets/0315-1-exception-filter.svg)
+## 用 APP_FILTER 注册
 
-*图 14-1：控制器、管道和守卫抛出的错误都沿同一出口进入过滤器。*
-
-![异常过滤器把异常转换成统一 HTTP 响应](../../assets/0318-1-error-code.svg)
-
-*图 14-2：状态码和业务码一起构成稳定的错误响应。*
-
-## 注册全局异常过滤器
-
-在 `main.ts` 中注册过滤器。
+过滤器写好后还要注册，项目在 `AppModule` 的 `providers` 里用 `APP_FILTER` 注册。
 
 ```ts
-import { AllExceptionsFilter } from './common/all-exceptions.filter.js';
+import { APP_FILTER } from '@nestjs/core';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 
-app.useGlobalFilters(
-  new AllExceptionsFilter(),
-);
+@Module({
+  providers: [
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+  ],
+})
+export class AppModule {}
 ```
 
-上面的注册代码生效以后，守卫、管道、拦截器、控制器和 Service 抛出的异常都会进入它。
+`APP_FILTER` 是 Nest 约定的增强器令牌，所有绑定到这个令牌的 Provider 都会成为全局过滤器。
+用 `useClass` 注册时，实例由依赖注入容器创建；过滤器构造函数里要注入 `Logger`、配置或数据库服务，直接写参数就能解析。
 
-控制器只负责抛出合适的异常。
+也可以在 `main.ts` 里写 `app.useGlobalFilters(new AllExceptionsFilter())`。
+这种方式实例是你自己创建的，不需要 DI 也能跑，但过滤器内部想用项目里的其他 Provider 就得自己从 `app.get()` 取。
 
-不需要在每个方法里写 `try/catch`。
+两种方式不要同时注册，否则两个全局过滤器都挂在应用上；虽然一次异常只会有第一个匹配的过滤器处理，但排查时很难分清是谁写的响应。
 
-如果某个接口需要特殊错误形状，可以在局部再挂一个过滤器。
+当前项目把注册集中放在 `AppModule`，`main.ts` 没有调用 `useGlobalFilters`。
+这样全局过滤器的注册顺序都在一个文件里，新增时不容易漏看。
 
-局部作用域会在下一节解释。
+## 走一遍 404、400 和 500
 
-## 验证 404 和 500 两种路径
+### 404：记录不存在
 
-请求一个不存在的会议室。
+用 curl 请求一个格式合法但不存在的会议室编号，并带上自定义请求编号。
 
 ```bash
-curl -i http://localhost:3000/api/rooms/4a63e12f-6bb2-4be7-b5a1-9b7d8eeb0a2e
+curl -i -H 'x-request-id: req-demo-404' \
+  http://localhost:3000/api/rooms/4a63e12f-6bb2-4be7-b5a1-9b7d8eeb0a2e
 ```
 
-如果数据库中不存在这个编号，接口返回 404。
-
-响应体包含状态码、消息、错误类型、业务码和请求编号。
-
-再制造一个普通运行时错误。
-
-例如在 Service 里临时读取 `undefined` 的属性。
-
-客户端的响应仍然是统一 JSON 和 500。
-
-服务端日志里才会出现具体堆栈。
-
-如果客户端看到的错误里带有内部堆栈，检查过滤器是否直接返回了 `exception.stack`。
-
-恢复方式是保留统一错误体，只把详细内容写进日志。
-
-## 校验错误怎样进入过滤器
-
-Zod Schema 校验失败时，管道抛出 `BadRequestException`。
-
-异常响应可能包含字段问题列表。
-
-过滤器需要识别 `message` 的字符串和数组形式。
-
-否则客户端只能看到默认的 `Bad Request`。
-
-如果 Schema 错误没有进入过滤器，检查是否使用了 `parse()` 而又没有捕获。
-
-`parse()` 抛出的 ZodError 属于普通异常。
-
-没有转换成 `BadRequestException` 时，过滤器会返回 500。
-
-边界代码应使用 `safeParse()` 或转换错误类型。
-
-## 错误响应的字段约定
-
-统一错误体包含五个字段。
-
-`statusCode` 表示 HTTP 状态码。
-
-`message` 是给调用方看的说明，可以是字符串或字段问题数组。
-
-`error` 是状态码对应的英文名称。
-
-`code` 是稳定的业务错误码。
-
-`requestId` 用于日志关联。
-
-客户端只根据 `statusCode` 和 `code` 做分支。
-
-不要依赖中文 `message` 判断业务类型。
-
-消息可以调整，业务码应保持稳定。
-
-## 异常过滤器不能负责事务回滚
-
-一个常见误解是把回滚写进过滤器。
-
-过滤器只知道异常已经抛出。
-
-它不知道业务处于哪个事务阶段，也不知道哪些数据已经写入。
-
-事务回滚必须放在创建事务的位置。
-
-数据库事务失败时，在事务回调内部回滚。
-
-外部服务调用失败时，在业务 Service 里决定是否重试或补偿。
-
-过滤器只负责把最终错误写回客户端。
-
-## 日志里保留什么
-
-500 错误需要记录请求方法、路径和状态码。
-
-还要记录异常堆栈。
-
-日志不应记录密码、访问令牌和完整请求体。
-
-如果需要在日志里标识请求，使用 `requestId`。
-
-`HttpException` 属于预期业务失败时，可以记录到较低级别。
-
-例如 404 不需要打印完整堆栈。
-
-这能让需要重点排查的 500 更容易找到。
-
-## 常见失败与恢复
-
-请求不存在资源时返回 500，检查 Service 是否直接抛了普通 `Error`。
-
-需要返回 404 时，使用 `NotFoundException`。
-
-如果过滤器运行后响应为空，检查是否调用了 `response.json()`。
-
-如果响应已经被写入，过滤器会因为 `headersSent` 直接返回。
-
-如果所有错误都没有统一格式，检查 `app.useGlobalFilters()` 是否在监听端口前注册。
-
-如果错误里没有请求编号，检查中间件有没有在当前路由上执行。
-
-## 参考拆解：自定义 Exception Filter 的基本流程
-
-下面保留参考教程的完整步骤、代码和截图，用来把概念和实际操作对应起来。
-
-代码里出现的 TypeORM、MySQL、class-validator、Passport、@nestjs/jwt、Swagger 或 Express 写法属于参考项目背景；当前项目按 NestJS 12、NodeAdapter、Zod 4 与官方认证包编写，读到旧写法时只对照思路，不直接照抄进新项目。
-
-Exception Filter 是在 Nest 应用抛异常的时候，捕获它并返回一个对应的响应。
-
-比如路由找不到时返回 404：
-
-![图 15](../../assets/nest-ref/57ba1e7d551b.png)
-
-*图 15：参考教程中与“比如路由找不到时返回 404：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3b9d75dc99fc4121a6679f7530555925~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=598&h=300&s=33718&e=png&b=fdfdfd)。*
-
-服务端报错时返回 500：
-
-![图 16](../../assets/nest-ref/53741c72ba25.png)
-
-*图 16：参考教程中与“服务端报错时返回 500：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/27012d32c72f472186b05bbfa3f6bfe4~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=540&h=296&s=29295&e=png&b=fdfdfd)。*
-
-参数的错误返回 400：
-
-![图 17](../../assets/nest-ref/b18a6a1bdfba.png)
-
-*图 17：参考教程中与“参数的错误返回 400：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/96886fcf1ee7463889c6ec18ae45a099~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=494&h=304&s=32943&e=png&b=fdfdfd)。*
-
-这些都是 Exception Filter 做的事情。
-
-那么，如果我们想自定义异常时返回的响应格式呢？
-
-这种就要自定义 Exception Filter 了。
-
-创建个 nest 项目：
-
-```bash
-nest new exception-filter-test
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 18](../../assets/nest-ref/8e5f9ca3e396.png)
-
-*图 18：参考教程中与“创建个 nest 项目：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f859b57160eb4facbedd424e1beeb017~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=970&h=684&s=168165&e=png&b=010101)。*
-
-把它跑起来：
-
-```bash
-npm run start:dev
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
-![图 19](../../assets/nest-ref/c1bd1431ab40.png)
-
-*图 19：参考教程中与“把它跑起来：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8c48febb788f4c94b8fedb1ff01e0630~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1526&h=334&s=115093&e=png&b=181818)。*
-
-浏览器访问 http://localhost:3000 可以看到 hello world，代表服务跑起来了：
-
-![图 20](../../assets/nest-ref/e48232afacc6.png)
-
-*图 20：参考教程中与“浏览器访问 http://localhost:3000 可以看到 hello…”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2d5bd0d07fcb4477814ca97b8fe287ff~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=550&h=170&s=15840&e=png&b=ffffff)。*
-
-然后在 controller 里抛个异常：
-
-![图 21](../../assets/nest-ref/a72aabb86b9d.png)
-
-*图 21：参考教程中与“然后在 controller 里抛个异常：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6513d46aec8c406ba44a1e6593c9288e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=994&h=486&s=112600&e=png&b=202020)。*
-
-```js
-throw new HttpException('xxxx', HttpStatus.BAD_REQUEST)
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-这个 HttpStatus 就是一些状态码的常量：
-
-![图 22](../../assets/nest-ref/b7777ece032b.gif)
-
-*图 22：参考教程中与“这个 HttpStatus 就是一些状态码的常量：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4f1c9abeb20640b988eed80ab6f7fb9b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1110&h=524&s=171231&e=gif&f=34&b=222222)。*
-
-这时候刷新页面，返回的就是 400 对应的响应：
-
-![图 23](../../assets/nest-ref/7125b79abb82.png)
-
-*图 23：参考教程中与“这时候刷新页面，返回的就是 400 对应的响应：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f04c970babc949df9c342131f610a21e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=600&h=280&s=25680&e=png&b=fdfdfd)。*
-
-这个响应的格式是内置的 Exception Filter 生成的。
-
-当然，你也可以直接抛具体的异常：
-
-![图 24](../../assets/nest-ref/19166597702f.png)
-
-*图 24：参考教程中与“当然，你也可以直接抛具体的异常：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/813ffdfd373d4d4fbb00ee8408f35c35~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=918&h=248&s=48310&e=png&b=1f1f1f)。*
-
-![图 25](../../assets/nest-ref/3f787b21e998.png)
-
-*图 25：参考教程中与“当然，你也可以直接抛具体的异常：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/00fd127d5c70464290bfcd27a40a9628~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=582&h=314&s=31111&e=png&b=fdfdfd)。*
-
-然后我们自己定义个 exception filter：
-
-```bash
-nest g filter hello --flat --no-spec
-```
-
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
-
---flat 是不生成 hello 目录，--no-spec 是不生成测试文件。
-
-![图 26](../../assets/nest-ref/84d0869ce980.png)
-
-*图 26：参考教程中与“flat 是不生成 hello 目录，--no-spec 是不生成测试文件。”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9b1e3e7ac8284574b058710e89d9e751~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=670&h=70&s=17647&e=png&b=191919)。*
-
-![图 27](../../assets/nest-ref/00c6ae7fb417.png)
-
-*图 27：参考教程中与“flat 是不生成 hello 目录，--no-spec 是不生成测试文件。”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/13da92ec51ae4f6596fed68444879d00~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1172&h=284&s=62603&e=png&b=1f1f1f)。*
-
-@Catch 指定要捕获的异常，这里指定 BadRequestException。
-
-```ts
-import { ArgumentsHost, BadRequestException, Catch, ExceptionFilter } from '@nestjs/common';
-
-@Catch(BadRequestException)
-export class HelloFilter implements ExceptionFilter {
-  catch(exception: BadRequestException, host: ArgumentsHost) {
-    debugger;
-  }
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-先打个断点。
-
-在 AppModule 里引入：
-
-![图 28](../../assets/nest-ref/1da2885ae37e.png)
-
-*图 28：参考教程中与“在 AppModule 里引入：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d675e362c14d4b5898ba56ac4fc23f6d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=846&h=484&s=93395&e=png&b=1f1f1f)。*
-
-```js
-app.useGlobalFilters(new HelloFilter());
-```
-
-如果你想局部启用，可以加在 handler 或者 controller 上：
-
-![图 29](../../assets/nest-ref/953f7a9abf7a.png)
-
-*图 29：参考教程中与“如果你想局部启用，可以加在 handler 或者 controller 上：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/991278f81105477baf1fc9426ca38db7~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=504&h=182&s=30353&e=png&b=1f1f1f)。*
-
-![图 30](../../assets/nest-ref/3586acf8a8a5.png)
-
-*图 30：参考教程中与“如果你想局部启用，可以加在 handler 或者 controller 上：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a18e5b669d3845f2b092982b644bea2c~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=490&h=150&s=25435&e=png&b=1f1f1f)。*
-
-然后新建个调试配置文件：
-
-![图 31](../../assets/nest-ref/0372bdbeb10e.png)
-
-*图 31：参考教程中与“然后新建个调试配置文件：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d286f2ac98dd4e5e99f57a2ac803eb0e~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=640&h=390&s=45127&e=png&b=181818)。*
-
-输入调试配置：
-
-![图 32](../../assets/nest-ref/ac1cebbaea85.png)
-
-*图 32：参考教程中与“输入调试配置：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/de2342ca2649488f86a3085daf20e45a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=872&h=840&s=116234&e=png&b=1f1f1f)。*
+`RoomsController.findOne()` 把它交给 `RoomsService.findById()`，查不到就抛 `NotFoundException('会议室不存在')`。
+过滤器读到 `getStatus()` 为 404，`getResponse()` 是 `{ message: '会议室不存在', error: 'Not Found', statusCode: 404 }`。
+因为响应对象没带 `code`，过滤器用兜底值 `HTTP_404`；`requestId` 从请求对象取到 `req-demo-404`。
+最终响应状态 404，响应体是：
 
 ```json
 {
-    "type": "node",
-    "request": "launch",
-    "name": "debug nest",
-    "runtimeExecutable": "npm",
-    "args": [
-        "run",
-        "start:dev",
-    ],
-    "skipFiles": [
-        "<node_internals>/**"
-    ],
-    "console": "integratedTerminal",
+  "statusCode": 404,
+  "message": "会议室不存在",
+  "error": "Not Found",
+  "code": "HTTP_404",
+  "requestId": "req-demo-404"
 }
 ```
 
-这段配置或请求示例说明了当前步骤使用的数据形状和字段含义。
+这个结果说明 `HTTP_404` 是没配置业务码时的默认值，`requestId` 来自中间件读到的请求头。
+响应头里也会带回 `x-request-id: req-demo-404`，这是中间件写进去的。
+客户端根据 404 知道资源不存在，日志里用 `req-demo-404` 就能搜到这一次请求。
 
-把之前的服务关掉，点击调试启动：
+### 400：参数校验错误
 
-![图 33](../../assets/nest-ref/68f576cf15c3.png)
-
-*图 33：参考教程中与“把之前的服务关掉，点击调试启动：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b3c4753f4795472881a96add2a298858~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1324&h=852&s=176647&e=png&b=1c1c1c)。*
-
-刷新页面，代码会在断点处断住：
-
-![图 34](../../assets/nest-ref/8eb45ce0e182.png)
-
-*图 34：参考教程中与“刷新页面，代码会在断点处断住：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9ba99ed6372c413bbfd4050248dccac2~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1598&h=858&s=238183&e=png&b=1d1d1d)。*
-
-我们只要根据异常信息返回对应的响应就可以了：
-
-![图 35](../../assets/nest-ref/9f9db8b61f52.png)
-
-*图 35：参考教程中与“我们只要根据异常信息返回对应的响应就可以了：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d01b846ffbe8485fad5d1d838eca3525~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1076&h=540&s=129790&e=png&b=202020)。*
-
-```ts
-import { ArgumentsHost, BadRequestException, Catch, ExceptionFilter, HttpException } from '@nestjs/common';
-import { Response } from 'express';
-
-@Catch(BadRequestException)
-export class HelloFilter implements ExceptionFilter {
-  catch(exception: BadRequestException, host: ArgumentsHost) {
-    const http = host.switchToHttp();
-    const response = http.getResponse<Response>();
-
-    const statusCode = exception.getStatus();
-
-    response.status(statusCode).json({
-       code: statusCode,
-       message: exception.message,
-       error: 'Bad Request',
-       xxx: 111
-    })
-  }
-}
-
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-这样，抛异常时返回的响应就是自定义的了：
-
-![图 36](../../assets/nest-ref/b76a9f534231.png)
-
-*图 36：参考教程中与“这样，抛异常时返回的响应就是自定义的了：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/cf1ce8c1a18945a98ee2e4babae2994a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=550&h=356&s=32092&e=png&b=fdfdfd)。*
-
-但我们只是 @Catch 了 BadRequestException
-
-如果抛的是其他异常，依然是原来的格式：
-
-![图 37](../../assets/nest-ref/d566ab4241b1.png)
-
-*图 37：参考教程中与“如果抛的是其他异常，依然是原来的格式：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0ae44ad88cb34a4c809a3aa9e35265f3~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=904&h=226&s=47330&e=png&b=1f1f1f)。*
-
-比如我抛一个 BadGatewayException。
-
-![图 38](../../assets/nest-ref/717cb838c3e3.png)
-
-*图 38：参考教程中与“比如我抛一个 BadGatewayException。”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/aa4500ea58224c8a990fde02ecfcaf2f~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=570&h=304&s=30168&e=png&b=fdfdfd)。*
-
-依然是默认格式。
-
-那我们只要 @Catch 指定 HttpException 不就行了？
-
-因为 BadRequestExeption、BadGateWayException 等都是它的子类。
-
-![图 39](../../assets/nest-ref/bcfe920c9503.png)
-
-*图 39：参考教程中与“因为 BadRequestExeption、BadGateWayExcept…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a3e384391b13481ea29e678c14602f21~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=920&h=740&s=150347&e=png&b=1f1f1f)。*
-
-试一下：
-
-![图 40](../../assets/nest-ref/81962f2ca0e5.png)
-
-*图 40：参考教程中与“试一下：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/947030e2ced443cd9ed1f4d8555e2f87~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=574&h=344&s=31776&e=png&b=fdfdfd)。*
-
-![图 41](../../assets/nest-ref/36e678a71e55.png)
-
-*图 41：参考教程中与“试一下：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2df461a79adc4d61b0bcc172dad6bbcd~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=538&h=344&s=31635&e=png&b=fdfdfd)。*
-
-确实，现在所有的 HttpException 都会被处理了。
-
-但其实这也有个问题。
-
-就是当我们用了 ValidationPipe 的时候。
-
-比如我们加一个路由：
-
-```ts
-@Post('aaa')
-aaa(@Body() aaaDto: AaaDto ){
-    return 'success';
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-然后创建 src/aaa.dto.ts
-
-```ts
-export class AaaDto {
-    aaa: string;
-
-    bbb: number;
-}
-```
-
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-安装用到的包：
+请求 `GET /api/rooms?page=0`。
+`queryRoomsSchema` 里 `page` 用 `z.coerce.number().int().min(1).default(1)`，0 不满足最小值。
+`StandardSchemaValidationPipe` 默认抛出 `BadRequestException`，响应对象里的 `message` 是字符串数组。
 
 ```bash
-npm install --save class-validator class-transformer
+curl -i -H 'x-request-id: req-demo-400' \
+  'http://localhost:3000/api/rooms?page=0'
 ```
 
-上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
+接口返回 400，响应体是：
 
-然后给 AaaDto 添加几个校验规则：
-
-```ts
-import { IsEmail, IsNotEmpty, IsNumber } from "class-validator";
-
-export class AaaDto {
-    @IsNotEmpty({message: 'aaa 不能为空'})
-    @IsEmail({}, {message: 'aaa 不是邮箱格式'})
-    aaa: string;
-
-    @IsNumber({}, {message: 'bbb 不是数字'})
-    @IsNotEmpty({message: 'bbb 不能为空'})
-    bbb: number;
+```json
+{
+  "statusCode": 400,
+  "message": ["page: Too small: expected number to be >=1"],
+  "error": "Bad Request",
+  "code": "HTTP_400",
+  "requestId": "req-demo-400"
 }
 ```
 
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
+结果里 `message` 是数组，因为过滤器保留了校验管道返回的原始消息列表，客户端可以逐条展示。
+如果给 `StandardSchemaValidationPipe` 配了 `exceptionFactory` 并传入 `code: 'VALIDATION_FAILED'`，这里的 `code` 会变成 `VALIDATION_FAILED`。
+当前 `main.ts` 用的是默认配置，所以 `code` 是 `HTTP_400`。
 
-在 main.ts 启用 ValidationPipe：
+这里有一个顺序细节：`GET /api/rooms` 是 `@Public()` 的，未登录也能触发校验；受保护接口如果没带令牌，会先被认证守卫拦下返回 401，根本走不到 Pipe。
 
-![图 42](../../assets/nest-ref/0646be959887.png)
+所以排查“为什么没看到 400”时，先确认请求有没有通过前面的守卫。
 
-*图 42：参考教程中与“在 main.ts 启用 ValidationPipe：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/649786f904ea41b1b2cdd4d43492bae6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=866&h=608&s=122015&e=png&b=1f1f1f)。*
+### 500：未预期的普通错误
 
-```js
-app.useGlobalPipes(new ValidationPipe());
-```
+如果 Service 里抛出的不是 `HttpException`，比如读取了 `undefined` 的属性、数据库连接断开、第三方响应解析失败，过滤器会把它归为 500。
 
-这段代码展示了当前步骤的写法和关键参数，可以结合下文说明理解每一部分的作用。
-
-在 postman 里测试下：
-
-![图 43](../../assets/nest-ref/97e1c6db8352.png)
-
-*图 43：参考教程中与“在 postman 里测试下：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/298928b550af4817bb070d12c37f8b70~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=914&h=818&s=82850&e=png&b=fcfcfc)。*
-
-可以看到，提示的错误也不对了。
-
-因为我们自定义的 exception filter 会拦截所有 HttpException，但是没有对这种情况做支持。
-
-![图 44](../../assets/nest-ref/01c4eac93216.png)
-
-*图 44：参考教程中与“因为我们自定义的 exception filter 会拦截所有 HttpEx…”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5df5b55aa61b4499a6cf23718bd13d4b~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=872&h=620&s=123385&e=png&b=1f1f1f)。*
-
-先不加这个 filter。
-
-这时候响应是这样的：
-
-![图 45](../../assets/nest-ref/0f53026a6f25.png)
-
-*图 45：参考教程中与“这时候响应是这样的：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3eec351b99ec4674846958c92693fe47~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=880&h=894&s=90951&e=png&b=fcfcfc)。*
-
-我们对这种情况做下支持：
-
-![图 46](../../assets/nest-ref/698454548c85.png)
-
-*图 46：参考教程中与“我们对这种情况做下支持：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c26c24ed49b64c908fdbb398519592b9~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=886&h=590&s=121580&e=png&b=1f1f1f)。*
-
-启用自定义的 filter，然后打个断点：
-
-![图 47](../../assets/nest-ref/db1d1f3fa578.png)
-
-*图 47：参考教程中与“启用自定义的 filter，然后打个断点：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/052703cecab44c65835f5d0ffb6d3f4a~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1036&h=594&s=122550&e=png&b=1f1f1f)。*
-
-再次访问会在断点处断住：
-
-![图 48](../../assets/nest-ref/6a02dbae09bf.png)
-
-*图 48：参考教程中与“再次访问会在断点处断住：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/95c13555449345f2b59b1dd88bbea4e6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1036&h=598&s=151151&e=png&b=202020)。*
-
-可以看到 ValidationPipe 的 response 格式是这样的。
-
-所以我们可以这样改：
-
-![图 49](../../assets/nest-ref/3094b6645d0b.png)
-
-*图 49：参考教程中与“所以我们可以这样改：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/48446a774ec84fa58563fea546afe6a1~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=1310&h=738&s=172236&e=png&b=1f1f1f)。*
-
-```ts
-import { ArgumentsHost, BadRequestException, Catch, ExceptionFilter, HttpException } from '@nestjs/common';
-import { Response } from 'express';
-
-@Catch(HttpException)
-export class HelloFilter implements ExceptionFilter {
-  catch(exception: HttpException, host: ArgumentsHost) {
-    const http = host.switchToHttp();
-    const response = http.getResponse<Response>();
-
-    const statusCode = exception.getStatus();
-
-    const res = exception.getResponse() as { message: string[] };
-
-    response.status(statusCode).json({
-       code: statusCode,
-       message: res?.message?.join ? res?.message?.join(',') : exception.message,
-       error: 'Bad Request',
-       xxx: 111
-    })
-  }
+```json
+{
+  "statusCode": 500,
+  "message": "Internal Server Error",
+  "error": "Internal Server Error",
+  "code": "INTERNAL_ERROR",
+  "requestId": "req-demo-500"
 }
 ```
 
-如果 response.message 是个数组，就返回 join 的结果，否则还是返回 exception.message
+这个响应表示客户端只能知道服务端出了错，具体的 `TypeError` 消息和堆栈只出现在 `Logger.error` 的日志里。
+这也是为什么不能把 `exception.stack` 放进响应：堆栈里有文件路径、函数名，有时还有 SQL 片段或连接信息。
 
-再试下：
+想观察这条路径，可以在测试分支临时让某个接口 `throw new Error('boom')`，请求一次后马上删掉这行；看到 500 统一响应就说明过滤器生效了。
 
-![图 50](../../assets/nest-ref/77c1c11bb8b6.png)
+5xx 的处理不区分“意外错误”和“主动抛出的服务不可用”。
+`AppController.ready()` 抛的 `ServiceUnavailableException('数据库暂不可用')` 状态码是 503，也会被替换成 `Service Unavailable`。
 
-*图 50：参考教程中与“再试下：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0d4b65e69c6f4ec38777e76d70c36ccc~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=950&h=806&s=87413&e=png&b=fcfcfc)。*
+当前实现优先保证内部细节不外泄，代价是这类可公开的提示也丢了。
+如果前端要区分“数据库不可用”和“其他 503”，我更建议单独定义可公开的异常类型或业务码，在过滤器里显式放行，不要透传所有 `HttpException` 的 5xx 消息。
 
-![图 51](../../assets/nest-ref/c4c0fc4d7347.png)
+## 过滤器不负责哪些事
 
-*图 51：参考教程中与“再试下：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/fcbb65dfb38d4a3bae2a06d2abca9fc2~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=554&h=326&s=31640&e=png&b=fdfdfd)。*
+事务回滚不归异常过滤器管。
+过滤器只收到一个已经抛出来的异常，不知道业务处在哪一步、哪些写入已经成功。
 
-现在，ValidationPipe 的错误和其他的错误就都返回了正确的格式。
+事务的回滚必须放在开启事务的位置，比如 `prisma.$transaction()` 的回调里，让数据库客户端在回调抛错时回滚。
+过滤器也不做重试和补偿，调用第三方失败后要不要重试、怎么补偿，是业务 Service 的决策。
 
-那如果我想在 Filter 里注入 AppService 呢？
+过滤器只回答一个问题：这次失败以什么 HTTP 响应结束。
 
-这就需要改一下注册方式：
+日志也有边界。
+当前过滤器只记录方法、路径、状态码和堆栈，没有记请求体和请求头。
 
-![图 52](../../assets/nest-ref/7e6239470fc1.png)
+不要把 `Authorization`、Cookie、登录密码、刷新令牌或完整请求体打印到日志里，这些值会被日志系统长期保存。
+如果 URL 查询参数里可能带令牌，日志里最好只保留 `request.path`，别记完整 `request.url`。
 
-*图 52：参考教程中与“这就需要改一下注册方式：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/579bb3c079f94392a19e817f937b88b4~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image#?w=896&h=600&s=123262&e=png&b=1f1f1f)。*
+4xx 大多是客户端问题，当前实现只对 5xx 记录错误日志，避免正常的校验失败刷满日志。
 
-## 本章小结
+## 常见失败与恢复
 
-你现在能让 Service 只抛出异常，由全局过滤器生成统一错误响应。
+- 所有错误都返回默认的 `{ statusCode, message, error }`：先确认 `AllExceptionsFilter` 真的注册进了 `AppModule`，再确认应用从 `main.ts` 的 `bootstrap()` 启动；在测试里单独 `new` 控制器不会自动装上全局过滤器。
+- 返回了统一错误体，但 `code` 都是 `HTTP_xxx`：说明异常对象里没有 `code`。内置异常的默认响应不含业务码；要自定义业务码，可以给 `BadRequestException` 之类的构造函数传对象，或者下一章用异常子类。
+- 接口返回 500 但日志里看不到原因：确认 500 来自普通 `Error` 还是 `HttpException`，当前过滤器两者都会记录堆栈；如果连日志都没有，错误可能发生在过滤器注册之前，或者响应已经发出。
+- 客户端收到两次响应或服务端报 `ERR_HTTP_HEADERS_SENT`：通常是代码在过滤器之外又调用了一次 `res.json()`；过滤器开头的 `headersSent` 判断只能防止自己二次写。
+- 客户端看到了堆栈或 SQL：检查有没有改动过滤器里的 5xx 分支，把 `exception.message` 或 `stack` 写进响应；恢复成只返回状态短语。
+- `requestId` 是 `unknown`：确认 `requestIdMiddleware` 在 `main.ts` 里通过 `app.use(...)` 注册，并且异常发生在这条中间件之后。中间件自己抛出的错误不经过路由层的异常过滤器，要在中间件内部记录日志。
 
-400、401、403、404 和 409 分别表示不同的业务失败。
+现在 4xx 和 500 都走同一个错误体，客户端拿到的每个错误都有 `statusCode`、`code`、`requestId`。
+但 `code` 目前还是 `HTTP_404`、`HTTP_409` 这种按状态码生成的默认值，同一个 409 下的不同原因分不开。
 
-未知异常统一隐藏为 500，详细内容进入服务端日志。
-
-下一节处理多个过滤器同时存在时的优先级，以及业务错误码。
-
-## 参考链接
-
-- [NestJS Exception filters](https://docs.nestjs.com/exception-filters)
-- [NestJS Built-in HTTP exceptions](https://docs.nestjs.com/exception-filters#built-in-http-exceptions)
+下一章用自定义异常和过滤器作用域把具体业务码补上。

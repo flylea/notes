@@ -3,19 +3,14 @@
 文件上传是常见需求，一般我们不会直接把文件保存在服务器的某个目录下，因为服务器的存储容量是有限的，这样不好扩展。
 
 我们会用 OSS（Object Storage Service）对象存储服务来存文件，它是支持分布式扩展的，不用担心存储容量问题，而且也好管理。
-
 比如阿里云的 OSS 服务。
 
 但是有一些业务场景下，数据需要保密，要求私有部署，也就是要在自己的机房里部署一套 OSS 服务。
-
 这时候怎么办呢？
-
 这种需求一般我们会用 minio 来做。
-
 它可以实现和阿里云 OSS 一样的功能。
 
 首先，我们用一下阿里云的 OSS 服务。
-
 OSS 里的文件是放在一个个 Bucekt（桶）里的：
 
 ![图 98-1](../../assets/nest-ref/1519a00fd2c4.webp)
@@ -41,7 +36,6 @@ OSS 里的文件是放在一个个 Bucekt（桶）里的：
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3996562ab54441ab8f40a790e3e8b8c4~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 此外，阿里云 OSS 还可以通过 SDK 来上传文件。
-
 创建个项目：
 
 ```bash
@@ -85,7 +79,6 @@ put();
 ```
 
 填入 region、bucket 和 accessKeyId、accessKeySecret
-
 这里的 region 可以从概览里看到：
 
 ![图 98-1](../../assets/nest-ref/554a2aab438e.webp)
@@ -99,7 +92,6 @@ acessKey 是在这里看：
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/41cd70bb22d7421a95cc00ccc7bfcac2~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 具体创建 accessKey 的流程看[之前 OSS 那节](https://juejin.cn/book/7226988578700525605/section/7324620995183968293)
-
 然后跑一下：
 
 ![图 98-1](../../assets/nest-ref/9f5b16125d18.webp)
@@ -125,9 +117,7 @@ acessKey 是在这里看：
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0a3a7cd455974839b431c4793c58cd41~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这就是阿里云 OSS 的用法。
-
 那我们用 minio 自己搭呢？
-
 首先，我们需要安装 [docker 桌面端](https://www.docker.com/)：
 
 ![图 98-1](../../assets/nest-ref/5b43267dc406.webp)
@@ -153,15 +143,12 @@ acessKey 是在这里看：
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/87eb9a405bae4470834b2bb29899053d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 name 是容器名。
-
 port 是映射本地 9000 和 9001 端口到容器内的端口。
-
 volume 是挂载本地目录到容器内的目录
 
 这里挂载了一个本地一个目录到容器内的数据目录 /bitnami/minio/data，这样容器里的各种数据都保存在本地了。
 
 还要指定两个环境变量，MINIO_ROOT_USER 和 MINIO_ROOT_PASSWORD，是用来登录的。
-
 点击 run，跑起来之后可以看到数据目录被标记为 mounted，端口也映射成功了：
 
 ![图 98-1](../../assets/nest-ref/b84d73a56446.webp)
@@ -169,7 +156,6 @@ volume 是挂载本地目录到容器内的目录
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c94439277d9149869b9d343214538fe0~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 访问下 http://localhost:9001
-
 输入刚才环境变量填的用户名密码：
 
 ![图 98-1](../../assets/nest-ref/9859f8cbde4f.webp)
@@ -183,9 +169,7 @@ volume 是挂载本地目录到容器内的目录
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/590cd0c074844e329ca296ed890e3252~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这个 bucket 就是管理桶的地方，而 object browser 就是管理文件列表的地方。
-
 和阿里云 OSS 用法一样。
-
 我们创建个 bucket：
 
 ![图 98-1](../../assets/nest-ref/05016f81e9e3.webp)
@@ -225,7 +209,6 @@ volume 是挂载本地目录到容器内的目录
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/4378e11261914c19afe147791c2f9b66~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 因为现在文件访问权限不是公开的。
-
 我们设置下：
 
 ![图 98-1](../../assets/nest-ref/92783e045cfd.webp)
@@ -237,7 +220,6 @@ volume 是挂载本地目录到容器内的目录
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/76ffdce9aa904d4fac72b01abdf36392~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 添加一个 / 的匿名的访问规则。
-
 然后就可以直接访问了：
 
 ![图 98-1](../../assets/nest-ref/b3ce74c89932.webp)
@@ -245,7 +227,6 @@ volume 是挂载本地目录到容器内的目录
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/5b76d7716ddb45ffa10a94d4fbb4ef53~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 是不是感觉用起来和阿里云的 OSS 差不多？
-
 我们再来试试 sdk 的方式：
 
 ```bash
@@ -253,7 +234,6 @@ npm install minio
 ```
 
 安装 minio 包。
-
 然后创建 index2.js
 
 ```javascript
@@ -327,7 +307,6 @@ get();
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d12088c76edd4e6fafcf5bf26e658e85~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 用起来和阿里云 OSS 几乎一毛一样。
-
 更多的 api 用法可以看 [minio 文档](https://min.io/docs/minio/linux/developers/javascript/minio-javascript.html)。
 
 ![图 98-1](../../assets/nest-ref/ac0ecc5f0c07.webp)
@@ -347,21 +326,16 @@ get();
 *图 98-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3477dab0c0194f57b7eeedf7f2700030~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 那为什么 OSS 服务都这么相似呢？
-
 因为它们都是遵循 AWS 的 Simple Storage Service（S3）规范的，简称 S3 规范。
-
 所以不管哪家的 OSS，用起来都是差不多的。
-
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/minio-test)。
 
 ## 本章小结
 
 文件上传一般我们都是用 OSS 服务来存储，比如阿里云的 OSS。
-
 但是 OSS 是收费的，而且有些敏感数据不能传到云上，需要私有部署，这种就可以自己搭一个 OSS 服务。
 
 我们用 docker 跑了一个 minio 的容器，然后分别在管理界面和用 npm 包的方式做了文件上传和下载。
-
 用法和阿里云 OSS 差不多，因为他们都是亚马逊 S3 规范的实现。
 
 你公司内部有没有自己用 minio 搭 OSS 服务呢？

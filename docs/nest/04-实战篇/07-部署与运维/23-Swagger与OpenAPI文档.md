@@ -1,7 +1,6 @@
 # Swagger 与 OpenAPI 文档
 
 到这里项目已经有一批接口：登录、会议室、预订、统计。
-
 现在换一个视角——**前端同事、联调方、三个月后的你自己，怎么知道这些接口长什么样**？
 
 答案不是「写个 Word」，而是让代码生成文档，并让它成为可校验的契约。
@@ -21,7 +20,6 @@
 3. **只生成不校验**：文档是自动生成的，但没人看差异，某次重构把字段从 `name` 改成 `nickname`，文档跟着变了，前端悄悄崩了。
 
 Swagger（OpenAPI）能解决的是一、二，第三种要靠「文档进 CI」——这一节最后会讲。
-
 先把它跑起来。
 
 ```mermaid
@@ -73,10 +71,8 @@ await app.listen(Number(process.env.PORT ?? 3000));
 
 ## 三、Nest 12 的新姿势：把文档生成推迟到第一次请求
 
-上面的写法在启动时就扫描全部路由、构建文档。
-
+这种写法在启动时就扫描全部路由、构建文档。
 项目一大会拖慢启动（几百毫秒到几秒），而且 `enableVersioning()` 如果放在 `createDocument()` 之后，生成的路径会**缺版本前缀**。
-
 Nest 12 的推荐做法是传一个工厂函数：
 
 ```ts
@@ -86,7 +82,6 @@ SwaggerModule.setup('api/docs', app, documentFactory);
 ```
 
 工厂模式顺带解决了版本前缀的顺序坑：document 在首次请求时才构建，此时 `app.enableVersioning()` 早已执行完。
-
 如果你坚持立即生成，就确保 `enableVersioning()` 写在 `createDocument()` 之前。
 
 ## 四、装饰器分层：控制器管接口，schema 管数据
@@ -127,9 +122,7 @@ export type CreateBookingInput = z.infer<typeof createBookingSchema>;
 ```
 
 `.describe()` 里的文字直接变成 OpenAPI 的 `description`，`z.uuid()`、`.max(500)`、`.optional()` 则分别变成 `format: uuid`、`maxLength: 500`、不进 `required`——一条约束只写一遍，校验和文档同时生效。
-
 内部字段不放进 schema 就是「不进文档」，不用再挂 `@ApiHideProperty`。
-
 几条实践经验：
 
 - **`@ApiTags` 就是导航结构**。名字用复数名词（`bookings`、`rooms`），别用中文——codegen 出来的客户端类名会用它；
@@ -153,7 +146,6 @@ Standard Schema 把这件事从编译期挪回了运行时：`createBookingSchem
 没有 AST，也就没有「文件后缀」「导出方式」「编译产物」这些约束——schema 放在哪个目录、文件叫 `.ts` 还是 `.schema.ts`，只要被控制器 import 进来就行。
 
 测试里 import 同一份 schema、调一次 `SwaggerModule.createDocument`，看到的文档和生产启动时一模一样，不必先 `pnpm build`。
-
 挂载点只有两个：
 
 1. **请求体**：`@Body({ schema: createBookingSchema })`。校验、类型推导、文档三件事一次完成，不需要 `@ApiBody`，也不需要再写一遍字段说明；
@@ -214,7 +206,6 @@ const config = new DocumentBuilder()
 ## 七、文档里最容易错的两件事：包装结构与分页
 
 示例项目的响应都包了一层 `{ data }`（全局 ResponseInterceptor），但 `@ApiCreatedResponse({ standardSchema: bookingResponseSchema })` 描述的只是 schema 本身——**文档说返回 `{id, roomId...}`，实际返回 `{data: {...}}`**，前端按文档写必错。
-
 正确做法是包一层再交给装饰器：
 
 ```ts
@@ -233,7 +224,6 @@ export const wrappedBookingList = z.object({
 ```
 
 分页同理：`{ data: Room[], meta: { page, pageSize, total } }` 不要指望装饰器自动推断，把 `meta` 直接写进 schema，UI 展开就能看到结构。
-
 包装 schema 只加了一层对象，代价比 `allOf` + `$ref` 小得多，前端 codegen 出来的类型也更直接。
 
 **「文档里的响应结构和真实响应不一致」是联调事故的第一大来源**，写完务必打开 Swagger UI 点一次 Try it out 对照。
@@ -259,29 +249,23 @@ if (config.get('environment') !== 'production' || config.get('exposeDocs')) {
 ## 九、文档的三个消费方，需求完全不同
 
 同一份 OpenAPI，三类人关注的东西完全不一样，文档设计要同时照顾：
-
 **1. 前端**：他要的是「类型 + 请求函数」，不是网页。
 
 所以 `operationId`、`apps/nest_example`、响应包装结构比排版重要；`/api/docs-json` 直接喂给 `openapi-typescript`/`orval` 就能生成 `types.d.ts` 和 TanStack Query hooks（11.02 展开）。
-
 **2. 联调/测试**：他要的是「能点」。
 
 `apps/nest_example` 决定 Try it out 的预填值，`@ApiBadRequestResponse` 这类错误响应决定他敢不敢传脏数据；「成功 200 但文档没写 409 冲突」会让他以为冲突不存在。
-
 **3. 外部合作方/甲方**：他要的是「稳定」。
 
 字段 `description` 要写人话，枚举要列出全部值，`deprecated: true` 要标出来——这些在内部项目里可以糊弄，对外就是合同。
-
 所以枚举尽量用 `z.enum([...])`，它落进 OpenAPI 就是标准的 `enum` 数组；重名靠 schema 名或 `.meta({ title })` 区分，否则生成的客户端里会出现 `BookingStatus1` 这种名字。
 
 一个实用建议：**文档页面只对开发/测试环境开放，`docs-json` 按需开放**。
-
 UI 是给人看的，JSON 是给机器用的，后者的暴露面更大（能被爬、能被扫描器发现），别一起公开。
 
 ## 十、让文档变成契约：进 CI
 
 自动生成的文档如果没有校验，等于没生成。
-
 三件低成本的事：
 
 1. **提交 `openapi.json` 快照**：`GET /api/docs-json` 输出到 `docs/openapi.json`，进 git；PR 里能直接看到 diff；

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="56" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#0f172a" text-anchor="middle">WebSocket 用房间隔离实时消息</text>
+  <text x="600" y="92" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" fill="#475569" text-anchor="middle">Gateway 与 HTTP 服务共用端口；连接建立后认证，只有加入房间的连接才能收到广播</text>
+
+  <rect x="45" y="235" width="215" height="130" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="152" y="272" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#1e3a8a" text-anchor="middle">Socket.IO 客户端</text>
+  <text x="152" y="304" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#1e40af" text-anchor="middle">auth: { token }</text>
+  <text x="152" y="334" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#1e40af" text-anchor="middle">连接后发 room:join</text>
+
+  <rect x="305" y="220" width="330" height="160" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="470" y="258" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">MeetingGateway</text>
+  <text x="470" y="290" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">@WebSocketGateway()</text>
+  <text x="470" y="318" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">handleConnection() 认证</text>
+  <text x="470" y="346" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#92400e" text-anchor="middle">@SubscribeMessage('room:join')</text>
+
+  <rect x="695" y="160" width="430" height="110" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="910" y="196" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">房间 room:room-1</text>
+  <text x="910" y="228" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#15803d" text-anchor="middle">只广播给调用 client.join('room:room-1') 的连接</text>
+
+  <rect x="695" y="315" width="430" height="110" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="910" y="351" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#5b21b6" text-anchor="middle">房间 room:room-2</text>
+  <text x="910" y="383" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#6d28d9" text-anchor="middle">其他会议室的连接不会收到这条广播</text>
+
+  <rect x="305" y="485" width="330" height="105" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="470" y="520" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="18" font-weight="700" fill="#075985" text-anchor="middle">HTTP API</text>
+  <text x="470" y="550" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#0369a1" text-anchor="middle">审批通过并提交事务</text>
+  <text x="470" y="574" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="13" fill="#0369a1" text-anchor="middle">BookingsService 再触发通知</text>
+
+  <path d="M264 300 L301 300" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M639 262 L691 222" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <path d="M639 338 L691 366" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrowPurple)"/>
+  <path d="M470 481 L470 384" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="488" y="432" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="14" fill="#334155" text-anchor="start">事务提交后调用 notifyRoomChanged()</text>
+
+  <text x="600" y="626" font-family="PingFang SC, Noto Sans SC, sans-serif" font-size="15" fill="#64748b" text-anchor="middle">广播载荷只放 roomId 和 changedAt；客户端收到后通过 HTTP 接口重新拉取有权查看的数据。</text>
+</svg>

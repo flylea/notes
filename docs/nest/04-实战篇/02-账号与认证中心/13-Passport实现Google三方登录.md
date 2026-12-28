@@ -3,7 +3,6 @@
 > **技术栈边界**：以下内容保留参考项目的 Passport Google 策略与 TypeORM 存储代码，只用于旧项目维护和 OAuth 流程对照。2026 主线使用 PostgreSQL 17、Prisma 8、Zod 4 与 `@nestjs/authentication` 1.1.0；新项目见 [OAuth、Passkey、MagicLink 与两步验证](./09-OAuth、Passkey、MagicLink与两步验证.md)。
 
 上节我们实现了 Github 登录，这节继续来实现下 Google 登录。
-
 创建个 nest 项目：
 
 ```bash
@@ -21,7 +20,6 @@ npm install --save passport @nestjs/passport
 ```
 
 然后安装 google 的策略包。
-
 这个可以去 [passport 的网站](https://www.passportjs.org/packages/)搜索：
 
 ![图 75-1](../../assets/nest-ref/c5385f9be7b3.webp)
@@ -29,7 +27,6 @@ npm install --save passport @nestjs/passport
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/2912fbdf8bf645579f2b51fdfab70107~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 找下载量最多的那个。
-
 然后安装下：
 
 ```bash
@@ -40,7 +37,6 @@ npm install --save-dev @types/passport-google-oauth20
 我们先做 google 登录，很明显，最关键的也是要获取 client id 和 client secret。
 
 打开 google cloud 的控制台页面 https://console.cloud.google.com/welcome
-
 点击左上角的按钮，然后点击 new project：
 
 ![图 75-1](../../assets/nest-ref/2ac528941686.gif)
@@ -82,7 +78,6 @@ npm install --save-dev @types/passport-google-oauth20
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/c8e0c32cadf4440285a984586a3a35a6~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 点击 save and continue。
-
 然后点击 Credentials 创建凭证：
 
 ![图 75-1](../../assets/nest-ref/9690b3db323f.webp)
@@ -122,9 +117,10 @@ import { Strategy } from 'passport-google-oauth20';
 export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
   constructor() {
     super({
-      clientID: '122695705559-9nr9alq0s53e2pr3vkiv2h7vau917ic4.apps.googleusercontent.com',
-      clientSecret: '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',
-      callbackURL: 'http://localhost:3000/callback/google',
+      // 示例占位符：真实凭证从环境变量读取，不要写进代码或提交到仓库。
+      clientID: process.env.GOOGLE_CLIENT_ID ?? '<GOOGLE_CLIENT_ID>',
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? '<GOOGLE_CLIENT_SECRET>',
+      callbackURL: process.env.GOOGLE_CALLBACK_URL ?? 'http://localhost:3000/callback/google',
       scope: ['email', 'profile'],
     });
   }
@@ -143,8 +139,8 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
 }
 ```
 
-这里填入刚刚的 clientID、clientSecret、callbackURL。
-
+把刚刚申请的 clientID、clientSecret 放进环境变量，callbackURL 按实际回调地址配置。
+代码里只保留占位符，真实值不要写进仓库。
 然后在 AuthModule 引入：
 
 ```javascript
@@ -197,7 +193,6 @@ export class AppController {
 ```
 
 一个是登录的，一个是回调的。
-
 把服务跑起来：
 
 ```bash
@@ -221,7 +216,6 @@ npm run start:dev
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3da71bfe66da4eed8dcefa62abe087ea~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 这里没有 github 返回的那种有 id，但这里返回了 email，同样可以唯一标识用户。
-
 你可以试下 [medium.com](https://medium.com/) 的三方登录：
 
 ![图 75-1](../../assets/nest-ref/d826489e3346.gif)
@@ -229,11 +223,9 @@ npm run start:dev
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/452f486d7935427c9a5ce7e25def8445~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 用 google 账号登录之后，会让你完善一些信息，然后 create count。
-
 也就是基于你 google 账号里的东西，再让你填一些东西之后，完成账号注册。
 
 之后你 google 登录，就会查到这个账号，从而直接登录，不用输密码。
-
 或者 [hub.docker.com](https://hub.docker.com/signup) 的三方登录：
 
 ![图 75-1](../../assets/nest-ref/501186b39b5c.gif)
@@ -241,11 +233,8 @@ npm run start:dev
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a6ce241a87494a328cf2444abde81781~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 也是在 github 账号登录后，让你填一些其余信息，完成注册。
-
 之后三方账号授权后，直接登录。
-
 我们也来实现下：
-
 引入下 TypeORM 来操作数据库：
 
 ```bash
@@ -356,9 +345,7 @@ export class User {
 有 id、email、nickName、avater、registerType、createTime、updateTime 7 个字段。
 
 registerType 用来标识哪种注册方式，正常注册是 1，google 账号自动注册是 2。
-
 这里要区分是因为 google 方式注册就不用 password 了，验证逻辑不一样。
-
 在 entities 里引入：
 
 ![图 75-1](../../assets/nest-ref/2a1e6306da10.webp)
@@ -388,7 +375,6 @@ npm run start:dev
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/d13629e0c2d24afbae695fb75e8580f8~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 自动创建了对应的表。
-
 在 mysql workbench 里也可以看到：
 
 ![图 75-1](../../assets/nest-ref/a8d3ca9a48c3.webp)
@@ -442,7 +428,6 @@ export class AppService {
 ```
 
 实现了 findGoogleUserByEmail 方法，可以根据 email 查询 google 注册的账号。
-
 实现了 registerByGoogleInfo 方法，根据 google 返回的信息自动注册账号。
 
 然后在 AppController 里改下 callback 的逻辑：
@@ -463,13 +448,10 @@ async googleAuthRedirect(@Req() req) {
 ```
 
 首先根据 email 查询 google 方式登录的 user，如果有，就自动登录。
-
 否则自动注册然后登录。
-
 这里因为 google 返回的信息是全的，就直接自动注册了。
 
 如果不全，需要再跳转一个页面填写其余信息之后再自动注册。
-
 测试下：
 
 ![图 75-1](../../assets/nest-ref/f3d4f8036523.gif)
@@ -487,7 +469,6 @@ async googleAuthRedirect(@Req() req) {
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/9ef4739eec79426fa3c0296ca4d16da9~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 当你用这个 google 账号登录，就会直接登录，不需要再注册了。
-
 当然，网站登录后一般都会重定向到首页，那这时候怎么返回 jwt 的 token 呢？
 
 ![图 75-1](../../assets/nest-ref/222c35eebfc6.gif)
@@ -501,9 +482,7 @@ async googleAuthRedirect(@Req() req) {
 *图 75-1：参考项目的界面、终端或操作结果。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b6366bb960bc415898b20c07c252dd87~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，它并不是直接返回 jwt 的 token，而是重定向回首页，在 cookie 里携带 token。
-
 这样前端只要判断下如果 cookie 里有这些 token 就自动登录就好了。
-
 这就是三方账号登录的实现原理。
 
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/google-login)
@@ -511,13 +490,10 @@ async googleAuthRedirect(@Req() req) {
 ## 本章小结
 
 我们实现了基于 google 的三方账号登录。
-
 首先搜索对应的 passport 策略，然后生成 client id 和 client secret。
-
 在 nest 项目里使用这个策略，添加登录和 callback 的路由。
 
 之后基于 google 返回的信息来自动注册，如果信息不够，可以重定向到一个 url 让用户填写其余信息。
-
 之后再次用这个 google 账号登录的话，就会自动登录。
 
 现在，你可以在你的应用中加上 docker.com 这种三方账号登录了：

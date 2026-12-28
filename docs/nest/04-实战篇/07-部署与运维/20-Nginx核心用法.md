@@ -1,11 +1,9 @@
 # Nginx 核心用法
 
 上一节把镜像放进了仓库，这一节让请求能进得来。
-
 一个前后端分离的 Nest 应用上线后，公网只会开一个 80/443 端口，所有请求都先落到 Nginx：路径是 `/api/` 的转给 Node，其余的直接从磁盘读文件。
 
 所谓的「两大核心用法」，就是这两件事——**静态资源服务**与**反向代理**。
-
 其余上百个指令都是为它们服务的细节。
 
 > 本节配置对照 Nginx 1.30（stable，2026 年当前稳定线；mainline 为 1.31.x）核对；实际响应取决于服务器上的域名、证书和上游服务。
@@ -31,7 +29,6 @@ flowchart TD
 ## 二、用法一：静态站点与 SPA 回退
 
 装 Nginx 的方式现代只有两种：发行版包（`apt install nginx`）或容器。
-
 这里用容器，和前面几节的 compose 保持同一套心智，也方便你在没有域名的机器上先跑通。
 
 ```yaml
@@ -63,11 +60,9 @@ server {
 ```
 
 `try_files $uri $uri/ /index.html` 是 SPA 的命门。
-
 前端路由（`/rooms/42`）在服务器上没有对应文件，用户按 F5 就会 404——`try_files` 先试文件、再试目录、最后全部交给 `index.html`，由前端路由接管。
 
 少了这一行，表现是「点链接能跳，刷新就白屏」，后端同事查半天以为是接口问题。
-
 顺带三个静态站点的细节：
 
 ```nginx
@@ -101,7 +96,6 @@ location /static/ {
 ## 三、用法二：反向代理
 
 静态资源只是配菜，真正需要小心的是 `/api` 那一段。
-
 一个「能用」的反代配置，和「生产可用」的配置差了七八行，差的每一行都对应一类线上事故。
 
 ```nginx
@@ -133,25 +127,18 @@ server {
 ```
 
 几个必须理解的语义：
-
 **`proxy_pass` 结尾的斜杠不是风格问题。
-
 ** 写 `http://api_upstream` 会把原始 URI 整个转过去（`/api/users` → 后端收到 `/api/users`）；写 `http://api_upstream/` 会把 `location` 匹配到的 `/api/` 剥掉（后端收到 `/users`）。
 
 而 Nest 里 `app.setGlobalPrefix('api')` 已经声明了前缀，所以**这里要用不带斜杠的写法**，否则后端会 404——这是我们踩过的真实错误。
-
 **`Host` 与 `X-Forwarded-*` 决定后端怎么看你。
 
 ** 不传 `X-Forwarded-For`，Nest 里 `request.ip` 永远是 Nginx 的容器 IP，限流会把所有用户当成一个人；不传 `X-Forwarded-Proto`，应用生成的回调地址会变成 `http://`；同时服务端还得开 `app.set('trust proxy', 1)`（10.01 里的配置）才肯信任这些头。
-
 **`keepalive` 要三件套。
 
 ** 只写上 `keepalive 32` 不生效，必须同时 `proxy_http_version 1.1` 和 `proxy_set_header Connection ""`，否则 Nginx 仍然每个请求新建连接。
-
 **上传体积与超时是两个独立的坑。
-
 ** 413 是 `client_max_body_size`，504 是 `proxy_read_timeout`。
-
 一个 20 MB 的导入任务，两个都得改。
 
 **多副本时选对均衡策略。
@@ -171,7 +158,6 @@ upstream api_upstream {
 ## 四、三种特殊流量：WebSocket、SSE、上传
 
 普通的 HTTP 请求上面那套就够了，但实时通信和流式响应会绕过反向代理的默认假设。
-
 **WebSocket** 需要把 `Upgrade` 头原样传过去，并让 Nginx 在下游断开时也断开：
 
 ```nginx
@@ -192,7 +178,6 @@ location /socket.io/ {
 ```
 
 聊天应用「连上几秒就断、重连又断」，九成是这三行少了一行。
-
 SSE（`text/event-stream`）是另一种情况：它不需要 Upgrade，但**必须关掉缓冲**，否则事件全被 Nginx 攒着，前端一个都收不到：
 
 ```nginx
@@ -220,7 +205,6 @@ Nginx 不是「从上到下第一个匹配就停」，顺序固定：
 4. 普通前缀匹配，取**最长**的那个。
 
 这解释了为什么「`/api` 被静态规则抢走」这类问题会出现：如果写了 `location ~* \.(png|js)$` 这种正则，它会抢在任何普通前缀之前命中。
-
 规则是**让动态路径用 `^~` 提权**：
 
 ```nginx
@@ -231,7 +215,6 @@ location ~* \.(js|css|png)$ { expires 1y; }
 ## 六、要不要让 Nginx 缓存接口
 
 静态文件有 `expires` 就够了，但有些接口（公开的房间列表、统计概览）查询重、变化慢，在 Nginx 层缓存 10 秒能挡掉大半流量。
-
 Nginx 的 `proxy_cache` 是**按 URL 缓存完整响应**，配置不复杂，坑在「缓存了不该缓存的东西」：
 
 ```nginx
@@ -252,7 +235,6 @@ location ~ ^/api/(rooms|stats) {
 ```
 
 `X-Cache-Status` 会返回 `HIT / MISS / BYPASS / EXPIRED`，上线后先观察它，确认 `BYPASS` 的只出现在带凭证的请求上。
-
 **只要响应里含用户私有数据且 URL 相同，就不要缓存**——`/api/bookings` 这种接口一旦被缓存，A 用户会看到 B 用户的预订列表，属于严重越权。
 
 安全做法是：只缓存明确标注为公开的路径，并且在应用侧发 `Cache-Control: private` 让 Nginx 有据可依。
@@ -264,7 +246,6 @@ location ~ ^/api/(rooms|stats) {
 reload 的动作序列是：master 读新配置 → 校验语法 → 启动一批新 worker（**共用已打开的监听 socket**）→ 给老 worker 发退出信号 → 老 worker 处理完手上的请求后退出。
 
 所以用户那边看到的是连接不中断，只有极少数正在处理的请求会跨版本。
-
 这也解释了两件事：
 
 - **不要 `docker restart` 改配置**：那是把 master 杀掉重建，等于把所有长连接、WebSocket 全部掐断。
@@ -311,13 +292,11 @@ server {
 三个容易漏的点：**`fullchain.pem` 必须是完整链**（只给叶子证书，安卓和部分 curl 会报 `unable to get local issuer certificate`）；**HSTS 一旦下发就撤不回**，先用短 `max-age` 观察一周再调长；**证书续期后要 reload**，否则 Nginx 还拿着内存里的旧证书。
 
 Let's Encrypt 的 `certbot renew --deploy-hook "nginx -s reload"` 就是干这个的。
-
 没有域名的阶段，自签证书足够跑通流程，浏览器点「继续访问」即可，不影响你验证反向代理本身。
 
 ## 九、日志：排障时最该先看的两列
 
 默认 `combined` 格式只告诉你「请求了什么、返回了什么」，看不出**慢在哪里**。
-
 部署到生产时，第一件要做的事是把 upstream 的耗时加进日志：
 
 ```nginx
@@ -329,13 +308,10 @@ access_log /var/log/nginx/access.log main;
 ```
 
 解读方法：`rt` 是 Nginx 视角的总耗时，`urt` 是后端耗时。
-
 `rt=0.003 urt=-` 说明请求根本没到后端（静态命中或 404）；`rt=3.010 urt=3.005` 说明慢在后端，去查 Node；`rt=3.010 urt=0.002` 说明 Nginx 在等客户端（大文件下载、客户端网络慢）。
 
 这三个组合能在一分钟内把「到底谁慢」定位清楚。
-
 `$request_id` 是 Nginx 生成的 UUID，把它透传给后端（`proxy_set_header X-Request-ID $request_id`），前端报错时带上这个 id，就能在两边日志里对上同一条请求。
-
 上面 10.01 的 `summarizeConfig` 与项目里的 `x-request-id` 响应头就是同一套思路。
 
 ```bash
@@ -347,7 +323,6 @@ awk '{for(i=1;i<=NF;i++) if($i ~ /^urt=/) print $i, $7}' /var/log/nginx/access.l
 ## 十、限流与防刷：两层的分工
 
 Nginx 的 `limit_req` 是**入口级**限流（按 IP、按自定义 key），Nest 的 `ThrottlerModule` 是**接口级**限流（按用户、按路由）。
-
 两层都要有：前者挡爬虫与暴力破解，后者实现业务配额。
 
 ```nginx
@@ -363,9 +338,7 @@ location = /api/auth/login {
 ```
 
 参数含义：`rate=5r/m` 是平均速率（每分钟 5 次），`burst` 是允许的突发桶，`nodelay` 表示突发请求立即处理而不是排队。
-
 **`burst` 设太大等于没限**，登录接口给 3 就够。
-
 `$binary_remote_addr` 比 `$remote_addr` 省内存，`10m` 大约能存 16 万个 IP 的计数状态。
 
 再补一条连接数限制，防止单 IP 开几百个长连接拖垮 worker：
@@ -379,7 +352,6 @@ limit_conn perip 20;
 ## 十一、改配置不重启：`nginx -t` 与 reload
 
 容器里改完配置，别急着 `docker restart`（会掐断所有连接）。
-
 标准流程是「先测语法、再平滑重载」：
 
 ```bash
@@ -392,7 +364,6 @@ docker exec meeting-web nginx -s reload   # 新 worker 接管，老 worker 处�
 ## 十二、和 1Panel 共存
 
 如果机器上装了 1Panel，它自带的 Nginx 可能已经占了 80/443，并且**面板升级会重写 `conf.d`**。
-
 三种处理，按推荐顺序：
 
 1. **用它的网站功能**：把站点建在面板里，只在你自己的 `server` 块里加 `location`，不动全局配置；

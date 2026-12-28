@@ -1,7 +1,6 @@
 # Redis 排行榜与时间窗口统计
 
 生活中各种排行榜可太多了。
-
 比如经常有瓜的微博文娱榜：
 
 ![图 154-1](../../assets/nest-ref/041a9256b4e2.webp)
@@ -33,51 +32,35 @@
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8b76913360af465397faa8726871cf14~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 排行的依据各有不同，有的是根据学习时长，有的是根据阅读数、点赞数，有的是根据搜索次数等。
-
 那这些排行榜是怎么实现的呢？
 
 有的同学说，在 mysql 里加一个排序的字段，比如热度，然后根据根据这个字段来排序不就行了？
-
 这样是能完成功能，但是效率太低了。
 
 数据库的读写性能比 Redis 低很多，而且可能这个排序的依据只是一个临时数据，不需要存到数据库里。
-
 一般涉及到排行榜，都是用 Redis 来做，因为它有一个专为排行榜准备的数据结构：有序集合 ZSET。
 
 它有这些命令：
-
 **ZADD**：往集合中添加成员
-
 **ZREM**：从集合中删除成员
-
 **ZCARD**：集合中的成员个数
 
 **ZSCORE**：某个成员的分数
-
 **ZINCRBY**：增加某个成员的分数
-
 **ZRANK**：成员在集合中的排名
-
 **ZRANGE**：打印某个范围内的成员
 
 **ZRANGESTORE**：某个范围内的成员，放入新集合
-
 **ZCOUNT**：集合中分数在某个返回的成员个数
-
 **ZDIFF**：打印两个集合的差集
-
 **ZDIFFSTORE**：两个集合的差集，放入新集合
 
 **ZINTER**：打印两个集合的交集
-
 **ZINTERSTORE**：两个集合的交集，放入新集合
-
 **ZINTERCARD**：两个集合的交集的成员个数
-
 **ZUNION**：打印两个集合的并集
 
 **ZUNIONSTORE**：两个集合的并集，放回新集合
-
 我们依次来试一下：
 
 ![图 154-1](../../assets/nest-ref/7c2ec2252d2a.webp)
@@ -89,7 +72,6 @@ ZADD set1 1 mem1 2 mem2 3 mem3
 ```
 
 在 RedisInsight 里输入命令，点击执行。
-
 点击刷新就可以看到这个集合：
 
 ![图 154-1](../../assets/nest-ref/743eb51f1f06.webp)
@@ -113,7 +95,6 @@ ZRANGE set1 0 -1
 ```
 
 范围从 0 到 -1 就是返回全部。
-
 默认是分数从小到大排序，也可以从大到小，加个 REV 就行：
 
 ![图 154-1](../../assets/nest-ref/f6493db57073.webp)
@@ -211,7 +192,6 @@ ZRANGE set1 0 -1
 ```
 
 mem2 就到下面去了。
-
 再创建一个集合 set2：
 
 ![图 154-1](../../assets/nest-ref/1d86867394b1.webp)
@@ -261,7 +241,6 @@ ZRANGE set3 0 -1
 ```
 
 交集和差集的命令也差不多，就不一个个试了。
-
 并集合并的时候相同的 key 的 score 会求和。
 
 ```text
@@ -285,7 +264,6 @@ ZUNIONSTORE s3 2 s1 s2
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8b76913360af465397faa8726871cf14~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 月榜就是对周榜的合并，然后年榜就是月榜的合并，最后就会算出一个新的排行榜。
-
 我们用 Nest 实现下类似的排行榜功能：
 
 ```bash
@@ -409,11 +387,9 @@ export class RedisService {
 ```
 
 这里我们对 zset 的命令进行了封装，比如 zRange 只会返回成员名，我们顺带把分数也取出来。
-
 暴露 zAdd、zScore、zRank、zIncr 等方法。
 
 zUnion 要做下边界的处理，如果只传了一个 set 的名字，就染回这个 set 的内容，否则才合并。
-
 创建一个 ranking 模块：
 
 ```bash
@@ -427,7 +403,6 @@ nest g service ranking --no-spec
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/ca093838eec144deaf478aefe1bd3739~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 我们就实现下自习室学习时长的月榜和年榜吧。
-
 实现下 RankingService：
 
 ```javascript
@@ -481,11 +456,9 @@ npm install --save dayjs
 月份的榜单是 learning-ranking-mongth:2024-01、learning-ranking-mongth:2024-02 这样的格式。
 
 年份的榜单是 learning-ranking-mongth:2023、learning-ranking-mongth:2024 这样的格式。
-
 我们用 dayjs 拿到当前的年份和月份，拼接出需要的 key。
 
-年份的榜单就是拿到用 learning-ranking-month:当前年份 - 开头的所有 zset，做下合并。
-
+年份的榜单就是拿到以 `learning-ranking-month:当前年份-` 开头的所有 zset，再做合并。
 在 RankingController 加一下接口：
 
 ```javascript
@@ -523,7 +496,6 @@ export class RankingController {
 ```
 
 join 是加入自习室，learn 是增加学习时长，monthRanking 和 yearRanking 是拿到月榜和年榜。
-
 把服务跑起来：
 
 ```bash
@@ -561,7 +533,6 @@ localhost:3000/ranking/join?name=xiaohong
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/447497049a044e03b4ad7e5fec13106d~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 调用 join 接口，加入三个同学。
-
 看下现在的月榜：
 
 ```text
@@ -683,7 +654,6 @@ localhost:3000/ranking/learn?name=xiaogang&time=4
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/6e6b7c7751974570b23f4c8f5427e8c9~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 可以看到，年榜是合并了所有月榜的结果。
-
 在 RedisInsight 里看下：
 
 ![图 154-1](../../assets/nest-ref/bcf83b8b9636.webp)
@@ -691,7 +661,6 @@ localhost:3000/ranking/learn?name=xiaogang&time=4
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a2d7c497ada84c29920bdb0529789b40~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 每个月榜和年榜都是单独的 zset。
-
 这样我们就实现了学习时长的排行榜。
 
 ![图 154-1](../../assets/nest-ref/9b3c777f272d.webp)
@@ -699,7 +668,6 @@ localhost:3000/ranking/learn?name=xiaogang&time=4
 *图 154-1：参考项目的界面、终端或操作结果。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8b76913360af465397faa8726871cf14~tplv-k3u1fbpfcp-jj-mark:0:0:0:0:q75.image)。*
 
 至于用户自己的排名和时长，就用 zScore、zRank 来实现。
-
 也就是这个我的排名功能：
 
 ![图 154-1](../../assets/nest-ref/e1257c440210.webp)
@@ -711,15 +679,11 @@ localhost:3000/ranking/learn?name=xiaogang&time=4
 ## 本章小结
 
 生活中我们经常会见到各种排行榜，以及它们的周榜、月榜、年榜等。
-
 这些排行榜的功能都是用 redis 的 zset 有序集合实现的。
-
 它保存的值都有一个分数，会自动排序。
-
 多个集合之间可以求并集、交集、差集。
 
 通过并集的方式就能实现月榜合并成年榜的功能。
-
 以后见到各种排行榜，你会不会想到 Redis 的 zset 呢？
 
 ## 参考链接
