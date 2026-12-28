@@ -73,7 +73,7 @@ GET /api/v1/admin/rooms
 
 ![RouterModule 给模块增加独立的路径前缀](../../assets/0209-1-router-module.svg)
 
-*图 9-1：控制器路径保持 `rooms`，RouterModule 只在模块外面加 `admin`。来源：本教程自绘。*
+*图 9-1：控制器路径保持 `rooms`，RouterModule 只在模块外面加 `admin`。*
 
 核对地址时，把四段分开看：全局前缀、版本、模块路径、控制器路径。
 
@@ -115,7 +115,7 @@ RouterModule.register([
 
 ![全局前缀、版本与模块前缀的叠加关系](../../assets/0209-2-global-vs-router.svg)
 
-*图 9-2：全局前缀在应用入口生效，模块前缀由 RouterModule 添加，两者不是同一个选项。来源：本教程自绘。*
+*图 9-2：全局前缀在应用入口生效，模块前缀由 RouterModule 添加，两者不是同一个选项。*
 
 ## 常见失败和恢复办法
 
@@ -141,11 +141,91 @@ RouterModule.register([
 
 `RouterModule` 和 `forwardRef()` 不是同一个工具。
 
+## 用请求地址反推路由组成
+
+看到一条最终地址时，可以按四段拆开。
+
+```text
+/api/v1/admin/rooms
+ │    │   │     └─ Controller('rooms')
+ │    │   └─────── RouterModule path: 'admin'
+ │    └─────────── enableVersioning defaultVersion: '1'
+ └──────────────── setGlobalPrefix('api')
+```
+
+上面的地址把应用级前缀、版本、模块挂载路径和控制器路径叠在一起。
+
+任何一段重复或缺失都会改变最终路由。
+
+版本属于路由方法或控制器，不会自动应用到 RouterModule 挂载的其他模块。
+
+如果只给 `RoomsController` 的某个方法加了 `@Version('2')`，其他模块方法仍然属于默认版本。
+
+排查时可以临时写一个只返回 `request.url` 的测试处理器，确认 Nest 收到的内部路径。
+
+确认后再逐段恢复前缀和版本。
+
 前者只改变路径，后者用来处理循环依赖。
 
 路由挂载成功也不代表模块依赖正确。
 
 如果启动时报 `RoomsService` 无法解析，先检查 `RoomsModule` 是否导入，而不是继续加路由。
+
+## 写一份可以运行的路由模块配置
+
+下面用两个只包含一个控制器的模块演示 `RouterModule` 的前缀挂载。
+
+```ts
+import { Module } from '@nestjs/common';
+import { RouterModule } from '@nestjs/core';
+import { AdminRoomsController } from './admin-rooms.controller.js';
+import { PublicRoomsController } from './public-rooms.controller.js';
+
+@Module({
+  controllers: [AdminRoomsController],
+})
+export class AdminRoomsModule {}
+
+@Module({
+  controllers: [PublicRoomsController],
+})
+export class PublicRoomsModule {}
+
+@Module({
+  imports: [
+    AdminRoomsModule,
+    PublicRoomsModule,
+    RouterModule.register([
+      { path: 'admin', module: AdminRoomsModule },
+      { path: 'public', module: PublicRoomsModule },
+    ]),
+  ],
+})
+export class AppModule {}
+```
+
+这段配置把同一个业务模块分别挂到 `/admin` 和 `/public` 下面，两个前缀会出现在启动日志的路由表里。
+
+`AdminRoomsController` 上如果写的是 `@Controller('rooms')`，最终地址就是 `/admin/rooms`。
+
+`PublicRoomsController` 上如果也写 `@Controller('rooms')`，最终地址就是 `/public/rooms`。
+
+用两条命令分别验证：
+
+```bash
+curl -i http://localhost:3000/admin/rooms
+curl -i http://localhost:3000/public/rooms
+```
+
+第一条返回管理员列表，第二条返回公开列表，说明前缀已经生效。
+
+如果两条命令都返回 404，先检查启动日志里是否真的打印了带前缀的路由，再检查 `RouterModule.register()` 是否放在根模块的 `imports` 中。
+
+如果只有一条 404，通常是两个模块的 Controller 用了同一个路由路径，或者控制器没有登记到被挂载的模块。
+
+不要把 `RouterModule` 当成权限控制，它只改变 URL 的组成方式。
+
+真正的管理员校验仍然要放在 Guard 或授权策略里，否则客户端直接请求 `/admin/rooms` 一样可以拿到数据。
 
 ## 本章小结
 

@@ -124,7 +124,7 @@ export const ReportedResource = DiscoveryService.createDecorator<{ label: string
 export class RoomsService {}
 ```
 
-这样 `RoomsService` 就被打上了可被发现的标记。
+这段代码这样处理后，`RoomsService` 就被打上了可被发现的标记。
 
 在注册表服务的 `onModuleInit` 里扫描所有带标记的 Provider。
 
@@ -163,7 +163,7 @@ export class ResourceRegistry implements OnModuleInit {
 
 ## LazyModuleLoader 按需加载模块
 
-`LazyModuleLoader` 同样来自 `@nestjs/core`，用它可以等到真正需要时才扫描和初始化一个模块。
+`LazyModuleLoader` 同样来自 `@nestjs/core`，用它可以等到需要时才扫描和初始化一个模块。
 
 ```ts
 import { Injectable } from '@nestjs/common';
@@ -206,6 +206,43 @@ export class ReportsFacade {
 需要同一个请求内多次解析得到同一个对象时，把第一次的 `contextId` 存下来传给后续 `resolve` 调用。
 
 懒加载报 `ERR_MODULE_NOT_FOUND`，检查动态 `import` 的路径和 `.js` 后缀是否与编译后的文件对应。
+
+## 用 DiscoveryService 在启动时检查路由归属
+
+下面这个启动钩子用它列出已登记的控制器，帮助我们确认模块有没有被正确导入。
+
+```ts
+import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
+import { DiscoveryService, MetadataScanner } from '@nestjs/core';
+
+@Injectable()
+export class RouteAuditService implements OnApplicationBootstrap {
+  constructor(
+    private readonly discovery: DiscoveryService,
+    private readonly scanner: MetadataScanner,
+  ) {}
+
+  onApplicationBootstrap(): void {
+    const controllers = this.discovery
+      .getControllers()
+      .filter((wrapper) => typeof wrapper.instance === 'object');
+
+    for (const wrapper of controllers) {
+      console.log(wrapper.metatype?.name ?? 'anonymous controller');
+    }
+  }
+}
+```
+
+这段代码在应用启动完成后打印控制器类名，不修改路由和依赖。
+
+如果某个模块没有出现在输出里，先检查它是否在根模块的 `imports` 中，而不是先怀疑 `DiscoveryService` 本身。
+
+`MetadataScanner` 还可以遍历方法上的元数据，用来生成接口清单或校验装饰器是否成对使用。
+
+懒加载模块时，第一次 `load()` 会创建模块并解析依赖，失败会抛出错误，调用方要捕获后记录日志并返回可理解的失败响应。
+
+不要把懒加载当成提升启动速度的默认手段，只有确实很少使用且加载成本高的模块才值得拆出去。
 
 ## 本章小结
 

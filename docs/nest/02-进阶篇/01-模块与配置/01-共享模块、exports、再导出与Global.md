@@ -18,7 +18,7 @@
 
 ![LoggerModule 向两个业务模块提供同一个实例](../../assets/0201-1-module-visibility.svg)
 
-*图 1-1：`exports` 把 Provider 开放给导入方，`imports` 把共享模块接入当前模块；两者缺一不可。来源：本教程自绘。*
+*图 1-1：`exports` 把 Provider 开放给导入方，`imports` 把共享模块接入当前模块；两者缺一不可。*
 
 ## 把日志能力收进独立模块
 
@@ -302,7 +302,7 @@ export class ReportsModule {}
 
 ![BookingsModule 将 RoomsModule 再导出给 AppModule](../../assets/0204-1-reexport.svg)
 
-*图 1-2：再导出会把下一层模块的 Provider 继续传出去；`ReportsModule` 不必直接写 `RoomsModule` 也能解析。来源：本教程自绘。*
+*图 1-2：再导出会把下一层模块的 Provider 继续传出去；`ReportsModule` 不必直接写 `RoomsModule` 也能解析。*
 
 这样写能少一行导入，却把真实依赖藏起来了。
 
@@ -321,6 +321,139 @@ export class ReportsModule {}
 在 `ReportsModule` 中补上 `imports: [BookingsModule, RoomsModule]`。
 
 依赖关系重新变得可读。
+
+## 导出的是 token，不是源文件
+
+模块的 `exports` 决定哪些 Provider token 可以被导入方解析。
+
+它不会把 Provider 的源文件移动到当前模块，也不会创建第二份实例。
+
+例如 `LoggerModule` 用 `LOGGER` 这个 Symbol 登记日志实现，就应导出同一个 token。
+
+```ts
+export const LOGGER = Symbol('LOGGER');
+
+@Module({
+  providers: [
+    {
+      provide: LOGGER,
+      useClass: LoggerService,
+    },
+  ],
+  exports: [LOGGER],
+})
+export class LoggerModule {}
+```
+
+这段代码把 `LOGGER` 作为可解析的键公开给导入方。
+
+导入方用 `@Inject(LOGGER)` 时，容器会在 `LoggerModule` 的导出项中找到它。
+
+如果导入方自己又写了一个 `Symbol('LOGGER')`，两者不是同一个值。
+
+容器仍然会报无法解析依赖，因为导出的是 token 的值，而不是 token 的名字。
+
+跨模块使用的 token 应该放在独立文件中集中导出。
+
+业务模块只导入这个常量，不要在两边重新创建。
+
+## 参考拆解：全局模块与跨模块注入
+
+模块导出 provider，另一个模块需要 imports 它才能用这些 provider。
+
+但如果这个模块被很多模块依赖了，那每次都要 imports 就很麻烦。
+
+能不能设置成全局的，它导出的 provider 直接可用呢？
+
+Module、Controller、Provider 是由 Nest 创建的，能不能在创建、销毁的时候执行一些逻辑呢？
+
+这节我们来学习下全局模块和生命周期。
+
+创建一个 nest 项目：
+
+```bash
+nest new global-and-lifecycle -p npm
+```
+
+上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
+
+![图 2](../../assets/nest-ref/1011202173b9.png)
+
+*图 2：参考教程中与“创建一个 nest 项目：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0b4eed3a411645a78e2c03b86967a77b~tplv-k3u1fbpfcp-watermark.image?)。*
+
+然后创建两个 CRUD 的模块：
+```bash
+nest g resource aaa --no-spec
+nest g resource bbb --no-spec
+```
+
+上面的命令按当前步骤执行，观察终端或服务打印的信息是否与下文说明一致。
+
+--no-spec 是不生成测试文件
+
+![图 3](../../assets/nest-ref/31dfbc445aff.png)
+
+*图 3：参考教程中与“no-spec 是不生成测试文件”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/19995287a0034e1b8c5955d2f6e87d25~tplv-k3u1fbpfcp-watermark.image?)。*
+
+在 AaaModule 里指定 exports 的 provider：
+
+![图 4](../../assets/nest-ref/05e98aa0a4f4.png)
+
+*图 4：参考教程中与“在 AaaModule 里指定 exports 的 provider：”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/8ff932e0494441da85e47b51cc9fdcaf~tplv-k3u1fbpfcp-watermark.image?)。*
+
+然后在 BbbModule 里 imports：
+
+![图 5](../../assets/nest-ref/6ac34b125853.png)
+
+*图 5：参考教程中与“然后在 BbbModule 里 imports：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/1bcac36f1bc04497b4bcf37d493a82f5~tplv-k3u1fbpfcp-watermark.image?)。*
+
+这样就可以在 BbbModule 内注入 AaaService 了：
+
+![图 6](../../assets/nest-ref/29344dde6f36.png)
+
+*图 6：参考教程中与“这样就可以在 BbbModule 内注入 AaaService 了：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/54cf732cedfa4221a857494b26db92b1~tplv-k3u1fbpfcp-watermark.image?)。*
+
+把 nest 服务跑起来：
+
+```bash
+npm run start:dev
+```
+
+可以看到 aaaService 生效了：
+
+![图 7](../../assets/nest-ref/498ab0a1db8d.png)
+
+*图 7：参考教程中与“可以看到 aaaService 生效了：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/748baa4ef42f466fb6c9d8433dfe5793~tplv-k3u1fbpfcp-watermark.image?)。*
+
+这是我们常用的引入 Module 的方式。
+
+但如果这个 AaaModule 被很多地方引用呢？
+
+每个模块都 imports 太麻烦了，这时候就可以把它声明为全局的：
+
+![图 8](../../assets/nest-ref/21bf68938517.png)
+
+*图 8：参考教程中与“每个模块都 imports 太麻烦了，这时候就可以把它声明为全局的：”对应的界面、结果或结构示意。来源：[原图](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/a24dd6994bfc47ffabe70bbc8f88ce39~tplv-k3u1fbpfcp-watermark.image?)。*
+
+在 AaaModule 上加一个 @Global 的装饰器，然后在 BbbModule 里把 AaaModule 的 imports 去掉。
+
+![图 9](../../assets/nest-ref/234632168dd5.png)
+
+*图 9：参考教程中与“在 AaaModule 上加一个 @Global 的装饰器，然后在 BbbM…”对应的界面、结果或结构示意。来源：[原图](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/fb83bcc03b6841ce93fd8dff8bb1a39e~tplv-k3u1fbpfcp-watermark.image?)。*
+
+这样依然是可以注入的：
+
+![图 10](../../assets/nest-ref/5c6885de09c6.png)
+
+*图 10：参考教程中与“这样依然是可以注入的：”对应的界面、结果或结构示意。来源：[原图](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/30a1cd371ac54a398bf1d02d61edbbd3~tplv-k3u1fbpfcp-watermark.image?)。*
+
+![图 11](../../assets/nest-ref/f5013ca7adcf.png)
+
+*图 11：参考教程中与“这样依然是可以注入的：”对应的界面、结果或结构示意。来源：[原图](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0201d602369746c286db52f426f7a261~tplv-k3u1fbpfcp-watermark.image?)。*
+
+这就是全局模块。
+
+不过全局模块还是尽量少用，不然注入的很多 provider 都不知道来源，会降低代码的可维护性。
 
 ## 本章小结
 

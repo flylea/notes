@@ -12,10 +12,10 @@
 
 | 官网主题 | 对应章节 |
 | --- | --- |
-| Introduction、First steps | 入门篇 01～03 |
-| Controllers、Routing、Request payloads | 入门篇 04～07 |
-| Providers、Modules | 入门篇 08～09 |
-| Dependency injection、Custom providers、Injection scopes | 入门篇 10、进阶篇 01-02、01-05、深入篇 05～07 |
+| Introduction、First steps | 入门篇 01、04 |
+| Controllers、Routing、Request payloads | 入门篇 03、05～06 |
+| Providers、Modules | 入门篇 03、07～08 |
+| Dependency injection、Custom providers、Injection scopes | 入门篇 03、07～08、进阶篇 01-02、01-05、深入篇 05～07 |
 | Exception filters | 入门篇 11、进阶篇 02-14～15 |
 | Middleware、Guards、Interceptors、Pipes、Custom decorators | 进阶篇 02-04～10 |
 | Execution context、Reflector | 进阶篇 02-02～03 |
@@ -87,7 +87,7 @@
 | CQRS、Commands、Queries、Events、Sagas | 实战篇 05-08 |
 | Compodoc | 实战篇 05-09 |
 | REPL | 实战篇 05-10 |
-| Official tutorials 中的 REST JWT、booking、background jobs、file uploads、payments webhooks | 入门篇 12、进阶篇 03-06、实战篇 01、02、03、06 |
+| Official tutorials 中的 REST JWT、booking、background jobs、file uploads、payments webhooks | 入门篇 13、进阶篇 03-06、实战篇 01、02、03、06 |
 
 ## 明确的边界
 

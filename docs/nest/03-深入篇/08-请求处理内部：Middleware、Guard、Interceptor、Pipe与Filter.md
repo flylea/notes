@@ -241,6 +241,45 @@ HTTP 请求使用这套写法，WebSocket 和 RPC 需要选择对应的上下文
 
 如果过滤器里抛出二次异常，服务端日志会出现 `headersSent` 相关提示，检查 `response.headersSent` 判断是否提前返回。
 
+## 用洋葱模型理解 Interceptor 的先后顺序
+
+Interceptor 调用 `next.handle()` 时会拿到一个表示后续处理的 Observable，订阅它之前只是配置阶段。
+
+```ts
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common';
+import { tap } from 'rxjs';
+
+@Injectable()
+export class TraceInterceptor implements NestInterceptor {
+  intercept(context: ExecutionContext, next: CallHandler) {
+    console.log('before', context.getHandler().name);
+    return next.handle().pipe(
+      tap({
+        next: () => console.log('after', context.getHandler().name),
+        error: (error) => console.log('error', error.message),
+      }),
+    );
+  }
+}
+```
+
+这段拦截器先打印 `before`，Controller 和 Service 执行完后，再打印 `after` 或 `error`。
+
+它不会改变处理结果，只负责记录，`tap` 返回的 Observable 仍然把原始值传给下游。
+
+如果写成 `return next.handle().pipe(tap(...), map(() => undefined))`，客户端就收不到原本的数据。
+
+异常路径也会经过 `error` 回调，所以记录耗时时要同时处理成功和失败两种情况。
+
+常见错误是没有返回 Observable，导致 Nest 无法继续处理请求，接口会一直挂起直到超时。
+
+排查这类问题先看请求是否进入 Controller，再看拦截器是否 `return next.handle()`，以及是否订阅了结果。
+
 ## 本章小结
 
 一条请求按 Middleware、Guard、Interceptor、Pipe、Controller、Interceptor、Filter 的顺序经过处理。

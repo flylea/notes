@@ -115,7 +115,7 @@ Nest can't resolve dependencies of the RoomsService (?).
 Please make sure that the argument at index [0] is available in the RoomsModule context.
 ```
 
-真正的项目代码用 Symbol 作为查找键，把接口和运行时值重新关联起来。
+项目代码用 Symbol 作为查找键，把接口和运行时值重新关联起来。
 
 ```ts
 export const PRISMA = Symbol('PRISMA');
@@ -182,7 +182,7 @@ create(@Body({ schema: createRoomSchema }) dto: CreateRoomInput) {
 }
 ```
 
-上面的 `{ schema: createRoomSchema }` 是校验真正生效的来源。
+上面的 `{ schema: createRoomSchema }` 是校验生效的来源。
 
 它和类型标注写在一起，一个负责编译期提示，一个负责运行时拦截。
 
@@ -194,7 +194,7 @@ curl -i -X POST http://localhost:3000/api/rooms \
   -d '{"name":"A"}'
 ```
 
-这个请求只有 `name`，缺少 `capacity` 和 `location`。
+上面的请求只有 `name`，缺少 `capacity` 和 `location`。
 
 如果只写了类型标注而没有挂 Schema，同样的请求会被当成合法输入送进 Service。
 
@@ -240,6 +240,44 @@ export class BookingsService {
 请求体校验不生效时，先看 Controller 参数上有没有 `{ schema }`，再看 `main.ts` 有没有注册全局校验管道。
 
 恢复后重启应用，再发一次刚才失败的请求，确认状态码和错误字段符合预期。
+
+## 用 Zod 4 把运行时类型重新建立起来
+
+TypeScript 类型在编译后会被擦除，接口和类型别名不能直接拿来做校验，所以需要一份运行时的 Schema。
+
+```ts
+import { z } from 'zod';
+import { BadRequestException } from '@nestjs/common';
+
+export const RoomSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(2).max(30),
+  capacity: z.number().int().min(1).max(100),
+});
+
+export type Room = z.infer<typeof RoomSchema>;
+
+export function parseRoom(input: unknown): Room {
+  const result = RoomSchema.safeParse(input);
+  if (!result.success) {
+    throw new BadRequestException({
+      message: '请求参数不合法',
+      errors: result.error.issues,
+    });
+  }
+  return result.data;
+}
+```
+
+这段代码里 `Room` 类型由 Schema 推导出来，编译后的 JavaScript 只保留 `RoomSchema` 这个真实对象。
+
+`parseRoom()` 接收 `unknown`，先验证再返回 `Room`，这样 Controller 拿到的数据已经带有确定的字段类型。
+
+如果把 `input as Room` 直接强转，编译阶段不会报错，但请求体里缺少 `name` 时运行时仍然会拿到非法对象。
+
+类型擦除也会影响依赖注入，接口不能作为运行时的类 token，必须换成类、字符串或 Symbol。
+
+排查类型错误时，先确认是不是把只存在于编译阶段的类型写进了运行时代码，再看构建后的 JavaScript 是否仍然保留对应的类或变量。
 
 ## 本章小结
 

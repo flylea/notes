@@ -196,6 +196,40 @@ await app.close();
 
 使用 `app.get(token)` 验证时，记得 `app.close()`，否则进程可能因为连接池或定时器没有释放而不退出。
 
+## 用最小模块复现无法解析依赖
+
+下面这段模块缺少 `RoomsService` 的 Provider，启动时会解析失败。
+
+```ts
+import { Module } from '@nestjs/common';
+import { RoomsController } from './rooms.controller.js';
+
+@Module({
+  controllers: [RoomsController],
+})
+export class RoomsModule {}
+```
+
+如果 `RoomsController` 的构造器需要 `RoomsService`，启动日志会指出 `RoomsController` 的某个依赖无法解析。
+
+先检查 `RoomsService` 是否在同一个模块的 `providers` 中，或者是否由被 `imports` 的模块 `exports` 出来。
+
+再看构造器参数上的 token 是否一致，字符串 token 要同时在 `provide` 和 `@Inject()` 中使用同一个值。
+
+恢复后重新启动，观察启动日志是否继续报依赖错误，不要只凭接口能访问来判断。
+
+## 用 Symbol 避免字符串 token 冲突
+
+字符串 token 容易在不同模块里不小心重名，导出时可以使用一个共享的 Symbol。
+
+```ts
+export const ROOMS_OPTIONS = Symbol('ROOMS_OPTIONS');
+```
+
+模块 A 和模块 B 都导入这个常量后，`provide: ROOMS_OPTIONS` 和 `@Inject(ROOMS_OPTIONS)` 才是同一个 token。
+
+如果两个文件各自写 `Symbol('ROOMS_OPTIONS')`，它们不是同一个值，容器仍然找不到 Provider。
+
 ## 本章小结
 
 token 是 Provider 登记的键，可以是类、字符串或 Symbol，读写双方必须引用同一个值。

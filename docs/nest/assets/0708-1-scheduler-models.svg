@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <style>
+      text{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+      .title{font-size:28px;font-weight:700;fill:#0f172a;text-anchor:middle}
+      .sub{font-size:16px;fill:#475569;text-anchor:middle}
+      .label{font-size:18px;font-weight:700;fill:#1e293b;text-anchor:end}
+      .t{font-size:15px;fill:#334155;text-anchor:middle}
+      .tick{font-size:14px;fill:#64748b;text-anchor:middle}
+      .n{font-size:14px;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="54" class="title">Cron、Interval、Timeout 是三种时间模型</text>
+  <text x="600" y="88" class="sub">和钟点对齐、从启动时刻起算、只延迟执行一次，触发语义完全不同</text>
+
+  <line x1="280" y1="150" x2="280" y2="500" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="280" y="132" class="tick">应用启动 10:00:07</text>
+
+  <text x="250" y="235" class="label">@Timeout(5000)</text>
+  <line x1="280" y1="230" x2="1120" y2="230" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="330" cy="230" r="10" fill="#ea580c"/>
+  <text x="330" y="212" class="tick">10:00:12 仅一次</text>
+  <text x="690" y="262" class="t">一次性延迟：适合预热、补偿，不会因为失败自动重排</text>
+
+  <text x="250" y="345" class="label">@Interval(60000)</text>
+  <line x1="280" y1="340" x2="1120" y2="340" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="340" cy="340" r="10" fill="#7c3aed"/>
+  <circle cx="540" cy="340" r="10" fill="#7c3aed"/>
+  <circle cx="740" cy="340" r="10" fill="#7c3aed"/>
+  <circle cx="940" cy="340" r="10" fill="#7c3aed"/>
+  <text x="540" y="322" class="tick">10:01:07</text>
+  <text x="740" y="322" class="tick">10:02:07</text>
+  <text x="940" y="322" class="tick">10:03:07</text>
+  <text x="690" y="372" class="t">从启动时刻起算，不与整分钟对齐；上一轮未结束仍会触发下一轮</text>
+
+  <text x="250" y="455" class="label">@Cron("0 * * * *")</text>
+  <line x1="280" y1="450" x2="1120" y2="450" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="1050" cy="450" r="10" fill="#16a34a"/>
+  <text x="1050" y="430" class="tick">11:00:00 整点</text>
+  <text x="650" y="482" class="t">按日历时间触发，与进程启动时刻无关；适合对账、日报与清理</text>
+
+  <rect x="110" y="550" width="980" height="70" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="590" class="t">选型：和钟点对齐用 @Cron；定期刷新用 @Interval；启动后只跑一次用 @Timeout</text>
+</svg>

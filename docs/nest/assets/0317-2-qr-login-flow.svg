@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/>
+    </marker>
+    <style>
+      text{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+      .title{font-size:28px;font-weight:700;fill:#0f172a;text-anchor:middle}
+      .sub{font-size:16px;fill:#475569;text-anchor:middle}
+      .h{font-size:18px;font-weight:700;fill:#1e293b;text-anchor:middle}
+      .t{font-size:15px;fill:#334155;text-anchor:middle}
+      .n{font-size:14px;fill:#64748b}
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#f8fafc"/>
+  <text x="600" y="54" class="title">扫码登录的跨设备授权</text>
+  <text x="600" y="88" class="sub">PC 不输入密码；手机端在已登录状态下确认这台设备可以登录</text>
+
+  <rect x="45" y="165" width="240" height="180" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="165" y="202" class="h">1. PC 创建二维码</text>
+  <text x="165" y="236" class="t">POST /auth/qr</text>
+  <text x="165" y="264" class="t">Redis 写 pending + TTL</text>
+  <text x="165" y="292" class="t">返回 qrId 与深链</text>
+  <text x="165" y="320" class="t">二维码只放 qrId</text>
+
+  <rect x="335" y="165" width="240" height="180" rx="14" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="455" y="202" class="h">2. 手机扫码</text>
+  <text x="455" y="236" class="t">手机已有登录态</text>
+  <text x="455" y="264" class="t">解析深链中的 qrId</text>
+  <text x="455" y="292" class="t">提交 scan 请求</text>
+  <text x="455" y="320" class="t">pending → scanned</text>
+
+  <rect x="625" y="165" width="240" height="180" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="745" y="202" class="h">3. 手机确认</text>
+  <text x="745" y="236" class="t">用户看清设备与地点</text>
+  <text x="745" y="264" class="t">Lua 原子检查状态</text>
+  <text x="745" y="292" class="t">scanned → confirmed</text>
+  <text x="745" y="320" class="t">写入一次性结果</text>
+
+  <rect x="915" y="165" width="240" height="180" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="1035" y="202" class="h">4. PC 取结果</text>
+  <text x="1035" y="236" class="t">轮询或推送通知</text>
+  <text x="1035" y="264" class="t">confirmed 后取走 token</text>
+  <text x="1035" y="292" class="t">立即删除二维码状态</text>
+  <text x="1035" y="320" class="t">重复轮询返回失效</text>
+
+  <line x1="288" y1="255" x2="330" y2="255" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="578" y1="255" x2="620" y2="255" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <line x1="868" y1="255" x2="910" y2="255" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow)"/>
+
+  <rect x="110" y="425" width="980" height="100" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="600" y="462" class="h">Redis 分三类键</text>
+  <text x="600" y="492" class="t">qr:login 保存状态机，qr:result 保存短时结果，qr:rate 保存限流计数</text>
+
+  <text x="45" y="596" class="n">二维码钓鱼防护：手机确认页必须显示来源域名、设备信息与登录地点，不自动确认。</text>
+  <text x="45" y="626" class="n">Redis 不可用时直接失败并提示稍后再试，不降级到数据库轮询。</text>
+</svg>

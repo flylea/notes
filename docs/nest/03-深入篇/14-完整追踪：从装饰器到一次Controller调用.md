@@ -53,7 +53,7 @@ export class RoomsController {
 
 `app.listen` 触发 `registerRouter`，把路由表交给 `NodeAdapter`，启动阶段到此结束。
 
-从这一刻起，装饰器不会再次运行，真正按请求工作的是它们留下的元数据。
+从这一刻起，装饰器不会再次运行，按请求工作的是它们留下的元数据。
 
 ## 请求到达：沿处理层读取元数据
 
@@ -149,6 +149,49 @@ export class RoomsController {
 响应里没有 `requestId` 或结构与文档不一致，检查 `AllExceptionsFilter` 有没有通过 `APP_FILTER` 全局注册。
 
 响应成功但返回值形状变了，检查 `ResponseInterceptor` 是否把对象包了一层 `{ data }`，前端按约定读取 `data` 字段。
+
+## 用 requestId 串起一次失败请求的三层日志
+
+先写一个请求编号拦截器，在进入 Controller 前把编号放进响应头，同时写入请求对象。
+
+```ts
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  NestInterceptor,
+} from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import type { NodeRequest, NodeResponse } from '@nestjs/platform-node';
+import { tap } from 'rxjs';
+
+@Injectable()
+export class RequestIdInterceptor implements NestInterceptor {
+  intercept(context: ExecutionContext, next: CallHandler) {
+    const http = context.switchToHttp();
+    const request = http.getRequest<NodeRequest & { requestId?: string }>();
+    const response = http.getResponse<NodeResponse>();
+    const requestId = randomUUID();
+    request.requestId = requestId;
+    response.setHeader('x-request-id', requestId);
+
+    return next.handle().pipe(
+      tap({
+        next: () => console.log(requestId, 'success'),
+        error: (error) => console.error(requestId, error.message),
+      }),
+    );
+  }
+}
+```
+
+这段拦截器会为每个请求生成编号，响应头里可以拿到同一个编号，排查时把前端反馈的编号复制到日志里搜索即可。
+
+异常过滤器也应该读取 `request.requestId` 并放进统一错误响应，这样客户端拿到的错误体和日志才能对应。
+
+如果响应头里有编号但日志里没有，说明异常发生在拦截器注册之前，检查中间件或全局前置逻辑。
+
+追踪顺序时不要只看最终错误体，还要对照启动日志里的路由表、守卫是否放行、管道是否改写参数，才能定位是哪一层改变了请求。
 
 ## 本章小结
 
