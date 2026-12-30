@@ -1,457 +1,253 @@
 # 13 Stream 与生成器
 
-Stream（流）是 Dart 中处理连续异步事件序列的机制。Future 表示一次性的异步结果，Stream 表示多次、持续不断到来的异步数据。
+`Future` 只有一次结果，`Stream<T>` 可以连续给出多个 `T` 类型的事件，最后成功结束或失败。TypeScript 里可以用 `AsyncIterable<T>` 和 `for await...of` 建立第一层直觉：它们都按顺序消费异步值；Dart 的 `Stream` 还能直接 `listen`，并额外规定单订阅、广播和取消规则。Node 的 Readable 流和 RxJS Observable 也能帮助理解，但不要直接当作同一种对象。
 
-这一章从一次性 Future 过渡到连续事件流，说明监听、暂停、取消、生成器和广播的边界。
-
-配套代码：[可执行入口](../../apps/dart_examples/example/ch13.dart)、[库实现](../../apps/dart_examples/lib/ch13_streams.dart)、[章节测试](../../apps/dart_examples/test/chapters_test.dart)。
+这一章从 `listen` 和 `await for` 开始，再看 `async*` 生成器、`StreamController`、广播流和转换链。写 Flutter 时，用户输入、网络分块和数据库监听都会用到这些内容。
 
 ![Stream 生命周期](assets/ch13-stream-lifecycle.png)
 
-图 13-1 Stream 经过创建、监听、暂停、恢复、取消和关闭等阶段。
+图 13-1 Stream 可以发出多个事件，最后一个 done 事件表示结束。
 
-## Stream 与事件序列
+## Stream 与 listen
 
-Stream 像一条传送带，数据会随着时间推移一个个到来。你不需要一次性等待所有数据，可以来一个处理一个。
-
-Stream 的典型应用场景：
-
-| 场景 | 示例 |
-| --- | --- |
-| 用户输入事件 | 按钮点击、鼠标移动、键盘输入 |
-| 文件读取 | 逐行读取大文件 |
-| 网络数据 | WebSocket 消息、实时 API |
-| 定时器 | 每秒触发一次的定时事件 |
-| 状态变化 | Flutter 中的状态管理流 |
-
-### Stream 的基本使用：listen 监听
+完整示例：[ch13-stream.dart](../../apps/dart_examples/example/ch13-stream.dart)
 
 ```dart
 void main() {
-  // 创建一个 Stream：每隔 1 秒发射一个数字
-  var stream = Stream<int>.periodic(
-    Duration(seconds: 1),
-    (count) => count + 1,  // count 从 0 开始
-  );
+  final stream = Stream<int>.fromIterable([1, 2, 3]);
 
-  print('开始监听 Stream...');
-
-  // listen 订阅 Stream
-  var subscription = stream.listen(
-    (data) {
-      // 每当有新数据到达时调用
-      print('RUNOOB 收到数据: $data');
-    },
-    onError: (error) {
-      // Stream 发生错误时调用
-      print('错误: $error');
-    },
-    onDone: () {
-      // Stream 关闭时调用
-      print('Stream 已关闭');
-    },
-  );
-
-  // 5 秒后取消订阅
-  Future.delayed(Duration(seconds: 5), () {
-    subscription.cancel();
-    print('已取消订阅');
-  });
+  stream.listen((value) => print('收到：$value'), onDone: () => print('结束'));
 }
 ```
 
 运行结果：
 
 ```text
-开始监听 Stream...
-RUNOOB 收到数据: 1
-RUNOOB 收到数据: 2
-RUNOOB 收到数据: 3
-RUNOOB 收到数据: 4
-RUNOOB 收到数据: 5
-已取消订阅
+收到：1
+收到：2
+收到：3
+结束
 ```
 
-`listen()` 返回一个 `StreamSubscription` 对象，可以用它控制订阅：
+`Stream.fromIterable` 按顺序发出 1、2、3，最后触发 `onDone`。`listen` 注册数据回调，返回的订阅对象可以调用 `cancel()` 取消监听。和单次 Future 不同，Stream 可以在任意时刻继续发事件，也可以一直不结束。
 
-| 方法 | 作用 |
-| --- | --- |
-| `subscription.pause()` | 暂停接收数据 |
-| `subscription.resume()` | 恢复接收数据 |
-| `subscription.cancel()` | 取消订阅 |
-| `subscription.isPaused` | 是否处于暂停状态 |
+JavaScript 的异步可迭代对象靠 `next()` 拉取数据，RxJS Observable 在订阅后推送事件；Dart Stream 是推送模型。`listen` 更接近浏览器的 `addEventListener`，但默认的 Stream 只有单订阅，第二个 `listen` 会抛错，这一点在后面的“单订阅流与广播流”一节展开。
 
-## await for 监听
+## await for 消费流
 
-除了 `listen()` 回调方式，还可以使用 `await for` 循环消费 Stream。`await for` 让 Stream 的处理逻辑像普通 `for` 循环一样清晰。
+完整示例：[ch13-await-for.dart](../../apps/dart_examples/example/ch13-await-for.dart)
 
 ```dart
-// 生成一个有限的数据流
-Stream<int> countStream(int max) async* {
-  for (int i = 1; i <= max; i++) {
-    await Future.delayed(Duration(milliseconds: 300));
-    yield i;  // yield 发射数据到 Stream
+Future<void> main() async {
+  final oddNumbers = <int>[];
+  await for (final value in Stream.fromIterable([1, 2, 3, 4])) {
+    if (value.isOdd) oddNumbers.add(value);
+  }
+  print(oddNumbers);
+}
+```
+
+运行结果：
+
+```text
+[1, 3]
+```
+
+`await for` 在 `async` 函数里逐个等待流事件，写法接近 JavaScript 的 `for await...of`。循环体可以 `break` 提前退出，退出时 Dart 会自动取消流订阅；流出现错误时，异常会在 `await for` 所在位置抛出，可以用外层 `try` 捕获。
+
+JavaScript 的 `for await` 要求对象实现 `Symbol.asyncIterator`，Dart 的 Stream 自带异步迭代协议。两者都能把事件写成顺序代码，但 Dart 的单订阅约束、取消语义和错误处理由 Stream 自己定义。
+
+## async* 生成器与 yield
+
+完整示例：[ch13-generator.dart](../../apps/dart_examples/example/ch13-generator.dart)
+
+```dart
+Stream<int> countdown(int start) async* {
+  for (var value = start; value > 0; value--) {
+    yield value;
   }
 }
 
 Future<void> main() async {
-  print('开始用 await for 消费 Stream...');
-
-  // await for：等待每个数据到达，逐个处理
-  await for (var value in countStream(5)) {
-    print('RUNOOB 计数: $value');
-  }
-
-  print('Stream 消费完毕');
+  print(await countdown(3).toList());
 }
 ```
 
 运行结果：
 
 ```text
-开始用 await for 消费 Stream...
-RUNOOB 计数: 1
-RUNOOB 计数: 2
-RUNOOB 计数: 3
-RUNOOB 计数: 4
-RUNOOB 计数: 5
-Stream 消费完毕
+[3, 2, 1]
 ```
 
-`await for` 的特点：
+函数带 `async*` 后返回 `Stream<T>`，每次执行 `yield value` 就发出一个事件。调用 `countdown(3)` 时函数体不会立刻跑完，而是等监听者拉取或订阅时逐步执行。`yield*` 可以把另一个 Stream 的事件全部转发出去。
 
-- 写法和普通 `for` 循环相似，但每次迭代会等待下一个数据到达。
-- 当 Stream 关闭时，循环自动结束。
-- 只能在 `async` 函数中使用。
-- 需要中途退出时，可以使用 `break`。
+JavaScript 的 `async function*` 用 `yield` 产生异步迭代器，结构几乎一样，只是返回类型是 AsyncGenerator 而不是 Stream。Dart 的 Stream 可以直接 `listen` 或 `await for`，不需要先转换成异步迭代器；生成器也能在循环中 `await` 其他异步操作。
 
-> `await for` 适合“需要顺序处理所有数据”的场景，例如读取文件所有行。`listen()` 适合“需要持续响应事件”的场景，例如按钮点击。两者都能消费 Stream，各有擅长的使用场景。
+## StreamController 手动控制器
 
-## StreamController 创建 Stream
-
-`StreamController` 是手动创建和控制 Stream 的工具。你可以随时向其中添加数据、错误，或者关闭它。
+完整示例：[ch13-controller.dart](../../apps/dart_examples/example/ch13-controller.dart)
 
 ```dart
 import 'dart:async';
 
-// 使用 StreamController 实现一个简单的倒计时器
-class CountdownTimer {
-  final StreamController<int> _controller = StreamController<int>();
-  Timer? _timer;
-  int _remaining = 0;
-
-  // 暴露 Stream 给外部订阅
-  Stream<int> get tickStream => _controller.stream;
-
-  // 开始倒计时
-  void start(int seconds) {
-    _remaining = seconds;
-
-    // 立即发送初始值
-    _controller.add(_remaining);
-
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      _remaining--;
-
-      if (_remaining > 0) {
-        _controller.add(_remaining);
-      } else {
-        _controller.add(0);
-        _controller.close();
-        timer.cancel();
-      }
-    });
-  }
-
-  // 取消倒计时
-  void cancel() {
-    _timer?.cancel();
-    _controller.addError('倒计时被取消');
-    _controller.close();
-  }
-
-  // 释放资源
-  void dispose() {
-    _controller.close();
-  }
-}
-
 Future<void> main() async {
-  var timer = CountdownTimer();
+  final controller = StreamController<int>();
+  final received = <int>[];
+  final finished = Completer<void>();
 
-  // 订阅倒计时事件
-  timer.tickStream.listen(
-    (remaining) {
-      print('RUNOOB 倒计时: $remaining 秒');
-    },
-    onError: (error) {
-      print('错误: $error');
-    },
-    onDone: () {
-      print('倒计时结束！');
-    },
-  );
+  controller.stream.listen(received.add, onDone: finished.complete);
+  controller.add(10);
+  controller.add(20);
+  await controller.close();
+  await finished.future;
 
-  timer.start(5);
-
-  // 等待倒计时完成
-  await Future.delayed(Duration(seconds: 6));
-  timer.dispose();
+  print(received);
 }
 ```
 
 运行结果：
 
 ```text
-RUNOOB 倒计时: 5 秒
-RUNOOB 倒计时: 4 秒
-RUNOOB 倒计时: 3 秒
-RUNOOB 倒计时: 2 秒
-RUNOOB 倒计时: 1 秒
-RUNOOB 倒计时: 0 秒
-倒计时结束！
+[10, 20]
 ```
 
-### async* 生成器函数
+`StreamController` 是 Stream 的写端：调用 `add` 发出事件，`close` 结束流，`stream` 属性给监听者订阅。`Completer` 类似手工控制的 Promise，`onDone` 触发时调用 `complete`，再 `await finished.future` 等待结束。
 
-如果只需要简单地生成一个数据序列，`async*` 比 `StreamController` 更方便。
+JavaScript 里可以用 `EventTarget`、RxJS `Subject` 或 Node 的 `PassThrough` 做类似的事。Dart 把写端和读端分开成 controller 和 stream，避免监听者直接调用 `add`。记得在 `finally` 或 `dispose` 里 `close()`；不关闭的 controller 会让等待 `onDone` 的代码永远挂着，也会泄漏订阅。
+
+## 单订阅流与广播流
+
+完整示例：[ch13-broadcast.dart](../../apps/dart_examples/example/ch13-broadcast.dart)
 
 ```dart
-// async* 标记这是一个异步生成器函数
-// 返回类型必须是 Stream
-Stream<String> readLinesAsync() async* {
-  var lines = ['第一行', '第二行', '第三行', 'RUNOOB'];
-
-  for (var line in lines) {
-    await Future.delayed(Duration(milliseconds: 500));
-    yield line;  // yield 发射数据到 Stream
-  }
-  // 函数结束时 Stream 自动关闭
-}
-
-// 带错误处理的异步生成器
-Stream<int> generateNumbersWithError() async* {
-  for (int i = 1; i <= 5; i++) {
-    await Future.delayed(Duration(milliseconds: 300));
-
-    if (i == 3) {
-      throw Exception('数字 3 出错了！');
-    }
-    yield i;
-  }
-}
+import 'dart:async';
 
 Future<void> main() async {
-  print('逐行读取：');
-  await for (var line in readLinesAsync()) {
-    print('  $line');
-  }
-
-  print('\n带错误的生成器：');
+  final single = StreamController<int>();
+  single.stream.listen(print);
   try {
-    await for (var num in generateNumbersWithError()) {
-      print('  数字: $num');
-    }
-  } catch (e) {
-    print('  捕获错误: $e');
+    single.stream.listen(print);
+  } on StateError catch (error) {
+    print(error.message);
   }
+  await single.close();
+
+  final broadcast = StreamController<int>.broadcast();
+  final first = <int>[];
+  final second = <int>[];
+  broadcast.stream.listen(first.add);
+  broadcast.stream.listen(second.add);
+  broadcast.add(7);
+  broadcast.add(8);
+  await broadcast.close();
+  print(first);
+  print(second);
 }
 ```
 
 运行结果：
 
 ```text
-逐行读取：
-  第一行
-  第二行
-  第三行
-  RUNOOB
-
-带错误的生成器：
-  数字: 1
-  数字: 2
-  捕获错误: Exception: 数字 3 出错了！
+Stream has already been listened to.
+[7, 8]
+[7, 8]
 ```
 
-## 单订阅和广播流
+普通 `StreamController` 创建的流只允许一个监听者，第二次 `listen` 抛出 `StateError`，错误消息是 `Stream has already been listened to.`。`StreamController.broadcast()` 创建广播流，可以同时分发给多个监听者。广播流不会为未订阅的监听者缓存历史事件，事件只在当时有监听者时送达。
 
-Dart 的 Stream 分为两种类型：单订阅流（Single-subscription）和广播流（Broadcast）。
+前端的事件总线、`EventTarget` 和 RxJS Subject 都支持多订阅。Dart 默认选择单订阅，是为了让每个事件只被消费一次、便于做背压和资源清理；确实需要多播时才显式使用 broadcast，并确认 UI 组件订阅和取消的时机。
 
-### 单订阅流
+## map、where 转换流
 
-这是默认的 Stream 类型。它只能被一个监听者订阅，适合“从头到尾消费一次”的场景。
+完整示例：[ch13-transform.dart](../../apps/dart_examples/example/ch13-transform.dart)
 
 ```dart
-void main() {
-  // 单订阅流（默认）
-  var stream = Stream.fromIterable([1, 2, 3]);
+Future<void> main() async {
+  final source = Stream.fromIterable([' a ', '', 'b']);
+  final cleaned = source
+      .map((line) => line.trim())
+      .where((line) => line.isNotEmpty);
 
-  // 第一个订阅：正常
-  stream.listen((data) => print('订阅者1: $data'));
-
-  // 第二个订阅：错误！单订阅流不能被多次订阅
-  // stream.listen((data) => print('订阅者2: $data'));  // 运行时错误
+  print(await cleaned.toList());
 }
 ```
 
 运行结果：
 
 ```text
-订阅者1: 1
-订阅者1: 2
-订阅者1: 3
+[a, b]
 ```
 
-把第二行 `listen` 取消注释后会抛出 `Bad state: Stream has already been listened to.`。
+`Stream` 的 `map` 和 `where` 和 `Iterable` 同名，但处理的是逐个到达的事件。转换链是惰性的，只有订阅或 `toList()` 才启动数据流。`toList()` 会等流结束再收集全部结果，只适合有限流；无限流要使用 `listen` 或 `await for`。
 
-### 广播流
+RxJS 的 `map`、`filter` 操作符概念相近，但 Dart 的 Stream 没有一整套管道操作符，一个项目要么用标准库方法，要么引入 `rxdart` 之类的包。选择前先数清需求：只有几个过滤和映射时，标准 Stream 足够，不必额外引入响应式库。
 
-广播流允许多个监听者同时订阅，适合事件广播场景。
+## debounce 用定时器合并事件
+
+完整示例：[ch13-debounce.dart](../../apps/dart_examples/example/ch13-debounce.dart)
 
 ```dart
 import 'dart:async';
 
-void main() {
-  var controller = StreamController<int>.broadcast();
+Stream<int> debounce(Stream<int> source, Duration duration) {
+  final controller = StreamController<int>();
+  Timer? timer;
+  var hasPending = false;
+  late int last;
 
-  controller.stream.listen(
-    (data) => print('RUNOOB 订阅者A: 收到 $data'),
+  source.listen(
+    (value) {
+      last = value;
+      hasPending = true;
+      timer?.cancel();
+      timer = Timer(duration, () {
+        hasPending = false;
+        controller.add(value);
+      });
+    },
+    onError: controller.addError,
+    onDone: () {
+      timer?.cancel();
+      timer = Timer(duration, () {
+        if (hasPending) controller.add(last);
+        controller.close();
+      });
+    },
   );
 
-  controller.stream.listen(
-    (data) => print('RUNOOB 订阅者B: 收到 $data'),
-  );
+  return controller.stream;
+}
 
-  controller.add(1);
-  controller.add(2);
-  controller.add(3);
-
-  // 延迟订阅也能收到后续数据，但不会收到之前的数据
-  Future.delayed(Duration(seconds: 1), () {
-    controller.stream.listen(
-      (data) => print('RUNOOB 迟到的订阅者C: 收到 $data'),
-    );
-    controller.add(4);
-    controller.close();
-  });
+Future<void> main() async {
+  final values = await debounce(
+    Stream.fromIterable([1, 2]),
+    const Duration(milliseconds: 5),
+  ).toList();
+  print(values);
 }
 ```
 
 运行结果：
 
 ```text
-RUNOOB 订阅者A: 收到 1
-RUNOOB 订阅者B: 收到 1
-RUNOOB 订阅者A: 收到 2
-RUNOOB 订阅者B: 收到 2
-RUNOOB 订阅者A: 收到 3
-RUNOOB 订阅者B: 收到 3
-RUNOOB 订阅者A: 收到 4
-RUNOOB 订阅者B: 收到 4
-RUNOOB 迟到的订阅者C: 收到 4
+[2]
 ```
 
-两种 Stream 的对比：
+每来一个值就取消上一个定时器，只有停顿超过 `duration` 才把最后一个值发出。源流结束后还会再等一个 `duration`，确认是否有待发值，然后关闭控制器。这个模式对应前端搜索框的输入防抖，和 RxJS 的 `debounceTime` 用途相同。
 
-| 特性 | 单订阅流 | 广播流 |
-| --- | --- | --- |
-| 订阅者数量 | 只能一个 | 可以多个 |
-| 数据重放 | 从头开始消费 | 只接收订阅后的数据 |
-| 典型场景 | 文件读取、HTTP 响应 | 按钮点击、状态通知 |
-| 创建方式 | `StreamController()` | `StreamController.broadcast()` |
-
-> 广播流的迟到订阅者只能收到订阅之后的事件，之前的事件已经错过。这是广播流和单订阅流最重要的行为差异。
-
-## Stream 常用转换方法
-
-Stream 提供了一系列方法来转换和处理数据，类似于 List 的函数式方法。
-
-```dart
-void main() async {
-  var numbers = Stream.fromIterable([1, 2, 3, 4, 5, 6]);
-
-  // map：转换每个数据
-  var doubled = numbers.map((n) => n * 2);
-  print('翻倍:');
-  await for (var n in doubled) {
-    print('  $n');
-  }
-
-  // where：过滤数据
-  var source = Stream.fromIterable([10, 15, 20, 25, 30]);
-  var even = source.where((n) => n % 2 == 0);
-  print('偶数:');
-  await for (var n in even) {
-    print('  $n');
-  }
-
-  // take：只取前 N 个
-  var infinite = Stream.periodic(
-    Duration(milliseconds: 100),
-    (i) => i + 1,
-  );
-  print('只取前 3 个:');
-  await for (var n in infinite.take(3)) {
-    print('  RUNOOB: $n');
-  }
-
-  // skip：跳过前 N 个
-  var data = Stream.fromIterable([1, 2, 3, 4, 5]);
-  print('跳过前 2 个:');
-  await for (var n in data.skip(2)) {
-    print('  $n');
-  }
-
-  // distinct：去重
-  var duplicates = Stream.fromIterable([1, 2, 2, 3, 3, 3]);
-  print('去重:');
-  await for (var n in duplicates.distinct()) {
-    print('  $n');
-  }
-}
-```
-
-运行结果：
-
-```text
-翻倍:
-  2
-  4
-  6
-  8
-  10
-  12
-偶数:
-  10
-  20
-  30
-只取前 3 个:
-  RUNOOB: 1
-  RUNOOB: 2
-  RUNOOB: 3
-跳过前 2 个:
-  3
-  4
-  5
-去重:
-  1
-  2
-  3
-```
+手写防抖要注意两件事：源流结束后定时器可能还没触发，必须补发最后的值再 `close`；源流报错时要转发 `addError`，否则下游只看到流悄悄结束。生产代码可以复用成熟包，但读得懂这段实现，才能判断取消、关闭和错误传播是否完整。
 
 ## 你现在能做什么
 
-- 解释 Future 和 Stream 的区别
-- 使用 `listen()` 订阅 Stream，并处理 `onData`、`onError`、`onDone`
-- 使用 `await for` 顺序消费 Stream
-- 使用 `StreamController` 手动添加数据、错误和关闭事件
-- 使用 `async*` 和 `yield` 编写异步生成器
-- 区分单订阅流和广播流，并选择正确的创建方式
-- 使用 `map`、`where`、`take`、`skip`、`distinct` 转换 Stream
+- 用 `listen` 和 `await for` 消费 Stream，知道怎样取消订阅。
+- 用 `async*` 和 `yield` 生成事件序列。
+- 用 `StreamController` 把回调和定时器桥接成 Stream，并正确关闭。
+- 区分单订阅和广播流，避免第二次监听报错。
+- 用 `map`、`where` 和定时器实现转换与防抖。
 
 ## 参考资料
 
-- [菜鸟教程：Dart Stream](https://www.runoob.com/dart/dart-streams.html)
-- [Dart 官方文档：Stream](https://dart.dev/language/async#streams)
-- [Dart 官方文档：dart:async](https://dart.dev/libraries/dart-async)
+- [Dart 官方文档：异步编程中的 Stream](https://dart.dev/language/async)
 - [Dart 官方文档：Stream 类](https://api.dart.dev/stable/dart-async/Stream-class.html)
+- [Dart 官方文档：StreamController 类](https://api.dart.dev/stable/dart-async/StreamController-class.html)
+- [MDN：for await...of](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/for-await...of)

@@ -1,7 +1,7 @@
 import 'package:test/test.dart';
 
 void main() {
-  test('RUNOOB 各种断言示例', () {
+  test('各种断言示例', () {
     expect(2 + 2, equals(4));
 
     expect('hello'.contains('h'), isTrue);
@@ -9,14 +9,14 @@ void main() {
 
     String? name;
     expect(name, isNull);
-    name = 'RUNOOB';
+    name = 'demo';
     expect(name, isNotNull);
 
-    expect('RUNOOB', isA<String>());
+    expect('demo', isA<String>());
     expect(42, isA<int>());
 
     expect([1, 2, 3], contains(2));
-    expect('Hello, RUNOOB!', contains('RUNOOB'));
+    expect('Hello, demo!', contains('demo'));
 
     expect([1, 2, 3], hasLength(3));
     expect('Dart', hasLength(4));
@@ -30,8 +30,8 @@ void main() {
     expect([1, 2], isNotEmpty);
     expect([1, 2, 3], equals([1, 2, 3]));
 
-    var user = {'name': 'runoob', 'age': 10};
-    expect(user, containsPair('name', 'runoob'));
+    var user = {'name': 'demo', 'age': 10};
+    expect(user, containsPair('name', 'demo'));
     expect(user.keys, contains('age'));
   });
 }

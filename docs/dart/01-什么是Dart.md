@@ -1,229 +1,99 @@
 # 01 什么是 Dart
 
-Dart 是 Google 开发的一门现代化编程语言，主要用于构建高性能、跨平台的应用程序。
+如果你写过 JavaScript 或 TypeScript，Dart 的代码表面看起来并不陌生：花括号、类、`async`/`await`、模块导入和泛型都在。它和前端语言最明显的区别是类型规则与执行方式。
 
-Dart 支持面向对象、函数式编程等多种编程范式，可以运行在浏览器、服务器、移动端以及桌面平台。它也是 Flutter 框架的核心语言，通过 Dart 可以快速开发 Android、iOS、Web 和桌面应用。
+Dart 是一门静态类型语言，主要用来开发 Flutter 应用，也能写命令行工具、服务端程序和 Web 页面。这一章先不铺语言历史，直接看一个程序怎样运行，再把 Dart 放进你熟悉的前端坐标系里。
 
-本教程基于 Dart 3.14.1 编写，适合零基础开发者学习 Dart 编程。
+![Dart 执行模型](assets/ch01-execution-model.png)
 
-配套代码：[可执行入口](../../apps/dart_examples/example/ch01.dart)、[库实现](../../apps/dart_examples/lib/ch01_hello.dart)、[章节测试](../../apps/dart_examples/test/chapters_test.dart)。
+图 1-1 Dart 源码可以编译成原生代码、JavaScript 或 WebAssembly。
 
-## 学习 Dart 前需要了解的知识
+## 先运行一个 Dart 程序
 
-- 基本编程概念
-- 变量和数据类型
-- 条件判断和循环
-- 面向对象编程基础
-
-如果你熟悉 JavaScript、Java、C# 或 Python 等语言，学习 Dart 会更加容易。
-
-## Dart 的历史与设计目标
-
-Dart 诞生于 2011 年，最初的目标是替代 JavaScript，成为浏览器的原生脚本语言。
-
-这个目标后来没有实现，但 Dart 在 2017 年迎来了关键转折点。Flutter 框架的发布让 Dart 重新进入开发者视野。
-
-Dart 的设计目标非常明确：
-
-| 设计目标 | 说明 |
-| --- | --- |
-| 高性能 | 支持 AOT（提前编译）和 JIT（即时编译），既能快速开发，也能生成原生代码 |
-| 强类型 | 支持类型推断，兼顾类型安全和开发效率 |
-| 跨平台 | 一套代码可以编译为 ARM、x64 机器码或 JavaScript |
-| 易学习 | 语法借鉴 Java、JavaScript、C# 等主流语言，降低学习成本 |
-| 空安全 | 内置 Null Safety 机制，从语言层面减少空值导致的错误 |
-
-> Dart 2.0 在 2018 年发布，标志着语言走向成熟。Dart 3.0 在 2023 年发布，进一步加强了类型系统和模式匹配等特性。
-
-## Dart 的应用领域
-
-Dart 采用现代语言设计理念，拥有简洁的语法、类型系统和运行环境。它的应用场景覆盖从移动端到服务端的多种需求。
-
-- **移动应用开发**：通过 Flutter 构建 Android 和 iOS 应用。
-- **Web 开发**：Dart 可以编译为 JavaScript，在浏览器中运行。
-- **服务器开发**：使用 Dart 构建后端服务和 API。
-- **桌面应用**：支持 Windows、macOS 和 Linux 应用开发。
-- **跨平台开发**：一套代码运行在多个平台。
-
-### 移动端开发
-
-这是 Dart 目前最核心的应用场景。通过 Flutter 框架，Dart 可以构建 iOS 和 Android 双平台的原生应用，一套代码同时运行。
-
-### Web 开发
-
-Dart 可以编译为 JavaScript，用于构建 Web 前端应用。AngularDart 是 Google 维护的 Dart 版 Angular 框架，适合大型 Web 项目。
-
-### 服务端开发
-
-通过 `dart:io` 库和 Shelf 等框架，Dart 也能编写服务端应用。Google 内部有多个服务端项目使用 Dart 编写。
-
-### 命令行工具
-
-Dart 可以编译为独立的可执行文件，适合编写跨平台的命令行工具。
-
-| 应用场景 | 编译目标 | 典型框架或工具 |
-| --- | --- | --- |
-| 移动端 | ARM 机器码 | Flutter |
-| Web 前端 | JavaScript | AngularDart |
-| 服务端 | 机器码或 JIT | Shelf、Dart Frog |
-| 命令行 | 机器码 | `dart compile exe` |
-
-## Dart 的特点和优势
-
-- **简单易学**：Dart 语法简洁清晰，和 Java、JavaScript 等语言有很多相似之处，学习成本较低。
-- **面向对象**：Dart 是面向对象的语言，支持类、继承、接口和混入等特性。
-- **强类型系统**：Dart 提供静态类型检查，可以帮助开发者减少程序错误，提高代码质量。
-- **高性能**：Dart 支持 JIT（即时编译）和 AOT（提前编译），可以提供快速的开发体验和运行性能。
-- **跨平台开发**：Dart 配合 Flutter 可以使用同一套代码开发移动端、Web 和桌面应用。
-- **现代化语言特性**：Dart 支持异步编程、空安全、扩展方法、模式匹配等现代语言功能。
-- **丰富的开发工具**：Dart 提供完善的开发环境支持，包括 Dart SDK、调试工具和代码分析工具。
-- **强大的 Flutter 生态**：Dart 是 Flutter 的官方开发语言，拥有大量 UI 组件和第三方库。
-- **空安全机制**：Dart 的 Null Safety 可以减少空值导致的程序崩溃问题。
-- **开源社区支持**：Dart 拥有活跃的开发社区，并持续进行语言更新和优化。
-
-![Dart 执行方式](assets/ch01-execution-model.png)
-
-图 1-1 Dart 源码可以进入 JIT、AOT、JavaScript 和 WebAssembly 几种执行路径。
-
-## Dart 与其他语言比较
-
-- **Dart 与 JavaScript**：Dart 的类型系统更严格，适合大型项目开发。
-- **Dart 与 Java**：Dart 语法更加现代化，开发效率更高。
-- **Dart 与 Python**：Dart 性能更接近编译型语言，适合构建应用程序。
-
-Dart 和 JavaScript 都是面向对象的语言，但 Dart 在语言设计上更加严谨。下面从几个维度对比两者的差异：
-
-| 对比维度 | Dart | JavaScript |
-| --- | --- | --- |
-| 类型系统 | 强类型，支持类型推断 | 弱类型，动态类型 |
-| 空安全 | 内置 Null Safety | 无（需要 TypeScript 或手动检查） |
-| 入口函数 | 必须有 `main()` 函数 | 脚本直接执行 |
-| 类与继承 | 基于类的面向对象，单继承 | 基于原型链 |
-| 编译方式 | AOT 与 JIT 双模式 | JIT 为主 |
-| 并发模型 | Isolate（消息传递） | Worker 线程与事件循环 |
-| 包管理 | pub.dev（统一官方仓库） | npm（社区仓库） |
-
-如果你有 JavaScript 基础，学习 Dart 会轻松很多，两者的异步语法 `async/await` 几乎相同。Dart 的类型系统和空安全机制，在大型项目中更容易发现错误。
-
-同样的功能在两种语言中的写法对比：
-
-```javascript
-// JavaScript 版本
-function greet(name) {
-  if (name === null || name === undefined) {
-    return 'Hello, stranger!';
-  }
-  return `Hello, ${name}!`;
-}
-
-console.log(greet('runoob'));
-console.log(greet(null));
-```
-
-上面示例中，JavaScript 需要手动判断 `name` 是不是 `null` 或 `undefined`，调用方传错类型要到运行时才会发现。
+完整示例：[ch01-hello.dart](../../apps/dart_examples/example/ch01-hello.dart)
 
 ```dart
-// Dart 版本：空安全让类型更明确
-String greet(String? name) {
-  // name 可能为 null，需要显式处理
-  if (name == null) {
-    return 'Hello, stranger!';
-  }
-  return 'Hello, $name!';
+String greet(String name) => '你好，$name';
+
+int add(int left, int right) {
+  return left + right;
 }
 
 void main() {
-  print(greet('runoob'));
-  print(greet(null));
+  const name = '小明';
+  final total = add(12, 30);
+
+  print(greet(name));
+  print('12 + 30 = $total');
 }
 ```
 
 运行结果：
 
 ```text
-Hello, runoob!
-Hello, stranger!
+你好，小明
+12 + 30 = 42
 ```
 
-## Dart 与 Flutter 的关系
+`main` 是程序入口，Dart 从这里开始执行；`print` 把一行文本写到标准输出，相当于前端常用的 `console.log`。`greet` 的参数类型和返回类型都写了出来，`add` 返回 `int`，这些信息在编译期就会检查。字符串里的 `$name` 负责插值，`${...}` 可以放表达式，写法和 JavaScript 的模板字符串相近，但不需要反引号。
 
-很多人第一次接触 Dart 是因为 Flutter。Flutter 是 Google 推出的跨平台 UI 开发框架，Dart 是 Flutter 使用的开发语言。通过 Flutter 和 Dart，开发者可以使用一套代码构建多个平台的应用：
+运行前先确认当前目录有 Dart SDK，执行 `dart run example/ch01-hello.dart`。如果终端提示找不到 `dart`，先把 SDK 的 `bin` 目录加入 `PATH`，再重新打开终端；第 02 章会展开工具链配置。
 
-- Android 应用
-- iOS 应用
-- Web 应用
-- Windows 应用
-- macOS 应用
-- Linux 应用
+## 同一份源码，四种执行目标
 
-Flutter 是 Dart 的重要应用场景，Dart 本身也是一门独立的通用编程语言。Flutter 选择 Dart 的原因有以下几点：
-
-- **JIT 编译**支持热重载（Hot Reload），修改代码后很快就能看到效果，提高开发效率。
-- **AOT 编译**生成原生机器码，应用启动快、运行流畅，没有 JavaScript Bridge 的性能损耗。
-- **声明式 UI** 与 Flutter 的 Widget 树结构天然契合。
-- **统一技术栈**：Google 同时维护语言和框架，版本兼容性好。
-
-> 学习 Flutter 之前，建议先掌握 Dart 基础。理解语言特性后，Flutter 的学习曲线会平滑很多。
-
-## Dart 版本发展简史
-
-| 版本 | 发布时间 | 重要特性 |
-| --- | --- | --- |
-| Dart 1.0 | 2013 年 | 首个稳定版，包含基本语言特性 |
-| Dart 2.0 | 2018 年 | 强类型系统，`new` 和 `const` 可选 |
-| Dart 2.12 | 2021 年 | 引入健全空安全 |
-| Dart 3.0 | 2023 年 | 模式匹配、Record、类修饰符 |
-
-本教程以 Dart 3.14.1 为基线。`dart --version` 的输出是：
-
-```text
-Dart SDK version: 3.14.1 (stable) (Tue Nov 17 00:01:24 2026 -0800) on "macos_arm64"
-```
-
-## 第一个 Dart 程序
-
-Dart 程序从 `main()` 函数开始执行。新建文件 `hello.dart`，写入：
+完整示例：[ch01-execution.dart](../../apps/dart_examples/example/ch01-execution.dart)
 
 ```dart
+String describeType(Object value) => switch (value) {
+  int() => '整数',
+  double() => '小数',
+  String() => '字符串',
+  _ => '其他类型',
+};
+
 void main() {
-  print("Hello Dart!");
+  final targets = <String>['JIT', 'AOT', 'JavaScript', 'WebAssembly'];
+
+  print(describeType(2.0));
+  print(describeType(2));
+  print('执行目标：${targets.join('、')}');
 }
 ```
 
-这段程序在终端运行：
+运行结果：
 
 ```text
-$ dart run hello.dart
-Hello Dart!
+小数
+整数
+执行目标：JIT、AOT、JavaScript、WebAssembly
 ```
 
-运行结果就是 `Hello Dart!`。
+Dart 代码可以用 JIT 在开发时快速启动和热重载，也可以提前编译成 AOT 原生机器码；面向浏览器时，还能编译成 JavaScript 或 WebAssembly。`describeType(2.0)` 和 `describeType(2)` 的结果不同，说明 Dart 在源码层面区分 `double` 和 `int`，而 JavaScript 只有一个 `number` 类型。
 
-`void` 表示函数不返回结果，`main` 是入口函数名，`print` 把字符串输出到控制台。第 03 章会逐字符拆解这段程序。
+前端已经熟悉“源码、构建产物、浏览器或 Node 执行”的链路，Dart 只是把目标平台扩展到了原生应用和 Flutter。目标是 JavaScript 或 WebAssembly 时，仍受浏览器和 JavaScript 运行时边界限制：`dart:io`、`dart:ffi` 这类能力不能直接搬到网页。
 
-## Dart 的执行方式
+## 和 JavaScript、TypeScript 的关系
 
-Dart 源码可以按不同目标执行或编译：
+Dart 和 TypeScript 都要求写类型，但两者处理类型的时间点不同。TypeScript 的类型在编译后被擦除，运行时主要看到 JavaScript 的值；Dart 的健全空安全和具体化泛型会保留到运行时，错误的写入可能在执行到那一步时抛出 `TypeError`。所以不能把 Dart 当成“换一套关键字的 TypeScript”。
 
-| 执行方式 | 使用场景 | 特点 |
-| --- | --- | --- |
-| JIT | 开发和调试 | 启动快，支持热重载 |
-| AOT | 发布原生应用 | 编译成机器码，启动和运行稳定 |
-| JavaScript | 浏览器应用 | 将 Dart 编译为 JavaScript |
-| WebAssembly | 浏览器高性能应用 | 编译为 WebAssembly 模块运行 |
+Dart 和 JavaScript 的相似处主要在运行语义：两者都只有一个主线程事件循环，`async`/`await` 都建立在 `Future` 和 `Promise` 这样的值之上。差别在于 Dart 用 Isolate 做并行计算，普通可变对象不在 Isolate 之间共享。浏览器的 Web Worker 结构相似，但消息模型和平台限制并不完全相同，第 19 章会展开。
+
+## Dart 和 Flutter 的关系
+
+Flutter 用 Dart 编写界面、状态和平台桥接代码。你在 Flutter 里看到的 `Widget`、`State`、`BuildContext` 都是 Dart 对象，但 Dart 语言本身不依赖 Flutter。命令行程序、服务端服务和测试工具同样可以用 Dart 写。
+
+学习顺序上，先把 Dart 的类型、集合、异步和错误处理掌握牢，再进入 Flutter 的组件与渲染模型。这样排错时更容易判断问题出在语言层还是框架层。
 
 ## 你现在能做什么
 
-- 用自己的话说明 Dart 是什么、能运行在哪些平台
-- 说出 Dart 与 JavaScript、Java、Python 的主要区别
-- 解释 Dart 和 Flutter 的关系，以及 Flutter 为什么选择 Dart
-- 安装 Dart SDK 后运行一个 `Hello Dart!` 程序
-- 知道本教程使用的版本基线是 Dart 3.14.1
+- 用 `dart run` 运行包含 `main` 的程序，并解释 `print` 的输出。
+- 说明 Dart 的 JIT、AOT、JavaScript 和 WebAssembly 目标各自解决什么问题。
+- 说清 Dart 与 TypeScript、JavaScript 在类型检查与执行模型上的主要差异。
+- 区分 Dart 语言和 Flutter 框架的边界。
 
 ## 参考资料
 
-- [菜鸟教程：Dart 教程](https://www.runoob.com/dart/dart-tutorial.html)
-- [菜鸟教程：Dart 简介](https://www.runoob.com/dart/dart-intro.html)
-- [Dart 官方网站](https://dart.dev/)
-- [Dart 中文文档](https://dart.cn/)
-- [Flutter 官方网站](https://flutter.dev/)
+- [Dart 官方文档：Dart 语言总览](https://dart.dev/language)
+- [Dart 官方文档：平台与执行模型](https://dart.dev/overview)
+- [Dart 官方文档：语言演进](https://dart.dev/resources/language/evolution)
+- [Flutter 官方文档](https://docs.flutter.dev)

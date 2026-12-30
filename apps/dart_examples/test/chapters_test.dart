@@ -88,6 +88,16 @@ void main() {
     test('私有命名参数对外叫 name', () => expect(User(name: '小明', age: 18).name, '小明'));
     test('主构造函数声明字段', () => expect(Point(2, 3).distanceSquared, 13));
     test('const 构造函数可写 assert', () => expect(const Age(1).value, 1));
+    test('简洁构造函数省略类名', () => expect(Vector.zero().normSquared, 0));
+    test('setter 拒绝空昵称', () {
+      final account = NicknameAccount(name: '小明');
+      expect(() => account.name = '  ', throwsArgumentError);
+    });
+    test('静态成员由实例共享', () {
+      final before = Counter.total;
+      Counter('测试');
+      expect(Counter.total, before + 1);
+    });
   });
 
   group('10', () {
@@ -133,6 +143,12 @@ void main() {
     });
     test('Future.any 返回先完成的结果', () async {
       expect(await firstCompleted([Future.value(1), delayedValue(2)]), 1);
+    });
+    test('无效用户 ID 通过 Future 抛出 ArgumentError', () async {
+      expect(loadProfile(-1), throwsArgumentError);
+    });
+    test('Future.wait 汇总并发结果', () async {
+      expect(await Future.wait([loadScore(1), loadScore(2)]), [11, 12]);
     });
   });
 

@@ -1,102 +1,73 @@
 # 19 Isolate 与并发
 
-并发是指程序同时推进多个任务。一个网络请求等待响应时，界面仍然可以响应点击；一个大型数据解析正在计算时，另一个任务仍然可以更新进度。
+前端的并发模型通常是一个主线程事件循环，加上 Web Worker 做后台计算。Dart 的 Isolate 和 Web Worker 很像：各自有独立内存，通过消息通信，不共享普通可变对象；但 Dart 的 API、消息可发送类型和平台限制有自己的规则。
 
-Dart 用事件循环处理等待，用 Isolate 处理需要独立执行的计算。
+这一章先证明同步计算会阻塞事件循环，再学 `Isolate.spawn`、双向端口、`Isolate.run`、消息边界和大块字节转移。读完后，你应该能判断一段计算该不该搬进 Isolate。
 
-Isolate 是 Dart 的并发单元。每个 Isolate 拥有自己的内存堆、事件循环和消息队列，Isolate 之间不共享普通对象，只能通过端口传递消息。
+![Isolate 模型](assets/ch19-isolate.png)
 
-完整源码位于 `apps/dart_examples/example/`。
+图 19-1 每个 Isolate 有独立堆和事件循环，通过端口发送消息。
 
-![Isolate 独立内存](assets/ch19-isolate.png)
+## 一个 Isolate 只有一个事件循环
 
-图 19-1 每个 Isolate 拥有独立堆和事件循环，通过消息端口通信。
-
-## Dart 的并发模型
-
-很多语言用共享内存多线程实现并发，多个线程读取和修改同一块内存。共享内存需要锁、原子操作和内存屏障来避免竞态条件，也需要小心处理死锁。
-
-Dart 在 VM 上用 Isolate 隔离内存，普通对象不会跨 Isolate 共享，数据竞争因此不会发生。消息协议仍然可能互相等待，所以“没有共享内存竞争”不等于程序不会死锁。
-
-Dart 的并发能力可以分成三层：
-
-| 层次 | 机制 | 适用场景 |
-| --- | --- | --- |
-| 事件循环 | 单线程异步（Event Loop） | I/O 操作、定时器、用户交互 |
-| Isolate | 独立内存 + 消息传递 | CPU 密集型计算 |
-| Future/Stream | 异步编程语法 | 大多数日常开发场景 |
-
-大多数 Dart 程序的并发需求用 `async`、`await` 和 `Future`、`Stream` 就能满足。读取文件、请求网络、查询数据库时，底层在等待 I/O，事件循环可以继续处理其他事件。
-
-只有同步计算长时间占用 CPU 时，才需要把任务移进另一个 Isolate。过早引入 Isolate 会增加复制、通信和生命周期管理的成本。
-
-同步计算会卡住当前事件循环。下面的斐波那契递归全部在主 Isolate 中执行，计算期间定时器和点击事件都无法处理。
-
-完整代码：[ch19_fibonacci.dart](../../apps/dart_examples/example/ch19_fibonacci.dart)
+完整示例：[ch19-event-loop.dart](../../apps/dart_examples/example/ch19-event-loop.dart)
 
 ```dart
+import 'dart:async';
+
 int fibonacci(int n) {
   if (n <= 1) return n;
   return fibonacci(n - 1) + fibonacci(n - 2);
 }
 
-void main() {
-  var startTime = DateTime.now();
-  var result = fibonacci(40);
-  var elapsed = DateTime.now().difference(startTime);
+Future<void> main() async {
+  final timer = Future<void>.delayed(
+    const Duration(milliseconds: 1),
+    () => print('定时器回调'),
+  );
 
-  print('RUNOOB 斐波那契(40) = $result');
-  print('耗时: ${elapsed.inMilliseconds}ms');
-  print('（注意：在计算期间，主 Isolate 无法处理其他任务）');
+  print('同步计算开始');
+  print('fibonacci(30) = ${fibonacci(30)}');
+  print('同步计算结束');
+  await timer;
 }
 ```
 
 运行结果：
 
 ```text
-RUNOOB 斐波那契(40) = 102334155
-耗时: 497ms
-（注意：在计算期间，主 Isolate 无法处理其他任务）
+同步计算开始
+fibonacci(30) = 832040
+同步计算结束
+定时器回调
 ```
 
-斐波那契第 40 项是 102334155。`elapsed` 记录的是本次机器上的实际耗时，换成其他电脑或负载不同，毫秒数会变化；结果 102334155 不变。
+定时器在 1 毫秒后就该触发，但同步递归占用了主 Isolate，事件循环无法处理其他任务，所以“定时器回调”只能等到“同步计算结束”之后出现。JavaScript 主线程也有同样现象：一段长循环会卡住点击和定时器。
 
-在 Flutter 应用里，如果主 Isolate 执行几百毫秒的同步计算，界面会在这段时间停止刷新，动画和点击都没有响应。把计算移到新 Isolate 后，主 Isolate 继续处理事件，结果通过端口回来再更新界面。
+区别是前端可以用 Web Worker 把计算搬到另一条线程，主线程通过 `postMessage` 收结果；Dart 对应物是 Isolate。`async`/`await` 只让出事件循环，不能让多个线程同时执行 Dart 代码；要并行计算，必须创建新的 Isolate。
 
-## 用 Isolate.spawn 创建新 Isolate
+## Isolate.spawn 创建独立 Isolate
 
-`Isolate.spawn` 接收一个入口函数和一条初始消息。入口函数在新 Isolate 中运行，初始消息通常包含主 Isolate 的 `SendPort`，让新 Isolate 能发回结果。
-
-完整代码：[ch19_spawn_sum.dart](../../apps/dart_examples/example/ch19_spawn_sum.dart)
+完整示例：[ch19-spawn.dart](../../apps/dart_examples/example/ch19-spawn.dart)
 
 ```dart
 import 'dart:isolate';
 
-void heavyComputation(SendPort sendPort) {
-  print('新 Isolate 开始计算...');
-
-  int sum = 0;
-  for (int i = 1; i <= 10000000; i++) {
-    sum += i;
+void sum(SendPort sendPort) {
+  var total = 0;
+  for (var value = 1; value <= 1000000; value++) {
+    total += value;
   }
-
-  sendPort.send(sum);
-  print('新 Isolate 计算完成，结果已发送');
+  sendPort.send(total);
 }
 
 Future<void> main() async {
+  final receivePort = ReceivePort();
   print('主 Isolate 启动');
-
-  var receivePort = ReceivePort();
-  await Isolate.spawn(heavyComputation, receivePort.sendPort);
-
-  print('主 Isolate 在等待结果的同时可以做其他事情...');
-
-  var result = await receivePort.first;
-  print('RUNOOB 计算结果: 1 到 10000000 的和 = $result');
-
+  await Isolate.spawn(sum, receivePort.sendPort);
+  print('主 Isolate 继续执行');
+  print('计算结果：${await receivePort.first}');
   receivePort.close();
-  print('主 Isolate 结束');
 }
 ```
 
@@ -104,45 +75,29 @@ Future<void> main() async {
 
 ```text
 主 Isolate 启动
-新 Isolate 开始计算...
-主 Isolate 在等待结果的同时可以做其他事情...
-新 Isolate 计算完成，结果已发送
-RUNOOB 计算结果: 1 到 10000000 的和 = 50000005000000
-主 Isolate 结束
+主 Isolate 继续执行
+计算结果：500000500000
 ```
 
-主 Isolate 创建 `ReceivePort`，把它的 `sendPort` 交给新 Isolate。新 Isolate 计算 1 到 10000000 的和，调用 `sendPort.send(sum)`，主 Isolate 通过 `receivePort.first` 收到 50000005000000。
+`Isolate.spawn` 启动新 Isolate，把入口函数和参数传过去；两个 Isolate 通过 `ReceivePort`/`SendPort` 收发消息。主 Isolate 调用 `spawn` 后可以继续执行，不必等计算结束，最后 `await receivePort.first` 才等待结果。新 Isolate 拥有独立的堆，不能直接读写主 Isolate 的变量。
 
-`receivePort.first` 只取第一条消息，取完会自动取消订阅。主 Isolate 调用 `close()` 关闭端口，释放资源。如果忘记关闭长期存在的 `ReceivePort`，接收端会一直保持事件源，程序可能无法按预期退出。
+Web Worker 用 `new Worker(url)` 加载脚本，再通过 `worker.postMessage` 和 `onmessage` 通信；Dart 的入口是函数和消息端口。两者都不共享普通可变内存，但消息模型不同：Web Worker 使用结构化克隆，函数、类实例的方法和某些宿主对象有严格限制；Dart VM 的 Isolate 组可以深拷贝大多数普通对象和函数，原生资源、端口和标记为不可发送的对象除外。
 
-`print` 在两个 Isolate 之间没有共享打印顺序的保证，所以“新 Isolate 开始计算”和“主 Isolate 在等待结果”的先后不固定。
+## 双向通信与关闭
 
-上面的输出只是本次运行顺序，程序只依赖消息值，不依赖打印顺序。
-
-## 双向通信
-
-一次性计算只需要把结果发回主 Isolate。常驻 Worker 需要先把自己的 `SendPort` 发给主 Isolate，之后双方都能主动发送消息。
-
-下面给 Worker 发送两组数字，Worker 返回每组平方，最后发送 `exit` 关闭。
-
-完整代码：[ch19_bidirectional.dart](../../apps/dart_examples/example/ch19_bidirectional.dart)
+完整示例：[ch19-bidirectional.dart](../../apps/dart_examples/example/ch19-bidirectional.dart)
 
 ```dart
 import 'dart:async';
 import 'dart:isolate';
 
-void workerIsolate(SendPort mainSendPort) {
+void worker(SendPort mainSendPort) {
   final workerReceivePort = ReceivePort();
   mainSendPort.send(workerReceivePort.sendPort);
-  print('Worker Isolate: 等待任务...');
-
   workerReceivePort.listen((message) {
     if (message is List<int>) {
-      print('Worker Isolate: 收到数据 $message');
-      final result = message.map((n) => n * n).toList();
-      mainSendPort.send(result);
+      mainSendPort.send(message.map((n) => n * n).toList());
     } else if (message == 'exit') {
-      print('Worker Isolate: 收到退出信号，关闭');
       workerReceivePort.close();
       mainSendPort.send('goodbye');
     }
@@ -150,152 +105,81 @@ void workerIsolate(SendPort mainSendPort) {
 }
 
 Future<void> main() async {
-  print('主 Isolate: 启动');
   final mainReceivePort = ReceivePort();
   final iterator = StreamIterator<Object?>(mainReceivePort);
-  final isolate = await Isolate.spawn(workerIsolate, mainReceivePort.sendPort);
+  final isolate = await Isolate.spawn(worker, mainReceivePort.sendPort);
 
   await iterator.moveNext();
   final workerSendPort = iterator.current as SendPort;
-  print('主 Isolate: 已建立与 Worker 的双向通信');
+  print('已建立双向通信');
 
-  workerSendPort.send([1, 2, 3, 4, 5]);
-  workerSendPort.send([10, 20, 30]);
+  workerSendPort.send([1, 2, 3]);
+  await iterator.moveNext();
+  print('收到：${iterator.current}');
 
+  workerSendPort.send([4, 5]);
   await iterator.moveNext();
-  print('主 Isolate: 收到结果 ${iterator.current}');
-  await iterator.moveNext();
-  print('主 Isolate: 收到结果 ${iterator.current}');
+  print('收到：${iterator.current}');
 
   workerSendPort.send('exit');
   await iterator.moveNext();
-  print('主 Isolate: Worker 已回复 ${iterator.current}');
+  print('收到：${iterator.current}');
 
   await iterator.cancel();
   mainReceivePort.close();
   isolate.kill();
-  print('主 Isolate: 双向通信演示结束');
 }
 ```
 
 运行结果：
 
 ```text
-主 Isolate: 启动
-Worker Isolate: 等待任务...
-主 Isolate: 已建立与 Worker 的双向通信
-Worker Isolate: 收到数据 [1, 2, 3, 4, 5]
-Worker Isolate: 收到数据 [10, 20, 30]
-主 Isolate: 收到结果 [1, 4, 9, 16, 25]
-主 Isolate: 收到结果 [100, 400, 900]
-Worker Isolate: 收到退出信号，关闭
-主 Isolate: Worker 已回复 goodbye
-主 Isolate: 双向通信演示结束
+已建立双向通信
+收到：[1, 4, 9]
+收到：[16, 25]
+收到：goodbye
 ```
 
-Worker 创建自己的 `workerReceivePort`，先把 `sendPort` 发回主 Isolate。主 Isolate 用 `StreamIterator` 逐个读取端口消息，第一个消息就是 `SendPort`。
+主 Isolate 把自己的 `sendPort` 作为参数传给新 Isolate，新 Isolate 创建自己的 `ReceivePort`，再把它的 `sendPort` 发回来。双方都有对方的发送端，就能来回传消息。`StreamIterator` 把 `ReceivePort` 的消息按顺序取出，收到退出回复后取消迭代、关闭端口并 `kill` Isolate。
 
-拿到 `workerSendPort` 后，主 Isolate 发送两个数字列表，Worker 分别计算平方并返回。发送 `exit` 后，Worker 关闭自己的接收端口，回复 `goodbye`，主 Isolate 取消迭代、关闭端口并结束子 Isolate。
+Web Worker 用 `postMessage` 双向通信，最后调用 `terminate()`；Dart 要自己关闭 `ReceivePort` 和结束 Isolate，否则端口或后台任务会阻止程序退出、造成泄漏。把通信循环放在 `try/finally` 里，确保异常路径也会清理资源，是比一次性示例更重要的工程习惯。
 
-`ReceivePort` 是单订阅流，同一个端口只能被监听一次。若把上面的 `StreamIterator` 换成多次 `await for (final message in mainReceivePort)`，第二次监听会抛出 `Bad state: Stream has already been listened to.`。
+## Isolate.run 执行一次性计算
 
-需要反复读取同一个端口时，保留一个 `StreamIterator`，或者只调用一次 `listen` 并在回调里按消息类型分派。这个坑在旧版本双向通信示例中很常见，修复方式是保持单一订阅，不再重新进入 `await for`。
-
-`Iterable` 的 `whereType`、`map` 和 `forEach` 都能直接处理同一订阅内的消息，但常驻 Worker 通常要带请求 ID，才能把回复和请求对应起来。
-
-请求表、超时、错误回复和关闭消息构成完整协议；缺少这些字段时，一个失败请求可能让调用方永久等待。
-
-## 用 Isolate.run 执行一次性计算
-
-Dart 3 的 `Isolate.run` 自动创建后台 Isolate、执行函数、把返回值送回主 Isolate，然后结束它。一次计算只返回一个结果时，用 `Isolate.run` 比手写端口更短。
-
-完整代码：[ch19_isolate_run.dart](../../apps/dart_examples/example/ch19_isolate_run.dart)
+完整示例：[ch19-isolate-run.dart](../../apps/dart_examples/example/ch19-isolate-run.dart)
 
 ```dart
 import 'dart:isolate';
 
-int complexCalculation(int n) {
-  int result = 0;
-  for (int i = 0; i < n; i++) {
-    result += i * i;
+int sumSquares(int limit) {
+  var total = 0;
+  for (var value = 1; value <= limit; value++) {
+    total += value * value;
   }
-  return result;
+  return total;
 }
 
 Future<void> main() async {
-  print('开始计算...');
-
-  var result = await Isolate.run(() => complexCalculation(10000000));
-  print('RUNOOB 计算结果: $result');
-
-  print('计算完成');
-  print('（如果在主 Isolate 中直接计算，会阻塞其他操作）');
+  print('开始计算');
+  final result = await Isolate.run(() => sumSquares(1000));
+  print('计算结果：$result');
 }
 ```
 
 运行结果：
 
 ```text
-开始计算...
-RUNOOB 计算结果: 1291890006563070912
-计算完成
-（如果在主 Isolate 中直接计算，会阻塞其他操作）
+开始计算
+计算结果：333833500
 ```
 
-这个结果看起来和数学上的平方和不同。Dart VM 的 `int` 是 64 位有符号整数，累加超过最大值后会按补码回绕，`1291890006563070912` 是溢出后的结果。
+`Isolate.run` 启动一个短生命周期 Isolate，执行传入的闭包，把返回值作为 Future 结果送回，然后自动结束。它适合一次性重计算，不需要维护长连接端口。`await Isolate.run(...)` 的写法和 `await` 一个异步函数一样，调用方不用管理 `ReceivePort`。
 
-旧教程给出的 `333333283333335000000` 需要大整数才能表示，不能直接赋给 `int`。
-
-需要精确的大整数结果时，把累加器改成 `BigInt`：
-
-完整代码：[ch19_isolate_run_bigint.dart](../../apps/dart_examples/example/ch19_isolate_run_bigint.dart)
-
-```dart
-import 'dart:isolate';
-
-BigInt complexCalculation(int n) {
-  var result = BigInt.zero;
-  for (var i = 0; i < n; i++) {
-    result += BigInt.from(i) * BigInt.from(i);
-  }
-  return result;
-}
-
-Future<void> main() async {
-  print('开始计算...');
-
-  final result = await Isolate.run(() => complexCalculation(10000000));
-  print('RUNOOB 计算结果: $result');
-
-  print('计算完成');
-  print('（如果在主 Isolate 中直接计算，会阻塞其他操作）');
-}
-```
-
-运行结果：
-
-```text
-开始计算...
-RUNOOB 计算结果: 333333283333335000000
-计算完成
-（如果在主 Isolate 中直接计算，会阻塞其他操作）
-```
-
-`BigInt` 不限制位数，结果 333333283333335000000 可以精确保存。Isolate 传回的对象需要可发送，`BigInt` 可以作为返回值。
-
-计算时注意 `BigInt.from(i)` 在循环中重复创建，大规模数据可以改成累加方式减少临时对象。
-
-`Isolate.run` 适合单个请求对应一个结果的任务。执行函数抛出异常时，异常会随 Future 回到调用方，可以正常用 `try`、`catch` 捕获。
-
-需要持续接收多个请求、双向消息或复用 Worker 时，使用 `Isolate.spawn` 和端口协议。`Isolate.run` 返回的 Future 没有内置取消能力，长时间任务需要自己在任务内部检查取消标志。
+Web Worker 做一次性任务通常仍要加载脚本、监听 message、再 terminate；`Isolate.run` 相当于把“创建、发送、等待、清理”封装成一个调用。它返回 Future，错误也会传播为 Future 错误，可以配合 `try/catch`。边界是闭包捕获的变量必须可发送；捕获 `ReceivePort`、打开的文件句柄或不可发送对象会在启动时失败。
 
 ## 消息类型和发送边界
 
-旧教程常把消息限制写成“只能传基本类型和列表，函数和自定义对象都不能传”。Dart 的消息规则随运行时和 Isolate 组变化，比较稳妥的做法是：普通可变对象会被复制，`SendPort`、`Capability` 和部分不可变对象可以直接发送，`Future`、`ReceivePort`、文件句柄和带 `@pragma('vm:isolate-unsendable')` 的对象不能发送。
-
-构建跨平台代码时，优先发送 `List`、`Map`、`String`、数字、`Uint8List` 和 `SendPort`，可移植性最好。
-
-完整代码：[ch19_send_allowed.dart](../../apps/dart_examples/example/ch19_send_allowed.dart)
+完整示例：[ch19-send-boundary.dart](../../apps/dart_examples/example/ch19-send-boundary.dart)
 
 ```dart
 import 'dart:async';
@@ -331,15 +215,14 @@ Future<void> main() async {
   await iterator.moveNext();
   final workerSendPort = iterator.current as SendPort;
 
-  final box = const Box(41);
-  workerSendPort.send([box, addOne]);
+  workerSendPort.send([const Box(41), addOne]);
   await iterator.moveNext();
-  print('自定义对象和闭包: ${iterator.current}');
+  print('自定义对象和函数：${iterator.current}');
 
   try {
     workerSendPort.send(Unsendable());
-  } catch (error) {
-    print('不可发送对象: ${error.runtimeType}');
+  } on ArgumentError catch (error) {
+    print('不可发送：${error.runtimeType}');
   }
 
   await iterator.cancel();
@@ -351,17 +234,17 @@ Future<void> main() async {
 运行结果：
 
 ```text
-自定义对象和闭包: 42
-不可发送对象: ArgumentError
+自定义对象和函数：42
+不可发送：ArgumentError
 ```
 
-Dart 3.14.1 VM 上，`Box` 和顶层函数 `addOne` 在同一个 Isolate 组之间可以发送，Worker 收到 `42`。带 `vm:isolate-unsendable` 标记的对象在发送时抛出 `ArgumentError`。
+自定义对象 `Box` 和顶层函数 `addOne` 可以被发送，接收端拿到的是副本，函数在另一端执行后把结果 42 发回。标记了 `@pragma('vm:isolate-unsendable')` 的对象发送时抛出 `ArgumentError`，端口、原生资源等也不能直接跨 Isolate 传递。
 
-这个示例验证当前 VM 的行为，不把“函数一定能发送”写成跨平台保证；Web、不同编译模式和不同运行时版本应单独验证。
+这与 Web Worker 的 structured clone 有相似目标，但边界不同：Web Worker 完全不能克隆函数，Dart VM 的 Isolate 可以发送顶层或静态函数和大多数可发送闭包。因此同一段依赖“发送函数”的 Dart 代码不能直接假设在 Web 上也有同样能力；`dart:isolate` API 本身面向 Dart VM，编译到 Web 的代码应使用 Web Worker 或通过 JS interop 接入平台方案。
 
-大量二进制数据如果按普通消息复制，会产生时间和内存开销。`TransferableTypedData` 把缓冲区所有权转移给接收方，转移后发送方不能再读取原缓冲区。
+## TransferableTypedData 转移大块字节
 
-完整代码：[ch19_transferable.dart](../../apps/dart_examples/example/ch19_transferable.dart)
+完整示例：[ch19-transferable.dart](../../apps/dart_examples/example/ch19-transferable.dart)
 
 ```dart
 import 'dart:isolate';
@@ -383,12 +266,12 @@ Future<void> main() async {
     transferable,
   ]);
 
-  print('收到字节数: ${await receivePort.first}');
+  print('收到字节数：${await receivePort.first}');
 
   try {
     transferable.materialize();
-  } catch (error) {
-    print('转移后再次读取: ${error.runtimeType}');
+  } on ArgumentError catch (error) {
+    print('转移后再次读取：${error.runtimeType}');
   }
 
   receivePort.close();
@@ -399,42 +282,32 @@ Future<void> main() async {
 运行结果：
 
 ```text
-收到字节数: 1048576
-转移后再次读取: ArgumentError
+收到字节数：1048576
+转移后再次读取：ArgumentError
 ```
 
-`TransferableTypedData.fromList` 把 1 MB 字节列表包装成可转移数据，经 `Isolate.spawn` 发送后，Worker 通过 `materialize()` 得到字节视图，长度是 1048576。
+`TransferableTypedData.fromList` 把 1 MB 字节包成可转移对象，发送方只把所有权交给接收方，接收方 `materialize()` 后得到 `Uint8List`，打印长度 1048576。发送方再次 `materialize()` 会抛出 `ArgumentError`，因为数据已经不属于它。这适合大图片、音频和二进制协议，不适合需要双方同时读取的数据。
 
-主 Isolate 再次 `materialize()` 会抛出 `ArgumentError`，因为所有权已经转走。转移是一次性的，需要保留副本时在转移前复制。
+前端 `postMessage` 的 transfer list 也能转移 `ArrayBuffer`，转移后原缓冲区被分离（detached）。Dart 的 `TransferableTypedData` 是一样的一次性所有权转移，但 API 绑定在 Dart VM 的 Isolate 消息上。普通字节数组用深拷贝发送会多一次内存复制，大块数据才值得评估转移的收益和“原端不能再读”的约束。
 
 ## 平台边界和使用判断
 
-`dart:isolate` 只在 Dart VM 和 Flutter 原生目标可用，浏览器目标不能导入它。浏览器里的 Web Worker、Dart 编译后的 JavaScript 任务和 WebAssembly 执行环境有各自的 API 与调度规则。
+Dart 的 Isolate 在 Flutter 原生端和服务端 Dart VM 上可用，在 Flutter Web 上不可用；浏览器里要并发计算，需要 Web Worker 这类平台能力。把 CPU 密集计算交给 Isolate 的前提是它占用足够长、能抵消启动和消息复制的成本；几十毫秒以内的小计算留在主 Isolate 通常更简单。
 
-写跨平台代码时，把重计算定义成纯 Dart 函数，再分别为 VM 和 Web 提供运行入口，业务层不直接依赖 `Isolate`。
+共享可变状态是另一个判断点。Isolate 不共享普通可变内存，所以计数器、缓存和数据库连接都要通过消息交换或放到单一边界管理。把大对象频繁发送会复制内存，把可变状态放在多个 Isolate 里会产生一致性问题；先确认是否真的需要并发，再决定用 `Isolate.run`、长连接端口还是留在主事件循环。
 
-Isolate 的并发模型对比传统多线程如下：
+## 你现在能做什么
 
-| 特性 | Dart Isolate | 传统多线程（如 Java） |
-| --- | --- | --- |
-| 内存模型 | 独立内存，不共享普通对象 | 共享内存 |
-| 通信方式 | 消息传递（SendPort） | 共享变量 + 锁 |
-| 数据竞争 | 不共享普通状态 | 需要锁和原子操作 |
-| 死锁风险 | 协议仍可能互相等待 | 锁和等待可能造成死锁 |
-| 创建开销 | 相对较大 | 相对较小 |
-| 适用场景 | CPU 密集型并行计算 | 通用并发 |
-
-创建 Isolate 有启动成本，消息复制也有成本。几个大任务可以并行，成千上万个微小任务会让调度和复制比计算本身更慢。
-
-先测量主线程耗时，确认它确实是 CPU 密集计算，再设置 Worker 数量和请求队列上限。I/O 等待优先用异步 API，不要为每个网络请求创建一个 Isolate。
-
-走到这里，你可以判断同步计算是否阻塞事件循环，用 `Isolate.spawn` 建立端口通信，用 `Isolate.run` 返回一次性结果，也能处理双向协议、消息不可发送和 `TransferableTypedData` 的所有权转移。
-
-下一章回到类型系统，解释这些并发边界背后的类型关系。
+- 解释同步计算为什么会阻塞事件循环，并判断何时需要 Isolate。
+- 用 `Isolate.spawn` 和 `ReceivePort`/`SendPort` 发送和接收消息。
+- 建立双向通信，并在结束时关闭端口、结束 Isolate。
+- 用 `Isolate.run` 执行一次性重计算，理解闭包捕获限制。
+- 判断对象和函数是否可发送，用 `TransferableTypedData` 转移大块字节。
+- 区分 Dart VM 的 Isolate 与浏览器 Web Worker 的平台边界。
 
 ## 参考资料
 
-- [菜鸟教程：Dart 并发与 Isolate](https://www.runoob.com/dart/dart-isolates.html)
-- [Dart 并发](https://dart.dev/language/concurrency)
-- [dart:isolate](https://dart.dev/libraries/dart-isolate)
-- [Dart Isolate 迁移与限制](https://dart.dev/language/isolates)
+- [Dart 官方文档：Isolate 与并发](https://dart.dev/language/concurrency)
+- [Dart 官方文档：dart:isolate](https://api.dart.dev/stable/dart-isolate/dart-isolate-library.html)
+- [Dart 官方文档：TransferableTypedData](https://api.dart.dev/stable/dart-isolate/TransferableTypedData-class.html)
+- [MDN：使用 Web Worker](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API/Using_web_workers)

@@ -1,18 +1,16 @@
 # 17 Record 与 sealed class
 
-函数有时要同时返回结果和错误信息，状态有时只可能是加载中、成功或失败。为这些短小的数据结构各写一个类当然可以，但字段、构造函数、`toString` 和相等比较会迅速增加样板代码。
+TypeScript 用元组和对象返回多个值，用判别联合描述互斥状态，再用 `never` 做穷尽检查。Dart 的 `Record` 提供不可变的结构值，`sealed class` 在编译期封闭子类型，`switch` 要求覆盖所有状态。
 
-Record 用一个表达式组合多个位置或命名字段，适合临时返回多个值。sealed class 描述固定且互斥的类型家族，让 `switch` 检查是否覆盖所有状态。完整源码在 `apps/dart_examples/example/`。
+这一章先学 Record 的创建、相等性和返回多值，再看 sealed class 如何表达加载状态和结果类型。读完后，你会知道什么时候用轻量 Record，什么时候应当定义完整类型。
 
 ![代数数据类型](assets/ch17-adt.png)
 
-图 17-1 sealed 类型把状态限定在固定分支内，模式匹配逐一处理。
+图 17-1 sealed class 限定子类型集合，让 switch 可以穷尽检查。
 
-## Record 是什么
+## Record 是结构化的值
 
-Record 是带固定字段的匿名复合值。它不需要提前定义类，字段在创建时确定，可以只有位置字段、只有命名字段，也可以两者同时存在。每个字段本身是 `final`，创建后不能重新赋值。
-
-完整代码：[ch17_records_basics.dart](../../apps/dart_examples/example/ch17_records_basics.dart)
+完整示例：[ch17-record-basics.dart](../../apps/dart_examples/example/ch17-record-basics.dart)
 
 ```dart
 typedef GridPoint = ({int x, int y});
@@ -58,17 +56,13 @@ true
 200 Dart true
 ```
 
-`(x: 1, y: 2)` 是带命名字段的 Record。`typedef GridPoint = ({int x, int y})` 给这个 Record 形状起了一个名字，类型里的花括号表示字段是命名的。`move` 读取 `point.x` 和 `point.y`，再返回新的 Record，原值保持不变。
+Record 用括号组合多个字段，可以有位置字段 `(200, 'Dart')`、命名字段 `(x: 1, y: 2)`，也可以两者混用。位置字段通过 `.$1`、`.$2` 访问，命名字段通过 `.x`、`.y` 访问；`typedef GridPoint = ({int x, int y})` 给 Record 类型起名字，避免每次重复写字段结构。
 
-`(200, 'Dart', ok: true)` 同时包含两个位置字段和一个命名字段。位置字段按声明顺序用 `$1`、`$2` 读取，命名字段用 `.ok` 读取。`final (code, text, :ok) = pair` 把位置字段依次绑定给 `code`、`text`，`:ok` 是 `ok: final ok` 的简写，把命名字段绑定到同名局部变量。
+TypeScript 的元组 `[number, string]` 在运行时是数组，命名字段对象是普通对象，二者都需要自己保证字段数量和含义。Dart 的 Record 在类型系统里固定了字段名、顺序和类型，函数签名写 `GridPoint` 后，少传一个字段或字段类型不对会在分析阶段报错。Record 是不可变的，更新字段要用解构或创建新值，这和 React 里的不可变对象更新一致。
 
-位置字段和命名字段的形状属于类型的一部分。`(int, String)` 和 `(String, int)` 是两个不同的类型，`({int x, int y})` 和 `({int y, int x})` 的字段顺序不同，但按名字读取时仍然是同一种命名字段形状。给 Record 起 `typedef` 能让函数签名更易读，也能避免重复书写完整形状。
+## Record 的相等性比较字段值
 
-## Record 的相等性和不可变性
-
-Record 的 `==` 逐个比较字段值，字段数量、位置或名字不同都会返回 `false`。两个 Record 的所有字段相等时，它们的 `hashCode` 也相等，因此可以把 Record 用作 `Set` 的元素或 `Map` 的键。
-
-完整代码：[ch17_records_equality.dart](../../apps/dart_examples/example/ch17_records_equality.dart)
+完整示例：[ch17-record-equality.dart](../../apps/dart_examples/example/ch17-record-equality.dart)
 
 ```dart
 void main() {
@@ -103,17 +97,13 @@ true
 (count: 3, label: 页)
 ```
 
-命名字段的书写顺序不影响相等性，`(x: 1, y: 2)` 和 `(y: 2, x: 1)` 的字段名和值都相同，所以第一行输出 `true`。位置字段按位置比较，`(1, 2)` 和 `(2, 1)` 返回 `false`。
+Record 的 `==` 按字段值比较：命名字段的书写顺序不影响相等，`(x: 1, y: 2)` 和 `(y: 2, x: 1)` 相等；位置字段顺序不同则不相等。字段内部使用各自的 `==`，所以两个内容相同但不同实例的 `List` 仍按引用比较，结果为 `false`，而同一个列表引用为 `true`。`hashCode` 与字段值保持一致。
 
-Record 的相等比较只比较字段值本身，字段之间不会再递归比较集合内容。两个不同的 `List` 即使里面都是 `[1, 2]`，它们仍然引用不同对象，所以 `(listA,) == (listB,)` 是 `false`；同一个列表对象与自身比较才是 `true`。需要按内容比较列表或 Record 嵌套值的时候，先把列表转成不可变值或自己写比较函数。
-
-`record` 的字段不能赋值，代码通过创建 `(count: 3, label: '页')` 得到新对象。这种不可变更新让旧快照仍然可用，在状态管理和界面刷新中更容易追踪变化来源。
+TypeScript 的元组和对象默认没有结构相等，`[1, 2] === [1, 2]` 为 `false`，要用 Vitest 的 `toEqual` 或手写深比较。Dart Record 内置结构相等，适合当 Map 键或做状态对比；但只要字段包含 List、Set、Map 这类按引用比较的对象，就要明确区分“同一引用”和“内容相等”，不会自动深度比较。
 
 ## 用 Record 返回多个值
 
-函数返回两个或三个相关值时，Record 比临时类更轻。位置字段适合含义由函数名就能说明的结果，命名字段适合调用方需要按语义读取的数据。
-
-完整代码：[ch17_records_return.dart](../../apps/dart_examples/example/ch17_records_return.dart)
+完整示例：[ch17-record-return.dart](../../apps/dart_examples/example/ch17-record-return.dart)
 
 ```dart
 (int, String, {bool ok}) parseStatus(String raw) {
@@ -144,17 +134,13 @@ void main() {
 失败 0：不是整数
 ```
 
-`parseStatus` 返回 `(int, String, {bool ok})`。成功时 `int.tryParse` 得到 42，失败时返回 0、错误消息和 `ok: false`。调用方通过 `ok` 判断是否成功，不需要捕获异常，也不会在失败时读取一个不存在的值。
+函数返回一个位置字段加命名字段的 Record，调用方可以用 `switch` 解构，也可以直接访问字段。返回类型写成 `(int, String, {bool ok})` 后，调用方不必猜测字段含义，`ok` 这个命名让布尔值的用途更清楚。
 
-`describe` 的 `switch` 对 Record 做模式匹配。`(final code, final message, ok: true)` 同时检查位置字段、命名字段的字面量，并把可读取的部分绑定到局部变量。两个模式覆盖 `ok` 的布尔值，分析器能够确认分支完整。若以后把 `ok` 的类型改成三态枚举，分析器会提示补全分支。
-
-Record 适合函数内部和短距离传递。它没有业务方法、字段校验、继承和协议序列化名。返回值一旦进入公开 API，调用方会依赖字段顺序和名字；这时定义命名类、给它添加 `toJson`、校验和文档，维护成本通常更低。
+TypeScript 常用 `[value, error]` 元组或对象字面量返回多个值，Dart 的 Record 两者都支持，并且没有额外的堆分配包装类。简单工具函数或短生命周期结果适合 Record；一旦状态需要方法、不同变体携带不同类型的数据，或会被跨模块长期使用，就应当定义类或 sealed class，避免字段越加越难维护。
 
 ## sealed class 封闭类型家族
 
-sealed class 是一类只能由同一个库中的直接子类扩展的父类。它把所有可能的状态集中在一个地方，`switch` 可以据此进行穷尽检查。
-
-完整代码：[ch17_sealed_load_state.dart](../../apps/dart_examples/example/ch17_sealed_load_state.dart)
+完整示例：[ch17-sealed-state.dart](../../apps/dart_examples/example/ch17-sealed-state.dart)
 
 ```dart
 sealed class LoadState<T> {
@@ -196,17 +182,13 @@ void main() {
 失败：断网
 ```
 
-`LoadState<T>` 是封闭父类，`Loading<T>`、`Data<T>` 和 `LoadError<T>` 是它的直接子类。`describeState` 只接受 `LoadState<String>`，`switch` 的三个对象模式分别处理不同子类。`Data(:final value)` 从 `Data` 对象上读取 `value` 字段，`LoadError(:final message)` 读取错误消息。
+`sealed class LoadState<T>` 限定子类型只能在同一个库中出现，`Loading`、`Data`、`LoadError` 覆盖所有可能状态。`switch` 表达式不写通配分支也能通过检查；以后新增一个子类，所有没有更新分支的 `switch` 会在分析阶段报错。`Data(:final value)` 直接解构字段，省掉类型判断和强制转换。
 
-`sealed` 限制直接子类必须和父类在同一个库中，外部库无法增加新的状态。子类用 `final class` 声明，表示它们自身也不能再被继承。这两层限制一起保证状态集合完整：分析器看过这个库，就知道 `LoadState` 只有三种直接子类。
+TypeScript 的判别联合同样能表达这三种状态，但 `switch` 的穷尽性依赖额外 `never` 检查和团队纪律，子类型也没有库级封闭约束。Dart 的 `final class` 禁止再被继承，配合 `sealed` 把状态集合固定下来。若状态可能由其他包扩展，就不要使用 `sealed`，否则扩展方无法定义新子类。
 
-如果在这个库中新增 `final class Cancelled<T> extends LoadState<T>`，所有没有处理 `Cancelled` 的 `switch` 都会在分析阶段报错。这种错误发生在发布前，不会等到用户进入取消状态才暴露。普通父类做不到这一点，因为任何库都能随时新增子类，分析器无法穷尽。
+## 用 sealed 表达结果与失败
 
-## 用 sealed 表达结果和状态
-
-结果类型常用 `Success` 和 `Failure` 表示两种互斥情况。把成功数据和错误对象分别放在两个子类里，可以避免一个类同时保存 `value` 和 `error` 却只允许其中一项有效的尴尬状态。
-
-完整代码：[ch17_sealed_result.dart](../../apps/dart_examples/example/ch17_sealed_result.dart)
+完整示例：[ch17-sealed-result.dart](../../apps/dart_examples/example/ch17-sealed-result.dart)
 
 ```dart
 sealed class Result<T> {
@@ -252,17 +234,21 @@ void main() {
 失败：服务器错误
 ```
 
-`Success<int>` 和 `Failure<int>` 都继承 `Result<int>`。`valueOr` 收到成功时返回内部值，收到失败时返回调用方提供的默认值。`describe` 需要两种分支都返回字符串，因此分析器再次要求覆盖 `Success` 和 `Failure`。
+`Result<T>` 把成功值和失败原因都变成返回值的一部分，调用方必须用 `switch` 处理两个分支，不能忘记失败路径。`valueOr` 提供默认值，`describe` 生成可读文本；两个函数都不需要用 `try/catch`。这和 TypeScript 的 `type Result<T> = { ok: true; value: T } | { ok: false; error: unknown }` 是同一套思路。
 
-`Failure` 保存 `Object error`，调用方可以在里面放 `Exception`、错误码或消息。公开 API 如果约定错误总是某种异常类型，可以把字段类型收窄成 `Object` 的子类型，或者定义一个单独的 `AppError`。不要让错误字段变成 `dynamic`，否则读取错误消息时又会失去静态检查。
+业务上可预期的失败用 sealed 结果表达，意外异常仍交给 `throw` 和 `try/catch`。如果所有错误都塞进 `Failure`，调用方容易忘记哪些是程序错误；如果所有失败都抛异常，正常的分支控制会被异常吞掉。分界线是：调用方需要恢复并分支处理的用结果类型，表示 bug 或外部系统故障的用异常。
 
-Record、sealed class 和 enum 解决不同问题。临时返回两三个值用 Record，返回值需要长期保存、序列化或带方法时用普通类。状态选项只有名字时用 enum；每个状态携带不同数据时用 sealed class。一个状态家族也可以内部使用 enum 表示某个字段，工具之间并不冲突。
+## 你现在能做什么
 
-走到这里，你可以用 Record 返回多个值并按结构解构，利用 Record 的值相等比较，写出带穷尽检查的 sealed 状态，再把成功和失败分支分别建模。下一章会给已有类型补充扩展成员，并了解扩展类型的静态包装方式。
+- 创建位置、命名和混合字段的 Record，并访问或解构字段。
+- 解释 Record 的结构相等与 List 字段引用相等的差异。
+- 用 Record 返回多个值，并判断何时改用类。
+- 用 `sealed class` 定义封闭状态，让 `switch` 自动检查穷尽性。
+- 使用 `Result<T>` 表达可预期失败，区分异常与结果类型。
 
 ## 参考资料
 
-- [Dart Record](https://dart.dev/language/records)
-- [Dart 模式匹配](https://dart.dev/language/patterns)
-- [Dart 类修饰符](https://dart.dev/language/class-modifiers)
-- [Dart 枚举](https://dart.dev/language/enums)
+- [Dart 官方文档：Record](https://dart.dev/language/records)
+- [Dart 官方文档：类修饰符](https://dart.dev/language/class-modifiers)
+- [Dart 官方文档：模式匹配](https://dart.dev/language/pattern-matching)
+- [TypeScript 手册：联合类型](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)

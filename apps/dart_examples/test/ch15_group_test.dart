@@ -43,7 +43,7 @@ void main() {
 
     group('reverse()', () {
       test('反转正常字符串', () {
-        expect(StringUtils.reverse('RUNOOB'), equals('BOONUR'));
+        expect(StringUtils.reverse('DART'), equals('TRAD'));
       });
 
       test('反转回文字符串不变', () {
